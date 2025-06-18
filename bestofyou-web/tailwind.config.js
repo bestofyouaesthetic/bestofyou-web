@@ -11,5 +11,10 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  corePlugins: {
+    preflight: true,
+  },
+  plugins: [
+    require('@tailwindcss/postcss')
+  ],
 }
