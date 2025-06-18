@@ -1,16 +1,19 @@
 [build]
   command = "yarn build"
-  publish = ".next"
+  publish = "out"
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20.x"
-  NPM_FLAGS = "--version"
 
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
-
+# Required for Single Page Applications (SPA) with client-side routing
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Cache settings for better performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
