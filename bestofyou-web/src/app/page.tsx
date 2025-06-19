@@ -1,8 +1,6 @@
-export default function Home() {
-  return (
-    <main className="min-h-screen p-8">
-      <h1 className="text-3xl font-bold">Welcome to Best of You Ästhetik</h1>
-      <p>Website coming soon</p>
-    </main>
-  );
+import { redirect } from "next/navigation";
+
+export default function RootPage() {
+    // Redirect to the default locale
+    redirect("/de");
 }
