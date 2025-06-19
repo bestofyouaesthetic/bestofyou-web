@@ -23,17 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const { lang } = await params;
   return {
     title: 'Best of You Ästhetik',
-    description: lang === 'de' 
-      ? 'Ihre Experten für ästhetische Behandlungen und Schönheitspflege' 
-      : 'Your experts for aesthetic treatments and beauty care',
+    description:
+      lang === 'de'
+        ? 'Ihre Experten für ästhetische Behandlungen und Schönheitspflege'
+        : 'Your experts for aesthetic treatments and beauty care',
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LayoutProps) {
-  const { lang } =await Promise.resolve(params);
+export default async function LocaleLayout({ children, params }: LayoutProps) {
+  const { lang } = await Promise.resolve(params);
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
@@ -47,19 +45,16 @@ export default async function LocaleLayout({
       <body className="bg-gray-50 flex flex-col min-h-screen">
         <Header lang={lang} />
         <main className="flex-1 pt-16">
-          <div className="container mx-auto px-4 py-8">
-            {children}
-          </div>
+          <div className="container mx-auto px-4 py-8">{children}</div>
         </main>
         <footer className="bg-white border-t border-gray-200 py-6">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="mb-4 md:mb-0">
                 <p className="text-gray-600">
-                  {isRTL 
+                  {isRTL
                     ? '© 2024 BestOfYou Ästhetik. جميع الحقوق محفوظة.'
-                    : '© 2024 BestOfYou Ästhetik. All rights reserved.'
-                  }
+                    : '© 2024 BestOfYou Ästhetik. All rights reserved.'}
                 </p>
               </div>
               <div className="flex space-x-6 rtl:space-x-reverse">

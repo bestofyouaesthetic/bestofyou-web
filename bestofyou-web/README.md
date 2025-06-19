@@ -119,6 +119,8 @@ To add support for a new language (e.g., Turkish):
 - `yarn build` - Build for production
 - `yarn lint` - Run ESLint
 - `yarn lint:fix` - Fix linting issues
+- `yarn format` - Format all files with Prettier
+- `yarn format:check` - Check formatting without making changes
 
 ## Translation Conventions
 

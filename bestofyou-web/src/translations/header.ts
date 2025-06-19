@@ -2,21 +2,21 @@ export const headerTranslations = {
   home: {
     de: 'Startseite',
     ar: 'الرئيسية',
-    en: 'Home'
+    en: 'Home',
   },
   services: {
     de: 'Dienstleistungen',
     ar: 'خدماتنا',
-    en: 'Services'
+    en: 'Services',
   },
   about: {
     de: 'Über uns',
     ar: 'من نحن',
-    en: 'About'
+    en: 'About',
   },
   contact: {
     de: 'Kontakt',
     ar: 'اتصل بنا',
-    en: 'Contact'
-  }
+    en: 'Contact',
+  },
 };

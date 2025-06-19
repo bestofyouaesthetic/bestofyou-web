@@ -1,0 +1,13 @@
+.next
+node_modules
+public
+out
+build
+dist
+*.md
+*.mdx
+*.json
+*.lock
+*.yaml
+*.yml
+*.html

@@ -16,7 +16,7 @@ type Props = {
 
 export default async function Page({ params }: Props) {
   const { lang } = await params;
-  
+
   return (
     <div className="py-12 sm:py-16 lg:py-20">
       <div className="max-w-4xl mx-auto text-center">
@@ -30,19 +30,19 @@ export default async function Page({ params }: Props) {
           {t('description', lang, homeTranslations)}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a 
+          <a
             href={`/${lang}/services`}
             className="px-6 py-3 bg-rose-600 text-white font-medium rounded-lg hover:bg-rose-700 transition-colors duration-200"
           >
             {t('ourServices', lang, homeTranslations)}
           </a>
-          <a 
+          <a
             href={`/${lang}/contact`}
             className="px-6 py-3 bg-white text-rose-600 border border-rose-600 font-medium rounded-lg hover:bg-gray-50 transition-colors duration-200"
           >
             {t('contactUs', lang, homeTranslations)}
           </a>
-          <a 
+          <a
             href={`/${lang}/appointment`}
             className="px-6 py-3 bg-rose-600 text-white font-medium rounded-lg hover:bg-rose-700 transition-colors duration-200"
           >
