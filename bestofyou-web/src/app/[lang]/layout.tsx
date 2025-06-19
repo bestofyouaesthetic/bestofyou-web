@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 // Define the params type for the layout
 type LayoutProps = {
   children: React.ReactNode;
-  params: { lang: Lang };
+  params: Promise<{ lang: Lang }>;
 };
 
 // This tells Next.js to statically generate these routes at build time
