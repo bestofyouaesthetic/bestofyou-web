@@ -1,5 +1,27 @@
 export type Lang = 'de' | 'ar' | 'en';
 
+// Language metadata including native name and flag
+export const languages: Record<Lang, { name: string; nativeName: string; flag: string }> = {
+  de: {
+    name: 'German',
+    nativeName: 'Deutsch',
+    flag: '🇩🇪',
+  },
+  ar: {
+    name: 'Arabic',
+    nativeName: 'العربية',
+    flag: '🇸🇦',
+  },
+  en: {
+    name: 'English',
+    nativeName: 'English',
+    flag: '🇬🇧',
+  },
+};
+
+// Helper to get all available languages
+export const getAvailableLanguages = (): Lang[] => Object.keys(languages) as Lang[];
+
 export interface Translations {
   [key: string]: {
     [key in Lang]?: string;
