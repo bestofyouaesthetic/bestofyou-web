@@ -14,15 +14,15 @@ export async function generateStaticParams() {
 // Define the params type for the layout
 type LayoutProps = {
   children: React.ReactNode;
-  params: { lang: Lang };
+  params: Promise<{ lang: Lang }>;
 };
 
 // This tells Next.js to statically generate these routes at build time
 export const dynamic = 'force-static';
 
 // Generate metadata for the page
-export async function generateMetadata({ params }: { params: { lang: Lang } }) {
-  const { lang } = params;
+export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
   return {
     title: 'Best of You Ästhetik',
     description: lang === 'de' 
@@ -33,8 +33,9 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }) {
 
 export default async function LocaleLayout({
   children,
-  params: { lang },
+  params,
 }: LayoutProps) {
+  const { lang } = await params;
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
@@ -57,7 +58,7 @@ export default async function LocaleLayout({
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="mb-4 md:mb-0">
                 <p className="text-gray-600">
-                  {lang === 'ar' 
+                  {isRTL 
                     ? '© 2024 BestOfYou Ästhetik. جميع الحقوق محفوظة.'
                     : '© 2024 BestOfYou Ästhetik. All rights reserved.'
                   }
@@ -65,10 +66,10 @@ export default async function LocaleLayout({
               </div>
               <div className="flex space-x-6 rtl:space-x-reverse">
                 <Link href={`/${lang}/privacy`} className="text-gray-600 hover:text-rose-600">
-                  {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
+                  {isRTL ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </Link>
                 <Link href={`/${lang}/terms`} className="text-gray-600 hover:text-rose-600">
-                  {lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service'}
+                  {isRTL ? 'الشروط والأحكام' : 'Terms of Service'}
                 </Link>
               </div>
             </div>

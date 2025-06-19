@@ -1,9 +1,9 @@
 type Props = {
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 };
 
-export default function Page({ params }: Props) {
-  const { lang } = params;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
   const isRTL = lang === 'ar';
   
   return (
