@@ -1,14 +1,12 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
-
-type Lang = 'de' | 'ar';
+import { SUPPORTED_LANGUAGES, type Lang } from '@/types/translations';
 
 // Generate static params for the lang routes
 export async function generateStaticParams() {
-  return [
-    { lang: 'de' },
-    { lang: 'ar' },
-  ];
+  return SUPPORTED_LANGUAGES.map(lang => ({
+    lang,
+  }));
 }
 
 // Define the params type for the layout

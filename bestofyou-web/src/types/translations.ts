@@ -1,4 +1,11 @@
-export type Lang = 'de' | 'ar' | 'en';
+// Centralized language configuration
+export const SUPPORTED_LANGUAGES = ['de', 'ar', 'en'] as const;
+export type Lang = (typeof SUPPORTED_LANGUAGES)[number];
+
+// Type guard to check if a string is a valid language
+export function isLang(lang: string): lang is Lang {
+  return SUPPORTED_LANGUAGES.includes(lang as Lang);
+}
 
 // Language metadata including native name and flag
 export const languages: Record<Lang, { name: string; nativeName: string; flag: string }> = {
