@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import { SUPPORTED_LANGUAGES, type Lang } from '@/types/translations';
 
 // Generate static params for the lang routes
@@ -47,27 +47,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         <main className="flex-1 pt-16">
           <div className="container mx-auto px-4 py-8">{children}</div>
         </main>
-        <footer className="bg-white border-t border-gray-200 py-6">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <div className="mb-4 md:mb-0">
-                <p className="text-gray-600">
-                  {isRTL
-                    ? '© 2024 BestOfYou Ästhetik. جميع الحقوق محفوظة.'
-                    : '© 2024 BestOfYou Ästhetik. All rights reserved.'}
-                </p>
-              </div>
-              <div className="flex space-x-6 rtl:space-x-reverse">
-                <Link href={`/${lang}/privacy`} className="text-gray-600 hover:text-rose-600">
-                  {isRTL ? 'سياسة الخصوصية' : 'Privacy Policy'}
-                </Link>
-                <Link href={`/${lang}/terms`} className="text-gray-600 hover:text-rose-600">
-                  {isRTL ? 'الشروط والأحكام' : 'Terms of Service'}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <Footer isRTL={isRTL} lang={lang} />
       </body>
     </html>
   );
