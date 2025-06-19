@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 // Define the params type for the layout
 type LayoutProps = {
   children: React.ReactNode;
-  params: Promise<{ lang: Lang }>;
+  params: { lang: Lang };
 };
 
 // This tells Next.js to statically generate these routes at build time
@@ -35,7 +35,7 @@ export default async function LocaleLayout({
   children,
   params,
 }: LayoutProps) {
-  const { lang } = await params;
+  const { lang } =await Promise.resolve(params);
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
