@@ -26,6 +26,39 @@ yarn dev
 
 3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Node Version Management
+
+This project uses [nvm](https://github.com/nvm-sh/nvm) (Node Version Manager) to ensure consistent Node.js versions across development environments.
+
+### Setting up nvm
+
+1. **Install nvm** (if not already installed):
+   ```bash
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+   ```
+   Or on macOS with Homebrew:
+   ```bash
+   brew install nvm
+   ```
+
+2. **Install the required Node.js version** (specified in .nvmrc):
+   ```bash
+   nvm install
+   ```
+   This will install the version specified in `.nvmrc` (20.18.0).
+
+3. **Use the correct Node.js version** (if already installed):
+   ```bash
+   nvm use
+   ```
+   This will switch to the Node.js version specified in `.nvmrc`.
+
+4. **Verify the Node.js version**:
+   ```bash
+   node --version
+   ```
+   Should output `v20.18.0` or similar.
+
 ## Project Structure
 
 - `/src/app` - Application pages and layouts with `[lang]` routing
