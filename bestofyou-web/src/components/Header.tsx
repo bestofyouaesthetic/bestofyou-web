@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import LanguageSwitcher from './LanguageSwitcher';
+import { Lang } from '@/types/translations';
+import { t } from '@/types/translations';
+import { headerTranslations } from '@/translations/header';
 
 interface HeaderProps {
-  lang: string;
+  lang: Lang;
 }
 
 export default function Header({ lang }: HeaderProps) {
@@ -17,22 +20,28 @@ export default function Header({ lang }: HeaderProps) {
         
         <div className="flex items-center space-x-8 rtl:space-x-reverse">
           <Link 
+            href={`/${lang}`}
+            className="text-gray-700 hover:text-rose-600 transition-colors duration-200"
+          >
+            {t('home', lang, headerTranslations)}
+          </Link>
+          <Link 
             href={`/${lang}/services`}
             className="text-gray-700 hover:text-rose-600 transition-colors duration-200"
           >
-            {isRTL ? 'خدمات' : 'Services'}
+            {t('services', lang, headerTranslations)}
           </Link>
           <Link 
             href={`/${lang}/about`}
             className="text-gray-700 hover:text-rose-600 transition-colors duration-200"
           >
-            {isRTL ? 'من نحن' : 'About'}
+            {t('about', lang, headerTranslations)}
           </Link>
           <Link 
             href={`/${lang}/contact`}
             className="text-gray-700 hover:text-rose-600 transition-colors duration-200"
           >
-            {isRTL ? 'اتصل بنا' : 'Contact'}
+            {t('contact', lang, headerTranslations)}
           </Link>
           
           <LanguageSwitcher currentLang={lang} />

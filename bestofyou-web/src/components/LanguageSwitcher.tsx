@@ -1,9 +1,10 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
+import { Lang } from '@/types/translations';
 
 interface LanguageSwitcherProps {
-  currentLang: string;
+  currentLang: Lang;
 }
 
 export default function LanguageSwitcher({ currentLang }: LanguageSwitcherProps) {
@@ -11,7 +12,7 @@ export default function LanguageSwitcher({ currentLang }: LanguageSwitcherProps)
   const pathname = usePathname();
 
   const handleLangChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newLang = e.target.value;
+    const newLang = e.target.value as Lang;
     const segments = pathname.split('/');
     segments[1] = newLang; // Replace the language segment
     const newPath = segments.join('/');
