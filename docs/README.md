@@ -1,12 +1,29 @@
-# Personal Documentation Index
+# BestofYou Ästhetik - GbR Projekt
 
-This is the main index of my documentation, organized by date. It is not meant to replace trello tickets, but to serve as a reference for fixed physical and digital assets like contracts, DNS logins, etc.
+## Gewerbeinformationen
+- **Firmenname**: BestofYou Ästhetik
+- **Rechtsform**: Gesellschaft bürgerlichen Rechts (GbR)
+- **Gründer**: 
+  - Hesham Al-Haddad
+  - Mokhtar Al-Shubei
+- **Geplantes Startdatum**: 1. September 2025
+- **Standort**: Praxis in Bonn (Mietvertrag in Bearbeitung)
 
-## 2024
+## Dokumentation
 
-### June
-- [2024-06-17](daily/2024-06-17.md) - Gewerbeanmeldung & IONOS Domain Purchase
+Dies ist die zentrale Dokumentation des GbR-Projekts, chronologisch geordnet. Dient als Referenz für wichtige Dokumente, Verträge und Assets des Unternehmens.
+
+## 2025
+
+### Juni
+- [2025-06-17](./2025-06-17.md) - Gewerbeanmeldung & IONOS Domain-Kauf
+- [2025-06-21](./2025-06-21.md) - GbR-Vertrag unterschrieben
+- [ ] Kontoeröffnung
+- [ ] Mietvertrag unterschrieben
+
+### Juli
 
 ---
 
-*Documentation created on 2024-06-18*
+*Dokumentation erstellt am 20.06.2025*
+*Aktualisiert am 21.06.2025*
