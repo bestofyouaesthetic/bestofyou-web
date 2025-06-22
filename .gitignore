@@ -46,3 +46,10 @@ next-env.d.ts
 *.njsproj
 *.sln
 *.sw?
+
+# Paperless
+paperless/volumes/*
+!paperless/volumes/.gitkeep
+paperless/consume/*
+paperless/export/*
+paperless/stack.env
