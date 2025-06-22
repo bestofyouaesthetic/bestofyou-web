@@ -1,4 +1,4 @@
-# 🧾 Paperless-ngx Setup with Docker Volumes and Backup
+# 🧾 Paperless-ngx Setup with Docker & Portainer
 
 ## 📁 Folder Structure (Recommended)
 
@@ -12,9 +12,9 @@ paperless/
 
 ---
 
-## 🚀 How to Run Paperless Locally
+## 🚀 Option 1: Run Paperless with Docker CLI
 
-1. Make sure you have Docker Desktop installed
+1. Make sure you have **Docker Desktop** installed
 2. Create a `.env` file named `stack.env` (see below for example)
 3. Run:
 
@@ -23,6 +23,36 @@ docker compose --env-file stack.env up -d
 ```
 
 4. Open Paperless at: [http://localhost:8010](http://localhost:8010)
+
+---
+
+## 🚀 Option 2: Run Paperless via Portainer.io
+
+1. Go to [https://localhost:9443](https://localhost:9443) (your Portainer instance)
+2. Log in and go to **Stacks** → **Add Stack**
+3. Name the stack (e.g. `paperless`)
+4. Paste the contents of your `docker-compose.yml` into the web editor
+5. Upload your `stack.env` using **"Load variables from .env file"**
+6. Deploy the stack and wait for containers to start
+7. Visit [http://localhost:8010](http://localhost:8010) to use Paperless
+
+---
+
+### 🐳 How to Run Portainer Locally (if not already installed)
+
+```bash
+docker volume create portainer_data
+
+docker run -d \
+  -p 8000:8000 -p 9443:9443 \
+  --name portainer \
+  --restart=always \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v portainer_data:/data \
+  portainer/portainer-ce:latest
+```
+
+Then visit [https://localhost:9443](https://localhost:9443) to complete the setup.
 
 ---
 
@@ -48,7 +78,7 @@ Run the following script (included as `backup-paperless.sh`):
 bash backup-paperless.sh
 ```
 
-It will create `.tar.gz` files inside `paperless_backups/` for each named volume:
+It will create `.tar.gz` files inside `paperless_backups/` for each volume:
 - `data`, `media`, `pgdata`, `redisdata`, `export`, `consume`
 
 ---
@@ -56,8 +86,8 @@ It will create `.tar.gz` files inside `paperless_backups/` for each named volume
 ## 🔁 How to Restore on Another Machine
 
 1. Make sure Docker is installed
-2. Clone your project repo
-3. Run:
+2. Clone your project repo and ensure `paperless_backups/` contains the latest backup
+3. Create the Docker volumes:
 
 ```bash
 docker volume create data
@@ -68,7 +98,7 @@ docker volume create export
 docker volume create consume
 ```
 
-4. Extract each backup into its volume, for example:
+4. Restore each backup file, for example:
 
 ```bash
 docker run --rm \
@@ -90,6 +120,7 @@ docker compose --env-file stack.env up -d
 
 ## 🧠 Notes
 
-- No need to configure Docker Desktop file sharing
-- All volumes are managed by Docker for simplicity
-- Backups are portable and restorable
+- Volumes are Docker-managed for simplicity
+- No manual file sharing setup needed in Docker Desktop
+- Works on both Docker CLI and Portainer.io
+- Weekly backups recommended for safety
