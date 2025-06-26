@@ -16,7 +16,7 @@ const nextConfig = {
   // Optional: Enable static HTML export
   distDir: 'out',
   // Optional: Configure webpack
-  webpack: (config, { isServer }) => {
+  webpack: (config, {}) => {
     // Important: return the modified config
     return config;
   },

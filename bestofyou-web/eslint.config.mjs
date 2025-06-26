@@ -9,6 +9,26 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-const eslintConfig = [...compat.extends('next/core-web-vitals', 'next/typescript')];
+const eslintConfig = [
+  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  {
+    ignores: [
+      '**/.next/**',
+      '**/out/**',
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/build/**',
+    ],
+  },
+  {
+    rules: {
+      // Temporarily disable some strict rules to reduce the number of errors
+      //'@typescript-eslint/no-explicit-any': 'warn',
+      //'@typescript-eslint/no-unused-vars': 'warn',
+      //'@typescript-eslint/no-unsafe-function-type': 'warn',
+      //'@typescript-eslint/no-empty-object-type': 'warn',
+    },
+  },
+];
 
 export default eslintConfig;
