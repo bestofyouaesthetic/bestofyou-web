@@ -1,0 +1,44 @@
+'use client';
+
+import { usePathname, useRouter } from 'next/navigation';
+import { Lang, getAvailableLanguages, languages } from '@/types/translations';
+
+interface PreviewLanguageSwitcherProps {
+  currentLang: Lang;
+}
+
+export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguageSwitcherProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const availableLanguages = getAvailableLanguages();
+
+  const handleLangChange = (lang: Lang) => {
+    const segments = pathname.split('/');
+    segments[1] = lang; // Replace the language segment
+    const newPath = segments.join('/');
+    router.push(newPath);
+  };
+
+  return (
+    <div className="flex items-center justify-center space-x-6 mb-8">
+      {availableLanguages.map((lang) => (
+        <button
+          key={lang}
+          onClick={() => handleLangChange(lang)}
+          className={`flex items-center space-x-2 px-3 py-1 rounded-md transition-colors ${
+            currentLang === lang
+              ? 'bg-gold-100 text-gold-800'
+              : 'text-gray-600 hover:bg-gray-100'
+          }`}
+        >
+          <span className="text-lg">
+            {lang === 'en' ? '🇬🇧' : lang === 'de' ? '🇩🇪' : '🇸🇦'}
+          </span>
+          <span className="text-sm font-medium">
+            {languages[lang].name}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}

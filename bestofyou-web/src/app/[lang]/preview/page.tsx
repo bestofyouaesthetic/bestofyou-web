@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
+import PreviewLanguageSwitcher from '@/components/PreviewLanguageSwitcher';
+import { Lang } from '@/types/translations';
 import styles from './preview.module.css';
 
 export default function PreviewPage() {
@@ -68,9 +71,17 @@ export default function PreviewPage() {
     return null;
   }
 
+  const params = useParams();
+  const lang = params?.lang as Lang;
+
   return (
-    <div className="min-h-screen bg-beige-50">
-      <main className="container mx-auto px-4 py-16 md:py-24 lg:py-32 flex flex-col items-center justify-center min-h-screen">
+    <div className="min-h-screen bg-beige-50 flex flex-col">
+      {/* Header space */}
+      <div className="h-16 bg-beige-50 w-full"></div>
+      
+      <main className="flex-1 container mx-auto px-4 py-8 flex flex-col items-center justify-center">
+        {/* Horizontal language selector */}
+        <PreviewLanguageSwitcher currentLang={lang} />
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-8">
             <span className="text-gold-600">BestOf</span>
@@ -160,6 +171,9 @@ export default function PreviewPage() {
           </div>
         </div>
       </main>
+      
+      {/* Footer space */}
+      <div className="h-16 bg-beige-50 w-full"></div>
     </div>
   );
 }
