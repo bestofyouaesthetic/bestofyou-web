@@ -7,12 +7,12 @@ export default function PreviewPage() {
     days: 0,
     hours: 0,
     minutes: 0,
-    seconds: 0
+    seconds: 0,
   });
   const [isMounted, setIsMounted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
-    email: ''
+    email: '',
   });
 
   // Set launch date to September 1st, 2025
@@ -20,7 +20,7 @@ export default function PreviewPage() {
 
   useEffect(() => {
     setIsMounted(true);
-    
+
     const timer = setInterval(() => {
       const now = new Date().getTime();
       const distance = launchDate - now;
@@ -34,7 +34,7 @@ export default function PreviewPage() {
         days: Math.floor(distance / (1000 * 60 * 60 * 24)),
         hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
         minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000)
+        seconds: Math.floor((distance % (1000 * 60)) / 1000),
       });
     }, 1000);
 
@@ -45,47 +45,41 @@ export default function PreviewPage() {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
     console.log('Form submitted:', formData);
     alert('Thank you for joining our VIP list! You will receive early-bird access details soon.');
     setFormData({ name: '', email: '' });
   };
 
   if (!isMounted) {
-    return null; // Prevent hydration mismatch
+    return null;
   }
 
   return (
     <div className="min-h-screen bg-beige-50">
       <main className="container mx-auto px-4 py-16 md:py-24 lg:py-32 flex flex-col items-center justify-center min-h-screen">
         <div className="text-center max-w-3xl mx-auto">
-          {/* Title */}
           <h1 className="text-4xl md:text-6xl font-bold mb-8">
             <span className="text-gold-600">BestOf</span>
             <span className="text-black">You</span>
             <span className="block text-2xl md:text-3xl mt-4 text-gray-700">Aesthetic</span>
           </h1>
-          
-          {/* Opening Date */}
-          <p className="text-xl md:text-2xl text-gray-800 mb-12">
-            Opening September 1st, 2025
-          </p>
-          
-          {/* Subtitle */}
+
+          <p className="text-xl md:text-2xl text-gray-800 mb-12">Opening September 1st, 2025</p>
+
           <p className="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
-            Join our exclusive VIP preview and experience premium aesthetic treatments at our state-of-the-art clinic
+            Join our exclusive VIP preview and experience premium aesthetic treatments at our
+            state-of-the-art clinic
           </p>
           <p className="text-md md:text-lg text-gold-700 font-medium mb-12">
             Coming soon to Bonn, Germany
           </p>
-          
-          {/* Countdown */}
+
           <div className="mb-16">
             <div className="flex justify-center space-x-2 md:space-x-4">
               <div className="text-center">
@@ -99,23 +93,28 @@ export default function PreviewPage() {
               </div>
               <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
               <div className="text-center">
-                <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.minutes}</div>
+                <div className="text-3xl md:text-5xl font-bold text-gold-600">
+                  {timeLeft.minutes}
+                </div>
                 <div className="text-sm md:text-base text-gray-600">Minutes</div>
               </div>
               <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
               <div className="text-center">
-                <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.seconds}</div>
+                <div className="text-3xl md:text-5xl font-bold text-gold-600">
+                  {timeLeft.seconds}
+                </div>
                 <div className="text-sm md:text-base text-gray-600">Seconds</div>
               </div>
             </div>
           </div>
-          
-          {/* VIP Signup Form */}
+
           <div className="bg-white p-6 md:p-8 rounded-lg shadow-lg max-w-md mx-auto">
             <h2 className="text-2xl font-bold mb-6 text-gray-800">Join Our VIP List</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  Name
+                </label>
                 <input
                   type="text"
                   id="name"
@@ -127,7 +126,9 @@ export default function PreviewPage() {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  Email
+                </label>
                 <input
                   type="email"
                   id="email"
