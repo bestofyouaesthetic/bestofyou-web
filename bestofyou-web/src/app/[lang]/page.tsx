@@ -4,8 +4,8 @@ import { homeTranslations } from '@/translations/home';
 
 // This function tells Next.js which paths to pre-render at build time
 export async function generateStaticParams() {
-  const { SUPPORTED_LANGUAGES } = await import('@/types/translations');
-  return SUPPORTED_LANGUAGES.map(lang => ({
+  const { getAvailableLanguages } = await import('@/types/translations');
+  return getAvailableLanguages().map(lang => ({
     lang,
   }));
 }

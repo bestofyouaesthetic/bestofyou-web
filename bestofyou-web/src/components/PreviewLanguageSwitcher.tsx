@@ -44,7 +44,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
               name={`preview-language-${lang}`}
               aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
               onClick={() => handleLangChange(lang)}
-              className={`flex items-center space-x-2 px-3 py-1 rounded-md transition-colors ${
+              className={`flex items-center gap-2 px-3 py-1 rounded-md transition-colors ${
                 currentLang === lang
                   ? 'bg-gold-100 text-gold-800'
                   : 'text-gray-600 hover:bg-gray-100'
