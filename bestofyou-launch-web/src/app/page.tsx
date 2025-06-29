@@ -85,8 +85,11 @@ export default function Home() {
           </p>
           
           {/* Subtitle */}
-          <p className="text-lg md:text-xl text-gray-700 mb-16 max-w-2xl mx-auto">
-            Join our exclusive VIP preview and unlock premium aesthetic treatments with California-standard excellence
+          <p className="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
+            Join our exclusive VIP preview and experience premium aesthetic treatments at our state-of-the-art clinic
+          </p>
+          <p className="text-md md:text-lg text-gold-700 font-medium mb-12">
+            Coming soon to Bonn, Germany
           </p>
           
           {/* Countdown */}
