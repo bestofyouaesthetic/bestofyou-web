@@ -8,9 +8,10 @@ import { Lang, t } from '@/types/translations';
 
 interface HeaderProps {
   lang: Lang;
+  className?: string;
 }
 
-export default function Header({ lang }: HeaderProps) {
+export default function Header({ lang, className = '' }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isRTL = lang === 'ar';
 
@@ -42,7 +43,7 @@ export default function Header({ lang }: HeaderProps) {
 
   return (
     <header
-      className={`fixed w-full bg-white shadow-md z-50 ${isRTL ? 'rtl' : 'ltr'}`}
+      className={`fixed top-0 left-0 right-0 bg-white shadow-md z-50 ${className} ${isRTL ? 'rtl' : 'ltr'}`}
       dir={isRTL ? 'rtl' : 'ltr'}
     >
       <nav className="container mx-auto px-4 py-3 flex justify-between items-center">

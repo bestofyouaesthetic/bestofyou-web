@@ -3,13 +3,14 @@ import Link from 'next/link';
 interface FooterProps {
   isRTL: boolean;
   lang: string;
+  className?: string;
 }
 
-export default function Footer({ isRTL, lang }: FooterProps) {
+export default function Footer({ isRTL, lang, className = '' }: FooterProps) {
   const currentYear = 2025;
 
   return (
-    <footer className="bg-white border-t border-gray-200 py-6">
+    <footer className={`bg-white border-t border-gray-200 py-6 ${className}`}>
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0">

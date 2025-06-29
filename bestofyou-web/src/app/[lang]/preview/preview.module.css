@@ -1,0 +1,9 @@
+/* Hide header and footer on preview page */
+.previewPage :global(header),
+.previewPage :global(footer) {
+  display: none !important;
+}
+
+.previewPage :global(main) {
+  padding-top: 0 !important;
+}

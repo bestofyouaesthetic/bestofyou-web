@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import styles from './preview.module.css';
 
 export default function PreviewPage() {
   const [timeLeft, setTimeLeft] = useState({
@@ -20,7 +21,14 @@ export default function PreviewPage() {
 
   useEffect(() => {
     setIsMounted(true);
+    document.body.classList.add(styles.previewPage);
+    
+    return () => {
+      document.body.classList.remove(styles.previewPage);
+    };
+  }, [styles.previewPage]);
 
+  useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date().getTime();
       const distance = launchDate - now;
