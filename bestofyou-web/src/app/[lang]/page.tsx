@@ -8,6 +8,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function PreviewPage({ params }: { params: { lang: string } }) {
-  return <PreviewContent lang={params.lang} />;
+export default async function PreviewPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return <PreviewContent lang={lang} />;
 }

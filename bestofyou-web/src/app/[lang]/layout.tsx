@@ -24,14 +24,14 @@ export const generateMetadata = async (): Promise<Metadata> => {
   };
 };
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: Lang };
+  params: Promise<{ lang: Lang }>;
 }) {
-  const { lang } = params;
+  const { lang } = await params;
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
