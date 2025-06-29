@@ -124,3 +124,10 @@ docker compose --env-file stack.env up -d
 - No manual file sharing setup needed in Docker Desktop
 - Works on both Docker CLI and Portainer.io
 - Weekly backups recommended for safety
+
+
+## social media
+### Using dedicated email addresses from our ionos account.
+- https://www.instagram.com/bestofyou_aesthetic/ (email: info@bestofyou-aesthetic.de)
+- https://www.facebook.com/profile.php?id=61577662781613 (email: info+facebook@bestofyou-aesthetic.de) The fb account is still personal (called. Bestofyou Mokhtar Al-Shubei) but a dedicated page will be created for the praxis
+- https://www.tiktok.com/@bestofyou_aesthetic (email: info+tiktok@bestofyou-aesthetic.de) There is also a ticktok business account
