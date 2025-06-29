@@ -127,6 +127,63 @@ export default function PreviewPage() {
             </div>
           </div>
 
+          {/* VIP Form - Temporarily Hidden
+          <div className="mt-12 max-w-md mx-auto w-full">
+            <h2 className="text-2xl font-semibold mb-6 text-center">
+              {lang === 'en' 
+                ? 'Join our VIP list for exclusive access' 
+                : lang === 'de'
+                ? 'Werden Sie Teil unserer VIP-Liste für exklusiven Zugang'
+                : 'انضم إلى قائمة VIP الخاصة بنا للوصول الحصري'}
+            </h2>
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              <form className="space-y-4">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                    {lang === 'en' 
+                      ? 'Your Name' 
+                      : lang === 'de'
+                      ? 'Ihr Name'
+                      : 'اسمك'}
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-gold-500 focus:border-gold-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                    {lang === 'en' 
+                      ? 'Email Address' 
+                      : lang === 'de'
+                      ? 'E-Mail-Adresse'
+                      : 'البريد الإلكتروني'}
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-gold-500 focus:border-gold-500"
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full bg-gold-600 text-white py-2 px-4 rounded-md hover:bg-gold-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-500"
+                >
+                  {lang === 'en' 
+                    ? 'Get Early Access' 
+                    : lang === 'de'
+                    ? 'Frühzeitigen Zugang erhalten'
+                    : 'احصل على وصول مبكر'}
+                </button>
+              </form>
+            </div>
+          </div>
+          */}
+
+          {/* VIP Form - Temporarily Hidden
           <div className="bg-white p-6 md:p-8 rounded-lg shadow-lg max-w-md mx-auto">
             <h2 className="text-2xl font-bold mb-6 text-gray-800">Join Our VIP List</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -169,6 +226,7 @@ export default function PreviewPage() {
               VIP members receive 15% off their first treatment + exclusive access
             </p>
           </div>
+          */}
         </div>
       </main>
       
