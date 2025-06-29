@@ -2,35 +2,34 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import PreviewLanguageSwitcher from '@/components/PreviewLanguageSwitcher';
+import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
-import styles from './preview.module.css';
 
-export default function PreviewPage() {
+interface PreviewContentProps {
+  lang: string;
+}
+
+export function PreviewContent({ lang: initialLang }: PreviewContentProps) {
   const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
+    days: '00',
+    hours: '00',
+    minutes: '00',
+    seconds: '00',
   });
   const [isMounted, setIsMounted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-  });
+  const params = useParams();
+
+  // Use the lang from props if available, otherwise fall back to params or 'de'
+  const lang = (params?.lang as Lang) || initialLang || 'de';
+  const t = previewTranslations[lang as keyof typeof previewTranslations] || previewTranslations.en;
 
   // Set launch date to September 1st, 2025
   const launchDate = new Date('2025-09-01T00:00:00').getTime();
 
   useEffect(() => {
     setIsMounted(true);
-    document.body.classList.add(styles.previewPage);
-
-    return () => {
-      document.body.classList.remove(styles.previewPage);
-    };
-  }, [styles.previewPage]);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -43,40 +42,37 @@ export default function PreviewPage() {
       }
 
       setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000),
+        days: Math.floor(distance / (1000 * 60 * 60 * 24))
+          .toString()
+          .padStart(2, '0'),
+        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+          .toString()
+          .padStart(2, '0'),
+        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))
+          .toString()
+          .padStart(2, '0'),
+        seconds: Math.floor((distance % (1000 * 60)) / 1000)
+          .toString()
+          .padStart(2, '0'),
       });
     }, 1000);
 
     return () => clearInterval(timer);
   }, [launchDate]);
 
-  const params = useParams();
-  const lang = (params?.lang as Lang) || 'de';
-  const t = previewTranslations[lang as keyof typeof previewTranslations] || previewTranslations.en;
-
   if (!isMounted) {
     return null;
   }
 
   return (
-    <div className="min-h-screen bg-beige-50 flex flex-col">
-      {/* Fixed language switcher will be here */}
-
+    <div className="min-h-screen flex flex-col">
       <main className="flex-1 container mx-auto px-4 pt-24 pb-8 flex flex-col items-center justify-center">
         {/* Horizontal language selector */}
         <PreviewLanguageSwitcher currentLang={lang} />
         <div className="text-center max-w-3xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-4xl md:text-6xl font-bold">
-              <span className="text-gold-600">BestOf</span>
-              <span className="text-gray-800">You</span>
-            </h1>
-            <h2 className="text-2xl md:text-3xl font-semibold text-gray-700 text-center">
-              Aesthetic
-            </h2>
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-2">BestOfYou</h1>
+            <h2 className="text-2xl md:text-3xl font-semibold text-gold-600">Aesthetic</h2>
           </div>
           <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">{t.title}</h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">{t.description}</p>
@@ -105,9 +101,6 @@ export default function PreviewPage() {
           <p className="text-lg text-gray-600 text-center mb-12">{t.launchDate}</p>
         </div>
       </main>
-
-      {/* Footer space */}
-      <div className="h-16 bg-beige-50 w-full"></div>
     </div>
   );
 }
