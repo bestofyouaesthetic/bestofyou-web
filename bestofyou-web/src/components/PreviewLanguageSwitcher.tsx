@@ -10,13 +10,20 @@ interface PreviewLanguageSwitcherProps {
 export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const availableLanguages = getAvailableLanguages();
+  // Define the fixed order of languages: De, Ar, En
+  const availableLanguages = ['de', 'ar', 'en'] as const;
   
   const languageNames = {
     en: 'English',
     de: 'Deutsch',
     ar: 'العربية'
-  };
+  } as const;
+  
+  const flagEmojis = {
+    en: '🇬🇧',
+    de: '🇩🇪',
+    ar: '🇸🇦'
+  } as const;
 
   const handleLangChange = (lang: Lang) => {
     const segments = pathname.split('/');
@@ -26,7 +33,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   };
 
   return (
-    <div className="flex items-center justify-center space-x-6 mb-8">
+    <div className="flex items-center justify-center space-x-6 mb-8 w-full sticky top-4 z-10 bg-beige-50 py-2">
       {availableLanguages.map((lang) => (
         <button
           key={lang}
@@ -42,10 +49,10 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
           }`}
         >
           <span className="text-lg">
-            {lang === 'en' ? '🇬🇧' : lang === 'de' ? '🇩🇪' : '🇸🇦'}
+            {flagEmojis[lang]}
           </span>
-          <span className="text-sm font-medium">
-            {languageNames[lang as keyof typeof languageNames]}
+          <span className="text-sm font-medium whitespace-nowrap">
+            {languageNames[lang]}
           </span>
         </button>
       ))}

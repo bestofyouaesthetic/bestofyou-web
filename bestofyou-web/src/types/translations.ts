@@ -27,7 +27,10 @@ export const languages: Record<Lang, { name: string; nativeName: string; flag: s
 };
 
 // Helper to get all available languages
-export const getAvailableLanguages = (): Lang[] => Object.keys(languages) as Lang[];
+export function getAvailableLanguages(): readonly Lang[] {
+  // Return languages in the order we want them displayed
+  return ['de', 'ar', 'en'] as const;
+}
 
 export interface Translations {
   [key: string]: {
