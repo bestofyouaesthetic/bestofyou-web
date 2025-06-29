@@ -15,7 +15,8 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
   en: {
     title: 'Coming Soon',
     subtitle: 'Our website is under construction',
-    description: 'We are working hard to bring you an amazing experience. Stay tuned for our launch!',
+    description:
+      'We are working hard to bring you an amazing experience. Stay tuned for our launch!',
     days: 'Days',
     hours: 'Hours',
     minutes: 'Minutes',
@@ -27,7 +28,8 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
   de: {
     title: 'Demnächst verfügbar',
     subtitle: 'Unsere Website befindet sich im Aufbau',
-    description: 'Wir arbeiten hart daran, Ihnen ein tolles Erlebnis zu bieten. Bleiben Sie dran für unseren Start!',
+    description:
+      'Wir arbeiten hart daran, Ihnen ein tolles Erlebnis zu bieten. Bleiben Sie dran für unseren Start!',
     days: 'Tage',
     hours: 'Stunden',
     minutes: 'Minuten',

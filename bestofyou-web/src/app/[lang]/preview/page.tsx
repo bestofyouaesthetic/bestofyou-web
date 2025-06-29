@@ -26,7 +26,7 @@ export default function PreviewPage() {
   useEffect(() => {
     setIsMounted(true);
     document.body.classList.add(styles.previewPage);
-    
+
     return () => {
       document.body.classList.remove(styles.previewPage);
     };
@@ -63,10 +63,9 @@ export default function PreviewPage() {
 
   return (
     <div className="min-h-screen bg-beige-50 flex flex-col">
-      {/* Header space */}
-      <div className="h-16 bg-beige-50 w-full"></div>
-      
-      <main className="flex-1 container mx-auto px-4 py-8 flex flex-col items-center justify-center">
+      {/* Fixed language switcher will be here */}
+
+      <main className="flex-1 container mx-auto px-4 pt-24 pb-8 flex flex-col items-center justify-center">
         {/* Horizontal language selector */}
         <PreviewLanguageSwitcher currentLang={lang} />
         <div className="text-center max-w-3xl mx-auto">
@@ -79,48 +78,34 @@ export default function PreviewPage() {
               Aesthetic
             </h2>
           </div>
-          <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
-            {t.title}
-          </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
-            {t.description}
-          </p>
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">{t.title}</h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">{t.description}</p>
 
           <div className="flex justify-center items-center space-x-4 md:space-x-6 mb-12">
             <div className="text-center">
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">
-                {timeLeft.days}
-              </div>
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.days}</div>
               <div className="text-sm md:text-base text-gray-600">{t.days}</div>
             </div>
             <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
             <div className="text-center">
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">
-                {timeLeft.hours}
-              </div>
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.hours}</div>
               <div className="text-sm md:text-base text-gray-600">{t.hours}</div>
             </div>
             <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
             <div className="text-center">
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">
-                {timeLeft.minutes}
-              </div>
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.minutes}</div>
               <div className="text-sm md:text-base text-gray-600">{t.minutes}</div>
             </div>
             <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
             <div className="text-center">
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">
-                {timeLeft.seconds}
-              </div>
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.seconds}</div>
               <div className="text-sm md:text-base text-gray-600">{t.seconds}</div>
             </div>
           </div>
-          <p className="text-lg text-gray-600 text-center mb-12">
-            {t.launchDate}
-          </p>
+          <p className="text-lg text-gray-600 text-center mb-12">{t.launchDate}</p>
         </div>
       </main>
-      
+
       {/* Footer space */}
       <div className="h-16 bg-beige-50 w-full"></div>
     </div>
