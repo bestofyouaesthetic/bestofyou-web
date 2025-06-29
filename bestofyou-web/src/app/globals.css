@@ -7,28 +7,6 @@
   direction: rtl;
 }
 
-/* Font faces */
-@font-face {
-  font-family: 'Tajawal';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    local('Tajawal'),
-    url('/fonts/Tajawal-Regular.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Tajawal';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src:
-    local('Tajawal Bold'),
-    local('Tajawal-Bold'),
-    url('/fonts/Tajawal-Bold.woff2') format('woff2');
-}
-
 /* Font classes */
 .font-sans {
   font-family:
@@ -38,9 +16,10 @@
     sans-serif;
 }
 
+/* Use the same font stack for Arabic as well */
 .font-sans-ar {
   font-family:
-    'Tajawal',
+    Inter,
     system-ui,
     -apple-system,
     sans-serif;
