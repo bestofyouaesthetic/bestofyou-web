@@ -24,6 +24,8 @@ export default function LanguageSwitcher({ currentLang, isMobile = false }: Lang
   return (
     <>
       <select
+        id={`language-selector-${isMobile ? 'mobile' : 'desktop'}`}
+        name={`language-${isMobile ? 'mobile' : 'desktop'}`}
         value={currentLang}
         onChange={handleLangChange}
         className={`language-select ${isMobile ? 'mobile' : ''}`}

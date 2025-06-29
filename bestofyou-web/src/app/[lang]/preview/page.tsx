@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import PreviewLanguageSwitcher from '@/components/PreviewLanguageSwitcher';
 import { Lang } from '@/types/translations';
+import { previewTranslations } from '@/translations/preview';
 import styles from './preview.module.css';
 
 export default function PreviewPage() {
@@ -67,12 +68,13 @@ export default function PreviewPage() {
     setFormData({ name: '', email: '' });
   };
 
+  const params = useParams();
+  const lang = (params?.lang as Lang) || 'en';
+  const t = previewTranslations[lang as keyof typeof previewTranslations] || previewTranslations.en;
+
   if (!isMounted) {
     return null;
   }
-
-  const params = useParams();
-  const lang = params?.lang as Lang;
 
   return (
     <div className="min-h-screen bg-beige-50 flex flex-col">
@@ -83,49 +85,54 @@ export default function PreviewPage() {
         {/* Horizontal language selector */}
         <PreviewLanguageSwitcher currentLang={lang} />
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-8">
-            <span className="text-gold-600">BestOf</span>
-            <span className="text-black">You</span>
-            <span className="block text-2xl md:text-3xl mt-4 text-gray-700">Aesthetic</span>
-          </h1>
-
-          <p className="text-xl md:text-2xl text-gray-800 mb-12">Opening September 1st, 2025</p>
-
-          <p className="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
-            Join our exclusive VIP preview and experience premium aesthetic treatments at our
-            state-of-the-art clinic
+          <div className="mb-8">
+            <h1 className="text-4xl md:text-6xl font-bold">
+              <span className="text-gold-600">BestOf</span>
+              <span className="text-gray-800">You</span>
+            </h1>
+            <h2 className="text-2xl md:text-3xl font-semibold text-gray-700 text-center">
+              Aesthetic
+            </h2>
+          </div>
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
+            {t.title}
+          </h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+            {t.description}
           </p>
-          <p className="text-md md:text-lg text-gold-700 font-medium mb-12">
-            Coming soon to Bonn, Germany
-          </p>
 
-          <div className="mb-16">
-            <div className="flex justify-center space-x-2 md:space-x-4">
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.days}</div>
-                <div className="text-sm md:text-base text-gray-600">Days</div>
+          <div className="flex justify-center items-center space-x-4 md:space-x-6 mb-12">
+            <div className="text-center">
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">
+                {timeLeft.days}
               </div>
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.hours}</div>
-                <div className="text-sm md:text-base text-gray-600">Hours</div>
+              <div className="text-sm md:text-base text-gray-600">{t.days}</div>
+            </div>
+            <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
+            <div className="text-center">
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">
+                {timeLeft.hours}
               </div>
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-bold text-gold-600">
-                  {timeLeft.minutes}
-                </div>
-                <div className="text-sm md:text-base text-gray-600">Minutes</div>
+              <div className="text-sm md:text-base text-gray-600">{t.hours}</div>
+            </div>
+            <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
+            <div className="text-center">
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">
+                {timeLeft.minutes}
               </div>
-              <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-bold text-gold-600">
-                  {timeLeft.seconds}
-                </div>
-                <div className="text-sm md:text-base text-gray-600">Seconds</div>
+              <div className="text-sm md:text-base text-gray-600">{t.minutes}</div>
+            </div>
+            <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
+            <div className="text-center">
+              <div className="text-3xl md:text-5xl font-bold text-gold-600">
+                {timeLeft.seconds}
               </div>
+              <div className="text-sm md:text-base text-gray-600">{t.seconds}</div>
             </div>
           </div>
+          <p className="text-lg text-gray-600 text-center mb-12">
+            {t.launchDate}
+          </p>
 
           {/* VIP Form - Temporarily Hidden
           <div className="mt-12 max-w-md mx-auto w-full">

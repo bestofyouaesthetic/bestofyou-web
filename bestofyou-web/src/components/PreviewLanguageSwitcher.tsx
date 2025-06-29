@@ -11,6 +11,12 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   const router = useRouter();
   const pathname = usePathname();
   const availableLanguages = getAvailableLanguages();
+  
+  const languageNames = {
+    en: 'English',
+    de: 'Deutsch',
+    ar: 'العربية'
+  };
 
   const handleLangChange = (lang: Lang) => {
     const segments = pathname.split('/');
@@ -24,6 +30,10 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
       {availableLanguages.map((lang) => (
         <button
           key={lang}
+          type="button"
+          id={`lang-${lang}`}
+          name={`preview-language-${lang}`}
+          aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
           onClick={() => handleLangChange(lang)}
           className={`flex items-center space-x-2 px-3 py-1 rounded-md transition-colors ${
             currentLang === lang
@@ -35,7 +45,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
             {lang === 'en' ? '🇬🇧' : lang === 'de' ? '🇩🇪' : '🇸🇦'}
           </span>
           <span className="text-sm font-medium">
-            {languages[lang].name}
+            {languageNames[lang as keyof typeof languageNames]}
           </span>
         </button>
       ))}
