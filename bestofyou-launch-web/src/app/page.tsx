@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Head from 'next/head';
 
 export default function Home() {
   const [timeLeft, setTimeLeft] = useState({
@@ -64,12 +63,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-beige-50">
-      <Head>
-        <title>BestOfYou Aesthetic - Coming Soon</title>
-        <meta name="description" content="BestOfYou Aesthetic - Opening September 1st, 2025. Join our exclusive VIP preview." />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
       <main className="container mx-auto px-4 py-16 md:py-24 lg:py-32 flex flex-col items-center justify-center min-h-screen">
         <div className="text-center max-w-3xl mx-auto">
           {/* Title */}
