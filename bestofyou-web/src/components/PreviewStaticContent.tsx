@@ -14,7 +14,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       {/* Background Images with Overlay */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Left Side Girl */}
-        <div 
+        <div
           className="absolute top-10 left-0 w-1/3 h-1/2 bg-contain bg-no-repeat opacity-40"
           style={{
             backgroundImage: 'url(/bg_girl_brown.png)',
@@ -22,9 +22,9 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             zIndex: 0,
           }}
         />
-        
+
         {/* Right Side Girl */}
-        <div 
+        <div
           className="absolute top-10 right-0 w-1/3 h-1/2 bg-contain bg-no-repeat opacity-40"
           style={{
             backgroundImage: 'url(/bg_girl_blond.png)',
@@ -32,11 +32,11 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             zIndex: 0,
           }}
         />
-        
+
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/20 to-transparent z-0" />
       </div>
-      
+
       <main className="flex-1 container mx-auto px-4 pt-24 md:pt-16 pb-8 flex flex-col items-center justify-center relative z-10">
         <div className="text-center max-w-3xl mx-auto">
           {/* Coming Soon Badge - Uses translations */}
