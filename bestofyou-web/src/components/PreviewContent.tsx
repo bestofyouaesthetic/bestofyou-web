@@ -164,9 +164,12 @@ export function PreviewContent({ lang: initialLang }: PreviewContentProps) {
         {/* Horizontal language selector */}
         <PreviewLanguageSwitcher currentLang={lang} />
         <div className="text-center max-w-3xl mx-auto">
-          <div className="mb-8">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-2">BestOfYou</h1>
-            <h2 className="text-2xl md:text-3xl font-semibold text-gold-600">Aesthetic</h2>
+          <div className="mb-8 flex justify-center">
+            <img 
+              src="/logo.png" 
+              alt="BestOfYou Aesthetic Logo" 
+              className="h-48 w-auto" // Increased size
+            />
           </div>
           <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">{t.title}</h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">{t.description}</p>

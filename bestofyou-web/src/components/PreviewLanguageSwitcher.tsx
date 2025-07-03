@@ -41,7 +41,7 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   } as const;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-beige-50/95 backdrop-blur-sm py-3 shadow-sm">
+    <div className="fixed top-0 left-0 right-0 z-50 py-3 shadow-sm" style={{ backgroundColor: '#F8F0E3' }}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-center space-x-6">
           {['de', 'ar', 'en'].map(lang => (
@@ -74,7 +74,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   return (
     <Suspense
       fallback={
-        <div className="fixed top-0 left-0 right-0 z-50 bg-beige-50/95 backdrop-blur-sm py-3 shadow-sm">
+        <div className="fixed top-0 left-0 right-0 z-50 py-3 shadow-sm" style={{ backgroundColor: '#F8F0E3' }}>
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-center space-x-6">
               {['de', 'ar', 'en'].map(lang => (
