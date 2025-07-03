@@ -1,5 +1,3 @@
-'use client';
-
 import { Lang } from '@/types/translations';
 import { PreviewStaticContent } from './PreviewStaticContent';
 import { CountdownTimer } from './CountdownTimer';

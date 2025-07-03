@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getAvailableLanguages } from '@/types/translations';
 import { Lang } from '@/types/translations';
+import '../globals.css';
 
 export const generateStaticParams = async () => {
   return getAvailableLanguages().map(lang => ({
