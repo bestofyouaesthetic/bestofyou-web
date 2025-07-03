@@ -15,26 +15,53 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       <div className="absolute inset-0 overflow-hidden">
         {/* Left Side Girl */}
         <div
-          className="absolute top-10 left-0 w-1/3 h-1/2 bg-contain bg-no-repeat opacity-40"
+          className="absolute top-10 left-0 w-1/3 h-1/2 bg-contain bg-no-repeat opacity-25"
           style={{
             backgroundImage: 'url(/bg_girl_brown.png)',
-            backgroundPosition: 'left center',
             zIndex: 0,
           }}
         />
 
         {/* Right Side Girl */}
         <div
-          className="absolute top-10 right-0 w-1/3 h-1/2 bg-contain bg-no-repeat opacity-40"
+          className="absolute top-10 right-0 w-1/3 h-1/2 bg-contain bg-no-repeat opacity-25"
           style={{
             backgroundImage: 'url(/bg_girl_blond.png)',
-            backgroundPosition: 'right center',
+            zIndex: 0,
+          }}
+        />
+
+        {/* Chairs - Three different positions */}
+        {/* Bottom right chair - visible on all screens */}
+        <div
+          className="absolute bottom-0 right-0 w-1/6 h-1/4 bg-contain bg-right-bottom bg-no-repeat opacity-40"
+          style={{
+            backgroundImage: 'url(/bg_chair.png)',
+            zIndex: 0,
+          }}
+        />
+
+        {/* Top center chair - visible on larger screens */}
+        <div
+          className="hidden md:block absolute top-10 left-1/2 transform -translate-x-1/2 w-1/4 h-1/3 bg-contain bg-center bg-no-repeat opacity-40"
+          style={{
+            backgroundImage: 'url(/bg_chair.png)',
+            zIndex: 0,
+            marginTop: '1.5rem',
+          }}
+        />
+
+        {/* Bottom left chair - visible on larger screens */}
+        <div
+          className="hidden md:block absolute bottom-0 left-0 w-1/6 h-1/4 bg-contain bg-no-repeat opacity-30"
+          style={{
+            backgroundImage: 'url(/bg_chair.png)',
             zIndex: 0,
           }}
         />
 
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/20 to-transparent z-0" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/40 to-transparent z-0" />
       </div>
 
       <main className="flex-1 container mx-auto px-4 pt-24 md:pt-16 pb-8 flex flex-col items-center justify-center relative z-10">
