@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { Lang } from '@/types/translations';
 import { Suspense } from 'react';
 
@@ -12,19 +12,11 @@ interface PreviewLanguageSwitcherProps {
 function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   const handleLangChange = (lang: Lang) => {
     const segments = pathname.split('/');
     segments[1] = lang; // Replace the language segment
-    let newPath = segments.join('/');
-
-    // Preserve the booking query parameter if it exists
-    const bookingParam = searchParams?.get('booking');
-    if (bookingParam) {
-      newPath += `?booking=${bookingParam}`;
-    }
-
+    const newPath = segments.join('/');
     router.push(newPath);
   };
 
