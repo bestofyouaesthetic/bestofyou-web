@@ -33,33 +33,25 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   } as const;
 
   return (
-    <div
-      className="fixed top-0 left-0 right-0 z-50 py-3 shadow-sm"
-      style={{ backgroundColor: '#F8F0E3' }}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-center space-x-6">
-          {['de', 'ar', 'en'].map(lang => (
-            <button
-              key={lang}
-              type="button"
-              id={`lang-${lang}`}
-              name={`preview-language-${lang}`}
-              aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
-              onClick={() => handleLangChange(lang as Lang)}
-              className={`flex items-center gap-2 px-3 py-1 rounded-md transition-colors ${
-                currentLang === lang
-                  ? 'bg-gold-100 text-gold-800'
-                  : 'text-gray-600 hover:bg-gray-100'
-              }`}
-            >
-              <span className="text-lg">{flagEmojis[lang as keyof typeof flagEmojis]}</span>
-              <span className="text-sm font-medium whitespace-nowrap">
-                {languageNames[lang as keyof typeof languageNames]}
-              </span>
-            </button>
-          ))}
-        </div>
+    <div className="fixed top-4 right-4 z-50">
+      <div className="flex items-center space-x-2 bg-white/80 backdrop-blur-sm rounded-full p-1.5 shadow-sm border border-gray-100">
+        {['de', 'ar', 'en'].map(lang => (
+          <button
+            key={lang}
+            type="button"
+            id={`lang-${lang}`}
+            name={`preview-language-${lang}`}
+            aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
+            onClick={() => handleLangChange(lang as Lang)}
+            className={`flex items-center justify-center w-9 h-9 rounded-full transition-colors ${
+              currentLang === lang
+                ? 'bg-gold-50 text-gold-700 shadow-inner'
+                : 'text-gray-600 hover:bg-gray-50'
+            }`}
+          >
+            <span className="text-base">{flagEmojis[lang as keyof typeof flagEmojis]}</span>
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -69,22 +61,19 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   return (
     <Suspense
       fallback={
-        <div
-          className="fixed top-0 left-0 right-0 z-50 py-3 shadow-sm"
-          style={{ backgroundColor: '#F8F0E3' }}
-        >
-          <div className="container mx-auto px-4">
-            <div className="flex items-center justify-center space-x-6">
-              {['de', 'ar', 'en'].map(lang => (
-                <button
-                  key={lang}
-                  className="px-3 py-1 rounded-md bg-gray-100 text-gray-400"
-                  disabled
-                >
-                  {lang === 'de' ? 'Deutsch' : lang === 'ar' ? 'العربية' : 'English'}
-                </button>
-              ))}
-            </div>
+        <div className="fixed top-4 right-4 z-50">
+          <div className="flex items-center space-x-2 bg-white/80 backdrop-blur-sm rounded-full p-1.5 shadow-sm border border-gray-100">
+            {['de', 'ar', 'en'].map(lang => (
+              <button
+                key={lang}
+                className="w-9 h-9 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center"
+                disabled
+              >
+                <span className="text-base">
+                  {lang === 'de' ? '🇩🇪' : lang === 'ar' ? '🇸🇦' : '🇬🇧'}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       }
