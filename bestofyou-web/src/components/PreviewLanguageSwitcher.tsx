@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname } from 'next/navigation';
 import { Lang } from '@/types/translations';
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 
 interface PreviewLanguageSwitcherProps {
   currentLang: Lang;
@@ -13,11 +13,18 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   const router = useRouter();
   const pathname = usePathname();
 
+  useEffect(() => {
+    // This ensures scroll restoration works properly with fixed positioning
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
   const handleLangChange = (lang: Lang) => {
     const segments = pathname.split('/');
     segments[1] = lang; // Replace the language segment
     const newPath = segments.join('/');
-    router.push(newPath);
+    router.push(newPath, { scroll: false });
   };
 
   const languageNames = {
@@ -33,8 +40,8 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   } as const;
 
   return (
-    <div className="fixed top-4 right-4 z-50">
-      <div className="flex items-center space-x-2 bg-white/80 backdrop-blur-sm rounded-full p-1.5 shadow-sm border border-gray-100">
+    <div className="fixed top-4 right-4 z-50" style={{ contain: 'layout' }}>
+      <div className="flex items-center space-x-2 bg-white/90 backdrop-blur-sm rounded-full p-1.5 shadow-lg border border-gray-100">
         {['de', 'ar', 'en'].map(lang => (
           <button
             key={lang}
@@ -61,8 +68,8 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   return (
     <Suspense
       fallback={
-        <div className="fixed top-4 right-4 z-50">
-          <div className="flex items-center space-x-2 bg-white/80 backdrop-blur-sm rounded-full p-1.5 shadow-sm border border-gray-100">
+        <div className="fixed top-4 right-4 z-50" style={{ contain: 'layout' }}>
+          <div className="flex items-center space-x-2 bg-white/90 backdrop-blur-sm rounded-full p-1.5 shadow-lg border border-gray-100">
             {['de', 'ar', 'en'].map(lang => (
               <button
                 key={lang}
