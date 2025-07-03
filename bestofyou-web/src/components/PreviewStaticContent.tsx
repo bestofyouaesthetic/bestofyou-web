@@ -11,8 +11,13 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 container mx-auto px-4 pt-24 pb-8 flex flex-col items-center justify-center">
+      <main className="flex-1 container mx-auto px-4 pt-24 md:pt-16 pb-8 flex flex-col items-center justify-center">
         <div className="text-center max-w-3xl mx-auto">
+          {/* Coming Soon Badge - Uses translations */}
+          <div className="animate-pulse mb-6 inline-block bg-gradient-to-r from-gold-200 to-gold-100 text-gold-800 text-lg font-bold px-6 py-2 rounded-full shadow-md">
+            {t.comingSoon}
+          </div>
+
           <div className="mb-8 flex justify-center">
             <img
               src="/logo.png"
