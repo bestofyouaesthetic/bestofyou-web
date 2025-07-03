@@ -165,9 +165,9 @@ export function PreviewContent({ lang: initialLang }: PreviewContentProps) {
         <PreviewLanguageSwitcher currentLang={lang} />
         <div className="text-center max-w-3xl mx-auto">
           <div className="mb-8 flex justify-center">
-            <img 
-              src="/logo.png" 
-              alt="BestOfYou Aesthetic Logo" 
+            <img
+              src="/logo.png"
+              alt="BestOfYou Aesthetic Logo"
               className="h-48 w-auto" // Increased size
             />
           </div>
