@@ -14,7 +14,7 @@ interface PreviewTranslations {
 export const previewTranslations: Record<string, PreviewTranslations> = {
   en: {
     title: 'Coming Soon',
-    subtitle: 'Welcome to our aesthetic medicine practice!',
+    subtitle: 'Welcome to our aesthetic medicine clinic!',
     description:
       'Starting in September, experience natural and responsible aesthetic medicine at the highest level in the heart of Bonn Godesberg, a beautiful district known for its charming villas, the famous Godesburg castle, and its serene, upscale atmosphere. We are redefining aesthetics – with holistic care, the highest standards, and an atmosphere where you can feel completely at ease.',
     days: 'Days',
