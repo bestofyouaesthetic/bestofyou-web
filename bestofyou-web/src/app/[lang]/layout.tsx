@@ -30,14 +30,18 @@ export default async function LocaleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ lang: Lang }>;
+  params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
+  const resolvedParams = await params;
+  // Ensure the lang is one of the supported languages, default to 'de'
+  const lang = (
+    ['en', 'de', 'ar'].includes(resolvedParams.lang) ? resolvedParams.lang : 'de'
+  ) as Lang;
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
   return (
-    <html lang={lang} dir={dir}>
+    <html lang={lang} dir={dir} className={isRTL ? 'rtl' : 'ltr'}>
       <body className={isRTL ? 'font-sans-ar' : 'font-sans'}>{children}</body>
     </html>
   );
