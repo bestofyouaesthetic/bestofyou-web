@@ -11,13 +11,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
   const t = previewTranslations[lang] || previewTranslations.en;
 
   return (
-    <div className="relative h-screen flex flex-col">
-      {/* Background image container */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
-        style={{ backgroundImage: 'url(/countdown_girl2-removebg-preview.png)' }}
-      ></div>
-
+    <div className="relative min-h-screen flex flex-col">
       {/* Fixed Header */}
       <header className="w-full fixed top-0 left-0 right-0 z-50 py-6 bg-[#f9f6f0] md:bg-transparent transition-colors duration-300">
         <div className="container mx-auto px-4">
