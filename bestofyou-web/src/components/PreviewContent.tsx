@@ -12,11 +12,11 @@ export function PreviewContent({ lang: initialLang }: PreviewContentProps) {
   const lang = initialLang || 'de';
 
   return (
-    <>
-      <PreviewLanguageSwitcher currentLang={lang} />
-      <PreviewStaticContent lang={lang}>
-        <CountdownTimer lang={lang} />
-      </PreviewStaticContent>
-    </>
+    <PreviewStaticContent lang={lang}>
+      <div className="fixed top-4 right-4 z-50">
+        <PreviewLanguageSwitcher currentLang={lang} />
+      </div>
+      <CountdownTimer lang={lang} />
+    </PreviewStaticContent>
   );
 }

@@ -40,7 +40,7 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   } as const;
 
   return (
-    <div className="fixed top-4 right-4 z-50" style={{ contain: 'layout' }}>
+    <div className="mr-4">
       <div className="flex items-center space-x-2 bg-white/90 backdrop-blur-sm rounded-full p-1.5 shadow-lg border border-gray-100">
         {['de', 'ar', 'en'].map(lang => (
           <button
