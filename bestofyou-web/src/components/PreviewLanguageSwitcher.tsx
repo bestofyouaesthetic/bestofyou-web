@@ -41,13 +41,13 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
 
   return (
     <div
-      className="fixed top-6 right-6 z-[100]"
+      className="fixed top-4 right-4 z-[100]"
       style={{
         contain: 'layout',
         pointerEvents: 'auto',
       }}
     >
-      <div className="flex items-center bg-white/80 backdrop-blur-sm rounded-lg p-1">
+      <div className="flex items-center bg-white/80 backdrop-blur-sm rounded-lg p-0.5">
         {['de', 'ar', 'en'].map(lang => (
           <button
             key={lang}
@@ -59,11 +59,11 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
               e.stopPropagation();
               handleLangChange(lang as Lang);
             }}
-            className={`flex items-center justify-center w-12 h-12 transition-colors ${
+            className={`flex items-center justify-center w-9 h-9 transition-colors ${
               currentLang === lang ? 'bg-gold-100 text-gold-700' : 'text-gray-600 hover:bg-gray-50'
             }`}
           >
-            <span className="text-2xl" style={{ pointerEvents: 'none' }}>
+            <span className="text-xl" style={{ pointerEvents: 'none' }}>
               {flagEmojis[lang as keyof typeof flagEmojis]}
             </span>
           </button>
@@ -77,12 +77,12 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   return (
     <Suspense
       fallback={
-        <div className="fixed top-4 right-4 z-50" style={{ contain: 'layout' }}>
-          <div className="flex items-center space-x-2 bg-white/90 backdrop-blur-sm rounded-full p-1.5 shadow-lg border border-gray-100">
+        <div className="fixed top-3 right-3 z-50" style={{ contain: 'layout' }}>
+          <div className="flex items-center space-x-1 bg-white/90 backdrop-blur-sm rounded-lg p-0.5">
             {['de', 'ar', 'en'].map(lang => (
               <button
                 key={lang}
-                className="w-9 h-9 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center"
+                className="w-8 h-8 bg-gray-100 text-gray-400 flex items-center justify-center"
                 disabled
               >
                 <span className="text-base">

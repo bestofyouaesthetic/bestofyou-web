@@ -21,7 +21,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             {/* Logo - forced to stay on the left */}
             <div className="pointer-events-auto ml-4">
               <img
-                src="/logo_4.png"
+                src="/logo_5.png"
                 alt="BestOfYou Aesthetic Logo"
                 width={180}
                 height={180}
@@ -35,8 +35,8 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 pt-32 pb-8 flex flex-col md:flex-row items-center justify-center relative z-10 gap-8 md:gap-12">
-        <div className="text-center max-w-3xl md:text-left md:flex-1">
+      <main className="flex-1 container mx-auto px-4 pt-32 pb-8 flex flex-col items-center justify-center relative z-10">
+        <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-futura text-5xl md:text-7xl font-black text-black mb-2">
             Best Of You
           </h1>
@@ -50,17 +50,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           {/* This is where the countdown will be rendered */}
           {children}
 
-          <p className="text-lg text-gray-600 text-center lg:text-left mt-12">{t.launchDate}</p>
-        </div>
-
-        {/* Countdown Girl Image */}
-        <div className="w-full max-w-xs md:max-w-md xl:max-w-xl flex-shrink-0">
-          <img
-            src="/countdown_girl2.webp"
-            alt="Aesthetic Medicine"
-            className="w-full h-auto rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105"
-            loading="lazy"
-          />
+          <p className="text-lg text-gray-600 text-center mt-12">{t.launchDate}</p>
         </div>
       </main>
     </div>
