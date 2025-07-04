@@ -40,8 +40,14 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   } as const;
 
   return (
-    <div className="mr-4">
-      <div className="flex items-center space-x-2 bg-white/90 backdrop-blur-sm rounded-full p-1.5 shadow-lg border border-gray-100">
+    <div
+      className="fixed top-6 right-6 z-[100]"
+      style={{
+        contain: 'layout',
+        pointerEvents: 'auto',
+      }}
+    >
+      <div className="flex items-center bg-white/80 backdrop-blur-sm rounded-lg p-1">
         {['de', 'ar', 'en'].map(lang => (
           <button
             key={lang}
@@ -49,14 +55,17 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
             id={`lang-${lang}`}
             name={`preview-language-${lang}`}
             aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
-            onClick={() => handleLangChange(lang as Lang)}
-            className={`flex items-center justify-center w-9 h-9 rounded-full transition-colors ${
-              currentLang === lang
-                ? 'bg-gold-50 text-gold-700 shadow-inner'
-                : 'text-gray-600 hover:bg-gray-50'
+            onClick={e => {
+              e.stopPropagation();
+              handleLangChange(lang as Lang);
+            }}
+            className={`flex items-center justify-center w-12 h-12 transition-colors ${
+              currentLang === lang ? 'bg-gold-100 text-gold-700' : 'text-gray-600 hover:bg-gray-50'
             }`}
           >
-            <span className="text-base">{flagEmojis[lang as keyof typeof flagEmojis]}</span>
+            <span className="text-2xl" style={{ pointerEvents: 'none' }}>
+              {flagEmojis[lang as keyof typeof flagEmojis]}
+            </span>
           </button>
         ))}
       </div>

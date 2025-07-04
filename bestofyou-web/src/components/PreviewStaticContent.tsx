@@ -14,21 +14,24 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       {/* Background container - kept for layout consistency */}
       <div className="absolute inset-0 overflow-hidden"></div>
 
-      {/* Header with logo and language switcher */}
-      <header className="w-full fixed top-0 left-0 right-0 z-20 py-6">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          {/* Logo */}
-          <div className="ml-4">
-            <img
-              src="/logo-nobg.png"
-              alt="BestOfYou Aesthetic Logo"
-              width={180}
-              height={180}
-              className="h-32 w-auto"
-              loading="eager"
-            />
+      {/* Header with logo - forced LTR */}
+      <header className="w-full fixed top-0 left-0 right-0 z-10 py-6 pointer-events-none ltr-force">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-row justify-between items-center">
+            {/* Logo - forced to stay on the left */}
+            <div className="pointer-events-auto ml-4">
+              <img
+                src="/logo_3.png"
+                alt="BestOfYou Aesthetic Logo"
+                width={180}
+                height={180}
+                className="h-32 w-auto"
+                loading="eager"
+              />
+            </div>
+            {/* Empty div to balance the flex layout */}
+            <div className="w-32"></div>
           </div>
-          {/* Language Switcher will be positioned here by PreviewContent */}
         </div>
       </header>
 
@@ -40,7 +43,8 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           <h2 className="text-3xl md:text-4xl font-semibold text-gold-600 mb-8 tracking-widest uppercase">
             AESTHETIC
           </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">{t.description}</p>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t.description}</p>
+          <p className="text-lg text-gold-600 font-medium mb-12">{t.location}</p>
 
           {/* This is where the countdown will be rendered */}
           {children}

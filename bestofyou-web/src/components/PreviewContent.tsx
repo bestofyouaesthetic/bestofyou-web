@@ -13,9 +13,7 @@ export function PreviewContent({ lang: initialLang }: PreviewContentProps) {
 
   return (
     <PreviewStaticContent lang={lang}>
-      <div className="fixed top-4 right-4 z-50">
-        <PreviewLanguageSwitcher currentLang={lang} />
-      </div>
+      <PreviewLanguageSwitcher currentLang={lang} />
       <CountdownTimer lang={lang} />
     </PreviewStaticContent>
   );

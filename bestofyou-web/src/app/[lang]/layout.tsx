@@ -42,7 +42,9 @@ export default async function LocaleLayout({
 
   return (
     <html lang={lang} dir={dir} className={isRTL ? 'rtl' : 'ltr'}>
-      <body className={isRTL ? 'font-sans-ar' : 'font-sans'}>{children}</body>
+      <body className={isRTL ? 'font-sans-ar' : 'font-sans'}>
+        <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
+      </body>
     </html>
   );
 }
