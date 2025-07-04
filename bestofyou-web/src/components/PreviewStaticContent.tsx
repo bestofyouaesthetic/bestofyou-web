@@ -21,7 +21,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             {/* Logo - forced to stay on the left */}
             <div className="pointer-events-auto ml-4">
               <img
-                src="/logo_3.png"
+                src="/logo_4.png"
                 alt="BestOfYou Aesthetic Logo"
                 width={180}
                 height={180}
@@ -40,9 +40,10 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           <h1 className="font-futura text-5xl md:text-7xl font-black text-black mb-2">
             Best Of You
           </h1>
-          <h2 className="text-3xl md:text-4xl font-semibold text-gold-600 mb-8 tracking-widest uppercase">
+          <h2 className="text-3xl md:text-4xl font-semibold text-gold-600 mb-2 tracking-widest uppercase">
             AESTHETIC
           </h2>
+          <p className="text-xl text-gray-500 mb-8 font-medium">{t.comingSoon}</p>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t.description}</p>
           <p className="text-lg text-gold-600 font-medium mb-12">{t.location}</p>
 
