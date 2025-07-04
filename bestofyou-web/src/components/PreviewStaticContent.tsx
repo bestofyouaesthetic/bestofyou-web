@@ -16,7 +16,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       <div className="absolute inset-0 overflow-hidden"></div>
 
       {/* Header with logo - forced LTR */}
-      <header className="w-full fixed top-0 left-0 right-0 z-50 py-6 bg-white/90 backdrop-blur-sm">
+      <header className="w-full fixed top-0 left-0 right-0 z-50 py-6">
         <div className="container mx-auto px-4">
           <div className="flex flex-row justify-between items-center">
             {/* Logo */}
