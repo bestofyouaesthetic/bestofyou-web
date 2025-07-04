@@ -28,17 +28,17 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     stayTuned: 'Experience the future of aesthetic medicine in Bonn Godesberg',
   },
   de: {
-    title: 'Demnächst verfügbar',
-    subtitle: 'Willkommen in unserer Praxis für ästhetische Medizin!',
+    title: 'Demnächst',
+    subtitle: 'Willkommen in unserer Ästhetik-Praxis!',
     description:
-      'Ab September erleben Sie natürliche und verantwortungsvolle ästhetische Medizin auf höchstem Niveau. Wir definieren Ästhetik neu – mit ganzheitlicher Betreuung, höchsten Standards und einer Atmosphäre, in der Sie sich rundum wohlfühlen können.',
-    location: 'Im Herzen von Bonn Godesberg',
+      'Ab September erwartet Sie natürliche und verantwortungsvolle ästhetische Medizin auf höchstem Niveau. Wir definieren Ästhetik neu – mit ganzheitlicher Betreuung, höchsten Standards und einer Atmosphäre, in der Sie sich rundum wohlfühlen.',
+    location: 'Mitten im Herzen von Bonn Godesberg',
     days: 'Tage',
     hours: 'Stunden',
     minutes: 'Minuten',
     seconds: 'Sekunden',
-    comingSoon: 'Bald verfügbar!',
-    launchDate: 'Eröffnung am 1. September 2025',
+    comingSoon: 'Wir starten bald!',
+    launchDate: 'Start am 1. September 2025',
     stayTuned: 'Erleben Sie die Zukunft der ästhetischen Medizin in Bonn Godesberg',
   },
   ar: {
