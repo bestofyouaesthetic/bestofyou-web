@@ -58,22 +58,22 @@ export function CountdownTimer({ lang }: CountdownTimerProps) {
   return (
     <div className="flex justify-center items-center space-x-4 md:space-x-6 mb-12">
       <div className="text-center">
-        <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.days}</div>
+        <div className="text-3xl md:text-5xl font-bold text-brand-face">{timeLeft.days}</div>
         <div className="text-sm md:text-base text-gray-600">{t.days}</div>
       </div>
-      <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
+      <div className="text-3xl md:text-5xl font-bold text-brand-face">:</div>
       <div className="text-center">
-        <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.hours}</div>
+        <div className="text-3xl md:text-5xl font-bold text-brand-face">{timeLeft.hours}</div>
         <div className="text-sm md:text-base text-gray-600">{t.hours}</div>
       </div>
-      <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
+      <div className="text-3xl md:text-5xl font-bold text-brand-face">:</div>
       <div className="text-center">
-        <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.minutes}</div>
+        <div className="text-3xl md:text-5xl font-bold text-brand-face">{timeLeft.minutes}</div>
         <div className="text-sm md:text-base text-gray-600">{t.minutes}</div>
       </div>
-      <div className="text-3xl md:text-5xl font-bold text-gold-600">:</div>
+      <div className="text-3xl md:text-5xl font-bold text-brand-face">:</div>
       <div className="text-center">
-        <div className="text-3xl md:text-5xl font-bold text-gold-600">{timeLeft.seconds}</div>
+        <div className="text-3xl md:text-5xl font-bold text-brand-face">{timeLeft.seconds}</div>
         <div className="text-sm md:text-base text-gray-600">{t.seconds}</div>
       </div>
     </div>

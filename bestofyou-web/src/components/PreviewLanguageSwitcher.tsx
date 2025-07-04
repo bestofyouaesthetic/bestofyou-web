@@ -40,35 +40,25 @@ function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) 
   } as const;
 
   return (
-    <div
-      className="fixed top-4 right-4 z-[100]"
-      style={{
-        contain: 'layout',
-        pointerEvents: 'auto',
-      }}
-    >
-      <div className="flex items-center bg-white/80 backdrop-blur-sm rounded-lg p-0.5">
-        {['de', 'ar', 'en'].map(lang => (
-          <button
-            key={lang}
-            type="button"
-            id={`lang-${lang}`}
-            name={`preview-language-${lang}`}
-            aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
-            onClick={e => {
-              e.stopPropagation();
-              handleLangChange(lang as Lang);
-            }}
-            className={`flex items-center justify-center w-9 h-9 transition-colors ${
-              currentLang === lang ? 'bg-gold-100 text-gold-700' : 'text-gray-600 hover:bg-gray-50'
-            }`}
-          >
-            <span className="text-xl" style={{ pointerEvents: 'none' }}>
-              {flagEmojis[lang as keyof typeof flagEmojis]}
-            </span>
-          </button>
-        ))}
-      </div>
+    <div className="fixed top-4 right-4 z-[100] flex items-center space-x-1">
+      {['de', 'ar', 'en'].map(lang => (
+        <button
+          key={lang}
+          type="button"
+          id={`lang-${lang}`}
+          name={`preview-language-${lang}`}
+          aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
+          onClick={e => {
+            e.stopPropagation();
+            handleLangChange(lang as Lang);
+          }}
+          className={`text-2xl transition-opacity hover:opacity-100 ${
+            currentLang === lang ? 'opacity-100' : 'opacity-60'
+          }`}
+        >
+          {flagEmojis[lang as keyof typeof flagEmojis]}
+        </button>
+      ))}
     </div>
   );
 }
@@ -77,20 +67,12 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   return (
     <Suspense
       fallback={
-        <div className="fixed top-3 right-3 z-50" style={{ contain: 'layout' }}>
-          <div className="flex items-center space-x-1 bg-white/90 backdrop-blur-sm rounded-lg p-0.5">
-            {['de', 'ar', 'en'].map(lang => (
-              <button
-                key={lang}
-                className="w-8 h-8 bg-gray-100 text-gray-400 flex items-center justify-center"
-                disabled
-              >
-                <span className="text-base">
-                  {lang === 'de' ? '🇩🇪' : lang === 'ar' ? '🇸🇦' : '🇬🇧'}
-                </span>
-              </button>
-            ))}
-          </div>
+        <div className="fixed top-4 right-4 z-50 flex items-center space-x-2">
+          {['de', 'ar', 'en'].map(lang => (
+            <span key={lang} className="text-2xl opacity-60">
+              {lang === 'de' ? '🇩🇪' : lang === 'ar' ? '🇸🇦' : '🇬🇧'}
+            </span>
+          ))}
         </div>
       }
     >

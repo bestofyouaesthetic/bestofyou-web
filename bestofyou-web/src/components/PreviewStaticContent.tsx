@@ -37,15 +37,15 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
 
       <main className="flex-1 container mx-auto px-4 pt-32 pb-8 flex flex-col items-center justify-center relative z-10">
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="font-futura text-5xl md:text-7xl font-black text-black mb-2">
+          <h1 className="font-futura text-5xl md:text-7xl font-black text-brand-best mb-2">
             Best Of You
           </h1>
-          <h2 className="text-3xl md:text-4xl font-semibold text-gold-600 mb-2 tracking-widest uppercase">
+          <h2 className="text-3xl md:text-4xl font-semibold text-brand-aesthetic mb-2 tracking-widest uppercase">
             AESTHETIC
           </h2>
           <p className="text-xl text-gray-500 mb-8 font-medium">{t.comingSoon}</p>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t.description}</p>
-          <p className="text-lg text-gold-600 font-medium mb-12">{t.location}</p>
+          <p className="text-lg text-brand-face font-medium mb-12">{t.location}</p>
 
           {/* This is where the countdown will be rendered */}
           {children}
