@@ -10,6 +10,15 @@ interface PreviewTranslations {
   comingSoon: string;
   launchDate: string;
   stayTuned: string;
+  // VIP Form
+  vipTitle: string;
+  namePlaceholder: string;
+  emailPlaceholder: string;
+  submitButton: string;
+  vipBenefit: string;
+  submitting: string;
+  success: string;
+  error: string;
 }
 
 export const previewTranslations: Record<string, PreviewTranslations> = {
@@ -26,6 +35,15 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     comingSoon: 'Coming Soon!',
     launchDate: 'Launching on September 1, 2025',
     stayTuned: 'Experience the future of aesthetic medicine in Bonn Godesberg',
+    // VIP Form
+    vipTitle: 'Join Our VIP List',
+    namePlaceholder: 'Your name',
+    emailPlaceholder: 'Your email address',
+    submitButton: 'Get Early-Bird Discount',
+    vipBenefit: 'VIP members receive 15% off their first treatment + exclusive access',
+    submitting: 'Processing...',
+    success: 'Welcome to our VIP list! Check your email for exclusive benefits.',
+    error: 'Registration failed. Please try again.',
   },
   de: {
     title: 'Demnächst',
@@ -40,6 +58,16 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     comingSoon: 'Wir starten bald!',
     launchDate: 'Start am 1. September 2025',
     stayTuned: 'Erleben Sie die Zukunft der ästhetischen Medizin in Bonn Godesberg',
+    // VIP Form
+    vipTitle: 'Werden Sie VIP',
+    namePlaceholder: 'Ihr Name',
+    emailPlaceholder: 'Ihre E-Mail-Adresse',
+    submitButton: 'Frühbucher-Rabatt sichern',
+    vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung + exklusive Vorteile',
+    submitting: 'Wird verarbeitet...',
+    success:
+      'Willkommen auf unserer VIP-Liste! Bitte überprüfen Sie Ihre E-Mails für exklusive Vorteile.',
+    error: 'Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
   },
   ar: {
     title: 'قريباً',
@@ -52,8 +80,18 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     minutes: 'دقائق',
     seconds: 'ثواني',
     comingSoon: 'الافتتاح قريبًا',
-    launchDate: 'الافتتاح في 1 سبتمبر 2025',
-    stayTuned: 'ترقبوا مستقبل الطب التجميلي في بون جودسبرج',
+    launchDate: 'بدء التشغيل في 1 سبتمبر 2025',
+    stayTuned: 'جرب مستقبل الطب التجميلي في بون جودسبرج',
+    // VIP Form
+    vipTitle: 'انضم إلى قائمة VIP',
+    namePlaceholder: 'اسمك',
+    emailPlaceholder: 'عنوان بريدك الإلكتروني',
+    submitButton: 'احصل على خصم المبكرين',
+    vipBenefit: 'يحصل أعضاء VIP على خصم 15٪ على العلاج الأول + وصول حصري',
+    submitting: 'جاري المعالجة...',
+    success:
+      'مرحبًا بك في قائمة VIP الخاصة بنا! يرجى التحقق من بريدك الإلكتروني للحصول على المزايا الحصرية.',
+    error: 'فشل التسجيل. يرجى المحاولة مرة أخرى.',
   },
 };
 
