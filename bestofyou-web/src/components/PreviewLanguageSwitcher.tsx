@@ -2,81 +2,51 @@
 
 import { useRouter, usePathname } from 'next/navigation';
 import { Lang } from '@/types/translations';
-import { Suspense, useEffect } from 'react';
 
 interface PreviewLanguageSwitcherProps {
   currentLang: Lang;
 }
 
-// Inner component that uses searchParams
-function LanguageSwitcherContent({ currentLang }: PreviewLanguageSwitcherProps) {
+export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
 
-  useEffect(() => {
-    // This ensures scroll restoration works properly with fixed positioning
-    if (typeof window !== 'undefined') {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname]);
-
   const handleLangChange = (lang: Lang) => {
+    if (!pathname) return;
+
     const segments = pathname.split('/');
-    segments[1] = lang; // Replace the language segment
+    if (segments.length > 1) {
+      segments[1] = lang;
+    }
     const newPath = segments.join('/');
-    router.push(newPath, { scroll: false });
+    router.push(newPath);
   };
 
-  const languageNames = {
-    en: 'English',
-    de: 'Deutsch',
-    ar: 'العربية',
-  } as const;
-
-  const flagEmojis = {
-    en: '🇬🇧',
-    de: '🇩🇪',
-    ar: '🇸🇦',
-  } as const;
+  const languages = [
+    { code: 'de', display: 'DE' },
+    { code: 'ar', display: 'AR' },
+    { code: 'en', display: 'EN' },
+  ] as const;
 
   return (
-    <div className="fixed top-4 right-4 z-[100] flex items-center space-x-1">
-      {['de', 'ar', 'en'].map(lang => (
+    <div className="flex items-center space-x-1">
+      {languages.map(({ code, display }) => (
         <button
-          key={lang}
+          key={code}
           type="button"
-          id={`lang-${lang}`}
-          name={`preview-language-${lang}`}
-          aria-label={`Switch to ${languageNames[lang as keyof typeof languageNames]} language`}
-          onClick={e => {
-            e.stopPropagation();
-            handleLangChange(lang as Lang);
-          }}
-          className={`text-2xl transition-opacity hover:opacity-100 ${
-            currentLang === lang ? 'opacity-100' : 'opacity-60'
-          }`}
+          onClick={() => handleLangChange(code as Lang)}
+          className={`
+            px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer
+            transition-colors duration-200
+            ${
+              currentLang === code
+                ? 'text-gray-900 bg-gray-100'
+                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+            }`}
         >
-          {flagEmojis[lang as keyof typeof flagEmojis]}
+          {display}
         </button>
       ))}
     </div>
-  );
-}
-
-export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguageSwitcherProps) {
-  return (
-    <Suspense
-      fallback={
-        <div className="fixed top-4 right-4 z-50 flex items-center space-x-2">
-          {['de', 'ar', 'en'].map(lang => (
-            <span key={lang} className="text-2xl opacity-60">
-              {lang === 'de' ? '🇩🇪' : lang === 'ar' ? '🇸🇦' : '🇬🇧'}
-            </span>
-          ))}
-        </div>
-      }
-    >
-      <LanguageSwitcherContent currentLang={currentLang} />
-    </Suspense>
   );
 }

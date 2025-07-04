@@ -1,5 +1,6 @@
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
+import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 
 interface PreviewStaticContentProps {
   lang: Lang;
@@ -15,27 +16,30 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       <div className="absolute inset-0 overflow-hidden"></div>
 
       {/* Header with logo - forced LTR */}
-      <header className="w-full fixed top-0 left-0 right-0 z-10 py-6 pointer-events-none ltr-force">
+      <header className="w-full fixed top-0 left-0 right-0 z-50 py-6 bg-white/90 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="flex flex-row justify-between items-center">
-            {/* Logo - forced to stay on the left */}
-            <div className="pointer-events-auto ml-4">
+            {/* Logo */}
+            <div>
               <img
                 src="/logo_5.png"
                 alt="BestOfYou Aesthetic Logo"
                 width={180}
                 height={180}
-                className="h-32 w-auto"
+                className="h-28 w-auto"
                 loading="eager"
               />
             </div>
-            {/* Empty div to balance the flex layout */}
-            <div className="w-32"></div>
+
+            {/* Language Switcher */}
+            <div className="relative z-50">
+              <PreviewLanguageSwitcher currentLang={lang} />
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 pt-32 pb-8 flex flex-col items-center justify-center relative z-10">
+      <main className="flex-1 container mx-auto px-4 pt-14 pb-8 flex flex-col items-center justify-center relative z-0">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-futura text-5xl md:text-7xl font-black text-brand-best mb-2">
             Best Of You

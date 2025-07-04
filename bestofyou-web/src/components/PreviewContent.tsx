@@ -1,7 +1,6 @@
 import { Lang } from '@/types/translations';
 import { PreviewStaticContent } from './PreviewStaticContent';
 import { CountdownTimer } from './CountdownTimer';
-import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 
 interface PreviewContentProps {
   lang: Lang;
@@ -13,7 +12,6 @@ export function PreviewContent({ lang: initialLang }: PreviewContentProps) {
 
   return (
     <PreviewStaticContent lang={lang}>
-      <PreviewLanguageSwitcher currentLang={lang} />
       <CountdownTimer lang={lang} />
     </PreviewStaticContent>
   );
