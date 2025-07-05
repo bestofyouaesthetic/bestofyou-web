@@ -85,7 +85,7 @@ function UnsubscribeContent() {
                 Sie wurden erfolgreich von unserem Newsletter abgemeldet.
               </p>
               <p className="text-sm text-gray-500 mb-4">E-Mail: {email}</p>
-              <Link href="/de" className="text-blue-500 hover:text-blue-700">
+              <Link href="/de/" className="text-blue-500 hover:text-blue-700">
                 &larr; Zurück zur Webseite
               </Link>
             </>
@@ -94,7 +94,7 @@ function UnsubscribeContent() {
               <h1 className="text-2xl font-bold mb-2">تم إلغاء الاشتراك بنجاح</h1>
               <p className="text-gray-600 mb-6">لقد تم إلغاء الاشتراك بنجاح من قائمتنا البريدية.</p>
               <p className="text-sm text-gray-500 mb-4">البريد الإلكتروني: {email}</p>
-              <Link href="/ar" className="text-blue-500 hover:text-blue-700">
+              <Link href="/ar/" className="text-blue-500 hover:text-blue-700">
                 &larr; العودة إلى الموقع
               </Link>
             </>
@@ -105,7 +105,7 @@ function UnsubscribeContent() {
                 You have been unsubscribed from our mailing list.
               </p>
               <p className="text-sm text-gray-500 mb-4">Email: {email}</p>
-              <Link href="/en" className="text-blue-500 hover:text-blue-700">
+              <Link href="/en/" className="text-blue-500 hover:text-blue-700">
                 &larr; Back to our site
               </Link>
             </>
