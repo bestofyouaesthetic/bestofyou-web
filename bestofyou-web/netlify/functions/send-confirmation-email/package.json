@@ -1,0 +1,13 @@
+{
+  "name": "send-confirmation-email",
+  "version": "1.0.0",
+  "description": "Netlify function to send confirmation emails for form submissions",
+  "main": "send-confirmation-email.js",
+  "dependencies": {
+    "@netlify/functions": "^3.2.0",
+    "nodemailer": "^6.9.1"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^6.4.17"
+  }
+}

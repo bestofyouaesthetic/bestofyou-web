@@ -19,7 +19,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const [email, setEmail] = useState('');
   const [comment, setComment] = useState('');
   const [consent, setConsent] = useState(false);
-  type FormStatus = 'idle' | 'loading' | 'success' | 'error';
+  type FormStatus = 'idle' | 'loading' | 'submitting' | 'success' | 'error';
   type FormState = {
     status: FormStatus;
     message: string;
@@ -33,12 +33,12 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   });
 
   // Helper to update form state
-  const setFormStatus = (status: FormStatus, message: string = '', error: string | null = null) => {
+  const setFormStatus = (status: FormStatus, message: string = '', error?: string) => {
     setFormState(prev => ({
       ...prev,
       status,
       message,
-      error: error !== null ? error : prev.error,
+      error: error !== undefined ? error : prev.error
     }));
   };
 
@@ -50,55 +50,103 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    if (!consent) {
-      setFormStatus('error', t.error, t.error);
-      return;
-    }
-
-    setFormStatus('loading', '');
+    setFormStatus('submitting', 'Wird gesendet...', 'Sending...');
 
     try {
-      // Create form data with all fields
-      const params = new URLSearchParams();
-      params.append('form-name', formName);
-      params.append('name', name);
-      params.append('email', email);
-      if (comment) params.append('comment', comment);
-      params.append('consent', consent ? 'on' : 'off');
-
-      // In development, mock the submission
-      if (process.env.NODE_ENV === 'development') {
-        console.log('Form submitted (mocked):', params.toString());
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        setFormStatus('success', t.success);
+      const form = e.target as HTMLFormElement;
+      const formData = new FormData(form);
+      
+      // Check honeypot field
+      if (formData.get('bot-field')) {
+        console.log('Bot detected via honeypot');
+        // Don't indicate an error to the user to avoid giving feedback to bots
+        setFormStatus('success', 'Vielen Dank für Ihre Anmeldung!');
+        form.reset();
         return;
       }
 
-      // Submit to root path - Netlify will handle the form submission
-      const response = await fetch('/', {
+      // Basic validation
+      if (!formData.get('name')?.toString().trim() || !formData.get('email')?.toString().trim() || !consent) {
+        const errorMessage = lang === 'en' 
+          ? 'Please fill in all required fields.' 
+          : 'Bitte füllen Sie alle Pflichtfelder aus.';
+        setFormStatus('error', errorMessage);
+        return;
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const email = formData.get('email')?.toString().trim() || '';
+      if (!emailRegex.test(email)) {
+        const errorMessage = lang === 'en'
+          ? 'Please enter a valid email address.'
+          : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+        setFormStatus('error', errorMessage);
+        return;
+      }
+
+      const data = {
+        name: formData.get('name')?.toString().trim() || '',
+        email: email,
+        message: formData.get('comment')?.toString().trim() || '',
+        'form-name': 'vip-subscribe',
+        'bot-field': formData.get('bot-field')?.toString() || '',
+        lang: lang || 'de',
+      };
+
+      // Submit to Netlify form for storage
+      const netlifyFormData = new URLSearchParams();
+      Object.entries(data).forEach(([key, value]) => {
+        netlifyFormData.append(key, value);
+      });
+      
+      const netlifyResponse = await fetch('/', {
         method: 'POST',
+        body: netlifyFormData,
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString(),
       });
 
-      if (response.ok) {
-        setFormStatus('success', 'Vielen Dank für Ihre Anmeldung!');
-        // Reset form
-        setName('');
-        setEmail('');
-        setComment('');
-        setConsent(false);
-      } else {
-        throw new Error('Form submission failed');
+      if (!netlifyResponse.ok) {
+        throw new Error('Failed to save form submission');
       }
+
+      // Send confirmation email via our function
+      const emailResponse = await fetch('/.netlify/functions/send-confirmation-email', {
+        method: 'POST',
+        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json' },
+      });
+
+      if (!emailResponse.ok) {
+        const errorData = await emailResponse.json().catch(() => ({}));
+        console.error('Email error:', errorData);
+        throw new Error(errorData.message || 'Failed to send confirmation email');
+      }
+
+      // Show success message
+      const successMessage = {
+        de: 'Vielen Dank für Ihre Anmeldung! Eine Bestätigungs-E-Mail wurde an Sie gesendet.',
+        en: 'Thank you for subscribing! A confirmation email has been sent to you.',
+        ar: 'شكراً لتسجيلك! تم إرسال بريد تأكيد إلى بريدك الإلكتروني.'
+      };
+      
+      const successMessageText = successMessage[lang as keyof typeof successMessage] || successMessage.de;
+      setFormStatus('success', successMessageText);
+      
+      // Reset form
+      form.reset();
+      setConsent(false);
+      
     } catch (error) {
       console.error('Form submission error:', error);
-      setFormStatus(
-        'error',
-        'Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.',
-        'Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.'
-      );
+      const errorMessages = {
+        de: 'Entschuldigung, ein Fehler ist aufgetreten. Bitte versuchen Sie es später noch einmal.',
+        en: 'Sorry, an error occurred. Please try again later.',
+        ar: 'عذراً، حدث خطأ. يرجى المحاولة مرة أخرى لاحقاً.'
+      };
+      
+      const errorMessage = errorMessages[lang as keyof typeof errorMessages] || errorMessages.de;
+      setFormStatus('error', errorMessage);
     }
   };
 
@@ -275,7 +323,13 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
             </p>
           )}
 
+<<<<<<< Updated upstream
           <p className="text-xs text-slate-500 mt-4 text-center">{t.vipBenefit}</p>
+=======
+          <p className="text-xs text-slate-500 mt-4 text-center">
+            {t.vipBenefit}{' '}
+          </p>
+>>>>>>> Stashed changes
         </div>
       </form>
     </div>

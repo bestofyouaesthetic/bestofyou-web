@@ -101,7 +101,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     emailLabel: 'E-Mail-Adresse',
     emailPlaceholder: 'ihre.email@beispiel.de',
     submitButton: 'Frühbucher-Rabatt sichern',
-    vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung',
+    vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung.',
     submitting: 'Wird verarbeitet...',
     success:
       'Vielen Dank für Ihre Anmeldung! Bitte überprüfen Sie Ihre E-Mails, um Ihr Abonnement zu bestätigen und Ihre exklusiven Vorteile freizuschalten.',
