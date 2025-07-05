@@ -13,11 +13,20 @@ const nextConfig = {
   // basePath: '/bestofyou-web',
   // Optional: Uncomment if you need to set an asset prefix
   // assetPrefix: process.env.NODE_ENV === 'production' ? 'https://your-cdn-url.com' : '',
-  // Optional: Enable static HTML export
+  // Output directory for static export
   distDir: 'out',
-  // Optional: Configure webpack
-  webpack: (config, {}) => {
-    // Important: return the modified config
+  // Add Git info to environment
+  env: {
+    NEXT_PUBLIC_GIT_COMMIT:
+      process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT || 'local',
+    NEXT_PUBLIC_GIT_BRANCH:
+      process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || process.env.BRANCH || 'local',
+    NEXT_PUBLIC_GIT_TIMESTAMP:
+      process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_TIMESTAMP || new Date().toISOString(),
+  },
+  // Webpack configuration
+  webpack: (config, { isServer }) => {
+    // Add any custom webpack configuration here
     return config;
   },
 };
