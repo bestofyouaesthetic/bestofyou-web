@@ -2,6 +2,9 @@
 
 import React, { useState } from 'react';
 const BRANCH = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || process.env.BRANCH || 'local';
+// Use a static form name for Netlify
+const FORM_NAME = 'vip-subscribe';
+// Keep dynamic name for tracking purposes
 const createFormName = (branch: string, lang: string) =>
   `vip-${branch}-${lang}`.toLowerCase().replace(/[^a-z0-9-]/g, '-');
 import { Lang } from '@/types/translations';
@@ -15,7 +18,8 @@ interface VipSubscribeFormProps {
 
 export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const t = previewTranslations[lang] || previewTranslations.en;
-  const formName = createFormName(BRANCH, lang);
+  const formName = FORM_NAME; // Use static name for Netlify
+  const trackingName = createFormName(BRANCH, lang); // Keep dynamic name for tracking
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [comment, setComment] = useState('');
@@ -71,6 +75,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       // Create URLSearchParams with only the fields we need
       const params = new URLSearchParams({
         'form-name': formName,
+        'tracking-name': trackingName,
         language: lang,
         name,
         email,
@@ -154,6 +159,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         className="space-y-4"
       >
         <input type="hidden" name="form-name" value={formName} />
+        <input type="hidden" name="tracking-name" value={trackingName} />
         <input type="hidden" name="language" value={lang} />
 
         {/* Netlify form bot protection */}
