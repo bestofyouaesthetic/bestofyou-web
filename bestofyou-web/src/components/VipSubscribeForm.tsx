@@ -29,9 +29,6 @@ export default function VipSubscribeForm() {
     error: null,
   });
 
-  // Store submission date for the form subject
-  const [submissionDate] = useState(new Date().toISOString());
-
   // Helper to update form state
   const setFormStatus = (status: FormStatus, message: string = '', error: string | null = null) => {
     setFormState(prev => ({
