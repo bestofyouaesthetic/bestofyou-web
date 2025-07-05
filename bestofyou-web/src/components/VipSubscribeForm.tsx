@@ -10,7 +10,11 @@ const FORM_NAME = 'vip-subscribe';
 // Get German translations
 const t = previewTranslations.de;
 
-export default function VipSubscribeForm() {
+interface VipSubscribeFormProps {
+  lang: string;
+}
+
+export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const formName = FORM_NAME;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -230,7 +234,7 @@ export default function VipSubscribeForm() {
               <p className="text-xs text-slate-500 mt-1.5">
                 {t.consentNotice}{' '}
                 <Link
-                  href="/privacy"
+                  href={`/${lang}/datenschutz`}
                   className="text-brand-face hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -259,7 +263,17 @@ export default function VipSubscribeForm() {
             </p>
           )}
 
-          <p className="text-xs text-slate-400 mt-4 text-center">{t.vipBenefit}</p>
+          <p className="text-xs text-slate-500 mt-4 text-center">
+            {t.consentNotice}{' '}
+            <Link
+              href={`/${lang}/datenschutz`}
+              className="text-brand-face hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.privacyPolicy}
+            </Link>
+          </p>
         </div>
       </form>
     </div>
