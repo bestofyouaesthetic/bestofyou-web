@@ -5,6 +5,12 @@ import { Resend } from 'resend';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const handler: Handler = async event => {
+  console.log('Received request:', {
+    method: event.httpMethod,
+    headers: event.headers,
+    body: event.body,
+  });
+
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
     return {
@@ -25,29 +31,36 @@ export const handler: Handler = async event => {
       };
     }
 
+    console.log('Sending email with data:', { name, email, comment });
+
     // Send email using Resend
-    await resend.emails.send({
+    const response = await resend.emails.send({
       from: `Best of You <${process.env.FROM_EMAIL}>`,
       to: email,
       subject: 'Vielen Dank für Ihre Anmeldung!',
       html: `
-        <h1>Vielen Dank für Ihre Anmeldung, ${name || 'lieber Gast'}!</h1>
-        <p>Wir haben Ihre Anmeldung erhalten und freuen uns, Sie bald bei uns begrüßen zu dürfen.</p>
+        <h1>Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!</h1>
+        <p>Wir haben Ihre Anmeldung zur VIP-Liste erhalten und freuen uns, Sie auf dem Laufenden zu halten.</p>
         ${comment ? `<p><strong>Ihre Nachricht an uns:</strong><br>${comment}</p>` : ''}
-        <p>Bleiben Sie gespannt auf weitere Neuigkeiten!</p>
-        <p>Ihr Best of You Team</p>
+        <p>Mit freundlichen Grüßen,<br>Ihr Best of You Team</p>
       `,
       text: `
-        Vielen Dank für Ihre Anmeldung, ${name || 'lieber Gast'}!
+        Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!
         
-        Wir haben Ihre Anmeldung erhalten und freuen uns, Sie bald bei uns begrüßen zu dürfen.
+        Wir haben Ihre Anmeldung zur VIP-Liste erhalten und freuen uns, Sie auf dem Laufenden zu halten.
         
-        ${comment ? `Ihre Nachricht an uns: ${comment}\n` : ''}
-        Bleiben Sie gespannt auf weitere Neuigkeiten!
-        
+        ${comment ? `Ihre Nachricht an uns:\n${comment}\n\n` : ''}
+        Mit freundlichen Grüßen,
         Ihr Best of You Team
       `,
     });
+
+    // Check if the response indicates an error
+    if (!response || (response as any).error) {
+      throw new Error((response as any)?.error?.message || 'Failed to send email');
+    }
+
+    console.log('Email sent successfully:', JSON.stringify(response, null, 2));
 
     return {
       statusCode: 200,
@@ -55,10 +68,19 @@ export const handler: Handler = async event => {
     };
   } catch (error) {
     console.error('Error sending email:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    const errorMessage = error instanceof Error ? error.message : 'Failed to send email';
+
     return {
       statusCode: 500,
-      body: JSON.stringify({ message: 'Error sending email', error: errorMessage }),
+      body: JSON.stringify({
+        success: false,
+        message: 'Error sending email',
+        error: errorMessage,
+        // In development, include more details
+        ...(process.env.NODE_ENV === 'development' && {
+          details: error instanceof Error ? error.stack : JSON.stringify(error),
+        }),
+      }),
     };
   }
 };

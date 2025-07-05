@@ -98,8 +98,11 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         }),
       });
 
-      if (!emailResponse.ok) {
-        throw new Error('Failed to send confirmation email');
+      const emailResult = await emailResponse.json();
+
+      if (!emailResponse.ok || emailResult.error) {
+        console.error('Email sending failed:', emailResult);
+        throw new Error(emailResult.error || 'Failed to send confirmation email');
       }
 
       // If we get here, everything was successful
