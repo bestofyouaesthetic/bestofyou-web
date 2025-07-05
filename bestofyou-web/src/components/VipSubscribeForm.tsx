@@ -32,6 +32,9 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     error: null,
   });
 
+  // Store submission date for the form subject
+  const [submissionDate] = useState(new Date().toISOString());
+
   // Helper to update form state
   const setFormStatus = (status: FormStatus, message: string = '', error: string | null = null) => {
     setFormState(prev => ({
@@ -59,14 +62,6 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     setFormStatus('loading', '');
 
     try {
-      // In development, mock the submission
-      if (process.env.NODE_ENV === 'development') {
-        console.log('Form submitted (mocked):', { name, email, comment, consent });
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        setFormStatus('success', t.success);
-        return;
-      }
-
       // Log the current language and form data for debugging
       console.log('Form submission - current language:', lang);
 
@@ -78,6 +73,14 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       params.append('email', email);
       if (comment) params.append('comment', comment);
       params.append('consent', consent ? 'on' : 'off');
+
+      // In development, mock the submission
+      if (process.env.NODE_ENV === 'development') {
+        console.log('Form submitted (mocked):', params.toString());
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        setFormStatus('success', t.success);
+        return;
+      }
 
       // Submit to root path - Netlify will handle the form submission
       const response = await fetch('/', {
@@ -158,6 +161,11 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         {/* Required hidden fields */}
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="language" value={lang} />
+        <input
+          type="hidden"
+          name="_subject"
+          value={`New VIP Subscription - ${new Date(submissionDate).toLocaleDateString()}`}
+        />
 
         {/* Netlify form bot protection */}
         <div className="hidden">
