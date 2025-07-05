@@ -6,11 +6,11 @@ import { previewTranslations } from '@/translations/preview';
 import { User, Mail, Check } from 'lucide-react';
 import Link from 'next/link';
 
-interface EmailSubscribeFormProps {
+interface VipSubscribeFormProps {
   lang: Lang;
 }
 
-export default function EmailSubscribeForm({ lang }: EmailSubscribeFormProps) {
+export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const t = previewTranslations[lang] || previewTranslations.en;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

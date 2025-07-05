@@ -1,7 +1,7 @@
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
-import EmailSubscribeForm from './EmailSubscribeForm';
+import VipSubscribeForm from './VipSubscribeForm';
 
 interface PreviewStaticContentProps {
   lang: Lang;
@@ -75,7 +75,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           {/* VIP List Section */}
           <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-gray-50 py-16 px-4">
             <div className="max-w-4xl mx-auto">
-              <EmailSubscribeForm lang={lang} />
+              <VipSubscribeForm lang={lang} />
             </div>
           </div>
         </div>
