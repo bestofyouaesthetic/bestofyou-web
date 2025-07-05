@@ -263,17 +263,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
             </p>
           )}
 
-          <p className="text-xs text-slate-500 mt-4 text-center">
-            {t.consentNotice}{' '}
-            <Link
-              href={`/${lang}/datenschutz`}
-              className="text-brand-face hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.privacyPolicy}
-            </Link>
-          </p>
+          <p className="text-xs text-slate-500 mt-4 text-center">{t.vipBenefit}</p>
         </div>
       </form>
     </div>
