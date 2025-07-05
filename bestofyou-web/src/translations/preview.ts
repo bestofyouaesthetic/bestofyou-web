@@ -12,13 +12,22 @@ interface PreviewTranslations {
   stayTuned: string;
   // VIP Form
   vipTitle: string;
+  vipDescription: string;
+  nameLabel: string;
   namePlaceholder: string;
+  emailLabel: string;
   emailPlaceholder: string;
   submitButton: string;
   vipBenefit: string;
   submitting: string;
   success: string;
   error: string;
+  thankYou: string;
+  requiredFields: string;
+  consentText: string;
+  consentNotice: string;
+  consentRequired: string;
+  privacyPolicy: string;
 }
 
 export const previewTranslations: Record<string, PreviewTranslations> = {
@@ -37,13 +46,26 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     stayTuned: 'Experience the future of aesthetic medicine in Bonn Godesberg',
     // VIP Form
     vipTitle: 'Join Our VIP List',
+    vipDescription:
+      'Be the first to know about our opening and receive exclusive early-bird benefits!',
+    nameLabel: 'Full Name',
     namePlaceholder: 'Your name',
-    emailPlaceholder: 'Your email address',
+    emailLabel: 'Email Address',
+    emailPlaceholder: 'your.email@example.com',
     submitButton: 'Get Early-Bird Discount',
-    vipBenefit: 'VIP members receive 15% off their first treatment + exclusive access',
+    vipBenefit: 'VIP members receive 15% off their first treatment',
     submitting: 'Processing...',
-    success: 'Welcome to our VIP list! Check your email for exclusive benefits.',
+    success:
+      'Thank you for joining our VIP list! Please check your email to confirm your subscription and receive your welcome benefit.',
     error: 'Registration failed. Please try again.',
+    thankYou: 'Thank You!',
+    requiredFields: 'Please fill in all required fields',
+    consentText:
+      'I agree to be contacted via email regarding the early-bird discount. My name and email will be used to verify my discount when I book an appointment after the opening.',
+    consentNotice:
+      'We use your email for updates and special offers. You can unsubscribe at any time. For more details, see our',
+    consentRequired: 'Please agree to the terms to continue',
+    privacyPolicy: 'Privacy Policy',
   },
   de: {
     title: 'Demnächst',
@@ -59,15 +81,27 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     launchDate: 'Start am 1. September 2025',
     stayTuned: 'Erleben Sie die Zukunft der ästhetischen Medizin in Bonn Godesberg',
     // VIP Form
-    vipTitle: 'Werden Sie VIP',
+    vipTitle: 'VIP-Liste',
+    vipDescription:
+      'Erfahren Sie als Erster von unserer Eröffnung und sichern Sie sich exklusive Frühbucher-Vorteile!',
+    nameLabel: 'Vollständiger Name',
     namePlaceholder: 'Ihr Name',
-    emailPlaceholder: 'Ihre E-Mail-Adresse',
+    emailLabel: 'E-Mail-Adresse',
+    emailPlaceholder: 'ihre.email@beispiel.de',
     submitButton: 'Frühbucher-Rabatt sichern',
-    vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung + exklusive Vorteile',
+    vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung',
     submitting: 'Wird verarbeitet...',
     success:
-      'Willkommen auf unserer VIP-Liste! Bitte überprüfen Sie Ihre E-Mails für exklusive Vorteile.',
+      'Vielen Dank für Ihre Anmeldung! Bitte überprüfen Sie Ihre E-Mails, um Ihr Abonnement zu bestätigen und Ihre exklusiven Vorteile freizuschalten.',
     error: 'Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
+    thankYou: 'Vielen Dank!',
+    requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus',
+    consentText:
+      'Ich stimme zu, per E-Mail bezüglich des Frühbucher-Rabatts kontaktiert zu werden. Mein Name und meine E-Mail-Adresse werden zur Verifizierung meines Rabatts verwendet, wenn ich nach der Eröffnung einen Termin buche.',
+    consentNotice:
+      'Wir nutzen Ihre E-Mail für Updates und Angebote. Sie können sich jederzeit abmelden. Mehr Infos in unserer',
+    consentRequired: 'Bitte stimmen Sie den Bedingungen zu, um fortzufahren',
+    privacyPolicy: 'Datenschutzerklärung',
   },
   ar: {
     title: 'قريباً',
@@ -83,15 +117,26 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     launchDate: 'بدء التشغيل في 1 سبتمبر 2025',
     stayTuned: 'جرب مستقبل الطب التجميلي في بون جودسبرج',
     // VIP Form
-    vipTitle: 'انضم إلى قائمة VIP',
-    namePlaceholder: 'اسمك',
-    emailPlaceholder: 'عنوان بريدك الإلكتروني',
+    vipTitle: 'قائمة VIP',
+    vipDescription: 'كن أول من يعرف عن افتتاحنا واحصل على مزايا حصرية للمبكرين!',
+    nameLabel: 'الاسم الكامل',
+    namePlaceholder: 'الاسم الكامل',
+    emailLabel: 'البريد الإلكتروني',
+    emailPlaceholder: 'بريدك@الإلكتروني.كوم',
     submitButton: 'احصل على خصم المبكرين',
-    vipBenefit: 'يحصل أعضاء VIP على خصم 15٪ على العلاج الأول + وصول حصري',
+    vipBenefit: 'يحصل أعضاء VIP على خصم 15٪ على العلاج الأول',
     submitting: 'جاري المعالجة...',
     success:
-      'مرحبًا بك في قائمة VIP الخاصة بنا! يرجى التحقق من بريدك الإلكتروني للحصول على المزايا الحصرية.',
+      'شكراً لانضمامك إلى قائمة VIP الخاصة بنا! يرجى التحقق من بريدك الإلكتروني لتأكيد اشتراكك والوصول إلى المزايا الحصرية.',
     error: 'فشل التسجيل. يرجى المحاولة مرة أخرى.',
+    thankYou: 'شكراً لك!',
+    requiredFields: 'الرجاء ملء جميع الحقول المطلوبة',
+    consentText:
+      'أوافق على أن يتم الاتصال بي عبر البريد الإلكتروني بخصوص خصم الحجز المبكر. سيتم استخدام اسمي وبريدي الإلكتروني للتحقق من الخصم عند حجز موعد بعد الافتتاح.',
+    consentNotice:
+      'نستخدم بريدك الإلكتروني للتحديثات والعروض. يمكنك إلغاء الاشتراك في أي وقت. للمزيد، راجع',
+    consentRequired: 'الرجاء الموافقة على الشروط للمتابعة',
+    privacyPolicy: 'سياسة الخصوصية',
   },
 };
 

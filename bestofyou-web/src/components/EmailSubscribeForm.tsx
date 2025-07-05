@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, FormEvent } from 'react';
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
-import { User, Mail } from 'lucide-react';
+import { User, Mail, Check } from 'lucide-react';
+import Link from 'next/link';
 
 interface EmailSubscribeFormProps {
   lang: Lang;
@@ -13,12 +14,24 @@ export default function EmailSubscribeForm({ lang }: EmailSubscribeFormProps) {
   const t = previewTranslations[lang] || previewTranslations.en;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setStatus('loading');
+
+    if (!name || !email) {
+      setStatus('error');
+      setMessage(t.requiredFields);
+      return;
+    }
+
+    if (!consent) {
+      setStatus('error');
+      setMessage(t.consentRequired);
+      return;
+    }
 
     try {
       const response = await fetch('/.netlify/functions/subscribe', {
@@ -51,63 +64,116 @@ export default function EmailSubscribeForm({ lang }: EmailSubscribeFormProps) {
 
   if (status === 'success') {
     return (
-      <div className="text-center py-8">
+      <div className="text-center py-8 px-4">
         <div className="text-green-600 mb-4">
-          <svg
-            className="w-12 h-12 mx-auto"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
+          <Check className="w-12 h-12 mx-auto" />
         </div>
-        <p className="text-lg font-medium text-gray-900">{t.success}</p>
+        <h3 className="text-xl font-medium text-gray-900 mb-2">{t.thankYou}</h3>
+        <p className="text-gray-600">{t.success}</p>
       </div>
     );
   }
 
   return (
     <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300">
-      <h3 className="text-2xl font-light text-slate-800 mb-6">{t.vipTitle}</h3>
+      <div className="mb-6">
+        <h3 className="text-2xl font-light text-slate-800 mb-2">{t.vipTitle}</h3>
+        <p className="text-sm text-slate-600">{t.vipDescription}</p>
+      </div>
+
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="relative">
-          <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-          <input
-            type="text"
-            placeholder={t.namePlaceholder}
-            value={name}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-            className="w-full pl-12 h-12 border border-slate-200 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 rounded-xl px-4"
-            required
-          />
+        <div>
+          <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
+            {t.nameLabel} <span className="text-red-500">*</span>
+          </label>
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder={t.namePlaceholder}
+              value={name}
+              onChange={e => setName(e.target.value)}
+              className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
+              required
+              autoComplete="name"
+            />
+          </div>
         </div>
-        <div className="relative">
-          <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-          <input
-            type="email"
-            placeholder={t.emailPlaceholder}
-            value={email}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-            className="w-full pl-12 h-12 border border-slate-200 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 rounded-xl px-4"
-            required
-          />
+
+        <div>
+          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
+            {t.emailLabel} <span className="text-red-500">*</span>
+          </label>
+          <div className="relative">
+            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder={t.emailPlaceholder}
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
+              required
+              autoComplete="email"
+            />
+          </div>
         </div>
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="w-full h-12 bg-brand-face hover:bg-opacity-90 text-brand-best rounded-xl font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
-        >
-          {status === 'loading' ? t.submitting : t.submitButton}
-        </button>
-        {message && (
-          <p className={`text-sm mt-2 ${status === 'error' ? 'text-red-600' : 'text-green-600'}`}>
-            {message}
-          </p>
-        )}
+
+        <div className="pt-2">
+          <div className="flex items-start">
+            <div className="flex items-center h-5">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                checked={consent}
+                onChange={e => setConsent(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 text-brand-face focus:ring-brand-face"
+                required
+              />
+            </div>
+            <div className="ml-3 text-sm">
+              <label htmlFor="consent" className="font-medium text-slate-700">
+                {t.consentText}
+              </label>
+              <p className="text-xs text-slate-500 mt-1">
+                {t.consentNotice}{' '}
+                <Link
+                  href="/privacy"
+                  className="text-brand-face hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.privacyPolicy}
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="w-full h-12 bg-brand-face hover:bg-opacity-90 text-brand-best rounded-xl font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
+          >
+            {status === 'loading' ? t.submitting : t.submitButton}
+          </button>
+
+          {message && (
+            <p
+              className={`mt-2 text-sm text-center ${status === 'error' ? 'text-red-600' : 'text-green-600'}`}
+            >
+              {message}
+            </p>
+          )}
+
+          <p className="text-xs text-slate-400 mt-4 text-center">{t.vipBenefit}</p>
+        </div>
       </form>
-      <p className="text-xs text-slate-400 mt-4 text-center">{t.vipBenefit}</p>
     </div>
   );
 }
