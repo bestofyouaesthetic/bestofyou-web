@@ -1,11 +1,14 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useParams } from 'next/navigation';
+import Link from 'next/link';
 
 // Inner component that uses useSearchParams
 function UnsubscribeContent() {
   const searchParams = useSearchParams();
+  const params = useParams();
+  const lang = (params?.lang as string) || 'de';
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -29,7 +32,7 @@ function UnsubscribeContent() {
       // Create a hidden form and submit it to Netlify
       const form = document.createElement('form');
       form.method = 'POST';
-      form.action = '/unsubscribe';
+      form.action = `/${lang}/unsubscribe`;
       form.style.display = 'none';
 
       // Add form fields
@@ -75,9 +78,38 @@ function UnsubscribeContent() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="bg-white p-8 rounded-lg shadow-md text-center">
           <div className="text-green-500 text-5xl mb-4">✓</div>
-          <h1 className="text-2xl font-bold mb-2">Successfully Unsubscribed</h1>
-          <p className="text-gray-600 mb-6">You have been unsubscribed from our mailing list.</p>
-          <p className="text-sm text-gray-500">Email: {email}</p>
+          {lang === 'de' ? (
+            <>
+              <h1 className="text-2xl font-bold mb-2">Erfolgreich abgemeldet</h1>
+              <p className="text-gray-600 mb-6">
+                Sie wurden erfolgreich von unserem Newsletter abgemeldet.
+              </p>
+              <p className="text-sm text-gray-500 mb-4">E-Mail: {email}</p>
+              <Link href="/de" className="text-blue-500 hover:text-blue-700">
+                &larr; Zurück zur Webseite
+              </Link>
+            </>
+          ) : lang === 'ar' ? (
+            <>
+              <h1 className="text-2xl font-bold mb-2">تم إلغاء الاشتراك بنجاح</h1>
+              <p className="text-gray-600 mb-6">لقد تم إلغاء الاشتراك بنجاح من قائمتنا البريدية.</p>
+              <p className="text-sm text-gray-500 mb-4">البريد الإلكتروني: {email}</p>
+              <Link href="/ar" className="text-blue-500 hover:text-blue-700">
+                &larr; العودة إلى الموقع
+              </Link>
+            </>
+          ) : (
+            <>
+              <h1 className="text-2xl font-bold mb-2">Successfully Unsubscribed</h1>
+              <p className="text-gray-600 mb-6">
+                You have been unsubscribed from our mailing list.
+              </p>
+              <p className="text-sm text-gray-500 mb-4">Email: {email}</p>
+              <Link href="/en" className="text-blue-500 hover:text-blue-700">
+                &larr; Back to our site
+              </Link>
+            </>
+          )}
         </div>
       </div>
     );
