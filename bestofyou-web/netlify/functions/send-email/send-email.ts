@@ -229,7 +229,7 @@ export const handler: Handler = async event => {
     };
 
     const baseUrl = getBaseUrl(event.headers);
-    const unsubscribeUrl = new URL('/unsubscribe', baseUrl);
+    const unsubscribeUrl = new URL(`/${lang}/unsubscribe`, baseUrl);
     unsubscribeUrl.searchParams.set('email', email);
 
     // Ensure we have a valid email before proceeding
