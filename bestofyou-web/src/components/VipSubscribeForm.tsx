@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import React, { useState } from 'react';
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import { User, Mail, Check } from 'lucide-react';
@@ -18,48 +18,34 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!name || !email) {
-      setStatus('error');
-      setMessage(t.requiredFields);
-      return;
-    }
-
     if (!consent) {
-      setStatus('error');
       setMessage(t.consentRequired);
+      setStatus('error');
       return;
     }
 
-    try {
-      const response = await fetch('/.netlify/functions/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          lang,
-          // No need to send branch, it's handled by Netlify's environment variables
-        }),
-      });
+    setStatus('loading');
+    setMessage('');
 
-      const data = await response.json();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData);
 
-      if (response.ok) {
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data as Record<string, string>).toString(),
+    })
+      .then(() => {
         setStatus('success');
-        setName('');
-        setEmail('');
-        setMessage(t.success);
-      } else {
-        throw new Error(data.error || 'Subscription failed');
-      }
-    } catch (error) {
-      setStatus('error');
-      setMessage(t.error);
-      console.error('Subscription error:', error);
-    }
+      })
+      .catch(error => {
+        setStatus('error');
+        setMessage(t.error);
+        console.error('Netlify form submission error:', error);
+      });
   };
 
   if (status === 'success') {
@@ -81,7 +67,22 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         <p className="text-sm text-slate-600">{t.vipDescription}</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form
+        name="vip-subscribe-ebird"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        onSubmit={handleSubmit}
+        className="space-y-4"
+      >
+        {/* Netlify hidden fields */}
+        <input type="hidden" name="form-name" value="vip-subscribe-ebird" />
+        <p className="hidden">
+          <label>
+            Don’t fill this out if you’re human: <input name="bot-field" />
+          </label>
+        </p>
+
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
             {t.nameLabel} <span className="text-red-500">*</span>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
@@ -19,13 +20,13 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           <div className="flex flex-row justify-between items-center">
             {/* Logo */}
             <div>
-              <img
+              <Image
                 src="/logo_5.png"
                 alt="BestOfYou Aesthetic Logo"
                 width={180}
                 height={180}
                 className="h-28 w-auto"
-                loading="eager"
+                priority
               />
             </div>
 
@@ -58,11 +59,12 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
 
             {/* Right Column - Image */}
             <div className="w-full md:w-[55%] flex items-center justify-center">
-              <img
+              <Image
                 src="/countdown_girl2-removebg-preview.png"
                 alt="Aesthetic medicine illustration"
+                width={600}
+                height={800}
                 className="h-auto max-h-[65vh] w-auto object-contain"
-                loading="lazy"
               />
             </div>
           </div>
