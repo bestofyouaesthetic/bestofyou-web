@@ -161,11 +161,6 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         {/* Required hidden fields */}
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="language" value={lang} />
-        <input
-          type="hidden"
-          name="_subject"
-          value={`New VIP Subscription - ${new Date(submissionDate).toLocaleDateString()}`}
-        />
 
         {/* Netlify form bot protection */}
         <div className="hidden">
@@ -261,6 +256,13 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
             </div>
           </div>
         </div>
+
+        {/* Subject field - must be last in the form */}
+        <input
+          type="hidden"
+          name="_subject"
+          value={`New VIP Subscription - ${new Date(submissionDate).toLocaleDateString()}`}
+        />
 
         <div className="pt-2">
           <button
