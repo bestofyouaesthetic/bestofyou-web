@@ -82,8 +82,8 @@ export const handler: Handler = async event => {
           Ihr Best of You Team
 
           ---
-          Sie erhalten diese E-Mail, weil Sie sich für unsere Early-Bird VIP-Liste angemeldet haben.
-          Zum Abmelden von der Liste besuchen Sie: ${unsubscribeUrl.toString()}
+          Sie erhalten diese E-Mail, weil Sie sich für unsere Early-Bird-VIP-Liste angemeldet haben.
+          Um sich von der Liste abzumelden, besuchen Sie: ${unsubscribeUrl.toString()}
         `,
       },
       en: {
@@ -112,8 +112,8 @@ export const handler: Handler = async event => {
             
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
             <p style="font-size: 12px; color: #777;">
-              You are receiving this email because you joined our Early-Bird VIP list.
-              <a href="${unsubscribeUrl.toString()}" style="color: #666;">Unsubscribe from the list</a>.
+              You're receiving this email because you signed up for our early-bird VIP list.
+              To unsubscribe from the list, visit: ${unsubscribeUrl.toString()}
             </p>
           </div>
         `,
@@ -142,7 +142,7 @@ export const handler: Handler = async event => {
           Your Best of You Team
 
           ---
-          You are receiving this email because you joined our Early-Bird VIP list.
+          You're receiving this email because you signed up for our early-bird VIP list.
           To unsubscribe from the list, visit: ${unsubscribeUrl.toString()}
         `,
       },
@@ -173,7 +173,7 @@ export const handler: Handler = async event => {
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
             <p style="font-size: 12px; color: #777;">
               أنت تتلقى هذه الرسالة لأنك انضممت إلى قائمة VIP المبكرة لدينا.
-              <a href="${unsubscribeUrl.toString()}" style="color: #666;">إلغاء الاشتراك من القائمة</a>.
+              لإلغاء الاشتراك من القائمة، قم بزيارة: ${unsubscribeUrl.toString()}
             </p>
           </div>
         `,
@@ -211,16 +211,28 @@ export const handler: Handler = async event => {
     // Get the appropriate template based on language (default to German)
     const template = emailTemplates[lang as keyof typeof emailTemplates] || emailTemplates.de;
 
-    // Get the base URL based on the environment
-    const getBaseUrl = () => {
-      // Always use production domain for unsubscribe links to ensure they work in emails
+    // Get the base URL based on the environment and request headers
+    const getBaseUrl = (headers: { referer?: string; Referer?: string } = {}) => {
+      // If we have a referer header, use its origin
+      const referer = headers.referer || headers.Referer;
+      if (referer) {
+        try {
+          const url = new URL(referer);
+          return `${url.protocol}//${url.host}`;
+        } catch (e) {
+          console.warn('Failed to parse referer URL, falling back to production URL');
+        }
+      }
+
+      // Default to production URL if no referer or if parsing failed
       return 'https://bestofyou-aesthetic.de';
     };
 
-    const baseUrl = getBaseUrl();
+    const baseUrl = getBaseUrl(event.headers);
     const unsubscribeUrl = new URL('/unsubscribe', baseUrl);
     unsubscribeUrl.searchParams.set('email', email);
 
+    // Ensure we have a valid email before proceeding
     if (!email) {
       return {
         statusCode: 400,
