@@ -66,16 +66,12 @@ export default function VipSubscribeForm() {
       params.append('email', email);
       if (comment) params.append('comment', comment);
       params.append('consent', consent ? 'on' : 'off');
-      params.append(
-        '_subject',
-        `New VIP Subscription - ${new Date(submissionDate).toLocaleDateString()}`
-      );
 
       // In development, mock the submission
       if (process.env.NODE_ENV === 'development') {
         console.log('Form submitted (mocked):', params.toString());
         await new Promise(resolve => setTimeout(resolve, 1000));
-        setFormStatus('success', 'Vielen Dank für Ihre Anmeldung!');
+        setFormStatus('success', t.success);
         return;
       }
 
@@ -161,11 +157,6 @@ export default function VipSubscribeForm() {
       >
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="bot-field" />
-        <input
-          type="hidden"
-          name="_subject"
-          value={`New VIP Subscription - ${new Date(submissionDate).toLocaleDateString()}`}
-        />
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
             {t.nameLabel} <span className="text-red-500">*</span>

@@ -111,7 +111,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     consentText:
       'Ich stimme zu, per E-Mail bezüglich des Frühbucher-Rabatts kontaktiert zu werden. Mein Name und meine E-Mail-Adresse werden zur Verifizierung meines Rabatts verwendet, wenn ich nach der Eröffnung einen Termin buche.',
     consentNotice:
-      'Wir nutzen Ihre E-Mail für Updates und Angebote. Sie können sich jederzeit abmelden. Mehr Infos in unserer',
+      'Wir nutzen Ihre E-Mail NUR für die Verifizierung des Frühbucher-Rabatts. Sie können sich trotzdem jederzeit abmelden. Mehr Infos in unserer',
     consentRequired: 'Bitte stimmen Sie den Bedingungen zu, um fortzufahren',
     privacyPolicy: 'Datenschutzerklärung',
   },
