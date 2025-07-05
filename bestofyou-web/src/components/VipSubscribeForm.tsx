@@ -162,7 +162,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         <input type="hidden" name="bot-field" />
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.nameLabel} <span className="text-red-500">*</span>
+            Name {lang !== 'de' && `(${t.nameLabel})`} <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -182,7 +182,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.emailLabel} <span className="text-red-500">*</span>
+            E-Mail {lang !== 'de' && `(${t.emailLabel})`} <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -202,7 +202,8 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div>
           <label htmlFor="comment" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.commentLabel} <span className="text-gray-400 font-normal">({t.optional})</span>
+            Nachricht {lang !== 'de' && `(${t.commentLabel})`}{' '}
+            <span className="text-gray-400 font-normal">({t.optional})</span>
           </label>
           <textarea
             id="comment"
@@ -229,7 +230,9 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
               />
             </div>
             <label htmlFor="consent" className="ml-2 block text-sm text-slate-600">
-              {t.consentText}
+              {lang === 'de'
+                ? t.consentText
+                : `Ich stimme zu, dass meine Daten zur Kontaktaufnahme gespeichert werden. (${t.consentText})`}
             </label>
           </div>
           <p className="text-xs text-slate-500 mt-1.5">

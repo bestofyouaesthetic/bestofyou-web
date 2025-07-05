@@ -71,7 +71,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     consentText:
       'I agree to be contacted via email regarding the early-bird discount. My name and email will be used to verify my discount when I book an appointment after the opening.',
     consentNotice:
-      'We use your email for updates and special offers. You can unsubscribe at any time. For more details, see our',
+      'We use your email ONLY to verify your early-bird discount. You can still unsubscribe at any time. For more information, see our',
     consentRequired: 'Please agree to the terms to continue',
     privacyPolicy: 'Privacy Policy',
   },
@@ -150,7 +150,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     consentText:
       'أوافق على أن يتم الاتصال بي عبر البريد الإلكتروني بخصوص خصم الحجز المبكر. سيتم استخدام اسمي وبريدي الإلكتروني للتحقق من الخصم عند حجز موعد بعد الافتتاح.',
     consentNotice:
-      'نستخدم بريدك الإلكتروني للتحديثات والعروض. يمكنك إلغاء الاشتراك في أي وقت. للمزيد، راجع',
+      'نستخدم بريدك الإلكتروني فقط للتحقق من خصم الحجز المبكر. يمكنك إلغاء الاشتراك في أي وقت. لمزيد من المعلومات، راجع',
     consentRequired: 'الرجاء الموافقة على الشروط للمتابعة',
     privacyPolicy: 'سياسة الخصوصية',
   },
