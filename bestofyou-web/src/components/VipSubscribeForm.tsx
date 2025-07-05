@@ -18,7 +18,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!consent) {
@@ -30,6 +30,16 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     setStatus('loading');
     setMessage('');
 
+    // Mock submission for local development
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Form submitted (mocked):', { name, email, consent });
+      // Simulate network delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setStatus('success');
+      return;
+    }
+
+    // Real submission for production
     const formData = new FormData(e.target as HTMLFormElement);
     const data = Object.fromEntries(formData);
 
