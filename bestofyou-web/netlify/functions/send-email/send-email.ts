@@ -213,16 +213,8 @@ export const handler: Handler = async event => {
 
     // Get the base URL based on the environment
     const getBaseUrl = () => {
-      // In production, use the main domain
-      if (process.env.CONTEXT === 'production') {
-        return 'https://bestofyou-aesthetic.de';
-      }
-      // For deploy previews and branch deploys
-      if (process.env.DEPLOY_PRIME_URL) {
-        return process.env.DEPLOY_PRIME_URL;
-      }
-      // Fallback for local development
-      return 'http://localhost:8888';
+      // Always use production domain for unsubscribe links to ensure they work in emails
+      return 'https://bestofyou-aesthetic.de';
     };
 
     const baseUrl = getBaseUrl();
