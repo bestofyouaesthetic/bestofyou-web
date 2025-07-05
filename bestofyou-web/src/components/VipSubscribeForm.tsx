@@ -161,9 +161,12 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="bot-field" />
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
-            Name {lang !== 'de' && `(${t.nameLabel})`} <span className="text-red-500">*</span>
-          </label>
+          <div className="mb-1">
+            <label htmlFor="name" className="text-sm font-medium text-slate-700">
+              Name <span className="text-red-500">*</span>
+            </label>
+            {lang !== 'de' && <span className="text-sm text-slate-500 ml-1">({t.nameLabel})</span>}
+          </div>
           <div className="relative">
             <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
             <input
@@ -181,9 +184,12 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-            E-Mail {lang !== 'de' && `(${t.emailLabel})`} <span className="text-red-500">*</span>
-          </label>
+          <div className="mb-1">
+            <label htmlFor="email" className="text-sm font-medium text-slate-700">
+              E-Mail <span className="text-red-500">*</span>
+            </label>
+            {lang !== 'de' && <span className="text-sm text-slate-500 ml-1">({t.emailLabel})</span>}
+          </div>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
             <input
@@ -201,10 +207,14 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         </div>
 
         <div>
-          <label htmlFor="comment" className="block text-sm font-medium text-slate-700 mb-1">
-            Nachricht {lang !== 'de' && `(${t.commentLabel})`}{' '}
-            <span className="text-gray-400 font-normal">({t.optional})</span>
-          </label>
+          <div className="mb-1">
+            <label htmlFor="comment" className="text-sm font-medium text-slate-700">
+              Nachricht <span className="text-gray-400 font-normal">({t.optional})</span>
+            </label>
+            {lang !== 'de' && (
+              <span className="text-sm text-slate-500 ml-1">({t.commentLabel})</span>
+            )}
+          </div>
           <textarea
             id="comment"
             name="comment"
