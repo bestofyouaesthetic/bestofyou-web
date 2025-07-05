@@ -33,17 +33,37 @@ export const handler: Handler = async event => {
 
     console.log('Sending email with data:', { name, email, comment });
 
-    // Send email using Resend
+    // Send email using Resend with enhanced deliverability settings
     const response = await resend.emails.send({
       from: `Best of You <${process.env.FROM_EMAIL}>`,
       to: email,
       subject: 'Vielen Dank für Ihre Anmeldung!',
+      // Add headers to improve deliverability
+      headers: {
+        'X-Entity-Ref-ID': new Date().getTime().toString(),
+        'List-Unsubscribe': `https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}`,
+      },
+      // Add reply-to header
+      replyTo: process.env.REPLY_TO_EMAIL || process.env.FROM_EMAIL,
+      // Add message stream (if using Resend's streams)
+      // message_stream: 'broadcast',
+      
+      // HTML version
       html: `
-        <h1>Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!</h1>
-        <p>Wir haben Ihre Anmeldung zur VIP-Liste erhalten und freuen uns, Sie auf dem Laufenden zu halten.</p>
-        ${comment ? `<p><strong>Ihre Nachricht an uns:</strong><br>${comment}</p>` : ''}
-        <p>Mit freundlichen Grüßen,<br>Ihr Best of You Team</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #333;">Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!</h1>
+          <p>Wir haben Ihre Anmeldung zur VIP-Liste erhalten und freuen uns, Sie auf dem Laufenden zu halten.</p>
+          ${comment ? `<p><strong>Ihre Nachricht an uns:</strong><br>${comment}</p>` : ''}
+          <p>Mit freundlichen Grüßen,<br>Ihr Best of You Team</p>
+          <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+          <p style="font-size: 12px; color: #777;">
+            Sie erhalten diese E-Mail, weil Sie sich für unseren Newsletter angemeldet haben. 
+            <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">Abmelden</a>.
+          </p>
+        </div>
       `,
+      
+      // Plain text version (already good, just adding unsubscribe)
       text: `
         Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!
         
@@ -52,6 +72,10 @@ export const handler: Handler = async event => {
         ${comment ? `Ihre Nachricht an uns:\n${comment}\n\n` : ''}
         Mit freundlichen Grüßen,
         Ihr Best of You Team
+        
+        ---
+        Sie erhalten diese E-Mail, weil Sie sich für unseren Newsletter angemeldet haben.
+        Zum Abmelden besuchen Sie: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
       `,
     });
 
