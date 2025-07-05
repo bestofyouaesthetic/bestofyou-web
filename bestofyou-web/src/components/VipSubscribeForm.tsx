@@ -13,7 +13,7 @@ interface VipSubscribeFormProps {
 }
 
 export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
-  const t = previewTranslations[lang] || previewTranslations.en;
+  const t = previewTranslations[lang] || previewTranslations.de;
   const formName = FORM_NAME; // Static name for Netlify form handling
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

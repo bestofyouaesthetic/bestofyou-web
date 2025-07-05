@@ -1,0 +1,20 @@
+{
+  "forms": {
+    "fields": {
+      "name": { "label": "Vollständiger Name" },
+      "email": { "label": "E-Mail-Adresse" },
+      "comment": { "label": "Nachricht" },
+      "consent": { "label": "Zustimmung erteilt" },
+      "language": { "label": "Sprache" },
+      "form-name": { "label": "Formularname" },
+      "bot-field": { "label": "Spamschutz (nicht ausfüllen)" }
+    },
+    "labels": {
+      "submit": "Absenden",
+      "error": {
+        "required": "Dieses Feld ist erforderlich",
+        "pattern": "Ungültiges Format"
+      }
+    }
+  }
+}
