@@ -22,7 +22,194 @@ export const handler: Handler = async event => {
   try {
     // Parse the form data
     const formData = JSON.parse(event.body || '{}');
-    const { name, email, comment = '' } = formData;
+    const { name, email, comment = '', lang = 'de' } = formData;
+
+    // Email content in different languages
+    const emailTemplates = {
+      de: {
+        subject: 'Willkommen in unserer Early-Bird VIP-Liste!',
+        html: (name: string) => `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #333;">Herzlich willkommen, ${name || 'lieber Gast'}!</h1>
+            <p>Vielen Dank, dass Sie sich für unsere Early-Bird VIP-Liste angemeldet haben!</p>
+            
+            <h3 style="color: #555; margin-top: 25px;">Ihr exklusiver Vorteil:</h3>
+            <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
+              <strong>15% Rabatt</strong> auf Ihre erste Behandlung bei uns!<br>
+              Gültig für alle Behandlungen ab dem 1. September 2025.
+            </p>
+            
+            <h3 style="color: #555; margin-top: 25px;">So geht's:</h3>
+            <ol>
+              <li>Buchen Sie Ihre Wunschbehandlung ab dem 1. September 2025</li>
+              <li>Zeigen Sie diese E-Mail bei Ihrem Termin vor</li>
+              <li>Erhalten Sie automatisch 15% Rabatt auf Ihre Behandlung</li>
+            </ol>
+            
+            <p>Wir freuen uns darauf, Sie bald bei uns begrüßen zu dürfen!</p>
+            
+            <p>Mit freundlichen Grüßen,<br>Ihr Best of You Team</p>
+            
+            <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+            <p style="font-size: 12px; color: #777;">
+              Sie erhalten diese E-Mail, weil Sie sich für unsere Early-Bird VIP-Liste angemeldet haben. 
+              <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">Von der Liste abmelden</a>.
+            </p>
+          </div>
+        `,
+        text: (name: string, email: string) => `
+          HERZLICH WILLKOMMEN IN UNSERER EARLY-BIRD VIP-LISTE!
+          ===========================================
+
+          Hallo ${name || 'lieber Gast'},
+
+          Vielen Dank, dass Sie sich für unsere Early-Bird VIP-Liste angemeldet haben!
+
+          IHR EXKLUSIVER VORTEIL:
+          ---------------------
+          15% Rabatt auf Ihre erste Behandlung bei uns!
+          Gültig für alle Behandlungen ab dem 1. September 2025.
+
+          SO GEHT'S:
+          ---------
+          1. Buchen Sie Ihre Wunschbehandlung ab dem 1. September 2025
+          2. Zeigen Sie diese E-Mail bei Ihrem Termin vor
+          3. Erhalten Sie automatisch 15% Rabatt auf Ihre Behandlung
+
+          Wir freuen uns darauf, Sie bald bei uns begrüßen zu dürfen!
+
+          Mit freundlichen Grüßen,
+          Ihr Best of You Team
+
+          ---
+          Sie erhalten diese E-Mail, weil Sie sich für unsere Early-Bird VIP-Liste angemeldet haben.
+          Zum Abmelden von der Liste besuchen Sie: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
+        `,
+      },
+      en: {
+        subject: 'Welcome to our Early-Bird VIP List!',
+        html: (name: string) => `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #333;">Welcome, ${name || 'dear guest'}!</h1>
+            <p>Thank you for joining our Early-Bird VIP list!</p>
+            
+            <h3 style="color: #555; margin-top: 25px;">Your exclusive benefit:</h3>
+            <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
+              <strong>15% discount</strong> on your first treatment with us!<br>
+              Valid for all treatments starting September 1, 2025.
+            </p>
+            
+            <h3 style="color: #555; margin-top: 25px;">How it works:</h3>
+            <ol>
+              <li>Book your desired treatment from September 1, 2025</li>
+              <li>Show this email at your appointment</li>
+              <li>Receive 15% off your treatment automatically</li>
+            </ol>
+            
+            <p>We look forward to welcoming you soon!</p>
+            
+            <p>Best regards,<br>Your Best of You Team</p>
+            
+            <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+            <p style="font-size: 12px; color: #777;">
+              You are receiving this email because you joined our Early-Bird VIP list.
+              <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">Unsubscribe from the list</a>.
+            </p>
+          </div>
+        `,
+        text: (name: string, email: string) => `
+          WELCOME TO OUR EARLY-BIRD VIP LIST!
+          ===============================
+
+          Hello ${name || 'dear guest'},
+
+          Thank you for joining our Early-Bird VIP list!
+
+          YOUR EXCLUSIVE BENEFIT:
+          ---------------------
+          15% discount on your first treatment with us!
+          Valid for all treatments starting September 1, 2025.
+
+          HOW IT WORKS:
+          ------------
+          1. Book your desired treatment from September 1, 2025
+          2. Show this email at your appointment
+          3. Receive 15% off your treatment automatically
+
+          We look forward to welcoming you soon!
+
+          Best regards,
+          Your Best of You Team
+
+          ---
+          You are receiving this email because you joined our Early-Bird VIP list.
+          To unsubscribe from the list, visit: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
+        `,
+      },
+      ar: {
+        subject: 'مرحباً بكم في قائمة VIP المبكرة لدينا!',
+        html: (name: string) => `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; direction: rtl; text-align: right;">
+            <h1 style="color: #333;">مرحباً ${name || 'عزيزي الضيف'}!</h1>
+            <p>شكراً لانضمامك إلى قائمة VIP المبكرة لدينا!</p>
+            
+            <h3 style="color: #555; margin-top: 25px;">ميزتك الحصرية:</h3>
+            <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
+              <strong>خصم 15%</strong> على جلستك الأولى معنا!<br>
+              ساري المفعول لجميع العلاجات اعتبارًا من 1 سبتمبر 2025.
+            </p>
+            
+            <h3 style="color: #555; margin-top: 25px;">كيف تعمل:</h3>
+            <ol>
+              <li>احجز علاجك المفضل بدءاً من 1 سبتمبر 2025</li>
+              <li>أظهر هذه الرسالة في موعدك</li>
+              <li>احصل على خصم 15% على علاجك تلقائياً</li>
+            </ol>
+            
+            <p>نحن نتطلع إلى استقبالك قريباً!</p>
+            
+            <p>مع أطيب التحيات،<br>فريق Best of You</p>
+            
+            <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+            <p style="font-size: 12px; color: #777;">
+              أنت تتلقى هذه الرسالة لأنك انضممت إلى قائمة VIP المبكرة لدينا.
+              <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">إلغاء الاشتراك من القائمة</a>.
+            </p>
+          </div>
+        `,
+        text: (name: string, email: string) => `
+          مرحباً بكم في قائمة VIP المبكرة لدينا!
+          ================================
+
+          مرحباً ${name || 'عزيزي الضيف'},
+
+          شكراً لانضمامك إلى قائمة VIP المبكرة لدينا!
+
+          ميزتك الحصرية:
+          -------------
+          خصم 15% على جلستك الأولى معنا!
+          ساري المفعول لجميع العلاجات اعتبارًا من 1 سبتمبر 2025.
+
+          كيف تعمل:
+          --------
+          1. احجز علاجك المفضل بدءاً من 1 سبتمبر 2025
+          2. أظهر هذه الرسالة في موعدك
+          3. احصل على خصم 15% على علاجك تلقائياً
+
+          نحن نتطلع إلى استقبالك قريباً!
+
+          مع أطيب التحيات،
+          فريق Best of You
+
+          ---
+          أنت تتلقى هذه الرسالة لأنك انضممت إلى قائمة VIP المبكرة لدينا.
+          لإلغاء الاشتراك من القائمة، قم بزيارة: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
+        `,
+      },
+    };
+
+    // Get the appropriate template based on language (default to German)
+    const template = emailTemplates[lang as keyof typeof emailTemplates] || emailTemplates.de;
 
     if (!email) {
       return {
@@ -37,7 +224,7 @@ export const handler: Handler = async event => {
     const response = await resend.emails.send({
       from: `Best of You <${process.env.FROM_EMAIL}>`,
       to: email,
-      subject: 'Vielen Dank für Ihre Anmeldung!',
+      subject: template.subject,
       // Add headers to improve deliverability
       headers: {
         'X-Entity-Ref-ID': new Date().getTime().toString(),
@@ -45,38 +232,10 @@ export const handler: Handler = async event => {
       },
       // Add reply-to header
       replyTo: process.env.REPLY_TO_EMAIL || process.env.FROM_EMAIL,
-      // Add message stream (if using Resend's streams)
-      // message_stream: 'broadcast',
-      
-      // HTML version
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #333;">Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!</h1>
-          <p>Wir haben Ihre Anmeldung zur VIP-Liste erhalten und freuen uns, Sie auf dem Laufenden zu halten.</p>
-          ${comment ? `<p><strong>Ihre Nachricht an uns:</strong><br>${comment}</p>` : ''}
-          <p>Mit freundlichen Grüßen,<br>Ihr Best of You Team</p>
-          <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
-          <p style="font-size: 12px; color: #777;">
-            Sie erhalten diese E-Mail, weil Sie sich für unseren Newsletter angemeldet haben. 
-            <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">Abmelden</a>.
-          </p>
-        </div>
-      `,
-      
-      // Plain text version (already good, just adding unsubscribe)
-      text: `
-        Vielen Dank für Ihre Anmeldung, ${name || 'lieber Kunde'}!
-        
-        Wir haben Ihre Anmeldung zur VIP-Liste erhalten und freuen uns, Sie auf dem Laufenden zu halten.
-        
-        ${comment ? `Ihre Nachricht an uns:\n${comment}\n\n` : ''}
-        Mit freundlichen Grüßen,
-        Ihr Best of You Team
-        
-        ---
-        Sie erhalten diese E-Mail, weil Sie sich für unseren Newsletter angemeldet haben.
-        Zum Abmelden besuchen Sie: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
-      `,
+
+      // Use the appropriate template based on language
+      html: template.html(name),
+      text: template.text(name, email),
     });
 
     // Check if the response indicates an error

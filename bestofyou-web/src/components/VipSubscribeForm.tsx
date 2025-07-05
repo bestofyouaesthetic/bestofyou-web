@@ -95,6 +95,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
           name: name.trim(),
           email: email.trim(),
           comment: comment ? comment.trim() : '',
+          lang: lang, // Pass the user's language preference
         }),
       });
 
