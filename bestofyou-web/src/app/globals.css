@@ -13,19 +13,19 @@
     transition: transform 300ms ease-in-out;
     overflow-y: auto;
   }
-  
+
   .mobile-menu.open {
     transform: translateX(0);
   }
-  
+
   .mobile-menu.rtl {
     transform: translateX(100%);
   }
-  
+
   .mobile-menu.rtl.open {
     transform: translateX(0);
   }
-  
+
   .language-select {
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -43,7 +43,7 @@
     background-position: right 0.5rem center;
     background-size: 1.25em 1.25em;
   }
-  
+
   .language-select.mobile {
     font-size: 1rem;
     padding: 0.75rem 2rem 0.75rem 1rem;
