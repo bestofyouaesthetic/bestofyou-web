@@ -1,18 +1,10 @@
 [build]
   command = "yarn format:check && yarn lint && yarn build"
   publish = "out"
-  functions = "netlify/functions"
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20.18.0"  # Matches .nvmrc
-
-# Environment variables for Netlify Functions (will be encrypted in production)
-[functions]
-  # Point to the directory containing your Netlify Functions
-  directory = "netlify/functions"
-  # Node.js version for functions
-  node_bundler = "esbuild"
 
 # Required for Single Page Applications (SPA) with client-side routing
 [[redirects]]
