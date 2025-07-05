@@ -3,8 +3,12 @@
 import React, { useState } from 'react';
 import { User, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { previewTranslations } from '@/translations/preview';
 
 const FORM_NAME = 'vip-subscribe';
+
+// Get German translations
+const t = previewTranslations.de;
 
 export default function VipSubscribeForm() {
   const formName = FORM_NAME;
@@ -48,11 +52,7 @@ export default function VipSubscribeForm() {
     e.preventDefault();
 
     if (!consent) {
-      setFormStatus(
-        'error',
-        'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
-        'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.'
-      );
+      setFormStatus('error', t.error, t.error);
       return;
     }
 
@@ -109,10 +109,8 @@ export default function VipSubscribeForm() {
   if (formState.status === 'success') {
     return (
       <div className="p-4 bg-green-50 text-green-800 rounded-lg">
-        <p className="font-medium">Erfolg!</p>
-        <p className="text-sm">
-          Vielen Dank für Ihre Anmeldung! Sie erhalten in Kürze eine Bestätigungs-E-Mail.
-        </p>
+        <p className="font-medium">{t.thankYou}</p>
+        <p className="text-sm">{t.success}</p>
       </div>
     );
   }
@@ -137,7 +135,7 @@ export default function VipSubscribeForm() {
           onClick={() => setFormStatus('idle')}
           className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         >
-          Versuchen Sie es erneut
+          {t.tryAgain}
         </button>
       </div>
     );
@@ -149,10 +147,8 @@ export default function VipSubscribeForm() {
       dir="ltr"
     >
       <div className="mb-6">
-        <h3 className="text-2xl font-light text-slate-800 mb-2">VIP-Anmeldung</h3>
-        <p className="text-sm text-slate-600">
-          Melden Sie sich an, um exklusive Inhalte zu erhalten.
-        </p>
+        <h3 className="text-2xl font-light text-slate-800 mb-2">{t.vipTitle}</h3>
+        <p className="text-sm text-slate-600">{t.vipDescription}</p>
       </div>
 
       <form
@@ -175,7 +171,7 @@ export default function VipSubscribeForm() {
 
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
-            Name <span className="text-red-500">*</span>
+            {t.nameLabel} <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -183,7 +179,7 @@ export default function VipSubscribeForm() {
               id="name"
               name="name"
               type="text"
-              placeholder="Ihr vollständiger Name"
+              placeholder={t.namePlaceholder}
               value={name}
               onChange={e => setName(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
@@ -195,7 +191,7 @@ export default function VipSubscribeForm() {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-            E-Mail-Adresse <span className="text-red-500">*</span>
+            {t.emailLabel} <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -203,7 +199,7 @@ export default function VipSubscribeForm() {
               id="email"
               name="email"
               type="email"
-              placeholder="ihre@email.de"
+              placeholder={t.emailPlaceholder}
               value={email}
               onChange={e => setEmail(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
@@ -215,13 +211,13 @@ export default function VipSubscribeForm() {
 
         <div>
           <label htmlFor="comment" className="block text-sm font-medium text-slate-700 mb-1">
-            Nachricht
-            <span className="text-slate-400 text-xs">(optional)</span>
+            {t.commentLabel}
+            <span className="text-slate-400 text-xs">({t.optional})</span>
           </label>
           <textarea
             id="comment"
             name="comment"
-            placeholder="Ihre Nachricht an uns..."
+            placeholder={t.commentPlaceholder}
             value={comment}
             onChange={e => setComment(e.target.value)}
             rows={3}
@@ -244,17 +240,17 @@ export default function VipSubscribeForm() {
             </div>
             <div>
               <label htmlFor="consent" className="block text-sm text-slate-600 leading-snug">
-                Ich stimme der Verarbeitung meiner Daten gemäß der Datenschutzerklärung zu.
+                {t.consentText}
               </label>
               <p className="text-xs text-slate-500 mt-1.5">
-                Bitte lesen Sie unsere Datenschutzerklärung, bevor Sie fortfahren.{' '}
+                {t.consentNotice}{' '}
                 <Link
                   href="/privacy"
                   className="text-brand-face hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Datenschutzerklärung
+                  {t.privacyPolicy}
                 </Link>
               </p>
             </div>
@@ -274,7 +270,7 @@ export default function VipSubscribeForm() {
             disabled={isSubmitting}
             className="w-full h-12 bg-brand-face hover:bg-opacity-90 text-brand-best rounded-xl font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            {isSubmitting ? 'Bitte warten...' : 'Jetzt anmelden'}
+            {isSubmitting ? t.submitting : t.submitButton}
           </button>
 
           {formState.message && (
@@ -285,9 +281,7 @@ export default function VipSubscribeForm() {
             </p>
           )}
 
-          <p className="text-xs text-slate-400 mt-4 text-center">
-            Exklusive Inhalte und Angebote erwarten Sie!
-          </p>
+          <p className="text-xs text-slate-400 mt-4 text-center">{t.vipBenefit}</p>
         </div>
       </form>
     </div>
