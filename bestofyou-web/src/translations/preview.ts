@@ -61,8 +61,9 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipBenefit: 'VIP members receive 15% off their first treatment',
     submitting: 'Processing...',
     success:
-      'Thank you for joining our VIP list! Please check your email to confirm your subscription and receive your welcome benefit.',
-    emailSent: "We've sent you an email with more information.",
+      'Thank you for joining our VIP list! You will receive a welcome email with more information.',
+    emailSent:
+      'Check your inbox for our welcome email. You can unsubscribe at any time using the link in the email.',
     error: 'Registration failed. Please try again.',
     thankYou: 'Thank You!',
     requiredFields: 'Please fill in all required fields',
@@ -102,8 +103,9 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung',
     submitting: 'Wird verarbeitet...',
     success:
-      'Vielen Dank für Ihre Anmeldung! Bitte überprüfen Sie Ihre E-Mails, um Ihr Abonnement zu bestätigen und Ihre exklusiven Vorteile freizuschalten.',
-    emailSent: 'Wir haben Ihnen eine E-Mail mit weiteren Informationen gesendet.',
+      'Vielen Dank für Ihre Anmeldung! Sie erhalten in Kürze eine Willkommens-E-Mail von uns.',
+    emailSent:
+      'Bitte überprüfen Sie Ihren Posteingang. Sie können sich jederzeit über den Link in der E-Mail abmelden.',
     error: 'Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
     thankYou: 'Vielen Dank!',
     requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus',
@@ -142,8 +144,9 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipBenefit: 'يحصل أعضاء VIP على خصم 15٪ على العلاج الأول',
     submitting: 'جاري المعالجة...',
     success:
-      'شكراً لانضمامك إلى قائمة VIP الخاصة بنا! يرجى التحقق من بريدك الإلكتروني لتأكيد اشتراكك والوصول إلى المزايا الحصرية.',
-    emailSent: 'لقد أرسلنا لك بريدًا إلكترونيًا يحتوي على مزيد من المعلومات.',
+      'شكراً لانضمامك إلى قائمة VIP الخاصة بنا! ستصلك رسالة ترحيب عبر البريد الإلكتروني قريباً.',
+    emailSent:
+      'يرجى التحقق من بريدك الوارد. يمكنك إلغاء الاشتراك في أي وقت باستخدام الرابط الموجود في البريد الإلكتروني.',
     error: 'فشل التسجيل. يرجى المحاولة مرة أخرى.',
     thankYou: 'شكراً لك!',
     requiredFields: 'الرجاء ملء جميع الحقول المطلوبة',
