@@ -29,6 +29,9 @@ interface PreviewTranslations {
   consentRequired: string;
   privacyPolicy: string;
   tryAgain: string;
+  commentLabel: string;
+  commentPlaceholder: string;
+  optional: string;
 }
 
 export const previewTranslations: Record<string, PreviewTranslations> = {
@@ -50,6 +53,9 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipDescription:
       'Be the first to know about our opening and receive exclusive early-bird benefits!',
     tryAgain: 'Try Again',
+    commentLabel: 'Your Message',
+    commentPlaceholder: 'How can we help you?',
+    optional: 'optional',
     nameLabel: 'Full Name',
     namePlaceholder: 'Your name',
     emailLabel: 'Email Address',
@@ -87,6 +93,9 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipDescription:
       'Erfahren Sie als Erster von unserer Eröffnung und sichern Sie sich exklusive Frühbucher-Vorteile!',
     tryAgain: 'Erneut versuchen',
+    commentLabel: 'Ihre Nachricht',
+    commentPlaceholder: 'Wie können wir Ihnen helfen?',
+    optional: 'optional',
     nameLabel: 'Vollständiger Name',
     namePlaceholder: 'Ihr Name',
     emailLabel: 'E-Mail-Adresse',
@@ -123,6 +132,9 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipTitle: 'قائمة VIP',
     vipDescription: 'كن أول من يعرف عن افتتاحنا واحصل على مزايا حصرية للمبكرين!',
     tryAgain: 'حاول مرة أخرى',
+    commentLabel: 'رسالتك',
+    commentPlaceholder: 'كيف يمكننا مساعدتك؟',
+    optional: 'اختياري',
     nameLabel: 'الاسم الكامل',
     namePlaceholder: 'الاسم الكامل',
     emailLabel: 'البريد الإلكتروني',

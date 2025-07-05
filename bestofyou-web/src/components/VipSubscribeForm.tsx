@@ -18,6 +18,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const formName = createFormName(BRANCH, lang);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [comment, setComment] = useState('');
   const [consent, setConsent] = useState(false);
   type FormStatus = 'idle' | 'loading' | 'success' | 'error';
   type FormState = {
@@ -48,13 +49,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   // Helper to check if form is in error state
   const isError = formState.status === 'error';
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    // In production, let the form submit naturally
-    if (process.env.NODE_ENV !== 'development') {
-      return; // Let the form submit normally
-    }
-
-    // Only handle submission in development
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!consent) {
@@ -64,16 +59,45 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
     setFormStatus('loading', '');
 
-    // Mock submission for local development
-    console.log('Form submitted (mocked):', { name, email, consent });
+    try {
+      // In development, mock the submission
+      if (process.env.NODE_ENV === 'development') {
+        console.log('Form submitted (mocked):', { name, email, comment, consent });
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        setFormStatus('success', t.success);
+        return;
+      }
 
-    // Simulate network delay
-    const timer = setTimeout(() => {
-      setFormStatus('success', t.success);
-    }, 1000);
+      // Create URLSearchParams with only the fields we need
+      const params = new URLSearchParams({
+        'form-name': formName,
+        language: lang,
+        name,
+        email,
+        comment,
+        consent: consent ? 'on' : 'off',
+      });
 
-    // Cleanup function
-    return () => clearTimeout(timer);
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString(),
+      });
+
+      if (response.ok) {
+        setFormStatus('success', t.success);
+        // Reset form
+        setName('');
+        setEmail('');
+        setComment('');
+        setConsent(false);
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      setFormStatus('error', t.error || 'An error occurred', t.error || 'An error occurred');
+    }
   };
 
   if (formState.status === 'success') {
@@ -128,7 +152,6 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         data-netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="space-y-4"
-        action="/"
       >
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="language" value={lang} />
@@ -178,6 +201,22 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
               autoComplete="email"
             />
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="comment" className="block text-sm font-medium text-slate-700 mb-1">
+            {t.commentLabel || 'Message'}{' '}
+            <span className="text-slate-400 text-xs">({t.optional || 'optional'})</span>
+          </label>
+          <textarea
+            id="comment"
+            name="comment"
+            placeholder={t.commentPlaceholder || 'Your message...'}
+            value={comment}
+            onChange={e => setComment(e.target.value)}
+            rows={3}
+            className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent transition-colors"
+          />
         </div>
 
         <div className="pt-2">
