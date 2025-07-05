@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+const BRANCH = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || process.env.BRANCH || 'local';
+const createFormName = (branch: string, lang: string) =>
+  `vip-${branch}-${lang}`.toLowerCase().replace(/[^a-z0-9-]/g, '-');
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import { User, Mail, Check } from 'lucide-react';
@@ -12,6 +15,7 @@ interface VipSubscribeFormProps {
 
 export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const t = previewTranslations[lang] || previewTranslations.en;
+  const formName = createFormName(BRANCH, lang);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
@@ -78,7 +82,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       </div>
 
       <form
-        name={`vip-subscribe-${lang}`} // Include language in form name
+        name={formName}
         method="POST"
         data-netlify="true"
         data-netlify-honeypot="bot-field"
@@ -86,7 +90,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         className="space-y-4"
       >
         {/* Existing hidden fields */}
-        <input type="hidden" name="form-name" value={`vip-subscribe-${lang}`} />
+        <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="language" value={lang} />
 
         <p className="hidden">
