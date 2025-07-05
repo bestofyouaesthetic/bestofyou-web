@@ -53,7 +53,7 @@ export const handler: Handler = async event => {
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
             <p style="font-size: 12px; color: #777;">
               Sie erhalten diese E-Mail, weil Sie sich für unsere Early-Bird VIP-Liste angemeldet haben. 
-              <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">Von der Liste abmelden</a>.
+              <a href="${unsubscribeUrl.toString()}" style="color: #666;">Von der Liste abmelden</a>.
             </p>
           </div>
         `,
@@ -83,7 +83,7 @@ export const handler: Handler = async event => {
 
           ---
           Sie erhalten diese E-Mail, weil Sie sich für unsere Early-Bird VIP-Liste angemeldet haben.
-          Zum Abmelden von der Liste besuchen Sie: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
+          Zum Abmelden von der Liste besuchen Sie: ${unsubscribeUrl.toString()}
         `,
       },
       en: {
@@ -113,7 +113,7 @@ export const handler: Handler = async event => {
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
             <p style="font-size: 12px; color: #777;">
               You are receiving this email because you joined our Early-Bird VIP list.
-              <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">Unsubscribe from the list</a>.
+              <a href="${unsubscribeUrl.toString()}" style="color: #666;">Unsubscribe from the list</a>.
             </p>
           </div>
         `,
@@ -143,7 +143,7 @@ export const handler: Handler = async event => {
 
           ---
           You are receiving this email because you joined our Early-Bird VIP list.
-          To unsubscribe from the list, visit: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
+          To unsubscribe from the list, visit: ${unsubscribeUrl.toString()}
         `,
       },
       ar: {
@@ -173,7 +173,7 @@ export const handler: Handler = async event => {
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
             <p style="font-size: 12px; color: #777;">
               أنت تتلقى هذه الرسالة لأنك انضممت إلى قائمة VIP المبكرة لدينا.
-              <a href="https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}" style="color: #666;">إلغاء الاشتراك من القائمة</a>.
+              <a href="${unsubscribeUrl.toString()}" style="color: #666;">إلغاء الاشتراك من القائمة</a>.
             </p>
           </div>
         `,
@@ -203,13 +203,31 @@ export const handler: Handler = async event => {
 
           ---
           أنت تتلقى هذه الرسالة لأنك انضممت إلى قائمة VIP المبكرة لدينا.
-          لإلغاء الاشتراك من القائمة، قم بزيارة: https://bestofyou-aesthetic.de/unsubscribe?email=${encodeURIComponent(email)}
+          لإلغاء الاشتراك من القائمة، قم بزيارة: ${unsubscribeUrl.toString()}
         `,
       },
     };
 
     // Get the appropriate template based on language (default to German)
     const template = emailTemplates[lang as keyof typeof emailTemplates] || emailTemplates.de;
+
+    // Get the base URL based on the environment
+    const getBaseUrl = () => {
+      // In production, use the main domain
+      if (process.env.CONTEXT === 'production') {
+        return 'https://bestofyou-aesthetic.de';
+      }
+      // For deploy previews and branch deploys
+      if (process.env.DEPLOY_PRIME_URL) {
+        return process.env.DEPLOY_PRIME_URL;
+      }
+      // Fallback for local development
+      return 'http://localhost:8888';
+    };
+
+    const baseUrl = getBaseUrl();
+    const unsubscribeUrl = new URL('/unsubscribe', baseUrl);
+    unsubscribeUrl.searchParams.set('email', email);
 
     if (!email) {
       return {
