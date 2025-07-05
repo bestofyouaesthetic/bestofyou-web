@@ -1,12 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-const BRANCH = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || process.env.BRANCH || 'local';
 // Use a static form name for Netlify
 const FORM_NAME = 'vip-subscribe';
-// Keep dynamic name for tracking purposes
-const createFormName = (branch: string, lang: string) =>
-  `vip-${branch}-${lang}`.toLowerCase().replace(/[^a-z0-9-]/g, '-');
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import { User, Mail, Check } from 'lucide-react';
@@ -18,8 +14,7 @@ interface VipSubscribeFormProps {
 
 export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const t = previewTranslations[lang] || previewTranslations.en;
-  const formName = FORM_NAME; // Use static name for Netlify
-  const trackingName = createFormName(BRANCH, lang); // Keep dynamic name for tracking
+  const formName = FORM_NAME; // Static name for Netlify form handling
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [comment, setComment] = useState('');
@@ -72,17 +67,19 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         return;
       }
 
-      // Create URLSearchParams with only the fields we need
-      const params = new URLSearchParams({
-        'form-name': formName,
-        'tracking-name': trackingName,
-        language: lang,
-        name,
-        email,
-        comment,
-        consent: consent ? 'on' : 'off',
-      });
+      // Log the current language and form data for debugging
+      console.log('Form submission - current language:', lang);
 
+      // Create form data with all fields
+      const params = new URLSearchParams();
+      params.append('form-name', formName);
+      params.append('language', lang);
+      params.append('name', name);
+      params.append('email', email);
+      if (comment) params.append('comment', comment);
+      params.append('consent', consent ? 'on' : 'off');
+
+      // Submit to root path - Netlify will handle the form submission
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -158,8 +155,8 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         onSubmit={handleSubmit}
         className="space-y-4"
       >
+        {/* Required hidden fields */}
         <input type="hidden" name="form-name" value={formName} />
-        <input type="hidden" name="tracking-name" value={trackingName} />
         <input type="hidden" name="language" value={lang} />
 
         {/* Netlify form bot protection */}
