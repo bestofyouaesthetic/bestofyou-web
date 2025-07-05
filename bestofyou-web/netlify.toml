@@ -1,10 +1,12 @@
 [build]
   command = "yarn format:check && yarn lint && yarn build"
   publish = "out"
+  functions = "netlify/functions"
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20.18.0"  # Matches .nvmrc
+  NODE_OPTIONS = "--experimental-modules --es-module-specifier-resolution=node"
 
 # Required for Single Page Applications (SPA) with client-side routing
 [[redirects]]

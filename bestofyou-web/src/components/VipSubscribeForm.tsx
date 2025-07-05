@@ -48,50 +48,68 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   // Helper to check if form is in error state
   const isError = formState.status === 'error';
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!consent) {
-      setFormStatus('error', t.error, t.error);
+      setFormStatus('error', t.consentRequired);
       return;
     }
 
-    setFormStatus('loading', '');
+    setFormStatus('loading');
 
     try {
-      // Create form data with all fields
+      // First, submit to Netlify form
       const params = new URLSearchParams();
       params.append('form-name', formName);
       params.append('name', name);
       params.append('email', email);
       if (comment) params.append('comment', comment);
-      params.append('consent', consent ? 'on' : 'off');
+      params.append('consent', consent ? 'yes' : 'no');
 
       // In development, mock the submission
       if (process.env.NODE_ENV === 'development') {
         console.log('Form submitted (mocked):', params.toString());
+        // Simulate network delay
         await new Promise(resolve => setTimeout(resolve, 1000));
-        setFormStatus('success', t.success);
-        return;
+      } else {
+        // Submit to Netlify in production
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error('Form submission failed');
+        }
       }
 
-      // Submit to root path - Netlify will handle the form submission
-      const response = await fetch('/', {
+      // Then, send email via Netlify function
+      const emailResponse = await fetch('/.netlify/functions/send-email', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString(),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          comment: comment ? comment.trim() : '',
+        }),
       });
 
-      if (response.ok) {
-        setFormStatus('success', 'Vielen Dank für Ihre Anmeldung!');
-        // Reset form
-        setName('');
-        setEmail('');
-        setComment('');
-        setConsent(false);
-      } else {
-        throw new Error('Form submission failed');
+      if (!emailResponse.ok) {
+        throw new Error('Failed to send confirmation email');
       }
+
+      // If we get here, everything was successful
+      setFormStatus('success', t.success);
+
+      // Reset form
+      setName('');
+      setEmail('');
+      setComment('');
+      setConsent(false);
     } catch (error) {
       console.error('Form submission error:', error);
       setFormStatus(
