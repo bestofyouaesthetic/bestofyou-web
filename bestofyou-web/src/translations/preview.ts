@@ -21,6 +21,7 @@ interface PreviewTranslations {
   vipBenefit: string;
   submitting: string;
   success: string;
+  emailSent: string;
   error: string;
   thankYou: string;
   requiredFields: string;
@@ -52,10 +53,6 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipTitle: 'Join Our VIP List',
     vipDescription:
       'Be the first to know about our opening and receive exclusive early-bird benefits!',
-    tryAgain: 'Try Again',
-    commentLabel: 'Your Message',
-    commentPlaceholder: 'Do you have something to tell us?',
-    optional: 'optional',
     nameLabel: 'Full Name',
     namePlaceholder: 'Your name',
     emailLabel: 'Email Address',
@@ -65,6 +62,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     submitting: 'Processing...',
     success:
       'Thank you for joining our VIP list! Please check your email to confirm your subscription and receive your welcome benefit.',
+    emailSent: "We've sent you an email with more information.",
     error: 'Registration failed. Please try again.',
     thankYou: 'Thank You!',
     requiredFields: 'Please fill in all required fields',
@@ -74,6 +72,10 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
       'We use your email ONLY to verify your early-bird discount. You can still unsubscribe at any time. For more information, see our',
     consentRequired: 'Please agree to the terms to continue',
     privacyPolicy: 'Privacy Policy',
+    tryAgain: 'Try Again',
+    commentLabel: 'Your Message',
+    commentPlaceholder: 'Do you have something to tell us?',
+    optional: 'optional',
   },
   de: {
     title: 'Demnächst',
@@ -92,10 +94,6 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     vipTitle: 'VIP-Liste',
     vipDescription:
       'Erfahren Sie als Erster von unserer Eröffnung und sichern Sie sich exklusive Frühbucher-Vorteile!',
-    tryAgain: 'Erneut versuchen',
-    commentLabel: 'Ihre Nachricht',
-    commentPlaceholder: 'Wollten Sie uns etwas mitteilen?',
-    optional: 'optional',
     nameLabel: 'Vollständiger Name',
     namePlaceholder: 'Ihr Name',
     emailLabel: 'E-Mail-Adresse',
@@ -105,6 +103,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     submitting: 'Wird verarbeitet...',
     success:
       'Vielen Dank für Ihre Anmeldung! Bitte überprüfen Sie Ihre E-Mails, um Ihr Abonnement zu bestätigen und Ihre exklusiven Vorteile freizuschalten.',
+    emailSent: 'Wir haben Ihnen eine E-Mail mit weiteren Informationen gesendet.',
     error: 'Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
     thankYou: 'Vielen Dank!',
     requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus',
@@ -114,6 +113,10 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
       'Wir nutzen Ihre E-Mail NUR für die Verifizierung des Frühbucher-Rabatts. Sie können sich trotzdem jederzeit abmelden. Mehr Infos in unserer',
     consentRequired: 'Bitte stimmen Sie den Bedingungen zu, um fortzufahren',
     privacyPolicy: 'Datenschutzerklärung',
+    tryAgain: 'Erneut versuchen',
+    commentLabel: 'Ihre Nachricht',
+    commentPlaceholder: 'Wollten Sie uns etwas mitteilen?',
+    optional: 'optional',
   },
   ar: {
     title: 'قريباً',
@@ -131,10 +134,6 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     // VIP Form
     vipTitle: 'قائمة VIP',
     vipDescription: 'كن أول من يعرف عن افتتاحنا واحصل على مزايا حصرية للمبكرين!',
-    tryAgain: 'حاول مرة أخرى',
-    commentLabel: 'رسالتك',
-    commentPlaceholder: 'هل تريد إخبارنا بشيء؟',
-    optional: 'اختياري',
     nameLabel: 'الاسم الكامل',
     namePlaceholder: 'الاسم الكامل',
     emailLabel: 'البريد الإلكتروني',
@@ -144,6 +143,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     submitting: 'جاري المعالجة...',
     success:
       'شكراً لانضمامك إلى قائمة VIP الخاصة بنا! يرجى التحقق من بريدك الإلكتروني لتأكيد اشتراكك والوصول إلى المزايا الحصرية.',
+    emailSent: 'لقد أرسلنا لك بريدًا إلكترونيًا يحتوي على مزيد من المعلومات.',
     error: 'فشل التسجيل. يرجى المحاولة مرة أخرى.',
     thankYou: 'شكراً لك!',
     requiredFields: 'الرجاء ملء جميع الحقول المطلوبة',
@@ -153,6 +153,10 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
       'نستخدم بريدك الإلكتروني فقط للتحقق من خصم الحجز المبكر. يمكنك إلغاء الاشتراك في أي وقت. لمزيد من المعلومات، راجع',
     consentRequired: 'الرجاء الموافقة على الشروط للمتابعة',
     privacyPolicy: 'سياسة الخصوصية',
+    tryAgain: 'حاول مرة أخرى',
+    commentLabel: 'رسالتك',
+    commentPlaceholder: 'هل تريد إخبارنا بشيء؟',
+    optional: 'اختياري',
   },
 };
 

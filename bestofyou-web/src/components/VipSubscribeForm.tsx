@@ -126,9 +126,24 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
   if (formState.status === 'success') {
     return (
-      <div className="p-4 bg-green-50 text-green-800 rounded-lg">
-        <p className="font-medium">{t.thankYou}</p>
-        <p className="text-sm">{t.success}</p>
+      <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20">
+        <div className="text-center">
+          <div className="text-green-500 text-5xl mb-4">✓</div>
+          <h3 className="text-2xl font-light text-slate-800 mb-2">{t.thankYou}</h3>
+          <p className="text-gray-600 mb-6">{t.success}</p>
+          <p className="text-gray-600 mb-6">{t.emailSent}</p>
+          <p className="text-sm text-gray-500">
+            {t.consentNotice}{' '}
+            <Link
+              href={`/${lang}/datenschutz`}
+              className="text-brand-face hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.privacyPolicy}
+            </Link>
+          </p>
+        </div>
       </div>
     );
   }
