@@ -7,14 +7,13 @@ import { previewTranslations } from '@/translations/preview';
 
 const FORM_NAME = 'vip-subscribe';
 
-// Get German translations
-const t = previewTranslations.de;
-
 interface VipSubscribeFormProps {
   lang: string;
 }
 
 export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
+  // Get translations based on language
+  const t = previewTranslations[lang as keyof typeof previewTranslations] || previewTranslations.de;
   const formName = FORM_NAME;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -138,10 +137,13 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     );
   }
 
+  // Determine text direction based on language
+  const isRTL = lang === 'ar';
+
   return (
     <div
       className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300"
-      dir="ltr"
+      dir={isRTL ? 'rtl' : 'ltr'}
     >
       <div className="mb-6">
         <h3 className="text-2xl font-light text-slate-800 mb-2">{t.vipTitle}</h3>
@@ -168,7 +170,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
               id="name"
               name="name"
               type="text"
-              placeholder={t.namePlaceholder}
+              placeholder="Ihr Name"
               value={name}
               onChange={e => setName(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
@@ -188,7 +190,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
               id="email"
               name="email"
               type="email"
-              placeholder={t.emailPlaceholder}
+              placeholder="ihre.email@beispiel.de"
               value={email}
               onChange={e => setEmail(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
@@ -200,13 +202,12 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div>
           <label htmlFor="comment" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.commentLabel}
-            <span className="text-slate-400 text-xs">({t.optional})</span>
+            {t.commentLabel} <span className="text-gray-400 font-normal">({t.optional})</span>
           </label>
           <textarea
             id="comment"
             name="comment"
-            placeholder={t.commentPlaceholder}
+            placeholder="Wollten Sie uns etwas mitteilen?"
             value={comment}
             onChange={e => setComment(e.target.value)}
             rows={3}
@@ -216,41 +217,39 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div className="pt-2">
           <div className="flex items-start gap-3">
-            <div className="flex items-start mt-0.5">
+            <div className="flex items-center h-5">
               <input
                 id="consent"
                 name="consent"
                 type="checkbox"
+                className="h-4 w-4 text-brand-face focus:ring-brand-face border-gray-300 rounded mt-1"
                 checked={consent}
                 onChange={e => setConsent(e.target.checked)}
-                className="h-4 w-4 mt-1 rounded border-slate-300 text-brand-face focus:ring-brand-face"
                 required
               />
             </div>
-            <div>
-              <label htmlFor="consent" className="block text-sm text-slate-600 leading-snug">
-                {t.consentText}
-              </label>
-              <p className="text-xs text-slate-500 mt-1.5">
-                {t.consentNotice}{' '}
-                <Link
-                  href={`/${lang}/datenschutz`}
-                  className="text-brand-face hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.privacyPolicy}
-                </Link>
-              </p>
-            </div>
+            <label htmlFor="consent" className="ml-2 block text-sm text-slate-600">
+              {t.consentText}
+            </label>
           </div>
+          <p className="text-xs text-slate-500 mt-1.5">
+            {t.consentNotice}{' '}
+            <Link
+              href={`/${lang}/datenschutz`}
+              className="text-brand-face hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.privacyPolicy}
+            </Link>
+          </p>
         </div>
 
         <div className="pt-2">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 bg-brand-face hover:bg-opacity-90 text-brand-best rounded-xl font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
+            className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-face hover:bg-brand-face-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-face ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
             {isSubmitting ? t.submitting : t.submitButton}
           </button>

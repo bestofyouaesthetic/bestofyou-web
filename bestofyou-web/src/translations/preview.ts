@@ -94,7 +94,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
       'Erfahren Sie als Erster von unserer Eröffnung und sichern Sie sich exklusive Frühbucher-Vorteile!',
     tryAgain: 'Erneut versuchen',
     commentLabel: 'Ihre Nachricht',
-    commentPlaceholder: 'هل تريد إخبارنا بشيء؟',
+    commentPlaceholder: 'Wollten Sie uns etwas mitteilen?',
     optional: 'optional',
     nameLabel: 'Vollständiger Name',
     namePlaceholder: 'Ihr Name',
