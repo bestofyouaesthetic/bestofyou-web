@@ -1,20 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-// Use a static form name for Netlify
-const FORM_NAME = 'vip-subscribe';
-import { Lang } from '@/types/translations';
-import { previewTranslations } from '@/translations/preview';
-import { User, Mail, Check } from 'lucide-react';
+import { User, Mail } from 'lucide-react';
 import Link from 'next/link';
 
-interface VipSubscribeFormProps {
-  lang: Lang;
-}
+const FORM_NAME = 'vip-subscribe';
 
-export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
-  const t = previewTranslations[lang] || previewTranslations.de;
-  const formName = FORM_NAME; // Static name for Netlify form handling
+export default function VipSubscribeForm() {
+  const formName = FORM_NAME;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [comment, setComment] = useState('');
@@ -55,20 +48,20 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     e.preventDefault();
 
     if (!consent) {
-      setFormStatus('error', t.consentRequired, t.consentRequired);
+      setFormStatus(
+        'error',
+        'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
+        'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.'
+      );
       return;
     }
 
     setFormStatus('loading', '');
 
     try {
-      // Log the current language and form data for debugging
-      console.log('Form submission - current language:', lang);
-
       // Create form data with all fields
       const params = new URLSearchParams();
       params.append('form-name', formName);
-      params.append('language', lang);
       params.append('name', name);
       params.append('email', email);
       if (comment) params.append('comment', comment);
@@ -78,7 +71,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       if (process.env.NODE_ENV === 'development') {
         console.log('Form submitted (mocked):', params.toString());
         await new Promise(resolve => setTimeout(resolve, 1000));
-        setFormStatus('success', t.success);
+        setFormStatus('success', 'Vielen Dank für Ihre Anmeldung!');
         return;
       }
 
@@ -90,7 +83,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       });
 
       if (response.ok) {
-        setFormStatus('success', t.success);
+        setFormStatus('success', 'Vielen Dank für Ihre Anmeldung!');
         // Reset form
         setName('');
         setEmail('');
@@ -101,18 +94,21 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      setFormStatus('error', t.error || 'An error occurred', t.error || 'An error occurred');
+      setFormStatus(
+        'error',
+        'Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.',
+        'Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.'
+      );
     }
   };
 
   if (formState.status === 'success') {
     return (
-      <div className="text-center py-8 px-4">
-        <div className="text-green-600 mb-4">
-          <Check className="w-12 h-12 mx-auto" />
-        </div>
-        <h3 className="text-xl font-medium text-gray-900 mb-2">{t.thankYou}</h3>
-        <p className="text-gray-600">{formState.message || t.success}</p>
+      <div className="p-4 bg-green-50 text-green-800 rounded-lg">
+        <p className="font-medium">Erfolg!</p>
+        <p className="text-sm">
+          Vielen Dank für Ihre Anmeldung! Sie erhalten in Kürze eine Bestätigungs-E-Mail.
+        </p>
       </div>
     );
   }
@@ -130,14 +126,14 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
             />
           </svg>
         </div>
-        <h3 className="text-xl font-medium text-gray-900 mb-2">Error</h3>
+        <h3 className="text-xl font-medium text-gray-900 mb-2">Fehler</h3>
         <p className="text-gray-600 mb-4">{formState.error}</p>
         <button
           type="button"
           onClick={() => setFormStatus('idle')}
           className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         >
-          {t.tryAgain}
+          Versuchen Sie es erneut
         </button>
       </div>
     );
@@ -146,8 +142,10 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   return (
     <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300">
       <div className="mb-6">
-        <h3 className="text-2xl font-light text-slate-800 mb-2">{t.vipTitle}</h3>
-        <p className="text-sm text-slate-600">{t.vipDescription}</p>
+        <h3 className="text-2xl font-light text-slate-800 mb-2">VIP-Anmeldung</h3>
+        <p className="text-sm text-slate-600">
+          Melden Sie sich an, um exklusive Inhalte zu erhalten.
+        </p>
       </div>
 
       <form
@@ -160,7 +158,6 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       >
         {/* Required hidden fields */}
         <input type="hidden" name="form-name" value={formName} />
-        <input type="hidden" name="language" value={lang} />
 
         {/* Netlify form bot protection */}
         <div className="hidden">
@@ -171,7 +168,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.nameLabel} <span className="text-red-500">*</span>
+            Name <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -179,7 +176,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
               id="name"
               name="name"
               type="text"
-              placeholder={t.namePlaceholder}
+              placeholder="Ihr vollständiger Name"
               value={name}
               onChange={e => setName(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
@@ -191,7 +188,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.emailLabel} <span className="text-red-500">*</span>
+            E-Mail-Adresse <span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -199,7 +196,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
               id="email"
               name="email"
               type="email"
-              placeholder={t.emailPlaceholder}
+              placeholder="ihre@email.de"
               value={email}
               onChange={e => setEmail(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-face focus:border-transparent"
@@ -211,13 +208,13 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
         <div>
           <label htmlFor="comment" className="block text-sm font-medium text-slate-700 mb-1">
-            {t.commentLabel || 'Message'}{' '}
-            <span className="text-slate-400 text-xs">({t.optional || 'optional'})</span>
+            Nachricht
+            <span className="text-slate-400 text-xs">(optional)</span>
           </label>
           <textarea
             id="comment"
             name="comment"
-            placeholder={t.commentPlaceholder || 'Your message...'}
+            placeholder="Ihre Nachricht an uns..."
             value={comment}
             onChange={e => setComment(e.target.value)}
             rows={3}
@@ -226,31 +223,31 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         </div>
 
         <div className="pt-2">
-          <div className="flex items-start">
-            <div className="flex items-center h-5">
+          <div className="flex items-start gap-3">
+            <div className="flex items-start mt-0.5">
               <input
                 id="consent"
                 name="consent"
                 type="checkbox"
                 checked={consent}
                 onChange={e => setConsent(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-brand-face focus:ring-brand-face"
+                className="h-4 w-4 mt-1 rounded border-slate-300 text-brand-face focus:ring-brand-face"
                 required
               />
             </div>
-            <div className="ml-3 text-sm">
-              <label htmlFor="consent" className="font-medium text-slate-700">
-                {t.consentText}
+            <div>
+              <label htmlFor="consent" className="block text-sm text-slate-600 leading-snug">
+                Ich stimme der Verarbeitung meiner Daten gemäß der Datenschutzerklärung zu.
               </label>
-              <p className="text-xs text-slate-500 mt-1">
-                {t.consentNotice}{' '}
+              <p className="text-xs text-slate-500 mt-1.5">
+                Bitte lesen Sie unsere Datenschutzerklärung, bevor Sie fortfahren.{' '}
                 <Link
                   href="/privacy"
                   className="text-brand-face hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t.privacyPolicy}
+                  Datenschutzerklärung
                 </Link>
               </p>
             </div>
@@ -270,7 +267,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
             disabled={isSubmitting}
             className="w-full h-12 bg-brand-face hover:bg-opacity-90 text-brand-best rounded-xl font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            {isSubmitting ? t.submitting : t.submitButton}
+            {isSubmitting ? 'Bitte warten...' : 'Jetzt anmelden'}
           </button>
 
           {formState.message && (
@@ -281,7 +278,9 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
             </p>
           )}
 
-          <p className="text-xs text-slate-400 mt-4 text-center">{t.vipBenefit}</p>
+          <p className="text-xs text-slate-400 mt-4 text-center">
+            Exklusive Inhalte und Angebote erwarten Sie!
+          </p>
         </div>
       </form>
     </div>

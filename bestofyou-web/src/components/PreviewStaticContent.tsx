@@ -77,7 +77,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           {/* VIP List Section */}
           <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-gray-50 py-16 px-4">
             <div className="max-w-4xl mx-auto">
-              <VipSubscribeForm lang={lang} />
+              <VipSubscribeForm />
             </div>
           </div>
         </div>
