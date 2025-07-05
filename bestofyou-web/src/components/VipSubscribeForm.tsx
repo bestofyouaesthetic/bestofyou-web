@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { User, Mail } from 'lucide-react';
+import { User, Mail, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { previewTranslations } from '@/translations/preview';
 
@@ -299,9 +299,16 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-face hover:bg-brand-face-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-face ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+            className={`w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-face hover:bg-brand-face-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-face ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
-            {isSubmitting ? t.submitting : t.submitButton}
+            {isSubmitting ? (
+              <>
+                <Loader2 className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" />
+                {t.submitting}
+              </>
+            ) : (
+              t.submitButton
+            )}
           </button>
 
           {formState.message && (
