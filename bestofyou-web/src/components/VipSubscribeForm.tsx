@@ -140,7 +140,7 @@ export default function VipSubscribeForm() {
   }
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300" dir="ltr">
       <div className="mb-6">
         <h3 className="text-2xl font-light text-slate-800 mb-2">VIP-Anmeldung</h3>
         <p className="text-sm text-slate-600">
