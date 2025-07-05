@@ -21,6 +21,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,6 +34,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
 
     setStatus('loading');
     setMessage('');
+    setError(null);
 
     // Mock submission for local development
     if (process.env.NODE_ENV === 'development') {
@@ -40,6 +42,12 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       // Simulate network delay
       await new Promise(resolve => setTimeout(resolve, 1000));
       setStatus('success');
+
+      /*
+      // test error locally
+      setStatus('error');
+      setError('Form submission failed');
+      */
       return;
     }
 
@@ -60,15 +68,18 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         body: new URLSearchParams(formDataObj).toString(),
       });
 
-      if (response.ok) {
-        setStatus('success');
-      } else {
-        throw new Error('Form submission failed');
+      if (!response.ok) {
+        const errorData = await response.text();
+        console.error('Form submission failed:', response.status, errorData);
+        throw new Error(`Form submission failed with status ${response.status}`);
       }
-    } catch (error) {
+
+      setStatus('success');
+      setMessage(t.success);
+    } catch (err) {
+      console.error('Form submission error:', err);
       setStatus('error');
-      setMessage(t.error);
-      console.error('Form submission error:', error);
+      setError(err instanceof Error ? err.message : t.error);
     }
   };
 
@@ -79,7 +90,32 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
           <Check className="w-12 h-12 mx-auto" />
         </div>
         <h3 className="text-xl font-medium text-gray-900 mb-2">{t.thankYou}</h3>
-        <p className="text-gray-600">{t.success}</p>
+        <p className="text-gray-600">{message || t.success}</p>
+      </div>
+    );
+  }
+
+  if (status === 'error' && error) {
+    return (
+      <div className="text-center py-8 px-4">
+        <div className="text-red-600 mb-4">
+          <svg className="w-12 h-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
+          </svg>
+        </div>
+        <h3 className="text-xl font-medium text-gray-900 mb-2">{t.error || 'Error'}</h3>
+        <p className="text-gray-600 mb-4">{error}</p>
+        <button
+          onClick={() => setStatus('idle')}
+          className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        >
+          {t.tryAgain || 'Try Again'}
+        </button>
       </div>
     );
   }
