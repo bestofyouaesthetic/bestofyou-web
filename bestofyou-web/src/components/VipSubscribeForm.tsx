@@ -78,15 +78,17 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       </div>
 
       <form
-        name="vip-subscribe-ebird"
+        name={`vip-subscribe-${lang}`} // Include language in form name
         method="POST"
         data-netlify="true"
         data-netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="space-y-4"
       >
-        {/* Netlify hidden fields */}
-        <input type="hidden" name="form-name" value="vip-subscribe-ebird" />
+        {/* Existing hidden fields */}
+        <input type="hidden" name="form-name" value={`vip-subscribe-${lang}`} />
+        <input type="hidden" name="language" value={lang} />
+
         <p className="hidden">
           <label>
             Don’t fill this out if you’re human: <input name="bot-field" />
