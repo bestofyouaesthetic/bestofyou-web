@@ -51,7 +51,8 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       return;
     }
 
-    // Real submission for production
+    e.preventDefault();
+
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
 
@@ -62,20 +63,24 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         formDataObj[key] = value.toString();
       });
 
-      const response = await fetch('/', {
+      // For Netlify forms
+      formDataObj['form-name'] = formName;
+
+      // Submit to the current page (Netlify will handle the form submission)
+      const response = await fetch('', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(formDataObj).toString(),
       });
 
-      if (!response.ok) {
+      if (response.ok) {
+        setStatus('success');
+        setMessage(t.success);
+      } else {
         const errorData = await response.text();
         console.error('Form submission failed:', response.status, errorData);
-        throw new Error(`Form submission failed with status ${response.status}`);
+        throw new Error(t.error);
       }
-
-      setStatus('success');
-      setMessage(t.success);
     } catch (err) {
       console.error('Form submission error:', err);
       setStatus('error');
@@ -134,7 +139,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         data-netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
         className="space-y-4"
-        action="/"
+        // No action needed - will submit to current URL
       >
         {/* Existing hidden fields */}
         <input type="hidden" name="form-name" value={formName} />
