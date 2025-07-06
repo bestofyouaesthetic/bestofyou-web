@@ -35,7 +35,7 @@ export const handler: Handler = async event => {
             
             <h3 style="color: #555; margin-top: 25px;">Ihr exklusiver Vorteil:</h3>
             <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
-              <strong>15% Rabatt</strong> auf Ihre erste Behandlung bei uns!<br>
+              <strong>20% Rabatt</strong> auf Ihre erste Behandlung bei uns!<br>
               Gültig für alle Behandlungen ab dem 1. September 2025.
             </p>
             
@@ -43,7 +43,7 @@ export const handler: Handler = async event => {
             <ol>
               <li>Buchen Sie Ihre Wunschbehandlung ab dem 1. September 2025</li>
               <li>Zeigen Sie diese E-Mail bei Ihrem Termin vor</li>
-              <li>Erhalten Sie automatisch 15% Rabatt auf Ihre Behandlung</li>
+              <li>Erhalten Sie automatisch 20% Rabatt auf Ihre Behandlung</li>
             </ol>
             
             <p>Wir freuen uns darauf, Sie bald bei uns begrüßen zu dürfen!</p>
@@ -67,14 +67,14 @@ export const handler: Handler = async event => {
 
           IHR EXKLUSIVER VORTEIL:
           ---------------------
-          15% Rabatt auf Ihre erste Behandlung bei uns!
+          20% Rabatt auf Ihre erste Behandlung bei uns!
           Gültig für alle Behandlungen ab dem 1. September 2025.
 
           SO GEHT'S:
           ---------
           1. Buchen Sie Ihre Wunschbehandlung ab dem 1. September 2025
           2. Zeigen Sie diese E-Mail bei Ihrem Termin vor
-          3. Erhalten Sie automatisch 15% Rabatt auf Ihre Behandlung
+          3. Erhalten Sie automatisch 20% Rabatt auf Ihre Behandlung
 
           Wir freuen uns darauf, Sie bald bei uns begrüßen zu dürfen!
 
@@ -95,7 +95,7 @@ export const handler: Handler = async event => {
             
             <h3 style="color: #555; margin-top: 25px;">Your exclusive benefit:</h3>
             <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
-              <strong>15% discount</strong> on your first treatment with us!<br>
+              <strong>20% discount</strong> on your first treatment with us!<br>
               Valid for all treatments starting September 1, 2025.
             </p>
             
@@ -103,7 +103,7 @@ export const handler: Handler = async event => {
             <ol>
               <li>Book your desired treatment from September 1, 2025</li>
               <li>Show this email at your appointment</li>
-              <li>Receive 15% off your treatment automatically</li>
+              <li>Receive 20% off your treatment automatically</li>
             </ol>
             
             <p>We look forward to welcoming you soon!</p>
@@ -127,14 +127,14 @@ export const handler: Handler = async event => {
 
           YOUR EXCLUSIVE BENEFIT:
           ---------------------
-          15% discount on your first treatment with us!
+          20% discount on your first treatment with us!
           Valid for all treatments starting September 1, 2025.
 
           HOW IT WORKS:
           ------------
           1. Book your desired treatment from September 1, 2025
           2. Show this email at your appointment
-          3. Receive 15% off your treatment automatically
+          3. Receive 20% off your treatment automatically
 
           We look forward to welcoming you soon!
 
@@ -155,7 +155,7 @@ export const handler: Handler = async event => {
             
             <h3 style="color: #555; margin-top: 25px;">ميزتك الحصرية:</h3>
             <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
-              <strong>خصم 15%</strong> على جلستك الأولى معنا!<br>
+              <strong>خصم 20%</strong> على جلستك الأولى معنا!<br>
               ساري المفعول لجميع العلاجات اعتبارًا من 1 سبتمبر 2025.
             </p>
             
@@ -163,7 +163,7 @@ export const handler: Handler = async event => {
             <ol>
               <li>احجز علاجك المفضل بدءاً من 1 سبتمبر 2025</li>
               <li>أظهر هذه الرسالة في موعدك</li>
-              <li>احصل على خصم 15% على علاجك تلقائياً</li>
+              <li>احصل على خصم 20% على علاجك تلقائياً</li>
             </ol>
             
             <p>نحن نتطلع إلى استقبالك قريباً!</p>
@@ -187,14 +187,14 @@ export const handler: Handler = async event => {
 
           ميزتك الحصرية:
           -------------
-          خصم 15% على جلستك الأولى معنا!
+          خصم 20% على جلستك الأولى معنا!
           ساري المفعول لجميع العلاجات اعتبارًا من 1 سبتمبر 2025.
 
           كيف تعمل:
           --------
           1. احجز علاجك المفضل بدءاً من 1 سبتمبر 2025
           2. أظهر هذه الرسالة في موعدك
-          3. احصل على خصم 15% على علاجك تلقائياً
+          3. احصل على خصم 20% على علاجك تلقائياً
 
           نحن نتطلع إلى استقبالك قريباً!
 

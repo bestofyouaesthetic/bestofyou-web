@@ -58,7 +58,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     emailLabel: 'Email Address',
     emailPlaceholder: 'your.email@example.com',
     submitButton: 'Get Early-Bird Discount',
-    vipBenefit: 'VIP members receive 15% off their first treatment',
+    vipBenefit: 'VIP members receive 20% off their first treatment',
     submitting: 'Processing...',
     success:
       'Thank you for joining our VIP list! You will receive a welcome email with more information.',
@@ -100,7 +100,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     emailLabel: 'E-Mail-Adresse',
     emailPlaceholder: 'ihre.email@beispiel.de',
     submitButton: 'Frühbucher-Rabatt sichern',
-    vipBenefit: 'VIP-Mitglieder erhalten 15% Rabatt auf die erste Behandlung',
+    vipBenefit: 'VIP-Mitglieder erhalten 20% Rabatt auf die erste Behandlung',
     submitting: 'Wird verarbeitet...',
     success:
       'Vielen Dank für Ihre Anmeldung! Sie erhalten in Kürze eine Willkommens-E-Mail von uns.',
@@ -141,7 +141,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     emailLabel: 'البريد الإلكتروني',
     emailPlaceholder: 'بريدك@الإلكتروني.كوم',
     submitButton: 'احصل على خصم المبكرين',
-    vipBenefit: 'يحصل أعضاء VIP على خصم 15٪ على العلاج الأول',
+    vipBenefit: 'يحصل أعضاء VIP على خصم 20٪ على العلاج الأول',
     submitting: 'جاري المعالجة...',
     success:
       'شكراً لانضمامك إلى قائمة VIP الخاصة بنا! ستصلك رسالة ترحيب عبر البريد الإلكتروني قريباً.',
