@@ -81,10 +81,10 @@ function UnsubscribeContent() {
           </h1>
           <p className="text-gray-600 mb-6">
             {lang === 'de'
-              ? `Sie wurden erfolgreich von unserem Newsletter abgemeldet.`
+              ? `Ihre Anmeldung zur VIP-Liste wurde erfolgreich storniert.`
               : lang === 'ar'
-                ? 'تم إلغاء اشتراكك من نشرتنا البريدية بنجاح.'
-                : 'You have been successfully unsubscribed from our newsletter.'}
+                ? 'تم إلغاء تسجيلك في قائمة VIP بنجاح.'
+                : 'Your VIP list enrollment has been successfully canceled.'}
           </p>
           <p className="text-sm text-gray-500 mb-6">
             {lang === 'de'
