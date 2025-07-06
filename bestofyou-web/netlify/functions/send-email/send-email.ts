@@ -1,16 +1,65 @@
 import { Handler } from '@netlify/functions';
 import { Resend } from 'resend';
 
+// List of European country codes
+const EUROPEAN_COUNTRIES = [
+  'AL',
+  'AD',
+  'AM',
+  'AT',
+  'AZ',
+  'BY',
+  'BE',
+  'BA',
+  'BG',
+  'HR',
+  'CY',
+  'CZ',
+  'DK',
+  'EE',
+  'FI',
+  'FR',
+  'GE',
+  'DE',
+  'GR',
+  'HU',
+  'IS',
+  'IE',
+  'IT',
+  'KZ',
+  'XK',
+  'LV',
+  'LI',
+  'LT',
+  'LU',
+  'MT',
+  'MD',
+  'MC',
+  'ME',
+  'NL',
+  'MK',
+  'NO',
+  'PL',
+  'PT',
+  'RO',
+  'RS',
+  'RU',
+  'SM',
+  'SK',
+  'SI',
+  'ES',
+  'SE',
+  'CH',
+  'TR',
+  'UA',
+  'GB',
+  'VA',
+];
+
 // Initialize Resend with API key from environment variables
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const handler: Handler = async event => {
-  console.log('Received request:', {
-    method: event.httpMethod,
-    headers: event.headers,
-    body: event.body,
-  });
-
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
     return {
@@ -20,6 +69,20 @@ export const handler: Handler = async event => {
   }
 
   try {
+    // Get country from headers (set by Netlify)
+    const country = event.headers['x-country'] || event.headers['X-Country'] || '';
+
+    // Validate country is in Europe
+    if (country && !EUROPEAN_COUNTRIES.includes(country)) {
+      return {
+        statusCode: 403,
+        body: JSON.stringify({
+          error: 'VIP registration is currently only available for European residents.',
+          country: country || 'Unknown',
+        }),
+      };
+    }
+
     // Parse the form data
     const formData = JSON.parse(event.body || '{}');
     const { name, email, comment = '', lang = 'de' } = formData;

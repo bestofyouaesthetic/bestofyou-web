@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams, useParams } from 'next/navigation';
 
 // Inner component that uses useSearchParams
@@ -20,49 +20,52 @@ function UnsubscribeContent() {
     }
   }, [searchParams]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!email) return;
 
-    setStatus('submitting');
-    setError('');
+      setStatus('submitting');
+      setError('');
 
-    try {
-      // Create a hidden form and submit it to Netlify
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = `/${lang}/unsubscribe`;
-      form.style.display = 'none';
+      try {
+        // Create a hidden form and submit it to Netlify
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `/${lang}/unsubscribe`;
+        form.style.display = 'none';
 
-      // Add form fields
-      const emailInput = document.createElement('input');
-      emailInput.type = 'hidden';
-      emailInput.name = 'email';
-      emailInput.value = email;
-      form.appendChild(emailInput);
+        // Add form fields
+        const emailInput = document.createElement('input');
+        emailInput.type = 'hidden';
+        emailInput.name = 'email';
+        emailInput.value = email;
+        form.appendChild(emailInput);
 
-      // Add Netlify form name
-      const formNameInput = document.createElement('input');
-      formNameInput.type = 'hidden';
-      formNameInput.name = 'form-name';
-      formNameInput.value = 'unsubscribe';
-      form.appendChild(formNameInput);
+        // Add Netlify form name
+        const formNameInput = document.createElement('input');
+        formNameInput.type = 'hidden';
+        formNameInput.name = 'form-name';
+        formNameInput.value = 'unsubscribe';
+        form.appendChild(formNameInput);
 
-      // Add to DOM and submit
-      document.body.appendChild(form);
-      form.submit();
+        // Add to DOM and submit
+        document.body.appendChild(form);
+        form.submit();
 
-      // If we get here, the form submission was successful
-      setStatus('success');
+        // If we get here, the form submission was successful
+        setStatus('success');
 
-      // Clean up
-      setTimeout(() => document.body.removeChild(form), 100);
-    } catch (err) {
-      console.error('Error submitting form:', err);
-      setStatus('error');
-      setError('An error occurred. Please try again later.');
-    }
-  };
+        // Clean up
+        setTimeout(() => document.body.removeChild(form), 100);
+      } catch (err) {
+        console.error('Error submitting form:', err);
+        setStatus('error');
+        setError('An error occurred. Please try again later.');
+      }
+    },
+    [email, lang]
+  );
 
   // Auto-submit the form when the component mounts with an email
   useEffect(() => {

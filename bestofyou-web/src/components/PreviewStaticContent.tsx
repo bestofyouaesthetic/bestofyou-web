@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';

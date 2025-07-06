@@ -1,9 +1,64 @@
 'use client';
 
-import React, { useState } from 'react';
-import { User, Mail, Loader2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { User, Mail, Loader2, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { previewTranslations } from '@/translations/preview';
+
+// List of European country codes
+const EUROPEAN_COUNTRIES = [
+  'AL',
+  'AD',
+  'AM',
+  'AT',
+  'AZ',
+  'BY',
+  'BE',
+  'BA',
+  'BG',
+  'HR',
+  'CY',
+  'CZ',
+  'DK',
+  'EE',
+  'FI',
+  'FR',
+  'GE',
+  'DE',
+  'GR',
+  'HU',
+  'IS',
+  'IE',
+  'IT',
+  'KZ',
+  'XK',
+  'LV',
+  'LI',
+  'LT',
+  'LU',
+  'MT',
+  'MD',
+  'MC',
+  'ME',
+  'NL',
+  'MK',
+  'NO',
+  'PL',
+  'PT',
+  'RO',
+  'RS',
+  'RU',
+  'SM',
+  'SK',
+  'SI',
+  'ES',
+  'SE',
+  'CH',
+  'TR',
+  'UA',
+  'GB',
+  'VA',
+];
 
 const FORM_NAME = 'vip-subscribe';
 
@@ -31,6 +86,69 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     message: '',
     error: null,
   });
+
+  const [geoState, setGeoState] = useState<{
+    country: string | null;
+    isLoading: boolean;
+    isEuropean: boolean | null;
+  }>({
+    country: null,
+    isLoading: true,
+    isEuropean: null,
+  });
+
+  // Check user's country on component mount
+  useEffect(() => {
+    const checkCountry = async () => {
+      try {
+        // First check if we have a country in cookies (set by edge function)
+        const countryFromCookie = document.cookie
+          .split('; ')
+          .find(row => row.startsWith('nf_country='))
+          ?.split('=')[1];
+
+        if (countryFromCookie) {
+          const isEuro = EUROPEAN_COUNTRIES.includes(countryFromCookie);
+          setGeoState({
+            country: countryFromCookie,
+            isEuropean: isEuro,
+            isLoading: false,
+          });
+          return;
+        }
+
+        // Fallback: Try to get country from geolocation API
+        const response = await fetch('https://ipapi.co/country/');
+        if (response.ok) {
+          const countryCode = (await response.text()).trim();
+          const isEuro = EUROPEAN_COUNTRIES.includes(countryCode);
+          setGeoState({
+            country: countryCode,
+            isEuropean: isEuro,
+            isLoading: false,
+          });
+        } else {
+          // If we can't determine country, default to allowing submission
+          // but the server will still validate
+          setGeoState({
+            country: null,
+            isEuropean: true,
+            isLoading: false,
+          });
+        }
+      } catch (error) {
+        console.error('Error detecting country:', error);
+        setGeoState(prev => ({
+          ...prev,
+          isLoading: false,
+          // Default to allowing submission if we can't determine country
+          isEuropean: true,
+        }));
+      }
+    };
+
+    checkCountry();
+  }, []);
 
   // Helper to update form state
   const setFormStatus = (status: FormStatus, message: string = '', error: string | null = null) => {
@@ -90,6 +208,8 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          // Forward the country header if we have it
+          ...(geoState.country && { 'x-country': geoState.country }),
         },
         body: JSON.stringify({
           name: name.trim(),
@@ -98,6 +218,12 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
           lang: lang, // Pass the user's language preference
         }),
       });
+
+      // Handle server-side country validation
+      if (emailResponse.status === 403) {
+        const errorData = await emailResponse.json();
+        throw new Error(errorData.error || 'This service is not available in your country.');
+      }
 
       const emailResult = await emailResponse.json();
 
@@ -125,6 +251,38 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
   };
 
   if (formState.status === 'success') {
+    // Show loading state while detecting country
+    if (geoState.isLoading) {
+      return (
+        <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-md">
+          <div className="flex items-center justify-center py-8">
+            <Loader2 className="w-8 h-8 text-gray-500 animate-spin" />
+            <span className="ml-3 text-gray-600">Checking availability in your region...</span>
+          </div>
+        </div>
+      );
+    }
+
+    // Show not available message for non-European countries
+    if (geoState.isEuropean === false) {
+      return (
+        <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-md">
+          <div className="text-center">
+            <div className="flex justify-center mb-4">
+              <Globe className="w-12 h-12 text-gray-400" />
+            </div>
+            <h3 className="mb-2 text-lg font-medium text-gray-900">Service Not Available</h3>
+            <p className="mb-4 text-gray-600">
+              We&apos;re currently only accepting VIP registrations from European residents.
+            </p>
+            {geoState.country && (
+              <p className="text-sm text-gray-500">(Detected country: {geoState.country})</p>
+            )}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20">
         <div className="text-center">

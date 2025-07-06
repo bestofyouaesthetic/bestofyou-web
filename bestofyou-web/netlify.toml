@@ -5,17 +5,34 @@
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
-  NODE_VERSION = "20.18.0"  # Matches .nvmrc
+  NODE_VERSION = "20.18.0"
   NODE_OPTIONS = "--experimental-modules --es-module-specifier-resolution=node"
 
-# Required for Single Page Applications (SPA) with client-side routing
+# Security headers for all pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Forwarded-For = "http_x_forwarded_for"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# For Netlify Functions
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["resend"]
+  included_files = ["netlify/functions/send-email/*.ts"]
+
+# Edge function for geo-restriction
+[[edge_functions]]
+  function = "geo-restrict"
+  path = "/*"
+
+# SPA fallback
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-
-# Cache settings for better performance
-[[headers]]
-  for = "/*"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+  force = false
