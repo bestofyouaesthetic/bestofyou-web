@@ -9,8 +9,7 @@
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "netlify-build": "yarn install --frozen-lockfile && yarn format:check && yarn lint && yarn build"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@netlify/functions": "^4.1.8",
