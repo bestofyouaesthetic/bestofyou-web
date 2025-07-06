@@ -99,12 +99,12 @@ export const handler: Handler = async event => {
             <h3 style="color: #555; margin-top: 25px;">Ihr exklusiver Vorteil:</h3>
             <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
               <strong>20% Rabatt</strong> auf Ihre erste Behandlung bei uns!<br>
-              Gültig für alle Behandlungen ab dem 1. September 2025.
+              Gültig für alle Behandlungen ab Herbst 2025.
             </p>
             
             <h3 style="color: #555; margin-top: 25px;">So geht's:</h3>
             <ol>
-              <li>Buchen Sie Ihre Wunschbehandlung ab dem 1. September 2025</li>
+              <li>Buchen Sie Ihre Wunschbehandlung ab Herbst 2025</li>
               <li>Zeigen Sie diese E-Mail bei Ihrem Termin vor</li>
               <li>Erhalten Sie automatisch 20% Rabatt auf Ihre Behandlung</li>
             </ol>
@@ -131,11 +131,11 @@ export const handler: Handler = async event => {
           IHR EXKLUSIVER VORTEIL:
           ---------------------
           20% Rabatt auf Ihre erste Behandlung bei uns!
-          Gültig für alle Behandlungen ab dem 1. September 2025.
+          Gültig für alle Behandlungen ab Herbst 2025.
 
           SO GEHT'S:
           ---------
-          1. Buchen Sie Ihre Wunschbehandlung ab dem 1. September 2025
+          1. Buchen Sie Ihre Wunschbehandlung ab Herbst 2025
           2. Zeigen Sie diese E-Mail bei Ihrem Termin vor
           3. Erhalten Sie automatisch 20% Rabatt auf Ihre Behandlung
 
@@ -159,12 +159,12 @@ export const handler: Handler = async event => {
             <h3 style="color: #555; margin-top: 25px;">Your exclusive benefit:</h3>
             <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
               <strong>20% discount</strong> on your first treatment with us!<br>
-              Valid for all treatments starting September 1, 2025.
+              Valid for all treatments starting Fall 2025.
             </p>
             
             <h3 style="color: #555; margin-top: 25px;">How it works:</h3>
             <ol>
-              <li>Book your desired treatment from September 1, 2025</li>
+              <li>Book your desired treatment from Fall 2025</li>
               <li>Show this email at your appointment</li>
               <li>Receive 20% off your treatment automatically</li>
             </ol>
@@ -191,11 +191,11 @@ export const handler: Handler = async event => {
           YOUR EXCLUSIVE BENEFIT:
           ---------------------
           20% discount on your first treatment with us!
-          Valid for all treatments starting September 1, 2025.
+          Valid for all treatments starting Fall 2025.
 
           HOW IT WORKS:
           ------------
-          1. Book your desired treatment from September 1, 2025
+          1. Book your desired treatment from Fall 2025
           2. Show this email at your appointment
           3. Receive 20% off your treatment automatically
 
@@ -219,12 +219,12 @@ export const handler: Handler = async event => {
             <h3 style="color: #555; margin-top: 25px;">ميزتك الحصرية:</h3>
             <p style="background: #f8f8f8; padding: 15px; border-radius: 5px;">
               <strong>خصم 20%</strong> على جلستك الأولى معنا!<br>
-              ساري المفعول لجميع العلاجات اعتبارًا من 1 سبتمبر 2025.
+              ساري المفعول لجميع العلاجات اعتبارًا من الخريف ٢٠٢٥
             </p>
             
             <h3 style="color: #555; margin-top: 25px;">كيف تعمل:</h3>
             <ol>
-              <li>احجز علاجك المفضل بدءاً من 1 سبتمبر 2025</li>
+              <li>احجز علاجك المفضل بدءاً من الخريف ٢٠٢٥</li>
               <li>أظهر هذه الرسالة في موعدك</li>
               <li>احصل على خصم 20% على علاجك تلقائياً</li>
             </ol>
@@ -251,11 +251,11 @@ export const handler: Handler = async event => {
           ميزتك الحصرية:
           -------------
           خصم 20% على جلستك الأولى معنا!
-          ساري المفعول لجميع العلاجات اعتبارًا من 1 سبتمبر 2025.
+          ساري المفعول لجميع العلاجات اعتبارًا من الخريف ٢٠٢٥
 
           كيف تعمل:
           --------
-          1. احجز علاجك المفضل بدءاً من 1 سبتمبر 2025
+          1. احجز علاجك المفضل بدءاً من الخريف ٢٠٢٥
           2. أظهر هذه الرسالة في موعدك
           3. احصل على خصم 20% على علاجك تلقائياً
 

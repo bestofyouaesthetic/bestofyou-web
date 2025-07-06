@@ -49,9 +49,7 @@ export default async function LocaleLayout({
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-gray-50 min-h-screen`}>
         <main className="flex-1 pt-16">
-          <div className={isRTL ? 'rtl-override' : ''}>
-            {children}
-          </div>
+          <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
       </body>
     </html>

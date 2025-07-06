@@ -1,13 +1,13 @@
 ## Landingpage-Konzepte für www.bestofyou-aesthetic.de
 
-Dieses Dokument präsentiert fünf kreative Landingpage-Ideen, um vor der offiziellen Eröffnung am 1. September 2025 in Bonn erste Interessenten zu gewinnen. Setze die Konzepte in deinem AI-Editor (Lovable, Windsurf etc.) um und erstelle eigenständige React + Tailwind Mini-Apps unter Subpaths wie `/coming-soon`, `/quiz` oder `/promo`.
+Dieses Dokument präsentiert fünf kreative Landingpage-Ideen, um vor der offiziellen Eröffnung im Herbst 2025 in Bonn erste Interessenten zu gewinnen. Setze die Konzepte in deinem AI-Editor (Lovable, Windsurf etc.) um und erstelle eigenständige React + Tailwind Mini-Apps unter Subpaths wie `/coming-soon`, `/quiz` oder `/promo`.
 
 ---
 
 ### 1. „Bald vor Ort“ VIP-Einladung
 
 - **Hero-Bereich**: Fullscreen-Video oder Bildkarussell mit Einblicken in unsere Praxis in Bonn.
-- **Überschrift**: „BestOfYou Aesthetic in Bonn: Eröffnung am 1. September – Werde VIP“
+- **Überschrift**: „BestOfYou Aesthetic in Bonn: Eröffnung im Herbst 2025 – Werde VIP“
 - **Haupt-CTA**: E-Mail-Formular mit Button „Frühbucher-Rabatt sichern“
 - **Elemente**:
   - Countdown-Timer bis zum Launch
