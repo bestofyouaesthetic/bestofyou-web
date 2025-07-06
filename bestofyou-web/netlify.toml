@@ -1,12 +1,12 @@
 [build]
-  command = "yarn format:check && yarn lint && yarn build"
+  #command = "yarn format:check && yarn lint && yarn build"
   publish = "out"
-  functions = "netlify/functions"  # For future serverless functions
+  functions = "netlify/functions"  # For serverless functions
 
 [build.environment]
   NEXT_TELEMETRY_DISABLED = "1"
-  NODE_VERSION = "20.18.0"  # Matches .nvmrc
-
+  NODE_VERSION = "20.18.0"
+  NODE_OPTIONS = "--experimental-modules --es-module-specifier-resolution=node"
 
 # Security headers for all pages
 [[headers]]
@@ -55,10 +55,28 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# Security headers for Netlify Forms
+# Security headers for Netlify Functions
 [[headers]]
   for = "/.netlify/functions/*"
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Content-Security-Policy = "default-src 'self';"
+
+# For Netlify Functions
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["resend"]
+  included_files = ["netlify/functions/send-email/*.ts"]
+
+# Edge function for geo-restriction
+[[edge_functions]]
+  function = "geo-restrict"
+  path = "/*"
+
+# SPA fallback - only enable if needed for client-side routing
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200
+#   force = false

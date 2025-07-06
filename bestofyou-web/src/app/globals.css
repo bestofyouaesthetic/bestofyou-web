@@ -2,6 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Page background - soft glazed white with beige undertone */
+body {
+  background-color: #f9f6f0;
+}
+
+/* RTL overrides */
+.rtl-override header,
+.rtl-override .ltr-force {
+  direction: ltr;
+  text-align: left;
+}
+
+.rtl-override header * {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* RTL support */
+[dir='rtl'] {
+  direction: rtl;
+}
+
+/* Font classes */
+.font-sans {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* Use the same font stack for Arabic as well */
+.font-sans-ar {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
 /* Mobile menu and language switcher styles */
 @layer components {
   .mobile-menu {

@@ -1,0 +1,9 @@
+{
+  "name": "send-email",
+  "version": "1.0.0",
+  "main": "send-email.js",
+  "dependencies": {
+    "@netlify/functions": "^3.0.0",
+    "resend": "^4.6.0"
+  }
+}

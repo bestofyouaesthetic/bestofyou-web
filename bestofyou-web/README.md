@@ -8,7 +8,32 @@ This is the official website for Best of You Ästhetik, a medical aesthetics pra
 - [TypeScript](https://www.typescriptlang.org/) - Type safety
 - [Tailwind CSS](https://tailwindcss.com/) - Styling
 - [ESLint](https://eslint.org/) - Code quality
+- [Netlify Edge Functions](https://docs.netlify.com/edge-functions/overview/) - Geo-restriction and server-side validation
 
+
+## Geo-Restriction
+
+The VIP registration form is restricted to users from European countries. This is implemented using:
+
+1. **Client-side detection**: Shows/hides the form based on the user's country
+2. **Server-side validation**: Double-checks the country in the Netlify function
+3. **Edge Functions**: Handles country detection at the CDN level
+
+### Testing Geo-Restriction
+
+To test the geo-restriction locally:
+
+1. Start the development server:
+   ```bash
+   yarn dev
+   ```
+
+2. In another terminal, run the test script:
+   ```bash
+   node scripts/test-geo.js
+   ```
+
+This will test the API with different country headers and show the responses.
 
 ## Getting Started
 
