@@ -1,5 +1,6 @@
 [build]
-  command = "yarn format:check && yarn lint && yarn build"
+  # Use the netlify-build script from package.json
+  command = "yarn netlify-build"
   publish = "out"
   functions = "netlify/functions"
 
@@ -7,6 +8,9 @@
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20.18.0"
   NODE_OPTIONS = "--experimental-modules --es-module-specifier-resolution=node"
+  # Disable Next.js telemetry
+  NEXT_TELEMETRY_DISABLED = "1"
+  CI = "false"
 
 # Security headers for all pages
 [[headers]]
