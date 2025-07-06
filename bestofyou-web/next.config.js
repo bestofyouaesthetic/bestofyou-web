@@ -15,6 +15,13 @@ const nextConfig = {
   // assetPrefix: process.env.NODE_ENV === 'production' ? 'https://your-cdn-url.com' : '',
   // Output directory for static export
   distDir: 'out',
+
+  // Security: Disable source maps in production
+  productionBrowserSourceMaps: false,
+
+  // Security: Disable powered by header
+  poweredByHeader: false,
+
   // Add Git info to environment
   env: {
     NEXT_PUBLIC_GIT_COMMIT:
@@ -24,9 +31,13 @@ const nextConfig = {
     NEXT_PUBLIC_GIT_TIMESTAMP:
       process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_TIMESTAMP || new Date().toISOString(),
   },
-  // Webpack configuration
+
+  // Webpack configuration with security settings
   webpack: (config, { isServer }) => {
-    // Add any custom webpack configuration here
+    // Security: Disable source maps in production
+    if (!isServer) {
+      config.devtool = false;
+    }
     return config;
   },
 };
