@@ -23,28 +23,28 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   };
 
   const languages = [
-    { code: 'de', display: 'DE' },
-    { code: 'ar', display: 'AR' },
-    { code: 'en', display: 'EN' },
+    { code: 'de', display: 'DE', flag: '🇩🇪' },
+    { code: 'ar', display: 'AR', flag: '🇸🇦' },
+    { code: 'en', display: 'EN', flag: '🇬🇧' },
   ] as const;
 
   return (
     <div className="flex items-center space-x-1">
-      {languages.map(({ code, display }) => (
+      {languages.map(({ code, display, flag }) => (
         <button
           key={code}
           type="button"
           onClick={() => handleLangChange(code as Lang)}
           className={`
             px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer
-            transition-colors duration-200
+            transition-colors duration-200 flex items-center
             ${
               currentLang === code
                 ? 'text-gray-900 bg-gray-100'
                 : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
             }`}
         >
-          {display}
+          <span className="opacity-70 mr-1">{flag}</span> {display}
         </button>
       ))}
     </div>
