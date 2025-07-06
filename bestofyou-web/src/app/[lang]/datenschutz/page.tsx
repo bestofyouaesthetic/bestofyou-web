@@ -1,9 +1,8 @@
 import { getAvailableLanguages, isLang } from '@/types/translations';
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-// This function tells Next.js which paths to pre-render at build time
+// Generate all language routes but show German content for all
 export async function generateStaticParams() {
   return getAvailableLanguages().map(lang => ({
     lang,
@@ -11,16 +10,15 @@ export async function generateStaticParams() {
 }
 
 export default async function PreviewPage({ params }: { params: Promise<{ lang: string }> }) {
-  // Await the params before using them
   const { lang } = await params;
 
   // Ensure the language is valid
   if (!isLang(lang)) {
-    notFound();
+    return null; // Will be handled by not-found
   }
 
   return (
-    <div className="container mx-auto px-5 py-8 max-w-4xl sm:py-10 md:px-4 md:py-12">
+    <div className="container mx-auto px-5 py-8 max-w-4xl sm:py-10 md:px-4 md:py-12" dir="ltr">
       <div className="mb-6 sm:mb-8 md:mb-10">
         <Link
           href={`/${lang}`}
