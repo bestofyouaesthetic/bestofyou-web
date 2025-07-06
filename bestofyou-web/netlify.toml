@@ -1,6 +1,6 @@
 [build]
-  # Use the netlify-build script from package.json
-  command = "yarn netlify-build"
+  # Standard build command
+  command = "yarn install --frozen-lockfile && yarn build"
   publish = "out"
   functions = "netlify/functions"
 
