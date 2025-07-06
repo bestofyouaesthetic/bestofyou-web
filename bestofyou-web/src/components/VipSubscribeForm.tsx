@@ -174,36 +174,22 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       return;
     }
 
+    // Check country before proceeding with submission
+    if (geoState.isLoading) {
+      setFormStatus('error', 'Please wait while we check your location...');
+      return;
+    }
+
+    // Explicitly check if user is not from Europe
+    if (geoState.isEuropean === false) {
+      setFormStatus('error', 'This service is currently only available to European residents.');
+      return;
+    }
+
     setFormStatus('loading');
 
     try {
-      // First, submit to Netlify form
-      const params = new URLSearchParams();
-      params.append('form-name', formName);
-      params.append('name', name);
-      params.append('email', email);
-      if (comment) params.append('comment', comment);
-      params.append('consent', consent ? 'yes' : 'no');
-
-      // In development, mock the submission
-      if (process.env.NODE_ENV === 'development') {
-        console.log('Form submitted (mocked):', params.toString());
-        // Simulate network delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
-      } else {
-        // Submit to Netlify in production
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: params.toString(),
-        });
-
-        if (!response.ok) {
-          throw new Error('Form submission failed');
-        }
-      }
-
-      // Then, send email via Netlify function
+      // First, try to send email (which also validates country on the server side)
       const emailResponse = await fetch('/.netlify/functions/send-email', {
         method: 'POST',
         headers: {
@@ -230,6 +216,32 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       if (!emailResponse.ok || emailResult.error) {
         console.error('Email sending failed:', emailResult);
         throw new Error(emailResult.error || 'Failed to send confirmation email');
+      }
+
+      // Only submit to Netlify form if email was sent successfully
+      const params = new URLSearchParams();
+      params.append('form-name', formName);
+      params.append('name', name);
+      params.append('email', email);
+      if (comment) params.append('comment', comment);
+      params.append('consent', consent ? 'yes' : 'no');
+
+      // In development, mock the Netlify form submission
+      if (process.env.NODE_ENV === 'development') {
+        console.log('Form submitted (mocked):', params.toString());
+        // Simulate network delay
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      } else {
+        // Submit to Netlify in production
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error('Form submission failed');
+        }
       }
 
       // If we get here, everything was successful
