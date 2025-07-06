@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams, useParams } from 'next/navigation';
+import Link from 'next/link';
 
 // Inner component that uses useSearchParams
 function UnsubscribeContent() {
@@ -29,39 +30,30 @@ function UnsubscribeContent() {
       setError('');
 
       try {
-        // Create a hidden form and submit it to Netlify
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = `/${lang}/unsubscribe`;
-        form.style.display = 'none';
+        // Convert form data to URL-encoded format
+        const formData = new URLSearchParams();
+        formData.append('email', email);
+        formData.append('form-name', 'unsubscribe');
 
-        // Add form fields
-        const emailInput = document.createElement('input');
-        emailInput.type = 'hidden';
-        emailInput.name = 'email';
-        emailInput.value = email;
-        form.appendChild(emailInput);
+        const response = await fetch(`/${lang}/unsubscribe`, {
+          method: 'POST',
+          body: formData.toString(),
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        });
 
-        // Add Netlify form name
-        const formNameInput = document.createElement('input');
-        formNameInput.type = 'hidden';
-        formNameInput.name = 'form-name';
-        formNameInput.value = 'unsubscribe';
-        form.appendChild(formNameInput);
-
-        // Add to DOM and submit
-        document.body.appendChild(form);
-        form.submit();
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
 
         // If we get here, the form submission was successful
         setStatus('success');
-
-        // Clean up
-        setTimeout(() => document.body.removeChild(form), 100);
+        // Don't reset the email so we can show the success message with it
       } catch (err) {
-        console.error('Error submitting form:', err);
+        console.error('Error unsubscribing:', err);
+        setError('An error occurred while unsubscribing.');
         setStatus('error');
-        setError('An error occurred. Please try again later.');
       }
     },
     [email, lang]
@@ -78,34 +70,39 @@ function UnsubscribeContent() {
   if (status === 'success') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="bg-white p-8 rounded-lg shadow-md text-center">
+        <div className="bg-white p-8 rounded-lg shadow-md text-center max-w-md w-full mx-4">
           <div className="text-green-500 text-5xl mb-4">✓</div>
-          {lang === 'de' ? (
-            <>
-              <h1 className="text-2xl font-bold mb-2">Erfolgreich abgemeldet</h1>
-              <p className="text-gray-600 mb-6">
-                Sie wurden erfolgreich von unserem Newsletter abgemeldet.
-              </p>
-              <p className="text-sm text-gray-500 mb-4">E-Mail: {email}</p>
-              <p className="text-gray-600 mt-4">Sie können dieses Fenster jetzt schließen.</p>
-            </>
-          ) : lang === 'ar' ? (
-            <>
-              <h1 className="text-2xl font-bold mb-2">تم إلغاء الاشتراك بنجاح</h1>
-              <p className="text-gray-600 mb-6">لقد تم إلغاء الاشتراك بنجاح من قائمتنا البريدية.</p>
-              <p className="text-sm text-gray-500 mb-4">البريد الإلكتروني: {email}</p>
-              <p className="text-gray-600 mt-4">يمكنك إغلاق هذه النافذة الآن.</p>
-            </>
-          ) : (
-            <>
-              <h1 className="text-2xl font-bold mb-2">Successfully Unsubscribed</h1>
-              <p className="text-gray-600 mb-6">
-                You have been unsubscribed from our mailing list.
-              </p>
-              <p className="text-sm text-gray-500 mb-4">Email: {email}</p>
-              <p className="text-gray-600 mt-4">You may now close this window.</p>
-            </>
-          )}
+          <h1 className="text-2xl font-bold mb-4">
+            {lang === 'de'
+              ? 'Erfolgreich abgemeldet'
+              : lang === 'ar'
+                ? 'تم إلغاء الاشتراك بنجاح'
+                : 'Successfully Unsubscribed'}
+          </h1>
+          <p className="text-gray-600 mb-6">
+            {lang === 'de'
+              ? `Sie wurden erfolgreich von unserem Newsletter abgemeldet.`
+              : lang === 'ar'
+                ? 'تم إلغاء اشتراكك من نشرتنا البريدية بنجاح.'
+                : 'You have been successfully unsubscribed from our newsletter.'}
+          </p>
+          <p className="text-sm text-gray-500 mb-6">
+            {lang === 'de'
+              ? `E-Mail: ${email}`
+              : lang === 'ar'
+                ? `البريد الإلكتروني: ${email}`
+                : `Email: ${email}`}
+          </p>
+          <Link
+            href={`/${lang}`}
+            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors inline-block"
+          >
+            {lang === 'de'
+              ? 'Zurück zur Startseite'
+              : lang === 'ar'
+                ? 'العودة إلى الصفحة الرئيسية'
+                : 'Back to Home'}
+          </Link>
         </div>
       </div>
     );
