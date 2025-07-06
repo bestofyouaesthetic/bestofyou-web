@@ -7,12 +7,6 @@
   NEXT_TELEMETRY_DISABLED = "1"
   NODE_VERSION = "20.18.0"  # Matches .nvmrc
 
-# Required for Single Page Applications (SPA) with client-side routing
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = true
 
 # Security headers for all pages
 [[headers]]
