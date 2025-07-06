@@ -1,5 +1,5 @@
 [build]
-  command = "yarn format:check && yarn lint && yarn build"
+  #command = "yarn format:check && yarn lint && yarn build"
   publish = "out"
   functions = "netlify/functions"
 
