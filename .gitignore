@@ -53,3 +53,6 @@ paperless/volumes/*
 paperless/consume/*
 paperless/export/*
 paperless/stack.env
+
+# Local Netlify folder
+.netlify
