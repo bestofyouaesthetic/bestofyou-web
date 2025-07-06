@@ -23,14 +23,14 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   };
 
   const languages = [
-    { code: 'de', display: 'DE', flag: '🇩🇪' },
-    { code: 'ar', display: 'AR', flag: '🇸🇦' },
-    { code: 'en', display: 'EN', flag: '🇬🇧' },
+    { code: 'de', display: 'DE' },
+    { code: 'ar', display: 'AR' },
+    { code: 'en', display: 'EN' },
   ] as const;
 
   return (
     <div className="flex items-center space-x-1">
-      {languages.map(({ code, display, flag }) => (
+      {languages.map(({ code, display }) => (
         <button
           key={code}
           type="button"
@@ -44,7 +44,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
                 : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
             }`}
         >
-          <span className="opacity-70 mr-1">{flag}</span> {display}
+          {display}
         </button>
       ))}
     </div>
