@@ -5,10 +5,11 @@
   functions = "netlify/functions"
 
 [build.environment]
-  NEXT_TELEMETRY_DISABLED = "1"
+  # Node.js configuration
   NODE_VERSION = "20.18.0"
   NODE_OPTIONS = "--experimental-modules --es-module-specifier-resolution=node"
-  # Disable Next.js telemetry
+  
+  # Build environment
   NEXT_TELEMETRY_DISABLED = "1"
   CI = "false"
 
