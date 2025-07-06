@@ -1,23 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  // Add trailing slash for Netlify
   trailingSlash: true,
-  // Enable React Strict Mode
   reactStrictMode: true,
-  // Disable image optimization for static export
   images: {
     unoptimized: true,
   },
-  // Optional: Uncomment and modify if you need to set a base path
-  // basePath: '/bestofyou-web',
-  // Optional: Uncomment if you need to set an asset prefix
-  // assetPrefix: process.env.NODE_ENV === 'production' ? 'https://your-cdn-url.com' : '',
-  // Optional: Enable static HTML export
   distDir: 'out',
-  // Optional: Configure webpack
-  webpack: (config, {}) => {
-    // Important: return the modified config
+
+  // Security: Disable source maps in production
+  productionBrowserSourceMaps: false,
+
+  // Security: Disable powered by header
+  poweredByHeader: false,
+
+  webpack: (config, { isServer }) => {
+    // Add security-related webpack configurations
+    if (!isServer) {
+      config.devtool = false; // Disable source maps in production
+    }
     return config;
   },
 };

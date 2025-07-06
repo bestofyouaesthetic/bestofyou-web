@@ -11,7 +11,7 @@ export default async function Page() {
   return (
     <div className="py-12 sm:py-16 lg:py-20">
       <div className="max-w-4xl mx-auto text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 text-rose-600">
           Coming soon!
         </h1>
       </div>
