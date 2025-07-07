@@ -11,7 +11,7 @@ export const generateStaticParams = async () => {
 // Metadata for each language
 const metadataByLang = {
   ar: {
-    title: 'BestOfYou للتجميل - الطب التجميلي والبوتوكس في بون',
+    title: 'BestOfYou للتجميل - الطب التجميلي في بون',
     description:
       'علاجات تجميلية احترافية في بون. البوتوكس، الفيلر، علاج التجاعيد والمزيد. نتائج طبيعية من خبراء ذوي خبرة.',
     keywords: [
@@ -27,7 +27,7 @@ const metadataByLang = {
     locale: 'ar_SA',
   },
   de: {
-    title: 'BestOfYou Ästhetik - Ästhetische Medizin & Botox in Bonn',
+    title: 'BestOfYou Ästhetik - Ästhetische Medizin in Bonn',
     description:
       'Professionelle ästhetische Behandlungen in Bonn. Botox, Filler, Faltenbehandlung & mehr. Natürliche Ergebnisse von erfahrenen Experten.',
     keywords: [
@@ -41,7 +41,7 @@ const metadataByLang = {
     locale: 'de_DE',
   },
   en: {
-    title: 'BestOfYou Aesthetic - Aesthetic Medicine & Botox in Bonn',
+    title: 'BestOfYou Aesthetic - Aesthetic Medicine in Bonn',
     description:
       'Professional aesthetic treatments in Bonn. Botox, fillers, wrinkle treatment & more. Natural results from experienced experts.',
     keywords: [
@@ -108,14 +108,31 @@ export async function generateMetadata({
       images: ['/images/twitter-image.jpg'],
     },
     icons: {
+      // Main favicon
       icon: [
-        { url: '/favicon.svg', type: 'image/svg+xml' },
-        { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/icon0.svg', type: 'image/svg+xml' },
       ],
+      // Apple touch icon for iOS devices
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
-    manifest: '/site.webmanifest',
+    // PWA manifest
+    manifest: '/manifest.json',
+
+    // PWA settings
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'black-translucent',
+      title: meta.siteName,
+    },
+
+    // Additional PWA metadata
+    other: {
+      'application-name': meta.siteName,
+      'mobile-web-app-capable': 'yes',
+      'apple-mobile-web-app-title': meta.siteName,
+      'apple-mobile-web-app-status-bar-style': 'black-translucent',
+    },
   };
 }
 
@@ -135,7 +152,6 @@ export default async function LocaleLayout({
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>BestOfYou Ästhetik</title>
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-gray-50 min-h-screen`}>
         <main className="flex-1 pt-16">
