@@ -1,36 +1,52 @@
-const { writeFileSync } = require('fs');
+const { writeFileSync, readdirSync, existsSync } = require('fs');
 const { join } = require('path');
 
 const getAvailableLanguages = () => ['de', 'en', 'ar'];
 
+// Get all page routes from the app directory
+const getPageRoutes = (dir, prefix = '') => {
+  const results = [];
+  const items = readdirSync(dir, { withFileTypes: true });
+
+  for (const item of items) {
+    if (item.isDirectory()) {
+      // Skip API routes and internal Next.js folders
+      if (item.name.startsWith('_') || item.name === 'api') continue;
+
+      // Recursively get routes from subdirectories
+      results.push(...getPageRoutes(join(dir, item.name), `${prefix}/${item.name}`));
+    } else if (item.name === 'page.tsx' || item.name === 'page.js') {
+      // This is a page component
+      const route = prefix || '/';
+      results.push(route);
+    }
+  }
+
+  return results;
+};
+
 const generateSitemap = () => {
   const baseUrl = 'https://www.bestofyou-aesthetic.de';
-  const pages = ['', '/about', '/services', '/contact', '/blog'];
   const languages = getAvailableLanguages();
+
+  // Get all page routes from the app directory
+  const pagesDir = join(process.cwd(), 'src/app/[lang]');
+  const pageRoutes = getPageRoutes(pagesDir);
+
+  // Filter out dynamic routes that don't exist yet
+  const validPages = pageRoutes.filter(route => !route.includes('[') && !route.includes(']'));
 
   const urls = [];
 
-  // Add default language routes
-  pages.forEach(page => {
-    urls.push({
-      loc: `${baseUrl}${page}`,
-      lastmod: new Date().toISOString().split('T')[0],
-      changefreq: 'weekly',
-      priority: page === '' ? 1.0 : 0.8,
-    });
-  });
-
-  // Add localized routes
+  // Add localized routes for each language
   languages.forEach(lang => {
-    pages.forEach(page => {
-      // Skip root path for default language (already added above)
-      if (lang === 'de' && page === '') return;
-
+    validPages.forEach(page => {
+      const path = page === '/' ? '' : page;
       urls.push({
-        loc: `${baseUrl}/${lang}${page}`,
+        loc: lang === 'de' ? `${baseUrl}${path}` : `${baseUrl}/${lang}${path}`,
         lastmod: new Date().toISOString().split('T')[0],
-        changefreq: 'weekly',
-        priority: page === '' ? 1.0 : 0.8,
+        changefreq: path === '' ? 'weekly' : 'monthly',
+        priority: path === '' ? 1.0 : 0.8,
       });
     });
   });
@@ -56,9 +72,9 @@ ${urls
 </urlset>`;
 
   // Write sitemap to public directory
-  const sitemapPath = join(process.cwd(), 'public', 'sitemap.xml');
-  writeFileSync(sitemapPath, sitemap);
-  console.log(`Sitemap generated at: ${sitemapPath}`);
+  writeFileSync(join(process.cwd(), 'public/sitemap.xml'), sitemap);
+  console.log('Sitemap generated successfully!');
+  console.log('Pages included:', validPages);
 };
 
 generateSitemap();
