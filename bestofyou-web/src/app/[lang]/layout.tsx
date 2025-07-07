@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
-import { getAvailableLanguages } from '@/types/translations';
-import { Lang } from '@/types/translations';
+import { getAvailableLanguages, Lang } from '@/types/translations';
 import '../globals.css';
 
 export const generateStaticParams = async () => {
@@ -9,10 +8,105 @@ export const generateStaticParams = async () => {
   }));
 };
 
-export const generateMetadata = async (): Promise<Metadata> => {
+// Metadata for each language
+const metadataByLang = {
+  ar: {
+    title: 'BestOfYou للتجميل - الطب التجميلي والبوتوكس في بون',
+    description:
+      'علاجات تجميلية احترافية في بون. البوتوكس، الفيلر، علاج التجاعيد والمزيد. نتائج طبيعية من خبراء ذوي خبرة.',
+    keywords: [
+      'بوتوكس بون',
+      'فيلر بون',
+      'الطب التجميلي بون',
+      'علاج التجاعيد',
+      'تجديد البشرة',
+      'حقن البوتوكس',
+      'علاج الوجه',
+    ],
+    siteName: 'BestOfYou للتجميل',
+    locale: 'ar_SA',
+  },
+  de: {
+    title: 'BestOfYou Ästhetik - Ästhetische Medizin & Botox in Bonn',
+    description:
+      'Professionelle ästhetische Behandlungen in Bonn. Botox, Filler, Faltenbehandlung & mehr. Natürliche Ergebnisse von erfahrenen Experten.',
+    keywords: [
+      'Botox Bonn',
+      'Filler Bonn',
+      'Ästhetische Medizin Bonn',
+      'Faltenbehandlung',
+      'Gesichtsverjüngung',
+    ],
+    siteName: 'BestOfYou Ästhetik',
+    locale: 'de_DE',
+  },
+  en: {
+    title: 'BestOfYou Aesthetic - Aesthetic Medicine & Botox in Bonn',
+    description:
+      'Professional aesthetic treatments in Bonn. Botox, fillers, wrinkle treatment & more. Natural results from experienced experts.',
+    keywords: [
+      'Botox Bonn',
+      'Fillers Bonn',
+      'Aesthetic Medicine Bonn',
+      'Wrinkle Treatment',
+      'Facial Rejuvenation',
+    ],
+    siteName: 'BestOfYou Aesthetic',
+    locale: 'en_US',
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Lang }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const meta = metadataByLang[lang] || metadataByLang.de;
+  const url = 'https://www.bestofyou-aesthetic.de';
+
   return {
-    title: 'BestOfYou Aesthetic',
-    description: 'Coming Soon - BestOfYou Aesthetic',
+    title: meta.title,
+    description: meta.description,
+    keywords: [...meta.keywords], // Convert readonly array to mutable array
+    authors: [{ name: 'BestOfYou Ästhetik' }],
+    creator: 'BestOfYou Ästhetik',
+    publisher: 'BestOfYou Ästhetik',
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
+    metadataBase: new URL(url),
+    alternates: {
+      canonical: '/',
+      languages: {
+        'de-DE': '/de',
+        'en-US': '/en',
+      },
+    },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url,
+      siteName: meta.siteName,
+      locale: meta.locale,
+      type: 'website',
+      images: [
+        {
+          url: '/images/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: meta.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+      images: ['/images/twitter-image.jpg'],
+    },
     icons: {
       icon: [
         { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -23,20 +117,16 @@ export const generateMetadata = async (): Promise<Metadata> => {
     },
     manifest: '/site.webmanifest',
   };
-};
+}
 
 export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ lang: string }>;
+  params: Promise<{ lang: Lang }>;
 }) {
-  const resolvedParams = await params;
-  // Ensure the lang is one of the supported languages, default to 'de'
-  const lang = (
-    ['en', 'de', 'ar'].includes(resolvedParams.lang) ? resolvedParams.lang : 'de'
-  ) as Lang;
+  const { lang } = await params;
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
