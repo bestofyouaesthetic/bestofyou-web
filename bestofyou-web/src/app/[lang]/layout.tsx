@@ -123,6 +123,10 @@ export async function generateMetadata({
       'og:image:width': '1200',
       'og:image:height': '630',
       'og:image:alt': meta.title,
+      // WhatsApp specific
+      'og:image:secure_url': imageUrl,
+      'og:image:type': 'image/png',
+      'og:image': imageUrl, // Some platforms need this duplicate
       // Twitter Card alt text
       'twitter:image:alt': meta.title,
     },
