@@ -137,7 +137,7 @@ export async function generateMetadata({
         { url: '/icon0.svg', type: 'image/svg+xml' },
       ],
       // Apple touch icon for iOS devices
-      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+      apple: [{ url: '/logo_5.png', sizes: '1024x1024', type: 'image/png' }],
     },
     // PWA manifest
     manifest: '/manifest.json',
