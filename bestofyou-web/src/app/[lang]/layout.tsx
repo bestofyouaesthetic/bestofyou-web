@@ -61,9 +61,16 @@ export async function generateMetadata({
 }: {
   params: Promise<{ lang: Lang }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
+  // Get the current language from params
+  const lang = (await params).lang;
   const meta = metadataByLang[lang] || metadataByLang.de;
-  const url = 'https://www.bestofyou-aesthetic.de';
+  const url = `/${lang}`;
+
+  // Define URLs and site information
+  const baseUrl = 'https://bestofyou-aesthetic.de';
+  const currentUrl = `${baseUrl}${url}`;
+  const imageUrl = `${baseUrl}/logo_5.png`;
+  const siteName = 'BestOfYou Ästhetik';
 
   return {
     title: meta.title,
@@ -77,9 +84,9 @@ export async function generateMetadata({
       address: false,
       telephone: false,
     },
-    metadataBase: new URL(url),
+    metadataBase: new URL(baseUrl),
     alternates: {
-      canonical: '/',
+      canonical: currentUrl,
       languages: {
         'de-DE': '/de',
         'en-US': '/en',
@@ -88,13 +95,13 @@ export async function generateMetadata({
     openGraph: {
       title: meta.title,
       description: meta.description,
-      url: `https://bestofyou-aesthetic.de${url}`,
-      siteName: meta.siteName,
+      url: currentUrl,
+      siteName: siteName,
       locale: meta.locale,
       type: 'website',
       images: [
         {
-          url: 'https://bestofyou-aesthetic.de/logo_5.png',
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: meta.title,
@@ -104,13 +111,13 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
+      site: siteName,
       title: meta.title,
       description: meta.description,
-      images: ['https://bestofyou-aesthetic.de/logo_5.png'],
+      images: [imageUrl],
     },
-    // Additional meta tags for better sharing and PWA
     other: {
-      'application-name': meta.siteName,
+      'application-name': siteName,
       'mobile-web-app-capable': 'yes',
       // Additional Open Graph tags
       'og:image:width': '1200',
