@@ -73,7 +73,7 @@ export async function generateMetadata({
   // Define URLs and site information
   const baseUrl = 'https://bestofyou-aesthetic.de';
   const currentUrl = `${baseUrl}${url}`;
-  const imageUrl = `${baseUrl}/logo_5.png`;
+  const imageUrl = `${baseUrl}/logo_5.webp`;
   const siteName = 'BestOfYou Ästhetik';
 
   return {
@@ -141,7 +141,7 @@ export async function generateMetadata({
         { url: '/icon0.svg', type: 'image/svg+xml' },
       ],
       // Apple touch icon for iOS devices
-      apple: [{ url: '/logo_5.png', sizes: '1024x1024', type: 'image/png' }],
+      apple: [{ url: '/logo_5.webp', sizes: '1024x1024', type: 'image/webp' }],
     },
     // PWA manifest
     manifest: '/manifest.json',

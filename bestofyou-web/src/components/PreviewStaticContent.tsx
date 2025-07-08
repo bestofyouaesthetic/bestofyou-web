@@ -21,7 +21,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             {/* Logo */}
             <div>
               <img
-                src="/logo_5.png"
+                src="/logo_5.webp"
                 alt="BestOfYou Aesthetic Logo"
                 width={180}
                 height={180}
@@ -60,7 +60,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             {/* Right Column - Image */}
             <div className="w-full md:w-[55%] flex items-center justify-center">
               <img
-                src="/countdown_girl2-removebg-preview.png"
+                src="/countdown_girl2-removebg-preview.webp"
                 alt="Aesthetic medicine illustration"
                 width={600}
                 height={800}
