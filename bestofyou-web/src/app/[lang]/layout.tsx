@@ -94,10 +94,11 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: '/images/og-image.jpg',
+          url: '/logo_5.png',
           width: 1200,
           height: 630,
           alt: meta.title,
+          type: 'image/png',
         },
       ],
     },
@@ -105,7 +106,18 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: meta.title,
       description: meta.description,
-      images: ['/images/twitter-image.jpg'],
+      images: ['/logo_5.png'],
+    },
+    // Additional meta tags for better sharing and PWA
+    other: {
+      'application-name': meta.siteName,
+      'mobile-web-app-capable': 'yes',
+      // Additional Open Graph tags
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': meta.title,
+      // Twitter Card alt text
+      'twitter:image:alt': meta.title,
     },
     icons: {
       // Main favicon
@@ -124,14 +136,6 @@ export async function generateMetadata({
       capable: true,
       statusBarStyle: 'black-translucent',
       title: meta.siteName,
-    },
-
-    // Additional PWA metadata
-    other: {
-      'application-name': meta.siteName,
-      'mobile-web-app-capable': 'yes',
-      'apple-mobile-web-app-title': meta.siteName,
-      'apple-mobile-web-app-status-bar-style': 'black-translucent',
     },
   };
 }
