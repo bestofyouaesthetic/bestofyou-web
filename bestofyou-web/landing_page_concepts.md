@@ -7,7 +7,7 @@ Dieses Dokument präsentiert fünf kreative Landingpage-Ideen, um vor der offizi
 ### 1. „Bald vor Ort“ VIP-Einladung
 
 - **Hero-Bereich**: Fullscreen-Video oder Bildkarussell mit Einblicken in unsere Praxis in Bonn.
-- **Überschrift**: „BestOfYou Aesthetic in Bonn: Eröffnung im Herbst 2025 – Werde VIP“
+- **Überschrift**: „Best of You Aesthetic in Bonn: Eröffnung im Herbst 2025 – Werde VIP“
 - **Haupt-CTA**: E-Mail-Formular mit Button „Frühbucher-Rabatt sichern“
 - **Elemente**:
   - Countdown-Timer bis zum Launch

@@ -5,12 +5,12 @@ import { Metadata } from 'next';
 
 // Default metadata for the root URL
 export const metadata: Metadata = {
-  title: 'BestOfYou - Kommt bald',
+  title: 'Best of You - Kommt bald',
   description:
-    'Wir sind bald für Sie da! BestOfYou Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung.',
+    'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung.',
   keywords: [
     'Kommt bald',
-    'BestOfYou Bonn',
+    'Best of You Bonn',
     'Ästhetische Medizin',
     'Approbierte Ärzte',
     'Ärztliche Beratung',
@@ -18,18 +18,18 @@ export const metadata: Metadata = {
     'Medizinische Behandlungen',
   ],
   openGraph: {
-    title: 'BestOfYou - Kommt bald',
+    title: 'Best of You - Kommt bald',
     description:
-      'Wir sind bald für Sie da! BestOfYou Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung.',
+      'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung.',
     url: 'https://bestofyou-aesthetic.de',
-    siteName: 'BestOfYou - Kommt bald',
+    siteName: 'Best of You - Kommt bald',
     locale: 'de_DE',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BestOfYou - Kommt bald',
-    description: 'Wir sind bald für Sie da! BestOfYou Ästhetik - Ästhetische Medizin in Bonn.',
+    title: 'Best of You - Kommt bald',
+    description: 'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn.',
   },
 };
 

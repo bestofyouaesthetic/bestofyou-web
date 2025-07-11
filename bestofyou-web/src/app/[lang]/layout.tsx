@@ -11,51 +11,51 @@ export const generateStaticParams = async () => {
 // Metadata for each language
 const metadataByLang = {
   ar: {
-    title: 'BestOfYou - قريباً',
+    title: 'Best of You - قريباً',
     description:
-      'نحن قريباً! BestOfYou للتجميل - الطب التجميلي في بون. خدمات طبية تجميلية مقدمة من أطباء متخصصين مع استشارة مسبقة. تابعونا لمعرفة المزيد عن خدماتنا القادمة.',
+      'نحن قريباً! Best of You للتجميل - الطب التجميلي في بون. خدمات طبية تجميلية مقدمة من أطباء تجميل مع استشارة مسبقة. تابعونا لمعرفة المزيد عن خدماتنا القادمة.',
     keywords: [
       'قريباً',
-      'BestOfYou بون',
+      'Best of You بون',
       'الطب التجميلي',
       'أطباء تجميل',
       'استشارة طبية',
       'طب التجميل الترميمي',
       'علاجات تجميلية',
     ],
-    siteName: 'BestOfYou - قريباً',
+    siteName: 'Best of You - قريباً',
     locale: 'ar_SA',
   },
   de: {
-    title: 'BestOfYou - Kommt bald',
+    title: 'Best of You - Kommt bald',
     description:
-      'Wir sind bald für Sie da! BestOfYou Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung. Bleiben Sie dran für weitere Informationen zu unseren kommenden Leistungen.',
+      'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung. Bleiben Sie dran für weitere Informationen zu unseren kommenden Leistungen.',
     keywords: [
       'Kommt bald',
-      'BestOfYou Bonn',
+      'Best of You Bonn',
       'Ästhetische Medizin',
       'Approbierte Ärzte',
       'Ärztliche Beratung',
       'Ästhetisch-plastische Chirurgie',
       'Medizinische Behandlungen',
     ],
-    siteName: 'BestOfYou - Kommt bald',
+    siteName: 'Best of You - Kommt bald',
     locale: 'de_DE',
   },
   en: {
-    title: 'BestOfYou - Coming Soon',
+    title: 'Best of You - Coming Soon',
     description:
-      'Coming soon! BestOfYou Aesthetic - Aesthetic Medicine in Bonn. Professional treatments by licensed physicians with prior consultation. Stay tuned for more information about our upcoming services.',
+      'Coming soon! Best of You Aesthetics - Aesthetics Medicine in Bonn. Professional treatments by licensed physicians with prior consultation. Stay tuned for more information about our upcoming services.',
     keywords: [
       'Coming Soon',
-      'BestOfYou Bonn',
-      'Aesthetic Medicine',
+      'Best of You Bonn',
+      'Aesthetics Medicine',
       'Licensed Physicians',
       'Medical Consultation',
-      'Aesthetic Treatments',
+      'Aesthetics Treatments',
       'Medical Aesthetics',
     ],
-    siteName: 'BestOfYou - Coming Soon',
+    siteName: 'Best of You - Coming Soon',
     locale: 'en_US',
   },
 } as const;
@@ -74,15 +74,15 @@ export async function generateMetadata({
   const baseUrl = 'https://bestofyou-aesthetic.de';
   const currentUrl = `${baseUrl}${url}`;
   const imageUrl = `${baseUrl}/logo.webp`;
-  const siteName = 'BestOfYou Ästhetik';
+  const siteName = 'Best of You Ästhetik';
 
   return {
     title: meta.title,
     description: meta.description,
     keywords: [...meta.keywords], // Convert readonly array to mutable array
-    authors: [{ name: 'BestOfYou Ästhetik' }],
-    creator: 'BestOfYou Ästhetik',
-    publisher: 'BestOfYou Ästhetik',
+    authors: [{ name: 'Best of You Ästhetik' }],
+    creator: 'Best of You Ästhetik',
+    publisher: 'Best of You Ästhetik',
     formatDetection: {
       email: false,
       address: false,

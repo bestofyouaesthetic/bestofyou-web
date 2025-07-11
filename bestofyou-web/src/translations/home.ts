@@ -7,7 +7,7 @@ export const homeTranslations = {
   tagline: {
     de: 'Ihre Experten für ästhetische Behandlungen',
     ar: 'خبراؤنا في العلاجات التجميلية',
-    en: 'Your experts for aesthetic treatments',
+    en: 'Your experts for aesthetics treatments',
   },
   description: {
     de: 'Wir bieten die neuesten kosmetischen Behandlungen und Hautpflege an',

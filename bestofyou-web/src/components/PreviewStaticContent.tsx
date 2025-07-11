@@ -22,7 +22,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             <div>
               <img
                 src="/logo.webp"
-                alt="BestOfYou Aesthetic Logo"
+                alt="Best of You Aesthetic Logo"
                 width={180}
                 height={180}
                 className="h-32 w-auto"
@@ -49,7 +49,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                 Best Of You
               </h1>
               <h2 className="text-2xl md:text-3xl font-semibold text-brand-aesthetic mb-4 tracking-widest uppercase">
-                AESTHETIC
+                AESTHETICS
               </h2>
               <p className="text-xl text-gray-500 mb-6 font-medium">{t.comingSoon}</p>
               <p className="text-lg text-gray-600 mb-6">{t.description}</p>

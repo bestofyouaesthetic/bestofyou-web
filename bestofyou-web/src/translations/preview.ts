@@ -38,9 +38,9 @@ interface PreviewTranslations {
 export const previewTranslations: Record<string, PreviewTranslations> = {
   en: {
     title: 'Coming Soon',
-    subtitle: 'Welcome to our aesthetic medicine clinic!',
+    subtitle: 'Welcome to our aesthetics medicine clinic!',
     description:
-      'Starting this Fall, experience natural and responsible aesthetic medicine at the highest level. We are redefining aesthetics – with holistic care, the highest standards, and an atmosphere where you can feel completely at ease.',
+      'Starting this Fall, experience natural and responsible aesthetics medicine at the highest level. We are redefining aesthetics – with holistic care, the highest standards, and an atmosphere where you can feel completely at ease.',
     location: 'Located in the heart of Bonn Godesberg',
     days: 'Days',
     hours: 'Hours',
@@ -48,7 +48,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     seconds: 'Seconds',
     comingSoon: 'Coming Soon!',
     launchDate: 'Launching Fall 2025',
-    stayTuned: 'Experience the future of aesthetic medicine in Bonn Godesberg',
+    stayTuned: 'Experience the future of aesthetics medicine in Bonn Godesberg',
     // VIP Form
     vipTitle: 'Join Our VIP List',
     vipDescription:
