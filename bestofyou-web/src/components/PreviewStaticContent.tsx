@@ -21,7 +21,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             {/* Logo */}
             <div>
               <img
-                src="/logo_5.webp"
+                src="/logo.webp"
                 alt="BestOfYou Aesthetic Logo"
                 width={180}
                 height={180}
