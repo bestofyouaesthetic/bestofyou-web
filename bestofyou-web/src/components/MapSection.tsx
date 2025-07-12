@@ -1,5 +1,3 @@
-'use client';
-
 import { Lang } from '@/types/translations';
 
 const mapSectionHeading: Record<Lang, string> = {
