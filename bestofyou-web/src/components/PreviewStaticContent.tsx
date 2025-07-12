@@ -3,6 +3,7 @@ import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 import VipSubscribeForm from './VipSubscribeForm';
+import MapSection from './MapSection';
 
 interface PreviewStaticContentProps {
   lang: Lang;
@@ -80,6 +81,11 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             <div className="max-w-4xl mx-auto">
               <VipSubscribeForm lang={lang} />
             </div>
+          </div>
+
+          {/* Map Section */}
+          <div className="mt-12 max-w-4xl mx-auto">
+            <MapSection />
           </div>
         </div>
       </div>
