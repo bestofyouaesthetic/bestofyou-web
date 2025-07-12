@@ -1,10 +1,22 @@
 'use client';
 
-export default function MapSection() {
+import { Lang } from '@/types/translations';
+
+const mapSectionHeading: Record<Lang, string> = {
+  de: 'Bald für Sie im Herzen von Bonn Godesberg',
+  en: 'Coming soon to the heart of Bonn Godesberg',
+  ar: 'قريباً في قلب بون جودسبرج',
+};
+
+interface MapSectionProps {
+  lang: Lang;
+}
+
+export default function MapSection({ lang }: MapSectionProps) {
   return (
     <section className="w-full">
       <h2 className="text-2xl md:text-3xl font-bold text-brand-best mb-6 text-center">
-        So finden Sie uns
+        {mapSectionHeading[lang]}
       </h2>
       <div className="w-full h-[400px] rounded-2xl overflow-hidden shadow-md">
         <iframe

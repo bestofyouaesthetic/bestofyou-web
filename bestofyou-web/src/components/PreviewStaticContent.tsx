@@ -85,7 +85,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
 
           {/* Map Section */}
           <div className="mt-12 max-w-4xl mx-auto">
-            <MapSection />
+            <MapSection lang={lang} />
           </div>
         </div>
       </div>
