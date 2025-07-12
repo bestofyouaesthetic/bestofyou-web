@@ -131,7 +131,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     minutes: 'دقائق',
     seconds: 'ثواني',
     comingSoon: 'الافتتاح قريبًا',
-    launchDate: 'بدء التشغيل في الخريف ٢٠٢٥',
+    launchDate: 'الافتتاح في خريف 2025',
     stayTuned: 'جرب مستقبل الطب التجميلي في بون جودسبرج',
     // VIP Form
     vipTitle: 'قائمة VIP',
