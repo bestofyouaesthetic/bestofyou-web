@@ -23,7 +23,7 @@ export default function Footer() {
           </Link>
         </div>
         <div>
-          <p>© {new Date().getFullYear()} Best of You Aesthetics</p>
+          <p>© {new Date().getFullYear()} Best of You Aesthetics – Alle Rechte vorbehalten.</p>
         </div>
       </div>
     </footer>
