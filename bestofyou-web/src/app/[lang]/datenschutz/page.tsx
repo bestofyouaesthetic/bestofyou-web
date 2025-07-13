@@ -18,7 +18,10 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
   }
 
   return (
-    <div className="container mx-auto px-5 py-8 max-w-4xl sm:py-10 md:px-4 md:py-12" dir="ltr">
+    <div
+      className="container mx-auto px-5 py-8 max-w-4xl sm:py-10 md:px-4 md:py-12 mt-32"
+      dir="ltr"
+    >
       <div className="mb-6 sm:mb-8 md:mb-10">
         <Link
           href={`/${lang}`}
