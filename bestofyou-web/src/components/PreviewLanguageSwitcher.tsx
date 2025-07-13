@@ -14,6 +14,11 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
   const handleLangChange = (lang: Lang) => {
     if (!pathname) return;
 
+    // Save scroll position before navigating
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('scrollY', window.scrollY.toString());
+    }
+
     const segments = pathname.split('/');
     if (segments.length > 1) {
       segments[1] = lang;
