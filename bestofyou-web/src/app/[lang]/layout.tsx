@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getAvailableLanguages, Lang } from '@/types/translations';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import '../globals.css';
 
 export const generateStaticParams = async () => {
@@ -174,6 +175,7 @@ export default async function LocaleLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-gray-50 min-h-screen`}>
+        <Header lang={lang} />
         <main className="flex-1 pt-16">
           <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
