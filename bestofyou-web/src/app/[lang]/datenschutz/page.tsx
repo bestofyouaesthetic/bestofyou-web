@@ -42,63 +42,186 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         <p className="text-sm sm:text-base">
           Haddad & Shubei Management GbR
           <br />
-          Argelanderstraße 106
+          Am Michaelshof 4A, 3. OG
           <br />
-          53115 Bonn
+          53177 Bonn
           <br />
           E-Mail: info@bestofyou-aesthetic.de
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          2. Erhebung personenbezogener Daten
+          2. Allgemeine Hinweise zur Datenverarbeitung
         </h3>
-        <p className="mb-1.5 sm:mb-2">
-          Bei der Kontaktaufnahme mit uns werden folgende Daten verarbeitet:
+        <p className="text-sm sm:text-base">
+          Wir nehmen den Schutz Ihrer personenbezogenen Daten sehr ernst. Wir behandeln Ihre Daten
+          vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser
+          Datenschutzerklärung.
+        </p>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          3. Erhebung und Verarbeitung personenbezogener Daten
+        </h3>
+        <b>a) Beim Besuch der Website</b>
+        <p className="text-sm sm:text-base">
+          Beim Besuch unserer Website erhebt unser Hosting-Dienstleister Netlify automatisch
+          sogenannte Server-Logfiles. Diese beinhalten z. B.:
+        </p>
+        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
+          <li className="pl-2">IP-Adresse (ggf. anonymisiert)</li>
+          <li className="pl-2">Datum und Uhrzeit des Zugriffs</li>
+          <li className="pl-2">Browsertyp und Betriebssystem</li>
+          <li className="pl-2">Referrer-URL</li>
+        </ul>
+        <p className="text-sm sm:text-base">
+          Diese Daten dienen der technischen Bereitstellung und Sicherheit der Website und werden
+          nicht zur Erstellung persönlicher Profile verwendet.
+        </p>
+
+        <b>b) Bei der Nutzung des Kontakt- bzw. Frühbucherformulars</b>
+        <p className="text-sm sm:text-base">
+          Wenn Sie unser Formular ausfüllen, erfassen wir folgende personenbezogene Daten:
         </p>
         <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
           <li className="pl-2">Name</li>
           <li className="pl-2">E-Mail-Adresse</li>
-          <li className="pl-2">Freiwillige Nachricht</li>
+          <li className="pl-2">Ihre Nachricht (freiwillig)</li>
           <li className="pl-2">Zeitpunkt der Übermittlung</li>
         </ul>
-
-        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
-          3. Zweck der Datenverarbeitung
-        </h3>
-        <p className="text-sm sm:text-base font-medium">
-          Ihre Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage und für die Zusendung von
-          Informationen über unsere bevorstehende Eröffnung verwendet.
+        <p className="text-sm sm:text-base">
+          Das Formular wird über Netlify Forms bereitgestellt. Die Daten werden verschlüsselt an uns
+          übermittelt und von Netlify verarbeitet.
         </p>
 
-        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
-          4. Rechtsgrundlage
-        </h3>
+        <b>c) E-Mail-Kommunikation mit Resend</b>
         <p className="text-sm sm:text-base">
-          Die Verarbeitung Ihrer Daten erfolgt auf Grundlage Ihrer freiwilligen Einwilligung (Art. 6
-          Abs. 1 lit. a DSGVO).
+          Für den Versand von Bestätigungs- oder Informations-E-Mails nutzen wir den Dienst Resend
+          (resend.com). Dabei werden Ihre E-Mail-Adresse und ggf. Ihr Name an Resend übermittelt, um
+          die Nachricht zustellen zu können.
+          <br />
+          Resend verarbeitet diese Daten auf Servern in den USA. Die Übermittlung erfolgt auf
+          Grundlage der EU-Standardvertragsklauseln gemäß Art. 46 DSGVO, um ein angemessenes
+          Datenschutzniveau zu gewährleisten. Weitere Informationen finden Sie in der
+          Datenschutzerklärung (
+          <a href="https://resend.com/legal/privacy" target="_blank" rel="noopener noreferrer">
+            https://resend.com/legal/privacy
+          </a>
+          ) von Resend.
         </p>
 
-        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
-          5. Speicherdauer
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          4. Zwecke der Verarbeitung
+        </h3>
+        <p className="text-sm sm:text-base">Ihre Daten werden verarbeitet zu folgenden Zwecken:</p>
+        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
+          <li className="pl-2">Beantwortung Ihrer Anfrage</li>
+          <li className="pl-2">Planung und Durchführung unserer Eröffnung</li>
+          <li className="pl-2">Optimierung unserer Website</li>
+          <li className="pl-2">Sicherstellung der Systemsicherheit</li>
+        </ul>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          5. Rechtsgrundlagen
         </h3>
         <p className="text-sm sm:text-base">
-          Ihre Daten werden gelöscht, sobald sie für die Erreichung des Zweckes nicht mehr
-          erforderlich sind.
+          Die Verarbeitung Ihrer Daten erfolgt auf Grundlage von:
+        </p>
+        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
+          <li className="pl-2">
+            Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO (z. B. bei Formularnutzung)
+          </li>
+          <li className="pl-2">
+            Unserem berechtigten Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO (z. B. technische
+            Sicherheit, Webhosting)
+          </li>
+        </ul>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          6. Speicherdauer
+        </h3>
+        <p className="text-sm sm:text-base">
+          Wir speichern Ihre Daten nur so lange, wie es für die genannten Zwecke erforderlich ist
+          oder gesetzliche Aufbewahrungspflichten bestehen. Danach werden Ihre Daten gelöscht oder
+          anonymisiert.
         </p>
 
-        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
-          6. Betroffenenrechte
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          7. Datenweitergabe
         </h3>
         <p className="text-sm sm:text-base">
-          Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
-          Widerspruch gegen die Verarbeitung sowie auf Datenübertragbarkeit.
+          Eine Weitergabe Ihrer Daten an Dritte erfolgt nicht, es sei denn:
+        </p>
+        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
+          <li className="pl-2">Sie haben ausdrücklich eingewilligt, oder</li>
+          <li className="pl-2">
+            dies ist zur Erfüllung gesetzlicher Pflichten oder zur Vertragserfüllung erforderlich.
+          </li>
+        </ul>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          8. Ihre Rechte
+        </h3>
+        <p className="text-sm sm:text-base">Sie haben gemäß DSGVO folgende Rechte:</p>
+        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
+          <li className="pl-2">Recht auf Auskunft (Art. 15 DSGVO)</li>
+          <li className="pl-2">Recht auf Berichtigung (Art. 16 DSGVO)</li>
+          <li className="pl-2">Recht auf Löschung (Art. 17 DSGVO)</li>
+          <li className="pl-2">Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+          <li className="pl-2">Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+          <li className="pl-2">Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+          <li className="pl-2">Recht auf Widerruf einer Einwilligung (Art. 7 Abs. 3 DSGVO)</li>
+        </ul>
+        <p className="text-sm sm:text-base">
+          Bitte wenden Sie sich dazu an: info@bestofyou-aesthetic.de
         </p>
 
-        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
-          7. Beschwerderecht
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          9. Beschwerderecht
         </h3>
         <p className="text-sm sm:text-base">
-          Sie haben das Recht, sich bei der zuständigen Aufsichtsbehörde zu beschweren.
+          Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen die
+          DSGVO verstößt, haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu
+          beschweren.
+        </p>
+        <p className="text-sm sm:text-base">
+          Zuständig für Nordrhein-Westfalen:
+          <br />
+          Landesbeauftragte für Datenschutz und Informationsfreiheit NRW
+          <br />
+          Kavalleriestraße 2–4
+          <br />
+          40213 Düsseldorf
+          <br />
+          <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener noreferrer">
+            https://www.ldi.nrw.de
+          </a>
+        </p>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          10. Internationale Datenübermittlung
+        </h3>
+        <p className="text-sm sm:text-base">
+          Unsere Website wird über Netlify gehostet, und wir nutzen Resend für den Versand von
+          E-Mails. Beide Dienstleister verarbeiten Daten auf Servern in den USA.
+        </p>
+        <p className="text-sm sm:text-base">
+          Die Übermittlung personenbezogener Daten in Drittländer erfolgt auf Grundlage:
+        </p>
+        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
+          <li className="pl-2">von EU-Standardvertragsklauseln gemäß Art. 46 DSGVO oder</li>
+          <li className="pl-2">eines Angemessenheitsbeschlusses der Europäischen Kommission.</li>
+        </ul>
+        <p className="text-sm sm:text-base">
+          Wir stellen sicher, dass unsere Dienstleister geeignete technische und organisatorische
+          Maßnahmen zum Schutz Ihrer Daten einsetzen.
+        </p>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          11. Änderungen dieser Datenschutzerklärung
+        </h3>
+        <p className="text-sm sm:text-base">
+          Wir behalten uns vor, diese Datenschutzerklärung bei Änderungen unserer Website, der
+          Datenverarbeitung oder rechtlichen Vorgaben zu aktualisieren. Es gilt jeweils die
+          aktuelle, auf dieser Seite veröffentlichte Version.
         </p>
       </div>
     </div>
