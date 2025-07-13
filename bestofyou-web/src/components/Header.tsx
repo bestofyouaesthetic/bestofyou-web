@@ -13,14 +13,14 @@ export default function Header({ lang }: HeaderProps) {
         <div className="flex flex-row justify-between items-center">
           {/* Logo */}
           <div>
-            <Link href={`/${lang}`}>
+            <Link href={`/${lang}`} className="focus:outline-none">
               <img
                 src="/logo.webp"
                 alt="Best of You Aesthetic Logo"
                 width={180}
                 height={180}
                 className="h-32 w-auto"
-                loading="eager"
+                style={{ cursor: 'pointer' }}
               />
             </Link>
           </div>
