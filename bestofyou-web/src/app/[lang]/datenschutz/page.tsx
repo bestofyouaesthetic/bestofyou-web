@@ -117,7 +117,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         <p className="text-sm sm:text-base">Ihre Daten werden verarbeitet zu folgenden Zwecken:</p>
         <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
           <li className="pl-2">Beantwortung Ihrer Anfrage</li>
-          <li className="pl-2">Planung und Durchführung unserer Eröffnung</li>
+          <li className="pl-2">Mitteilung und Kommunikation</li>
           <li className="pl-2">Optimierung unserer Website</li>
           <li className="pl-2">Sicherstellung der Systemsicherheit</li>
         </ul>
