@@ -62,7 +62,17 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          3. Erhebung und Verarbeitung personenbezogener Daten
+          3. Einsatz von Google Maps und Cookie-Einwilligung
+        </h3>
+        <p className="text-sm sm:text-base">
+          Für die Anzeige der interaktiven Karte auf unserer Website verwenden wir Google Maps. Die
+          Karte wird erst geladen, wenn Sie der Verwendung von Cookies für Google Maps ausdrücklich
+          zustimmen. Weitere Informationen finden Sie in unserem Cookie-Hinweis und in der
+          Datenschutzerklärung von Google.
+        </p>
+
+        <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
+          4. Erhebung und Verarbeitung personenbezogener Daten
         </h3>
         <b>a) Beim Besuch der Website</b>
         <p className="text-sm sm:text-base">
@@ -112,7 +122,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          4. Zwecke der Verarbeitung
+          5. Zwecke der Verarbeitung
         </h3>
         <p className="text-sm sm:text-base">Ihre Daten werden verarbeitet zu folgenden Zwecken:</p>
         <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
@@ -123,7 +133,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </ul>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          5. Rechtsgrundlagen
+          6. Rechtsgrundlagen
         </h3>
         <p className="text-sm sm:text-base">
           Die Verarbeitung Ihrer Daten erfolgt auf Grundlage von:
@@ -139,7 +149,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </ul>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          6. Speicherdauer
+          7. Speicherdauer
         </h3>
         <p className="text-sm sm:text-base">
           Wir speichern Ihre Daten nur so lange, wie es für die genannten Zwecke erforderlich ist
@@ -148,7 +158,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          7. Datenweitergabe
+          8. Datenweitergabe
         </h3>
         <p className="text-sm sm:text-base">
           Eine Weitergabe Ihrer Daten an Dritte erfolgt nicht, es sei denn:
@@ -161,7 +171,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </ul>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          8. Ihre Rechte
+          9. Ihre Rechte
         </h3>
         <p className="text-sm sm:text-base">Sie haben gemäß DSGVO folgende Rechte:</p>
         <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
@@ -178,7 +188,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          9. Beschwerderecht
+          10. Beschwerderecht
         </h3>
         <p className="text-sm sm:text-base">
           Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen die
@@ -200,7 +210,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          10. Internationale Datenübermittlung
+          11. Internationale Datenübermittlung
         </h3>
         <p className="text-sm sm:text-base">
           Unsere Website wird über Netlify gehostet, und wir nutzen Resend für den Versand von
@@ -219,7 +229,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          11. Änderungen dieser Datenschutzerklärung
+          12. Änderungen dieser Datenschutzerklärung
         </h3>
         <p className="text-sm sm:text-base">
           Wir behalten uns vor, diese Datenschutzerklärung bei Änderungen unserer Website, der
