@@ -28,4 +28,4 @@ export default function GAScript() {
   }, []);
 
   return null;
-} 
+}
