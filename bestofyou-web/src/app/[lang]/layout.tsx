@@ -3,6 +3,7 @@ import { getAvailableLanguages, Lang } from '@/types/translations';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { CookieBanner } from '@/components/CookieConsent';
+import GAScript from '@/components/GAScript';
 import '../globals.css';
 import ScrollRestorer from '@/components/ScrollRestorer';
 
@@ -184,6 +185,7 @@ export default async function LocaleLayout({
         </main>
         <Footer />
         <CookieBanner lang={lang} />
+        <GAScript />
       </body>
     </html>
   );
