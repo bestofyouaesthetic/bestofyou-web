@@ -14,8 +14,16 @@ export default function CookieConsent({ children, lang }: CookieConsentProps) {
   const [consent, setConsent] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('cookie_consent_google_maps');
-    setConsent(stored === 'true');
+    const checkConsent = () => {
+      const stored = localStorage.getItem('cookie_consent_google_maps');
+      setConsent(stored === 'true');
+    };
+    checkConsent();
+    const handler = () => checkConsent();
+    window.addEventListener('cookieConsentChanged', handler);
+    return () => {
+      window.removeEventListener('cookieConsentChanged', handler);
+    };
   }, []);
 
   const handleConsent = () => {
@@ -66,7 +74,10 @@ export function CookieBanner({ lang }: { lang: Lang }) {
 
   const handleAccept = () => {
     localStorage.setItem('cookie_banner_accepted', 'true');
+    // Also set Google Maps consent for immediate map display
+    localStorage.setItem('cookie_consent_google_maps', 'true');
     setVisible(false);
+    window.dispatchEvent(new Event('cookieConsentChanged'));
   };
   const handleNotNow = () => {
     setVisible(false);
