@@ -10,12 +10,32 @@ interface CookieConsentProps {
   lang: Lang;
 }
 
+// Constants
+const CONSENT_EXPIRATION_DAYS = 180; // 6 months
+const MS_PER_DAY = 86400000;
+
+function isConsentExpired() {
+  const ts = localStorage.getItem('cookie_consent_timestamp');
+  if (!ts) return true;
+  const now = Date.now();
+  return now - Number(ts) > CONSENT_EXPIRATION_DAYS * MS_PER_DAY;
+}
+
 export default function CookieConsent({ children, lang }: CookieConsentProps) {
   const [consent, setConsent] = useState(false);
 
   useEffect(() => {
     const checkConsent = () => {
       const stored = localStorage.getItem('cookie_consent_google_maps');
+      // Check expiration
+      if (stored === 'true' && isConsentExpired()) {
+        localStorage.removeItem('cookie_consent_google_maps');
+        localStorage.removeItem('cookie_banner_accepted');
+        localStorage.removeItem('cookie_consent_timestamp');
+        setConsent(false);
+        window.dispatchEvent(new Event('cookieConsentChanged'));
+        return;
+      }
       setConsent(stored === 'true');
     };
     checkConsent();
@@ -28,8 +48,8 @@ export default function CookieConsent({ children, lang }: CookieConsentProps) {
 
   const handleConsent = () => {
     localStorage.setItem('cookie_consent_google_maps', 'true');
-    // Also set the general cookie banner as accepted
     localStorage.setItem('cookie_banner_accepted', 'true');
+    localStorage.setItem('cookie_consent_timestamp', String(Date.now()));
     window.dispatchEvent(new Event('cookieConsentChanged'));
     setConsent(true);
   };
@@ -83,10 +103,22 @@ export function CookieBanner({ lang }: { lang: Lang }) {
     };
   }, []);
 
+  // Add bottom padding to body when banner is visible
+  useEffect(() => {
+    if (visible) {
+      document.body.style.paddingBottom = '80px'; // Adjust to match banner height
+    } else {
+      document.body.style.paddingBottom = '';
+    }
+    return () => {
+      document.body.style.paddingBottom = '';
+    };
+  }, [visible]);
+
   const handleAccept = () => {
     localStorage.setItem('cookie_banner_accepted', 'true');
-    // Also set Google Maps consent for immediate map display
     localStorage.setItem('cookie_consent_google_maps', 'true');
+    localStorage.setItem('cookie_consent_timestamp', String(Date.now()));
     setVisible(false);
     window.dispatchEvent(new Event('cookieConsentChanged'));
   };
