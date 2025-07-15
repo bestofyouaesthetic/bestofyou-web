@@ -28,6 +28,9 @@ export default function CookieConsent({ children, lang }: CookieConsentProps) {
 
   const handleConsent = () => {
     localStorage.setItem('cookie_consent_google_maps', 'true');
+    // Also set the general cookie banner as accepted
+    localStorage.setItem('cookie_banner_accepted', 'true');
+    window.dispatchEvent(new Event('cookieConsentChanged'));
     setConsent(true);
   };
 
@@ -68,8 +71,16 @@ export function CookieBanner({ lang }: { lang: Lang }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('cookie_banner_accepted');
-    setVisible(stored !== 'true');
+    const checkBanner = () => {
+      const stored = localStorage.getItem('cookie_banner_accepted');
+      setVisible(stored !== 'true');
+    };
+    checkBanner();
+    const handler = () => checkBanner();
+    window.addEventListener('cookieConsentChanged', handler);
+    return () => {
+      window.removeEventListener('cookieConsentChanged', handler);
+    };
   }, []);
 
   const handleAccept = () => {
