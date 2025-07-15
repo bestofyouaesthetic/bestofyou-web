@@ -21,6 +21,7 @@
     
     # CSP - adjust as needed based on your requirements
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https:; frame-src 'self' https://www.google.com https://maps.google.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'"
+    Content-Security-Policy = "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; object-src 'none';"
     
     # Cache control for HTML
     Cache-Control = "public, max-age=0, must-revalidate"
