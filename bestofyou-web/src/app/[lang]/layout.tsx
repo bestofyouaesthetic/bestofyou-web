@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getAvailableLanguages, Lang } from '@/types/translations';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { CookieBanner } from '@/components/CookieConsent';
 import '../globals.css';
 import ScrollRestorer from '@/components/ScrollRestorer';
 
@@ -182,6 +183,7 @@ export default async function LocaleLayout({
           <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
         <Footer />
+        <CookieBanner lang={lang} />
       </body>
     </html>
   );

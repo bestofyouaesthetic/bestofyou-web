@@ -37,3 +37,66 @@ export default function CookieConsent({ children, lang }: CookieConsentProps) {
     </div>
   );
 }
+
+// Add translations for the new cookie banner
+const cookieBannerText: Record<Lang, string> = {
+  de: 'Wir verwenden optionale Cookies nur für Google Maps. Sie können diese Cookies akzeptieren, um die Karte anzuzeigen, oder später entscheiden.',
+  en: 'We only use optional cookies for Google Maps. You can accept these cookies to display the map, or decide later.',
+  ar: 'نستخدم فقط ملفات تعريف الارتباط الاختيارية لخرائط Google. يمكنك قبول هذه الملفات لعرض الخريطة أو اتخاذ القرار لاحقًا.',
+};
+const acceptText: Record<Lang, string> = {
+  de: 'Akzeptieren',
+  en: 'Accept',
+  ar: 'موافقة',
+};
+const notNowText: Record<Lang, string> = {
+  de: 'Jetzt nicht',
+  en: 'Not now',
+  ar: 'ليس الآن',
+};
+
+// CookieBanner: site-wide cookie consent banner
+export function CookieBanner({ lang }: { lang: Lang }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const stored = localStorage.getItem('cookie_banner_accepted');
+    setVisible(stored !== 'true');
+  }, []);
+
+  const handleAccept = () => {
+    localStorage.setItem('cookie_banner_accepted', 'true');
+    setVisible(false);
+  };
+  const handleNotNow = () => {
+    setVisible(false);
+  };
+
+  if (!visible) return null;
+
+  return (
+    <div className="fixed bottom-0 left-0 w-full z-50">
+      <div className="bg-white border-t border-gray-200 shadow-lg w-full">
+        <div className="max-w-xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+          <span className="text-sm text-gray-800 flex-1 text-center sm:text-left">
+            {cookieBannerText[lang]}
+          </span>
+          <div className="flex gap-2">
+            <button
+              className="bg-brand-best text-white px-4 py-2 rounded shadow hover:bg-brand-best-dark transition text-sm"
+              onClick={handleAccept}
+            >
+              {acceptText[lang]}
+            </button>
+            <button
+              className="bg-gray-100 text-gray-700 px-4 py-2 rounded shadow hover:bg-gray-200 transition text-sm border border-gray-300"
+              onClick={handleNotNow}
+            >
+              {notNowText[lang]}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
