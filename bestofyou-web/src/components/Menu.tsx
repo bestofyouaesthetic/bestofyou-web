@@ -41,7 +41,7 @@ export default function Menu() {
       <div className="hidden md:flex space-x-8 items-center">
         <div className="relative">
           <button
-            className={`font-semibold text-lg text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
+            className={`font-semibold text-base text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
               activeMenu === 'behandlungen' ? 'border-b-2 border-[#7A4D32]' : ''
             }`}
             onClick={() => handleMenuClick('behandlungen')}
@@ -51,17 +51,17 @@ export default function Menu() {
 
           {/* Behandlungen Dropdown */}
           <div
-            className={`absolute top-full left-0 mt-2 bg-[#f9f6f0] border border-gray-200 rounded-md shadow-lg z-50 transition-all duration-300 ease-in-out ${
+            className={`absolute top-full left-0 bg-[#f9f6f0] border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
               activeMenu === 'behandlungen'
                 ? 'opacity-100 transform translate-y-0'
-                : 'opacity-0 transform -translate-y-2 pointer-events-none'
+                : 'opacity-0 transform -translate-y-1 pointer-events-none'
             }`}
           >
             <ul className="py-2 min-w-[200px] px-4">
               <li>
                 <a
                   href="#"
-                  className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+                  className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
                 >
                   BOTOX & MUSKELRELAXANS
                 </a>
@@ -69,7 +69,7 @@ export default function Menu() {
               <li>
                 <a
                   href="#"
-                  className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+                  className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
                 >
                   HYALURON & VOLUMENAUFBAU
                 </a>
@@ -80,7 +80,7 @@ export default function Menu() {
 
         <div className="relative">
           <button
-            className={`font-semibold text-lg text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
+            className={`font-semibold text-base text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
               activeMenu === 'preise' ? 'border-b-2 border-[#7A4D32]' : ''
             }`}
             onClick={() => handleMenuClick('preise')}
@@ -90,17 +90,17 @@ export default function Menu() {
 
           {/* Preise Dropdown */}
           <div
-            className={`absolute top-full left-0 mt-2 bg-[#f9f6f0] border border-gray-200 rounded-md shadow-lg z-50 transition-all duration-300 ease-in-out ${
+            className={`absolute top-full left-0 bg-[#f9f6f0] border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
               activeMenu === 'preise'
                 ? 'opacity-100 transform translate-y-0'
-                : 'opacity-0 transform -translate-y-2 pointer-events-none'
+                : 'opacity-0 transform -translate-y-1 pointer-events-none'
             }`}
           >
             <ul className="py-2 min-w-[200px] px-4">
               <li>
                 <a
                   href="#"
-                  className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+                  className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
                 >
                   PREISLISTE
                 </a>
@@ -108,7 +108,7 @@ export default function Menu() {
               <li>
                 <a
                   href="#"
-                  className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+                  className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
                 >
                   PAKETE & ANGEBOTE
                 </a>
@@ -136,20 +136,20 @@ export default function Menu() {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-[#f9f6f0] shadow-lg z-50 transition-all duration-300 ease-in-out ${
+        className={`md:hidden absolute top-full left-0 w-full bg-[#f9f6f0] shadow-lg z-40 transition-all duration-300 ease-in-out ${
           open
             ? 'opacity-100 transform translate-y-0'
             : 'opacity-0 transform -translate-y-2 pointer-events-none'
         }`}
       >
         <ul className="flex flex-col py-4 px-4">
-          <li className="font-semibold text-lg text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-2 text-left">
+          <li className="font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-2 text-left">
             BEHANDLUNGEN
           </li>
           <li>
             <a
               href="#"
-              className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+              className="block py-2 text-xs text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
             >
               BOTOX & MUSKELRELAXANS
             </a>
@@ -157,18 +157,18 @@ export default function Menu() {
           <li>
             <a
               href="#"
-              className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+              className="block py-2 text-xs text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
             >
               HYALURON & VOLUMENAUFBAU
             </a>
           </li>
-          <li className="font-semibold text-lg text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-2 mt-4 text-left">
+          <li className="font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-2 mt-4 text-left">
             PREISE
           </li>
           <li>
             <a
               href="#"
-              className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+              className="block py-2 text-xs text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
             >
               PREISLISTE
             </a>
@@ -176,7 +176,7 @@ export default function Menu() {
           <li>
             <a
               href="#"
-              className="block py-2 text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
+              className="block py-2 text-xs text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left"
             >
               PAKETE & ANGEBOTE
             </a>
