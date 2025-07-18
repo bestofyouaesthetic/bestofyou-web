@@ -1,3 +1,6 @@
+const { getGitInfo } = require('./lib/gitInfo');
+const git = getGitInfo();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
@@ -20,8 +23,8 @@ const nextConfig = {
 
   // Add Git info to environment
   env: {
-    NEXT_PUBLIC_GIT_COMMIT: process.env.COMMIT_REF || 'local',
-    NEXT_PUBLIC_GIT_BRANCH: process.env.BRANCH || process.env.HEAD || 'local',
+    NEXT_PUBLIC_GIT_BRANCH: git.branch,
+    NEXT_PUBLIC_GIT_COMMIT: git.commit,
     NEXT_PUBLIC_GIT_TIMESTAMP: new Date().toISOString(),
   },
 
