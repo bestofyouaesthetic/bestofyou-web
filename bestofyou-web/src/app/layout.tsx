@@ -1,6 +1,5 @@
 import './globals.css';
 import { ReactNode } from 'react';
-import GitInfoMeta from '@/components/GitInfoMeta';
 import { Metadata } from 'next';
 
 // Default metadata for the root URL
@@ -40,7 +39,6 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <>
-      <GitInfoMeta />
       {/* Hidden Netlify form for unsubscribe functionality */}
       <form name="unsubscribe" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
         <input type="email" name="email" />
