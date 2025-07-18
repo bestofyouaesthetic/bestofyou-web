@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
+import Menu from './Menu';
 import { Lang } from '@/types/translations';
 
 interface HeaderProps {
@@ -24,8 +25,9 @@ export default function Header({ lang }: HeaderProps) {
             </Link>
           </div>
 
-          {/* Language Switcher */}
-          <div className="relative">
+          {/* Menu and Language Switcher */}
+          <div className="flex justify-between items-center">
+            <Menu />
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
         </div>
