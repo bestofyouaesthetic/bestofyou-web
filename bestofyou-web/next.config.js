@@ -1,6 +1,3 @@
-const { getGitInfo } = require('./lib/gitInfo');
-const git = getGitInfo();
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
@@ -20,13 +17,6 @@ const nextConfig = {
 
   // Security: Disable powered by header
   poweredByHeader: false,
-
-  // Add Git info to environment
-  env: {
-    NEXT_PUBLIC_GIT_BRANCH: git.branch,
-    NEXT_PUBLIC_GIT_COMMIT: git.commit,
-    NEXT_PUBLIC_GIT_TIMESTAMP: new Date().toISOString(),
-  },
 
   // Webpack configuration with security settings
   webpack: (config, { isServer }) => {
