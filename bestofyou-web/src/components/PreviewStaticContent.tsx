@@ -16,7 +16,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
     <div className="relative min-h-screen flex flex-col">
       {/* Main Content */}
       <div className="flex-1 pt-48 md:pt-40 pb-8">
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="max-w-6xl mx-auto px-6 md:px-4">
           {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
