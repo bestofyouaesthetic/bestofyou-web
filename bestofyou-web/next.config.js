@@ -20,12 +20,9 @@ const nextConfig = {
 
   // Add Git info to environment
   env: {
-    NEXT_PUBLIC_GIT_COMMIT:
-      process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT || 'local',
-    NEXT_PUBLIC_GIT_BRANCH:
-      process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF || process.env.BRANCH || 'local',
-    NEXT_PUBLIC_GIT_TIMESTAMP:
-      process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_TIMESTAMP || new Date().toISOString(),
+    NEXT_PUBLIC_GIT_COMMIT: process.env.COMMIT_REF || 'local',
+    NEXT_PUBLIC_GIT_BRANCH: process.env.BRANCH || process.env.HEAD || 'local',
+    NEXT_PUBLIC_GIT_TIMESTAMP: new Date().toISOString(),
   },
 
   // Webpack configuration with security settings
