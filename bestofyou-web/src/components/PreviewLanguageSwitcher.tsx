@@ -1,7 +1,14 @@
 'use client';
 
+import { useState, useRef, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { Lang } from '@/types/translations';
+import { Lang, getAvailableLanguages } from '@/types/translations';
+
+const langShort: Record<Lang, string> = {
+  de: 'DE',
+  ar: 'AR',
+  en: 'EN',
+};
 
 interface PreviewLanguageSwitcherProps {
   currentLang: Lang;
@@ -10,15 +17,15 @@ interface PreviewLanguageSwitcherProps {
 export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const handleLangChange = (lang: Lang) => {
+    setOpen(false);
     if (!pathname) return;
-
-    // Save scroll position before navigating
     if (typeof window !== 'undefined') {
       sessionStorage.setItem('scrollY', window.scrollY.toString());
     }
-
     const segments = pathname.split('/');
     if (segments.length > 1) {
       segments[1] = lang;
@@ -27,31 +34,61 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
     router.push(newPath);
   };
 
-  const languages = [
-    { code: 'de', display: 'DE' },
-    { code: 'ar', display: 'AR' },
-    { code: 'en', display: 'EN' },
-  ] as const;
+  // Close dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    if (open) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [open]);
 
   return (
-    <div className="flex items-center space-x-1">
-      {languages.map(({ code, display }) => (
-        <button
-          key={code}
-          type="button"
-          onClick={() => handleLangChange(code as Lang)}
-          className={`
-            px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer
-            transition-colors duration-200 flex items-center
-            ${
-              currentLang === code
-                ? 'text-gray-900 bg-gray-100'
-                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
-            }`}
+    <div className="relative" ref={dropdownRef}>
+      <button
+        type="button"
+        className="flex items-center px-3 py-1.5 rounded-md text-sm font-normal bg-white hover:bg-gray-50 text-gray-500 focus:outline-none transition"
+        onClick={() => setOpen(v => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+      >
+        <span className="mr-1">{langShort[currentLang]}</span>
+        <svg
+          className="w-4 h-4 ml-1 text-gray-300"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
         >
-          {display}
-        </button>
-      ))}
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      {open && (
+        <ul className="absolute right-0 top-full min-w-full w-auto bg-gray-50 rounded-b-md z-50 py-1 animate-fade-in">
+          {getAvailableLanguages().map(lang => (
+            <li key={lang}>
+              <button
+                type="button"
+                onClick={() => handleLangChange(lang)}
+                className={`w-full px-3 py-2 text-sm rounded-md text-left font-normal transition-colors duration-150 ${
+                  lang === currentLang
+                    ? 'bg-gray-100 text-gray-700 font-semibold'
+                    : 'text-gray-500 hover:bg-gray-100'
+                }`}
+              >
+                {langShort[lang]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
