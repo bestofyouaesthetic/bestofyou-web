@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Lang } from '@/types/translations';
 import { previewTranslations } from '@/translations/preview';
-import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 import VipSubscribeForm from './VipSubscribeForm';
 import MapSection from './MapSection';
 
@@ -15,30 +14,6 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      {/* Fixed Header */}
-      <header className="w-full fixed top-0 left-0 right-0 z-50 py-4 bg-[#f9f6f0] transition-colors duration-300">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-row justify-between items-center">
-            {/* Logo */}
-            <div>
-              <img
-                src="/logo.webp"
-                alt="Best of You Aesthetic Logo"
-                width={180}
-                height={180}
-                className="h-32 w-auto"
-                loading="eager"
-              />
-            </div>
-
-            {/* Language Switcher */}
-            <div className="relative">
-              <PreviewLanguageSwitcher currentLang={lang} />
-            </div>
-          </div>
-        </div>
-      </header>
-
       {/* Main Content */}
       <div className="flex-1 pt-48 md:pt-40 pb-8">
         <div className="max-w-6xl mx-auto px-4">

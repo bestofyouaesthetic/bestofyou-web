@@ -17,10 +17,9 @@ export default function Header({ lang }: HeaderProps) {
               <img
                 src="/logo.webp"
                 alt="Best of You Aesthetic Logo"
-                width={180}
-                height={180}
-                className="h-32 w-auto"
-                style={{ cursor: 'pointer' }}
+                width={128}
+                height={128}
+                className="cursor-pointer"
               />
             </Link>
           </div>
