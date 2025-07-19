@@ -18,12 +18,12 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
     <div className={`flex items-center ${alignmentClasses[align]}`}>
       <Link href={`/${lang}`} className="focus:outline-none flex items-center">
         {/* Text */}
-        <div className="flex flex-col justify-center">
-          <span className="text-sm md:text-base lg:text-lg font-semibold text-gray-800 leading-tight">
+        <div className="flex flex-col justify-center mr-1">
+          <span className="text-[11px] md:text-[13px] lg:text-[15px] font-semibold text-[#7A4D32] leading-tight">
             Best of You
           </span>
-          <span className="text-xs md:text-sm lg:text-base font-medium text-gray-600 leading-tight">
-            Aesthetics
+          <span className="text-[8px] md:text-[9px] lg:text-[10px] font-medium text-[#1E3765] leading-tight tracking-[0.2em]">
+            AESTHETICS
           </span>
         </div>
         {/* Logo SVG */}
