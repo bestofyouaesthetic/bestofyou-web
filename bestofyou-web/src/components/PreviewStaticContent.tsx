@@ -20,27 +20,27 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
-            <div className="w-full md:w-[45%] text-center md:text-left">
-              <h1 className="font-futura text-4xl md:text-6xl font-black text-brand-best mb-2">
+            <div className="w-full md:w-[60%] text-center md:text-left">
+              <h1 className="font-serif text-4xl md:text-6xl font-bold text-[#683C27] mb-2">
                 Best Of You
               </h1>
-              <h2 className="text-2xl md:text-3xl font-semibold text-brand-aesthetic mb-4 tracking-widest uppercase">
+              <h2 className="text-2xl md:text-3xl font-normal text-[#683C27] mb-4 tracking-widest uppercase">
                 AESTHETICS
               </h2>
-              <p className="text-xl text-gray-500 mb-6 font-medium">{t.comingSoon}</p>
-              <p className="text-lg text-gray-600 mb-6">{t.description}</p>
-              <p className="text-lg text-brand-face font-medium mb-4">{t.location}</p>
-              <p className="text-lg text-gray-600">{t.launchDate}</p>
+              <p className="text-xl text-[#683C27] mb-6 font-medium">{t.comingSoon}</p>
+              <p className="text-lg text-[#683C27] mb-6 leading-relaxed">{t.description}</p>
+                            <p className="text-lg text-[#683C27] font-medium mb-4">{t.location}</p>
+              <p className="text-lg text-[#683C27] mb-8">{t.launchDate}</p>
             </div>
 
             {/* Right Column - Image */}
-            <div className="w-full md:w-[55%] flex items-center justify-center">
+            <div className="w-full md:w-[40%] flex items-center justify-center">
               <img
-                src="/countdown_girl2-removebg-preview.webp"
+                src="/image.png"
                 alt="Aesthetic medicine illustration"
                 width={600}
                 height={800}
-                className="h-auto max-h-[65vh] w-auto object-contain"
+                className="h-auto max-h-[80vh] w-auto object-contain rounded-lg shadow-lg"
                 loading="lazy"
               />
             </div>
@@ -52,7 +52,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           </div>
 
           {/* VIP List Section */}
-          <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-gray-50 py-16 px-4">
+          <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-[#E5D3AB] py-16 px-4">
             <div className="max-w-4xl mx-auto">
               <VipSubscribeForm lang={lang} />
             </div>
