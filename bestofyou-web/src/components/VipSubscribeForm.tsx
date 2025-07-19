@@ -118,18 +118,37 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
         }
 
         // Fallback: Try to get country from geolocation API
-        const response = await fetch('https://ipapi.co/country/');
-        if (response.ok) {
-          const countryCode = (await response.text()).trim();
-          const isEuro = EUROPEAN_COUNTRIES.includes(countryCode);
+        // Skip country detection in development to avoid CORS issues
+        if (process.env.NODE_ENV === 'development') {
           setGeoState({
-            country: countryCode,
-            isEuropean: isEuro,
+            country: null,
+            isEuropean: true,
             isLoading: false,
           });
-        } else {
-          // If we can't determine country, default to allowing submission
-          // but the server will still validate
+          return;
+        }
+
+        try {
+          const response = await fetch('https://ipapi.co/country/');
+          if (response.ok) {
+            const countryCode = (await response.text()).trim();
+            const isEuro = EUROPEAN_COUNTRIES.includes(countryCode);
+            setGeoState({
+              country: countryCode,
+              isEuropean: isEuro,
+              isLoading: false,
+            });
+          } else {
+            // If we can't determine country, default to allowing submission
+            // but the server will still validate
+            setGeoState({
+              country: null,
+              isEuropean: true,
+              isLoading: false,
+            });
+          }
+        } catch {
+          // If fetch fails, default to allowing submission
           setGeoState({
             country: null,
             isEuropean: true,
