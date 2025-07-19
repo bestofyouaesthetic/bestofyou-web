@@ -22,7 +22,7 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
           <span className="text-[12px] md:text-[13px] lg:text-[15px] font-semibold text-[#7A4D32] leading-tight">
             Best of You
           </span>
-          <span className="text-[8px] md:text-[9px] lg:text-[10px] font-medium text-[#1E3765] leading-tight tracking-[0.2em]">
+          <span className="text-[8px] md:text-[9px] lg:text-[10px] font-medium text-[#7A4D32] leading-tight tracking-[0.2em]">
             AESTHETICS
           </span>
         </div>

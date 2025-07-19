@@ -10,7 +10,7 @@ interface HeaderProps {
 export default function Header({ lang }: HeaderProps) {
   return (
     <header
-      className="w-full fixed top-0 left-0 right-0 z-50 bg-[#f9f6f0] transition-colors duration-300"
+      className="w-full fixed top-0 left-0 right-0 z-50 bg-[#f5f0e6] transition-colors duration-300"
       dir="ltr"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-4">

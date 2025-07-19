@@ -177,7 +177,7 @@ export default async function LocaleLayout({
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
-      <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-gray-50 min-h-screen`}>
+      <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-[#e8dcc0] min-h-screen`}>
         <ScrollRestorer />
         <Header lang={lang} />
         <main className="flex-1 pt-16">
