@@ -8,6 +8,7 @@ interface MobileMenuProps {
 
 export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
   const [expandedCategories, setExpandedCategories] = useState<Set<number>>(new Set());
+  const [expandedPreise, setExpandedPreise] = useState<Set<number>>(new Set());
 
   const toggleCategory = (categoryIndex: number) => {
     const newExpanded = new Set(expandedCategories);
@@ -17,6 +18,16 @@ export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
       newExpanded.add(categoryIndex);
     }
     setExpandedCategories(newExpanded);
+  };
+
+  const togglePreise = (categoryIndex: number) => {
+    const newExpanded = new Set(expandedPreise);
+    if (newExpanded.has(categoryIndex)) {
+      newExpanded.delete(categoryIndex);
+    } else {
+      newExpanded.add(categoryIndex);
+    }
+    setExpandedPreise(newExpanded);
   };
 
   return (
@@ -112,7 +123,61 @@ export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
             <div className="font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-4 text-left">
               PREISE
             </div>
-            <div className="text-sm text-gray-500 pl-4">Coming soon...</div>
+
+            {menuConfig.preise.map((category, categoryIndex) => (
+              <div key={categoryIndex} className="mb-2">
+                {/* Category Header - Clickable */}
+                <button
+                  onClick={() => togglePreise(categoryIndex)}
+                  className="w-full text-left font-semibold text-sm text-[#7A4D32] py-3 px-2 border-b border-gray-200 uppercase tracking-wide flex justify-between items-center hover:bg-gray-50 transition-colors duration-150"
+                >
+                  <span>{category.title}</span>
+                  <svg
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      expandedPreise.has(categoryIndex) ? 'rotate-180' : ''
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+
+                {/* Category Items - Collapsible */}
+                <div
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                    expandedPreise.has(categoryIndex)
+                      ? 'max-h-screen opacity-100'
+                      : 'max-h-0 opacity-0'
+                  }`}
+                >
+                  <div className="overflow-y-auto min-h-0 max-h-96 py-2">
+                    <ul className="space-y-1">
+                      {category.items.length > 0 ? (
+                        category.items.map((item, itemIndex) => (
+                          <li key={itemIndex}>
+                            <a
+                              href="#"
+                              className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left pl-6 pr-2 hover:bg-gray-50"
+                            >
+                              {item}
+                            </a>
+                          </li>
+                        ))
+                      ) : (
+                        <li className="text-sm text-gray-500 pl-6 pr-2 py-2">Coming soon...</li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* MAGAZIN Section */}

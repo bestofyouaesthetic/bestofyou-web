@@ -68,6 +68,15 @@ export const menuConfig: MenuConfig = {
       ],
     },
   ],
-  preise: [],
+  preise: [
+    {
+      title: 'Preisliste',
+      items: [],
+    },
+    {
+      title: 'Behandlungspakete',
+      items: [],
+    },
+  ],
   magazin: [],
 };

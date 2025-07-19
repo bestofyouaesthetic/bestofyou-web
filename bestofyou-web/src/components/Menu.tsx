@@ -8,6 +8,7 @@ export default function Menu() {
   const [open, setOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -27,12 +28,27 @@ export default function Menu() {
     };
   }, [open]);
 
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
+
   const handleMenuClick = (menuName: string) => {
-    if (activeMenu === menuName) {
-      setOpen(false);
-      setActiveMenu(null);
+    // Clear any existing timeout
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+
+    if (menuName === '') {
+      // Close menu with a small delay to allow moving mouse to dropdown
+      hoverTimeoutRef.current = setTimeout(() => {
+        setActiveMenu(null);
+      }, 150);
     } else {
-      setOpen(true);
       setActiveMenu(menuName);
     }
   };
