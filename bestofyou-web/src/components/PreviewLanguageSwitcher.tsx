@@ -55,7 +55,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className="flex items-center px-3 py-1.5 rounded-md text-sm font-normal bg-white hover:bg-gray-50 text-gray-500 focus:outline-none transition"
+        className="flex items-center px-3 py-1.5 rounded-md text-sm font-normal bg-gray-50 hover:bg-gray-100 text-gray-600 focus:outline-none transition border border-gray-200"
         onClick={() => setOpen(v => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -71,7 +71,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
         </svg>
       </button>
       {open && (
-        <ul className="absolute right-0 top-full min-w-full w-auto bg-gray-50 rounded-b-md z-50 py-1 animate-fade-in">
+        <ul className="absolute right-0 top-full min-w-full w-auto bg-gray-100 rounded-b-md z-50 py-1 animate-fade-in shadow-lg border border-gray-200">
           {getAvailableLanguages().map(lang => (
             <li key={lang}>
               <button
@@ -79,8 +79,8 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
                 onClick={() => handleLangChange(lang)}
                 className={`w-full px-3 py-2 text-sm rounded-md text-left font-normal transition-colors duration-150 ${
                   lang === currentLang
-                    ? 'bg-gray-100 text-gray-700 font-semibold'
-                    : 'text-gray-500 hover:bg-gray-100'
+                    ? 'bg-gray-200 text-gray-800 font-semibold'
+                    : 'text-gray-600 hover:bg-gray-200'
                 }`}
               >
                 {langShort[lang]}

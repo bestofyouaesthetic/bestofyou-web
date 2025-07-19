@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Page background - soft glazed white with beige undertone */
+/* Page background - pure white for clean aesthetic */
 body {
-  background-color: #f9f6f0;
+  background-color: #ffffff;
 }
 
 /* RTL overrides */

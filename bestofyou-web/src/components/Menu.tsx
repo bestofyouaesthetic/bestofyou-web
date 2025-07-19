@@ -51,7 +51,7 @@ export default function Menu() {
 
           {/* Behandlungen Dropdown */}
           <div
-            className={`absolute top-full left-0 bg-[#f9f6f0] border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
+            className={`absolute top-full left-0 bg-white border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
               activeMenu === 'behandlungen'
                 ? 'opacity-100 transform translate-y-0'
                 : 'opacity-0 transform -translate-y-1 pointer-events-none'
@@ -90,7 +90,7 @@ export default function Menu() {
 
           {/* Preise Dropdown */}
           <div
-            className={`absolute top-full left-0 bg-[#f9f6f0] border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
+            className={`absolute top-full left-0 bg-white border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
               activeMenu === 'preise'
                 ? 'opacity-100 transform translate-y-0'
                 : 'opacity-0 transform -translate-y-1 pointer-events-none'
@@ -136,7 +136,7 @@ export default function Menu() {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-[#f9f6f0] shadow-lg z-40 transition-all duration-300 ease-in-out ${
+        className={`md:hidden absolute top-full left-0 w-full bg-white shadow-lg z-40 transition-all duration-300 ease-in-out ${
           open
             ? 'opacity-100 transform translate-y-0'
             : 'opacity-0 transform -translate-y-2 pointer-events-none'
