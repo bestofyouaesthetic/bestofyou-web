@@ -41,7 +41,7 @@ export default function Menu() {
       <div className="hidden md:flex space-x-8 items-center">
         <div className="relative">
           <button
-            className={`font-semibold text-base text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
+            className={`font-semibold text-base md:text-lg tracking-wide text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
               activeMenu === 'behandlungen' ? 'border-b-2 border-[#7A4D32]' : ''
             }`}
             onClick={() => handleMenuClick('behandlungen')}
@@ -80,7 +80,7 @@ export default function Menu() {
 
         <div className="relative">
           <button
-            className={`font-semibold text-base text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
+            className={`font-semibold text-base md:text-lg tracking-wide text-[#7A4D32] hover:text-[#5F5F5F] transition-colors duration-200 pb-1 ${
               activeMenu === 'preise' ? 'border-b-2 border-[#7A4D32]' : ''
             }`}
             onClick={() => handleMenuClick('preise')}

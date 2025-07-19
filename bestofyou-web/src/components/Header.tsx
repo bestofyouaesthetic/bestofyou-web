@@ -14,7 +14,7 @@ export default function Header({ lang }: HeaderProps) {
         {/* Desktop Header */}
         <div className="hidden md:block py-3">
           {/* Top row: Logo and Language Switcher */}
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex justify-between items-center mb-6">
             {/* Logo */}
             <Logo lang={lang} align="left" />
             {/* Language Switcher */}
