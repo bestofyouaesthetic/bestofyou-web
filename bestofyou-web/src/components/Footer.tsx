@@ -8,7 +8,7 @@ export default function Footer() {
   const langMatch = pathname.match(/^\/(\w{2})/);
   const lang = langMatch ? langMatch[1] : 'de';
   return (
-    <footer className="bg-beige-200 text-xs font-light text-brand-best border-t mt-16 py-12 min-h-[90px]">
+    <footer className="bg-[#683C27] text-xs font-light text-white border-t mt-16 py-12 min-h-[90px]">
       <div className="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-6 text-center md:text-left">
         <div>
           <p className="font-semibold">Best of You Aesthetics</p>

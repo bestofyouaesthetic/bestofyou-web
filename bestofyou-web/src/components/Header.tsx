@@ -17,7 +17,7 @@ export default function Header({ lang }: HeaderProps) {
         {/* Desktop Header */}
         <div className="hidden md:block py-3">
           {/* Top row: Logo and Language Switcher */}
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex justify-between items-center my-6">
             {/* Logo */}
             <Logo lang={lang} align="left" />
             {/* Language Switcher */}
@@ -29,15 +29,17 @@ export default function Header({ lang }: HeaderProps) {
           </div> */}
         </div>
         {/* Mobile Header */}
-        <div className="flex md:hidden justify-between relative h-20">
+        <div className="flex md:hidden justify-between items-center relative h-20">
           {/* Menu Button (left) */}
           {/* <div className="flex-1 flex justify-start self-center">
             <Menu />
           </div> */}
           {/* Logo (center) */}
-          <Logo lang={lang} align="center" />
+          <div className="flex-1 flex justify-center items-center">
+            <Logo lang={lang} align="center" />
+          </div>
           {/* Language Switcher (right) */}
-          <div className="flex-1 flex justify-end self-center">
+          <div className="flex-1 flex justify-end items-center">
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
         </div>

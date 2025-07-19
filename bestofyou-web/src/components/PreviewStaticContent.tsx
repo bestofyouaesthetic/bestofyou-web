@@ -29,7 +29,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
               </h2>
               <p className="text-xl text-[#683C27] mb-6 font-medium">{t.comingSoon}</p>
               <p className="text-lg text-[#683C27] mb-6 leading-relaxed">{t.description}</p>
-                            <p className="text-lg text-[#683C27] font-medium mb-4">{t.location}</p>
+              <p className="text-lg text-[#683C27] font-medium mb-4">{t.location}</p>
               <p className="text-lg text-[#683C27] mb-8">{t.launchDate}</p>
             </div>
 

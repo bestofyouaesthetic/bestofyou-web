@@ -24,7 +24,7 @@ function CookieSettingsButton({ label = 'Einwilligung widerrufen' }: CookieSetti
   return (
     <button
       type="button"
-      className="hover:underline text-brand-best bg-transparent border-0 p-0 cursor-pointer"
+      className="hover:underline text-white bg-transparent border-0 p-0 cursor-pointer"
       onClick={() => {
         localStorage.removeItem('cookie_banner_accepted');
         localStorage.removeItem('cookie_consent_google_maps');

@@ -13,7 +13,7 @@ interface MapSectionProps {
 
 export default function MapSection({ lang }: MapSectionProps) {
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-beige-100 py-16">
+    <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] py-16">
       <section className="w-full max-w-4xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-brand-best mb-6 text-center">
           {mapSectionHeading[lang]}
