@@ -17,8 +17,8 @@ export default function MenuDropdown({ isOpen }: MenuDropdownProps) {
       onMouseEnter={e => e.stopPropagation()}
       onMouseLeave={e => e.stopPropagation()}
     >
-      <div className="py-4 px-6 min-w-[1000px]">
-        <div className="grid grid-cols-4 gap-8 items-start">
+      <div className="py-4 px-6 min-w-[1200px]">
+        <div className="grid grid-cols-5 gap-6 items-start">
           {menuConfig.behandlungen.map((category, index) => (
             <MenuCategory key={index} title={category.title} items={category.items} />
           ))}
