@@ -1,20 +1,13 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Lang } from '@/types/translations';
 
 interface LogoProps {
   lang: Lang;
   className?: string;
-  containerClassName?: string;
   align?: 'left' | 'right' | 'center';
 }
 
-export default function Logo({
-  lang,
-  className = '',
-  containerClassName = '',
-  align = 'left',
-}: LogoProps) {
+export default function Logo({ lang, className = '', align = 'left' }: LogoProps) {
   const alignmentClasses = {
     left: 'justify-start',
     center: 'justify-center',
@@ -22,7 +15,7 @@ export default function Logo({
   };
 
   return (
-    <div className={`flex items-center ${alignmentClasses[align]} ${containerClassName}`}>
+    <div className={`flex items-center ${alignmentClasses[align]}`}>
       <Link href={`/${lang}`} className="focus:outline-none flex items-center">
         {/* Text */}
         <div className="flex flex-col justify-center">
@@ -34,13 +27,11 @@ export default function Logo({
           </span>
         </div>
         {/* Logo SVG */}
-        <Image
+        <img
           src="/logo.svg"
           alt="Best of You Aesthetic Logo"
-          className={`${className} m-0 p-0`}
-          width={48}
-          height={20}
-          style={{ cursor: 'pointer', width: 'auto', height: 'auto' }}
+          className={`${className} h-9 md:h-9 lg:h-12`}
+          style={{ cursor: 'pointer' }}
         />
       </Link>
     </div>

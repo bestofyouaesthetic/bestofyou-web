@@ -16,12 +16,7 @@ export default function Header({ lang }: HeaderProps) {
           {/* Top row: Logo and Language Switcher */}
           <div className="flex justify-between items-center mb-4">
             {/* Logo */}
-            <Logo
-              lang={lang}
-              className="h-12 md:h-16 lg:h-20"
-              align="left"
-              containerClassName="flex-1"
-            />
+            <Logo lang={lang} align="left" />
             {/* Language Switcher */}
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
@@ -37,12 +32,7 @@ export default function Header({ lang }: HeaderProps) {
             <Menu />
           </div>
           {/* Logo (center) */}
-          <Logo
-            lang={lang}
-            className="w-24 h-9 sm:w-28 sm:h-10"
-            align="center"
-            containerClassName="flex-1 mt-4 mb-4"
-          />
+          <Logo lang={lang} align="center" />
           {/* Language Switcher (right) */}
           <div className="flex-1 flex justify-end self-center">
             <PreviewLanguageSwitcher currentLang={lang} />
