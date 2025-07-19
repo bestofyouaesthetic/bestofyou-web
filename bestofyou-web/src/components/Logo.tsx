@@ -19,7 +19,7 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
       <Link href={`/${lang}`} className="focus:outline-none flex items-center">
         {/* Text */}
         <div className="flex flex-col justify-center mr-1">
-          <span className="text-[11px] md:text-[13px] lg:text-[15px] font-semibold text-[#7A4D32] leading-tight">
+          <span className="text-[12px] md:text-[13px] lg:text-[15px] font-semibold text-[#7A4D32] leading-tight">
             Best of You
           </span>
           <span className="text-[8px] md:text-[9px] lg:text-[10px] font-medium text-[#1E3765] leading-tight tracking-[0.2em]">
@@ -30,7 +30,7 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
         <img
           src="/logo.svg"
           alt="Best of You Aesthetic Logo"
-          className={`${className} h-9 md:h-9 lg:h-12`}
+          className={`${className} h-14 md:h-16 lg:h-20`}
           style={{ cursor: 'pointer' }}
         />
       </Link>
