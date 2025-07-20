@@ -62,8 +62,28 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
-          3. Einsatz von Google Maps und Cookie-Einwilligung
+          3. Einsatz von Cookies und Diensten Dritter
         </h3>
+        <p className="text-sm sm:text-base">
+          Wir verwenden auf unserer Website Cookies und Dienste Dritter, um Ihre Erfahrung zu
+          verbessern und zu verstehen, wie Sie unsere Website nutzen. Diese werden nur mit Ihrer
+          ausdrücklichen Einwilligung geladen.
+        </p>
+
+        <h4 className="text-lg sm:text-xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
+          a) Google Analytics
+        </h4>
+        <p className="text-sm sm:text-base">
+          Wir nutzen Google Analytics, um zu verstehen, wie Besucher unsere Website nutzen. Google
+          Analytics verwendet Cookies, um Informationen über Ihre Nutzung der Website zu sammeln.
+          Diese Daten werden anonymisiert verarbeitet und helfen uns dabei, unsere Website zu
+          verbessern. Google Analytics wird nur geladen, wenn Sie der Verwendung von Cookies für
+          Google Analytics ausdrücklich zustimmen.
+        </p>
+
+        <h4 className="text-lg sm:text-xl font-semibold text-slate-800 mt-6 sm:mt-8 mb-1.5 sm:mb-2">
+          b) Google Maps
+        </h4>
         <p className="text-sm sm:text-base">
           Für die Anzeige der interaktiven Karte auf unserer Website verwenden wir Google Maps. Die
           Karte wird erst geladen, wenn Sie der Verwendung von Cookies für Google Maps ausdrücklich
