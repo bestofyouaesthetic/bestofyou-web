@@ -10,10 +10,10 @@ interface HeaderProps {
 export default function Header({ lang }: HeaderProps) {
   return (
     <header
-      className="w-full fixed top-0 left-0 right-0 z-50 bg-[#683C27] transition-colors duration-300"
+      className="w-full fixed top-0 left-0 right-0 z-50 bg-gradient-brand transition-colors duration-300"
       dir="ltr"
     >
-      <div className="max-w-full mx-auto px-18 md:px-36">
+      <div className="max-w-6xl mx-auto px-6 md:px-4">
         {/* Desktop Header */}
         <div className="hidden md:block py-3">
           {/* Top row: Logo and Language Switcher */}
@@ -39,7 +39,7 @@ export default function Header({ lang }: HeaderProps) {
             <Logo lang={lang} align="center" />
           </div>
           {/* Language Switcher (right) */}
-          <div className="flex-1 flex justify-end items-center pr-4">
+          <div className="flex-1 flex justify-end items-center">
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
         </div>

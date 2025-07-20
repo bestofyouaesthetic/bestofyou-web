@@ -16,13 +16,13 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
   return (
     <div className="relative min-h-screen flex flex-col">
       {/* Main Content */}
-      <div className="flex-1 pt-24 md:pt-32 pb-8">
-        <div className="max-w-full mx-auto px-4 md:px-36">
+      <div className="flex-1 pt-48 md:pt-40 pb-8">
+        <div className="max-w-6xl mx-auto px-6 md:px-4">
           {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
             <div
-              className={`w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col md:border-2 md:border-[#683C27]/20 p-6`}
+              className={`w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col`}
               dir={isRTL ? 'rtl' : 'ltr'}
             >
               {/* Framed Title Section */}
@@ -46,7 +46,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
 
               {/* Content below the frame */}
               <div
-                className={`p-6 space-y-6 animate-fade-in-up-delayed flex flex-col justify-center ${isRTL ? 'text-right' : 'text-left'}`}
+                className={`space-y-6 animate-fade-in-up-delayed flex flex-col justify-center ${isRTL ? 'text-right' : 'text-left'}`}
                 dir={isRTL ? 'rtl' : 'ltr'}
               >
                 <p className="text-xl text-[#683C27] font-medium">{t.comingSoon}</p>
