@@ -10,7 +10,7 @@ module.exports = {
       colors: {
         // Brand colors - defined in src/design/tokens.ts
         brand: {
-          face: '#C7B78B', // Face Shape - goldy beige
+          face: '#A89B6F', // Face Shape - darker goldy beige
           best: '#7A4D32', // "Best of You" - dark brown/goldy-brown matt
           aesthetic: '#5F5F5F', // "AESTHETIC" - gray tone
         },

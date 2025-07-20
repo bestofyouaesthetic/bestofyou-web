@@ -17,7 +17,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       {/* Main Content */}
       <div className="flex-1 pt-48 md:pt-40 pb-8">
         <div className="max-w-full mx-auto px-18 md:px-36">
-                    {/* Two Column Section */}
+          {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
             <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col border-2 border-[#683C27]/20 p-6">
@@ -39,7 +39,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                   <div className="absolute bottom-4 left-4 w-8 h-8 border border-white/30 rounded-full animate-bounce"></div>
                 </div>
               </div>
-              
+
               {/* Content below the frame */}
               <div className="p-6 space-y-6 animate-fade-in-up-delayed flex flex-col justify-center">
                 <p className="text-xl text-[#683C27] font-medium">{t.comingSoon}</p>

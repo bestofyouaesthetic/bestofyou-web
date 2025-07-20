@@ -9,7 +9,7 @@ export const colors = {
   // Brand Colors
   brand: {
     // Face Shape color - used for accents and highlights
-    faceShape: '#C7B78B',
+    faceShape: '#A89B6F',
 
     // "Best of You" text color - dark brown/goldy-brown matt
     bestOfYou: '#7A4D32',
