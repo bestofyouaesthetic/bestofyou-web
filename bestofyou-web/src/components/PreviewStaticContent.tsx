@@ -21,16 +21,32 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
             <div className="w-full md:w-[60%] text-center md:text-left">
-              <h1 className="font-serif text-4xl md:text-6xl font-bold text-[#683C27] mb-2">
-                Best Of You
-              </h1>
-              <h2 className="text-2xl md:text-3xl font-normal text-[#683C27] mb-4 tracking-widest uppercase">
-                AESTHETICS
-              </h2>
-              <p className="text-xl text-[#683C27] mb-6 font-medium">{t.comingSoon}</p>
-              <p className="text-lg text-[#683C27] mb-6 leading-relaxed">{t.description}</p>
-              <p className="text-lg text-[#683C27] font-medium mb-4">{t.location}</p>
-              <p className="text-lg text-[#683C27] mb-8">{t.launchDate}</p>
+              {/* Framed Title Section */}
+              <div className="relative mb-8">
+                <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 rounded-lg p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
+                  <div className="flex items-center justify-center md:justify-start space-x-6">
+                    <div className="flex flex-col justify-center space-y-2">
+                      <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-[0.05em] animate-slide-in-left">
+                        Best Of You
+                      </h1>
+                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white leading-tight tracking-[0.55em] uppercase animate-slide-in-right">
+                        AESTHETICS
+                      </h2>
+                    </div>
+                  </div>
+                  {/* Decorative elements */}
+                  <div className="absolute top-4 right-4 w-16 h-16 border-2 border-white/20 rounded-full animate-pulse"></div>
+                  <div className="absolute bottom-4 left-4 w-8 h-8 border border-white/30 rounded-full animate-bounce"></div>
+                </div>
+              </div>
+
+              {/* Content below the frame */}
+              <div className="space-y-6 animate-fade-in-up-delayed">
+                <p className="text-xl text-[#683C27] font-medium">{t.comingSoon}</p>
+                <p className="text-lg text-[#683C27] leading-relaxed">{t.description}</p>
+                <p className="text-lg text-[#683C27] font-medium">{t.location}</p>
+                <p className="text-lg text-[#683C27]">{t.launchDate}</p>
+              </div>
             </div>
 
             {/* Right Column - Image */}
