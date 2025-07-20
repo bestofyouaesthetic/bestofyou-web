@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getAvailableLanguages, Lang } from '@/types/translations';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { CookieBanner } from '@/components/CookieConsent';
 
 import GAScript from '@/components/GAScript';
 import '../globals.css';
@@ -184,6 +185,7 @@ export default async function LocaleLayout({
           <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
         <Footer />
+        <CookieBanner lang={lang} />
         <GAScript />
       </body>
     </html>
