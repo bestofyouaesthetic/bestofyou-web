@@ -55,14 +55,14 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className="flex items-center px-3 py-1.5 rounded-md text-sm font-normal bg-gray-50 hover:bg-gray-100 text-gray-600 focus:outline-none transition border border-gray-200"
+        className="flex items-center px-3 py-1.5 rounded-md text-sm font-normal bg-white/10 hover:bg-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30 transition border border-white/20"
         onClick={() => setOpen(v => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <span className="mr-1">{langShort[currentLang]}</span>
         <svg
-          className="w-4 h-4 ml-1 text-gray-300"
+          className="w-4 h-4 ml-1 text-white/70"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -71,7 +71,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
         </svg>
       </button>
       {open && (
-        <ul className="absolute right-0 top-full min-w-full w-auto bg-gray-100 rounded-b-md z-50 py-1 animate-fade-in shadow-lg border border-gray-200">
+        <ul className="absolute right-0 top-full min-w-full w-auto bg-gradient-brand rounded-b-md z-50 py-1 animate-fade-in shadow-lg border border-white/20">
           {getAvailableLanguages().map(lang => (
             <li key={lang}>
               <button
@@ -79,8 +79,8 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
                 onClick={() => handleLangChange(lang)}
                 className={`w-full px-3 py-2 text-sm rounded-md text-left font-normal transition-colors duration-150 ${
                   lang === currentLang
-                    ? 'bg-gray-200 text-gray-800 font-semibold'
-                    : 'text-gray-600 hover:bg-gray-200'
+                    ? 'bg-white/20 text-white font-semibold'
+                    : 'text-white/90 hover:bg-white/10'
                 }`}
               >
                 {langShort[lang]}
