@@ -132,23 +132,25 @@ export function CookieBanner({ lang }: { lang: Lang }) {
     <>
       {/* Backdrop with blur effect */}
       <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 cookie-dialog-backdrop" />
-      
+
       {/* Centered dialog */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 cookie-dialog-content">
           {/* Dialog header */}
           <div className="px-6 py-4 border-b border-gray-200">
             <h3 className="text-lg font-semibold text-gray-900">
-              {lang === 'de' ? 'Cookie-Einstellungen' : lang === 'en' ? 'Cookie Settings' : 'إعدادات ملفات تعريف الارتباط'}
+              {lang === 'de'
+                ? 'Cookie-Einstellungen'
+                : lang === 'en'
+                  ? 'Cookie Settings'
+                  : 'إعدادات ملفات تعريف الارتباط'}
             </h3>
           </div>
-          
+
           {/* Dialog content */}
           <div className="px-6 py-4">
-            <p className="text-sm text-gray-700 mb-6 leading-relaxed">
-              {cookieBannerText[lang]}
-            </p>
-            
+            <p className="text-sm text-gray-700 mb-6 leading-relaxed">{cookieBannerText[lang]}</p>
+
             {/* Button container */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-2">
               <button
