@@ -11,7 +11,7 @@ export default function MenuCategory({ title, items }: MenuCategoryProps) {
 
   return (
     <div className="h-full">
-      <div className="font-semibold text-sm text-[#7A4D32] py-2 border-b border-gray-200 mb-2 uppercase tracking-wide h-16 flex items-center leading-tight">
+      <div className="font-semibold text-sm text-[#7A4D32] py-2 border-b border-[#C7B78B] mb-2 uppercase tracking-wide h-16 flex items-center leading-tight">
         <span className="break-words">{title}</span>
       </div>
       <ul className="space-y-1">
@@ -19,7 +19,7 @@ export default function MenuCategory({ title, items }: MenuCategoryProps) {
           <li key={index}>
             <a
               href="#"
-              className="block py-1 text-base text-gray-600 hover:text-[#7A4D32] transition-colors duration-150"
+              className="block py-1 text-base text-[#7A4D32] hover:text-white transition-colors duration-150"
             >
               {item}
             </a>
