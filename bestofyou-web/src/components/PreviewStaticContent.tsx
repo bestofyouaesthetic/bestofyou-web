@@ -20,10 +20,10 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                     {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
-            <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[80vh] flex flex-col">
+            <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[80vh] flex flex-col border-2 border-[#683C27]/20 p-6">
               {/* Framed Title Section */}
               <div className="relative mb-8">
-                <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 rounded-lg p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
+                <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
                   <div className="flex items-center justify-center md:justify-start space-x-6">
                     <div className="flex flex-col justify-center space-y-2">
                       <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-[0.05em] animate-slide-in-left">
@@ -50,13 +50,13 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             </div>
 
             {/* Right Column - Image */}
-            <div className="w-full md:w-[40%] flex items-start justify-center">
+            <div className="w-full md:w-[40%] flex items-start justify-center animate-slide-in-right">
               <img
                 src="/countdown_girl2-removebg-preview.webp"
                 alt="Aesthetic medicine illustration"
                 width={600}
                 height={800}
-                className="h-auto max-h-[80vh] w-auto object-contain"
+                className="h-auto max-h-[80vh] w-[300%] object-contain"
                 loading="lazy"
               />
             </div>
