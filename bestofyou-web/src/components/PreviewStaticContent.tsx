@@ -16,13 +16,13 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
   return (
     <div className="relative min-h-screen flex flex-col">
       {/* Main Content */}
-      <div className="flex-1 pt-48 md:pt-40 pb-8">
+      <div className="flex-1 pt-20 md:pt-40 pb-8">
         <div className="max-w-6xl mx-auto px-6 md:px-4">
           {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
             <div
-              className={`w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col`}
+              className={`w-full md:w-[60%] text-left h-full min-h-[60vh] flex flex-col`}
               dir={isRTL ? 'rtl' : 'ltr'}
             >
               {/* Framed Title Section */}
@@ -33,7 +33,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                       <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-[0.05em] animate-slide-in-left">
                         Best Of You
                       </h1>
-                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white leading-tight tracking-[0.55em] uppercase animate-slide-in-right">
+                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white leading-tight tracking-[0.4em] md:tracking-[0.55em] uppercase animate-slide-in-right">
                         AESTHETICS
                       </h2>
                     </div>

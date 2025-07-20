@@ -55,14 +55,14 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className="flex items-center px-3 py-1.5 rounded-md text-base font-normal bg-white/10 hover:bg-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30 transition border border-white/20"
+        className="flex items-center px-2 py-1 md:px-3 md:py-1.5 rounded-md text-sm md:text-base font-normal bg-white/5 md:bg-white/10 hover:bg-white/15 md:hover:bg-white/20 text-white focus:outline-none focus:ring-2 focus:ring-white/30 transition border border-white/10 md:border-white/20"
         onClick={() => setOpen(v => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <span className="mr-1">{langShort[currentLang]}</span>
         <svg
-          className="w-4 h-4 ml-1 text-white/70"
+          className="w-3 h-3 md:w-4 md:h-4 ml-1 text-white/70"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -77,7 +77,7 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
               <button
                 type="button"
                 onClick={() => handleLangChange(lang)}
-                className={`w-full px-3 py-2 text-base rounded-md text-left font-normal transition-colors duration-150 ${
+                className={`w-full px-2 py-1.5 md:px-3 md:py-2 text-sm md:text-base rounded-md text-left font-normal transition-colors duration-150 ${
                   lang === currentLang
                     ? 'bg-white/20 text-white font-semibold'
                     : 'text-white/90 hover:bg-white/10'
