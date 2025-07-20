@@ -71,29 +71,66 @@ export default function CookieConsent({ children, lang }: CookieConsentProps) {
 
 // Add translations for the new cookie banner
 const cookieBannerText: Record<Lang, string> = {
-  de: 'Wir verwenden optionale Cookies nur für Google Maps. Sie können diese Cookies akzeptieren, um die Karte anzuzeigen, oder später entscheiden.',
-  en: 'We only use optional cookies for Google Maps. You can accept these cookies to display the map, or decide later.',
-  ar: 'نستخدم فقط ملفات تعريف الارتباط الاختيارية لخرائط Google. يمكنك قبول هذه الملفات لعرض الخريطة أو اتخاذ القرار لاحقًا.',
+  de: 'Wir verwenden Cookies, um Ihre Erfahrung auf unserer Website zu verbessern und zu verstehen, wie Sie unsere Website nutzen.',
+  en: 'We use cookies to improve your experience on our website and to understand how you use our website.',
+  ar: 'نستخدم ملفات تعريف الارتباط لتحسين تجربتك على موقعنا وفهم كيفية استخدامك لموقعنا.',
 };
-const acceptText: Record<Lang, string> = {
-  de: 'Akzeptieren',
-  en: 'Accept',
-  ar: 'موافقة',
+
+const servicesText: Record<Lang, string> = {
+  de: 'Dienste',
+  en: 'Services',
+  ar: 'الخدمات',
 };
-const notNowText: Record<Lang, string> = {
-  de: 'Jetzt nicht',
-  en: 'Not now',
-  ar: 'ليس الآن',
+
+const analyticsText: Record<Lang, string> = {
+  de: 'Google Analytics - Hilft uns zu verstehen, wie Besucher unsere Website nutzen',
+  en: 'Google Analytics - Helps us understand how visitors use our website',
+  ar: 'Google Analytics - يساعدنا في فهم كيفية استخدام الزوار لموقعنا',
+};
+
+const mapsText: Record<Lang, string> = {
+  de: 'Google Maps - Zeigt eine interaktive Karte mit unserem Standort',
+  en: 'Google Maps - Shows an interactive map with our location',
+  ar: 'خرائط Google - تعرض خريطة تفاعلية مع موقعنا',
+};
+
+const saveText: Record<Lang, string> = {
+  de: 'Auswahl speichern',
+  en: 'Save selection',
+  ar: 'حفظ الاختيار',
+};
+
+const acceptAllText: Record<Lang, string> = {
+  de: 'Alle akzeptieren',
+  en: 'Accept all',
+  ar: 'قبول الكل',
 };
 
 // CookieBanner: site-wide cookie consent banner
 export function CookieBanner({ lang }: { lang: Lang }) {
   const [visible, setVisible] = useState(false);
+  const [analyticsConsent, setAnalyticsConsent] = useState(false);
+  const [mapsConsent, setMapsConsent] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   useEffect(() => {
     const checkBanner = () => {
       const stored = localStorage.getItem('cookie_banner_accepted');
-      setVisible(stored !== 'true');
+      const hasMadeDecision = localStorage.getItem('cookie_consent_timestamp');
+      const showSettings = localStorage.getItem('show_cookie_settings') === 'true';
+
+      if (showSettings) {
+        // Settings mode - show dialog regardless of consent status
+        setVisible(true);
+        localStorage.removeItem('show_cookie_settings'); // Clear the flag
+      } else {
+        // Normal banner mode - only show if user hasn't made any decision yet
+        setVisible(stored !== 'true' && !hasMadeDecision);
+      }
+
+      // Load existing consent states
+      setAnalyticsConsent(localStorage.getItem('cookie_consent_analytics') === 'true');
+      setMapsConsent(localStorage.getItem('cookie_consent_google_maps') === 'true');
     };
     checkBanner();
     const handler = () => checkBanner();
@@ -115,15 +152,49 @@ export function CookieBanner({ lang }: { lang: Lang }) {
     };
   }, [visible]);
 
-  const handleAccept = () => {
-    localStorage.setItem('cookie_banner_accepted', 'true');
-    localStorage.setItem('cookie_consent_google_maps', 'true');
+  const handleSave = () => {
+    // Save individual consent states
+    if (analyticsConsent) {
+      localStorage.setItem('cookie_consent_analytics', 'true');
+    } else {
+      localStorage.removeItem('cookie_consent_analytics');
+    }
+
+    if (mapsConsent) {
+      localStorage.setItem('cookie_consent_google_maps', 'true');
+    } else {
+      localStorage.removeItem('cookie_consent_google_maps');
+    }
+
+    // Set main consent flag if any service is accepted
+    if (analyticsConsent || mapsConsent) {
+      localStorage.setItem('cookie_banner_accepted', 'true');
+    } else {
+      localStorage.removeItem('cookie_banner_accepted');
+    }
+
+    // Always set timestamp when user makes a decision
     localStorage.setItem('cookie_consent_timestamp', String(Date.now()));
+
     setVisible(false);
-    window.dispatchEvent(new Event('cookieConsentChanged'));
+    // Don't dispatch the event immediately to avoid overriding setVisible(false)
+    setTimeout(() => {
+      window.dispatchEvent(new Event('cookieConsentChanged'));
+    }, 0);
   };
-  const handleNotNow = () => {
+
+  const handleAcceptAllAndSave = () => {
+    // Set all consents to true
+    localStorage.setItem('cookie_consent_analytics', 'true');
+    localStorage.setItem('cookie_consent_google_maps', 'true');
+    localStorage.setItem('cookie_banner_accepted', 'true');
+    localStorage.setItem('cookie_consent_timestamp', String(Date.now()));
+
     setVisible(false);
+    // Don't dispatch the event immediately to avoid overriding setVisible(false)
+    setTimeout(() => {
+      window.dispatchEvent(new Event('cookieConsentChanged'));
+    }, 0);
   };
 
   if (!visible) return null;
@@ -135,9 +206,9 @@ export function CookieBanner({ lang }: { lang: Lang }) {
 
       {/* Centered dialog */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 cookie-dialog-content">
+        <div className="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4 cookie-dialog-content">
           {/* Dialog header */}
-          <div className="px-6 py-4 border-b border-gray-200">
+          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
               {lang === 'de'
                 ? 'Cookie-Einstellungen'
@@ -145,26 +216,114 @@ export function CookieBanner({ lang }: { lang: Lang }) {
                   ? 'Cookie Settings'
                   : 'إعدادات ملفات تعريف الارتباط'}
             </h3>
+            <button
+              type="button"
+              className="text-gray-400 hover:text-gray-600 transition-colors"
+              onClick={() => setVisible(false)}
+              aria-label="Close"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
           </div>
 
           {/* Dialog content */}
           <div className="px-6 py-4">
-            <p className="text-sm text-gray-700 mb-6 leading-relaxed">{cookieBannerText[lang]}</p>
+            {/* Primary button - Accept all */}
+            <button
+              className="w-full bg-brand-best text-white px-4 py-2.5 rounded-md shadow-sm hover:bg-brand-best-dark transition-colors text-sm font-medium mb-4"
+              onClick={handleAcceptAllAndSave}
+            >
+              {acceptAllText[lang]}
+            </button>
 
-            {/* Button container */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-2">
+            {/* Explanatory text */}
+            <p className="text-sm text-gray-700 mb-4 leading-relaxed">{cookieBannerText[lang]}</p>
+
+            {/* Services accordion */}
+            <div className="border border-gray-200 rounded-md mb-4">
               <button
-                className="flex-1 bg-brand-best text-white px-4 py-2.5 rounded-md shadow-sm hover:bg-brand-best-dark transition-colors text-sm font-medium"
-                onClick={handleAccept}
+                type="button"
+                className="w-full px-4 py-3 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                onClick={() => setShowDetails(!showDetails)}
               >
-                {acceptText[lang]}
+                <span className="text-sm font-medium text-gray-900">{servicesText[lang]}</span>
+                <svg
+                  className={`w-4 h-4 text-gray-500 transition-transform ${showDetails ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
               </button>
-              <button
-                className="flex-1 bg-gray-100 text-gray-700 px-4 py-2.5 rounded-md shadow-sm hover:bg-gray-200 transition-colors text-sm font-medium border border-gray-300"
-                onClick={handleNotNow}
-              >
-                {notNowText[lang]}
-              </button>
+
+              {/* Accordion content */}
+              {showDetails && (
+                <div className="border-t border-gray-200 px-4 py-4 bg-gray-50">
+                  {/* Service options */}
+                  <div className="space-y-4 mb-4">
+                    {/* Analytics option */}
+                    <div className="flex items-start space-x-3">
+                      <input
+                        type="checkbox"
+                        id="analytics-consent"
+                        checked={analyticsConsent}
+                        onChange={e => setAnalyticsConsent(e.target.checked)}
+                        className="mt-1 h-4 w-4 text-brand-best border-gray-300 rounded focus:ring-brand-best focus:ring-2"
+                      />
+                      <div className="flex-1">
+                        <label
+                          htmlFor="analytics-consent"
+                          className="text-sm font-medium text-gray-900 cursor-pointer"
+                        >
+                          Google Analytics
+                        </label>
+                        <p className="text-xs text-gray-600 mt-1">{analyticsText[lang]}</p>
+                      </div>
+                    </div>
+
+                    {/* Maps option */}
+                    <div className="flex items-start space-x-3">
+                      <input
+                        type="checkbox"
+                        id="maps-consent"
+                        checked={mapsConsent}
+                        onChange={e => setMapsConsent(e.target.checked)}
+                        className="mt-1 h-4 w-4 text-brand-best border-gray-300 rounded focus:ring-brand-best focus:ring-2"
+                      />
+                      <div className="flex-1">
+                        <label
+                          htmlFor="maps-consent"
+                          className="text-sm font-medium text-gray-900 cursor-pointer"
+                        >
+                          Google Maps
+                        </label>
+                        <p className="text-xs text-gray-600 mt-1">{mapsText[lang]}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Save button for detailed selection */}
+                  <button
+                    className="w-full bg-gray-100 text-gray-700 px-4 py-2.5 rounded-md shadow-sm hover:bg-gray-200 transition-colors text-sm font-medium border border-gray-300"
+                    onClick={handleSave}
+                  >
+                    {saveText[lang]}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

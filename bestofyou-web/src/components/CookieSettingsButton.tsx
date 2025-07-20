@@ -18,8 +18,8 @@ function CookieSettingsButton({
       localStorage.removeItem('cookie_consent_timestamp');
       window.dispatchEvent(new Event('cookieConsentChanged'));
     } else {
-      // Open settings dialog by triggering the banner to show again
-      localStorage.removeItem('cookie_banner_accepted');
+      // Open settings dialog by setting a flag
+      localStorage.setItem('show_cookie_settings', 'true');
       window.dispatchEvent(new Event('cookieConsentChanged'));
     }
   };
