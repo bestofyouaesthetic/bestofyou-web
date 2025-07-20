@@ -19,10 +19,10 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
       <Link href={`/${lang}`} className="focus:outline-none flex items-center">
         {/* Text */}
         <div className="flex flex-col justify-center mr-1">
-          <span className="text-[12px] md:text-[13px] lg:text-[15px] font-semibold text-white leading-tight">
+          <span className="text-[13px] md:text-[14px] lg:text-[16px] font-serif font-semibold text-white leading-tight tracking-[0.05em]">
             Best of You
           </span>
-          <span className="text-[8px] md:text-[9px] lg:text-[10px] font-medium text-white leading-tight tracking-[0.2em]">
+          <span className="text-[8px] md:text-[9px] lg:text-[10px] font-medium text-white leading-tight tracking-[0.4em]">
             AESTHETICS
           </span>
         </div>
