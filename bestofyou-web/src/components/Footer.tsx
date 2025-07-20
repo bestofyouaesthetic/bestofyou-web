@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import CookieSettingsButton from './CookieSettingsButton';
 
 export default function Footer() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
@@ -24,7 +23,6 @@ export default function Footer() {
                 Datenschutz
               </Link>
             </div>
-            <CookieSettingsButton label="Cookies widerrufen" />
           </div>
         </div>
         <div>
