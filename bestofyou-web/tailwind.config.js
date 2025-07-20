@@ -10,31 +10,9 @@ module.exports = {
       colors: {
         // Brand colors - defined in src/design/tokens.ts
         brand: {
-          primary: '#683C27', // Deep reddish-brown
-          secondary: '#00B4D8', // Teal/turquoise accent
-          face: '#A89B6F', // Face Shape - darker goldy beige
+          face: '#C7B78B', // Face Shape - goldy beige
           best: '#7A4D32', // "Best of You" - dark brown/goldy-brown matt
           aesthetic: '#5F5F5F', // "AESTHETIC" - gray tone
-        },
-
-        // Background colors
-        background: {
-          primary: '#FFFFFF',
-          secondary: '#F9F8F6', // Light beige
-          dark: '#2C1810', // Deep brown/black
-        },
-
-        // Text colors
-        text: {
-          primary: '#1A1A1A',
-          secondary: '#666666',
-          light: '#FFFFFF',
-        },
-
-        // Button colors
-        button: {
-          primary: '#00B4D8',
-          secondary: '#FFFFFF',
         },
 
         // System colors
@@ -71,11 +49,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        serif: ['Georgia', 'Times New Roman', 'serif'],
-      },
-      backgroundImage: {
-        'gradient-brand': 'linear-gradient(135deg, #2C1810 0%, #683C27 100%)',
+        sans: ['var(--font-inter)'],
       },
     },
   },

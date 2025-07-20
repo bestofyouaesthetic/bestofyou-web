@@ -27,7 +27,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             >
               {/* Framed Title Section */}
               <div className="relative mb-8">
-                <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
+                <div className="bg-gradient-to-br from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] p-8 md:p-12 shadow-lg transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
                   <div className="flex items-center justify-center md:justify-start space-x-6">
                     <div className="flex flex-col justify-center space-y-2">
                       <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-[0.05em] animate-slide-in-left">
@@ -38,9 +38,6 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                       </h2>
                     </div>
                   </div>
-                  {/* Decorative elements */}
-                  <div className="absolute top-4 right-4 w-16 h-16 border-2 border-white/20 rounded-full animate-pulse"></div>
-                  <div className="absolute bottom-4 left-4 w-8 h-8 border border-white/30 rounded-full animate-bounce"></div>
                 </div>
               </div>
 
@@ -49,10 +46,10 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                 className={`space-y-6 animate-fade-in-up-delayed flex flex-col justify-center ${isRTL ? 'text-right' : 'text-left'}`}
                 dir={isRTL ? 'rtl' : 'ltr'}
               >
-                <p className="text-xl text-[#683C27] font-medium">{t.comingSoon}</p>
-                <p className="text-lg text-[#683C27] leading-relaxed">{t.description}</p>
-                <p className="text-lg text-[#683C27] font-medium">{t.location}</p>
-                <p className="text-lg text-[#683C27]">{t.launchDate}</p>
+                <p className="text-xl text-[#7A4D32] font-medium">{t.comingSoon}</p>
+                <p className="text-lg text-[#7A4D32] leading-relaxed">{t.description}</p>
+                <p className="text-lg text-[#7A4D32] font-medium">{t.location}</p>
+                <p className="text-lg text-[#7A4D32]">{t.launchDate}</p>
               </div>
             </div>
 
@@ -75,7 +72,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           </div>
 
           {/* VIP List Section */}
-          <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-[#E5D3AB] py-16 px-4">
+          <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-gradient-to-r from-[#f9f6f0] via-[#C7B78B] to-[#7A4D32] py-16 px-4">
             <div className="max-w-4xl mx-auto">
               <VipSubscribeForm lang={lang} />
             </div>

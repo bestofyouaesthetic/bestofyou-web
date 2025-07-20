@@ -170,4 +170,115 @@ yarn build
 
 Proprietary - 2025 Best of You Ästhetik GbR
 
+---
+
+# 🎨 Style Cheatsheet
+
+## **Design Style: "Luxury Medical Aesthetics"**
+*Sophisticated, warm, and professional with a focus on natural beauty and premium care*
+
+---
+
+## **🌈 Color Palette**
+
+### **Primary Brand Colors**
+- **Deep Reddish-Brown** `#683C27` - Main brand color, used for headers, text, and accents
+- **Teal/Turquoise** `#00B4D8` - Secondary accent for buttons and highlights
+- **Darker Goldy Beige** `#A89B6F` - Face shape color, used for links and accents
+
+### **Supporting Colors**
+- **Dark Brown/Goldy-Brown** `#7A4D32` - "Best of You" text color
+- **Gray Tone** `#5F5F5F` - "AESTHETIC" text color
+- **Deep Brown/Black** `#2C1810` - Used in gradients and dark elements
+
+### **Background Colors**
+- **Warm Cream** `#EFE7D9` - Main page background
+- **Light Beige** `#E5D3AB` - VIP section background
+- **Pure White** `#FFFFFF` - Content areas and cards
+
+---
+
+## **🎨 Color Usage Patterns**
+
+### **Headers & Navigation**
+- **Background**: `bg-gradient-brand` (gradient from `#2C1810` to `#683C27`)
+- **Text**: White (`text-white`)
+- **Accents**: `#A89B6F` for links and interactive elements
+
+### **Main Content**
+- **Primary Text**: `#683C27` (Deep Reddish-Brown)
+- **Background**: `#EFE7D9` (Warm Cream)
+- **Cards**: White with subtle borders
+
+### **Interactive Elements**
+- **Buttons**: `#00B4D8` (Teal) with white text
+- **Links**: `#A89B6F` (Darker Goldy Beige)
+- **Hover States**: Slightly darker variations
+
+---
+
+## **📐 Layout & Spacing**
+
+### **Margins & Padding**
+- **Container**: `max-w-6xl mx-auto px-6 md:px-4`
+- **Mobile Top Spacing**: `pt-20` (5rem)
+- **Desktop Top Spacing**: `pt-40` (10rem)
+
+### **Typography Scale**
+- **Hero Title**: `text-4xl md:text-5xl lg:text-6xl`
+- **Hero Subtitle**: `text-2xl md:text-3xl lg:text-4xl`
+- **Body Text**: `text-lg` to `text-xl`
+- **Small Text**: `text-sm`
+
+---
+
+## **🎭 Visual Style Characteristics**
+
+### **Aesthetic Direction**
+- **Warm & Inviting**: Earth tones and cream backgrounds
+- **Professional & Trustworthy**: Deep browns and structured layouts
+- **Luxury & Premium**: Gold accents and sophisticated gradients
+- **Natural & Organic**: Beige tones and smooth transitions
+
+### **Design Principles**
+- **Minimalist**: Clean layouts with plenty of white space
+- **Hierarchical**: Clear typography scale and color hierarchy
+- **Accessible**: High contrast ratios and readable fonts
+- **Responsive**: Mobile-first approach with adaptive spacing
+
+---
+
+## **🔧 Technical Implementation**
+
+### **Tailwind Classes**
+```css
+/* Primary Colors */
+bg-[#683C27]          /* Deep Reddish-Brown */
+text-[#683C27]        /* Primary Text */
+bg-[#EFE7D9]          /* Warm Cream Background */
+bg-[#E5D3AB]          /* Light Beige Section */
+
+/* Gradients */
+bg-gradient-brand     /* Header gradient */
+
+/* Interactive */
+text-brand-face       /* Link color */
+bg-brand-secondary    /* Button background */
+```
+
+### **Font Stack**
+- **Sans**: `Inter` with system fallbacks
+- **Serif**: `Georgia` for headings and accents
+
+---
+
+## **🎯 Brand Personality**
+- **Sophisticated**: Premium medical aesthetics
+- **Trustworthy**: Professional color choices
+- **Warm**: Inviting earth tones
+- **Modern**: Clean, minimalist approach
+- **Luxury**: Gold accents and premium feel
+
+This style creates a **premium medical aesthetics brand** that feels both professional and approachable, perfect for a high-end aesthetic medicine practice! 🏥✨
+
 

@@ -15,7 +15,7 @@ export default function MapSection({ lang }: MapSectionProps) {
   return (
     <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] py-16">
       <section className="w-full max-w-4xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-brand-best mb-6 text-center">
+        <h2 className="text-2xl md:text-3xl font-bold text-[#7A4D32] mb-6 text-center">
           {mapSectionHeading[lang]}
         </h2>
         <div className="w-full h-[400px] rounded-2xl overflow-hidden shadow-md">
