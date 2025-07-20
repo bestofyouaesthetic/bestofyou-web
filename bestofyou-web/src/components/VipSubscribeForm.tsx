@@ -373,7 +373,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
     >
       <div className="mb-6">
         <h3 className="text-2xl font-light text-slate-800 mb-2">{t.vipTitle}</h3>
-        <p className="text-sm text-slate-600">{t.vipDescription}</p>
+        <p className="text-base text-slate-600">{t.vipDescription}</p>
       </div>
 
       <form
