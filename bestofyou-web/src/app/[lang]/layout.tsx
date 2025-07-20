@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { getAvailableLanguages, Lang } from '@/types/translations';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import { CookieBanner } from '@/components/CookieConsent';
+import KlaroConsent from '@/components/KlaroConsent';
 import GAScript from '@/components/GAScript';
 import '../globals.css';
 import ScrollRestorer from '@/components/ScrollRestorer';
@@ -184,7 +184,7 @@ export default async function LocaleLayout({
           <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
         <Footer />
-        <CookieBanner lang={lang} />
+        <KlaroConsent lang={lang} />
         <GAScript />
       </body>
     </html>

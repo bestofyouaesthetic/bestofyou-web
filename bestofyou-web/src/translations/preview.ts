@@ -33,6 +33,7 @@ interface PreviewTranslations {
   commentLabel: string;
   commentPlaceholder: string;
   optional: string;
+  googleMapsLoading: string;
 }
 
 export const previewTranslations: Record<string, PreviewTranslations> = {
@@ -77,6 +78,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     commentLabel: 'Your Message',
     commentPlaceholder: 'Do you have something to tell us?',
     optional: 'optional',
+    googleMapsLoading: 'Google Maps is loading...',
   },
   de: {
     title: 'Demnächst',
@@ -119,6 +121,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     commentLabel: 'Ihre Nachricht',
     commentPlaceholder: 'Wollten Sie uns etwas mitteilen?',
     optional: 'optional',
+    googleMapsLoading: 'Google Maps wird geladen...',
   },
   ar: {
     title: 'قريباً',
@@ -160,6 +163,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     commentLabel: 'رسالتك',
     commentPlaceholder: 'هل تريد إخبارنا بشيء؟',
     optional: 'اختياري',
+    googleMapsLoading: 'خرائط جوجل قيد التحميل...',
   },
 };
 
