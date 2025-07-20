@@ -103,15 +103,15 @@ export function CookieBanner({ lang }: { lang: Lang }) {
     };
   }, []);
 
-  // Add bottom padding to body when banner is visible
+  // Add backdrop blur and prevent scrolling when dialog is visible
   useEffect(() => {
     if (visible) {
-      document.body.style.paddingBottom = '80px'; // Adjust to match banner height
+      document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.paddingBottom = '';
+      document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.paddingBottom = '';
+      document.body.style.overflow = '';
     };
   }, [visible]);
 
@@ -129,28 +129,44 @@ export function CookieBanner({ lang }: { lang: Lang }) {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-50">
-      <div className="bg-white border-t border-gray-200 shadow-lg w-full">
-        <div className="max-w-xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-          <span className="text-sm text-gray-800 flex-1 text-center sm:text-left">
-            {cookieBannerText[lang]}
-          </span>
-          <div className="flex gap-2">
-            <button
-              className="bg-brand-best text-white px-4 py-2 rounded shadow hover:bg-brand-best-dark transition text-sm"
-              onClick={handleAccept}
-            >
-              {acceptText[lang]}
-            </button>
-            <button
-              className="bg-gray-100 text-gray-700 px-4 py-2 rounded shadow hover:bg-gray-200 transition text-sm border border-gray-300"
-              onClick={handleNotNow}
-            >
-              {notNowText[lang]}
-            </button>
+    <>
+      {/* Backdrop with blur effect */}
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 cookie-dialog-backdrop" />
+      
+      {/* Centered dialog */}
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 cookie-dialog-content">
+          {/* Dialog header */}
+          <div className="px-6 py-4 border-b border-gray-200">
+            <h3 className="text-lg font-semibold text-gray-900">
+              {lang === 'de' ? 'Cookie-Einstellungen' : lang === 'en' ? 'Cookie Settings' : 'إعدادات ملفات تعريف الارتباط'}
+            </h3>
+          </div>
+          
+          {/* Dialog content */}
+          <div className="px-6 py-4">
+            <p className="text-sm text-gray-700 mb-6 leading-relaxed">
+              {cookieBannerText[lang]}
+            </p>
+            
+            {/* Button container */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-2">
+              <button
+                className="flex-1 bg-brand-best text-white px-4 py-2.5 rounded-md shadow-sm hover:bg-brand-best-dark transition-colors text-sm font-medium"
+                onClick={handleAccept}
+              >
+                {acceptText[lang]}
+              </button>
+              <button
+                className="flex-1 bg-gray-100 text-gray-700 px-4 py-2.5 rounded-md shadow-sm hover:bg-gray-200 transition-colors text-sm font-medium border border-gray-300"
+                onClick={handleNotNow}
+              >
+                {notNowText[lang]}
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
