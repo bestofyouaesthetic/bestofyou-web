@@ -17,10 +17,10 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
       {/* Main Content */}
       <div className="flex-1 pt-48 md:pt-40 pb-8">
         <div className="max-w-6xl mx-auto px-6 md:px-4">
-          {/* Two Column Section */}
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-12 mb-12">
+                    {/* Two Column Section */}
+          <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
-            <div className="w-full md:w-[60%] text-center md:text-left">
+            <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[80vh] flex flex-col">
               {/* Framed Title Section */}
               <div className="relative mb-8">
                 <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 rounded-lg p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
@@ -39,9 +39,9 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                   <div className="absolute bottom-4 left-4 w-8 h-8 border border-white/30 rounded-full animate-bounce"></div>
                 </div>
               </div>
-
+              
               {/* Content below the frame */}
-              <div className="space-y-6 animate-fade-in-up-delayed">
+              <div className="p-6 space-y-6 animate-fade-in-up-delayed flex flex-col justify-center">
                 <p className="text-xl text-[#683C27] font-medium">{t.comingSoon}</p>
                 <p className="text-lg text-[#683C27] leading-relaxed">{t.description}</p>
                 <p className="text-lg text-[#683C27] font-medium">{t.location}</p>
@@ -50,13 +50,13 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
             </div>
 
             {/* Right Column - Image */}
-            <div className="w-full md:w-[40%] flex items-center justify-center">
+            <div className="w-full md:w-[40%] flex items-start justify-center">
               <img
-                src="/image.png"
+                src="/countdown_girl2-removebg-preview.webp"
                 alt="Aesthetic medicine illustration"
                 width={600}
                 height={800}
-                className="h-auto max-h-[80vh] w-auto object-contain rounded-lg shadow-lg"
+                className="h-auto max-h-[80vh] w-auto object-contain"
                 loading="lazy"
               />
             </div>
