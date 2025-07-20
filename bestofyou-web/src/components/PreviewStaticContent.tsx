@@ -16,12 +16,12 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
   return (
     <div className="relative min-h-screen flex flex-col">
       {/* Main Content */}
-      <div className="flex-1 pt-48 md:pt-40 pb-8">
-        <div className="max-w-full mx-auto px-18 md:px-36">
+      <div className="flex-1 pt-24 md:pt-32 pb-8">
+        <div className="max-w-full mx-auto px-4 md:px-36">
           {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
-            <div className={`w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col border-2 border-[#683C27]/20 p-6`} dir={isRTL ? 'rtl' : 'ltr'}>
+            <div className={`w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col md:border-2 md:border-[#683C27]/20 p-6`} dir={isRTL ? 'rtl' : 'ltr'}>
               {/* Framed Title Section */}
               <div className="relative mb-8">
                 <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">

@@ -39,7 +39,7 @@ export default function Header({ lang }: HeaderProps) {
             <Logo lang={lang} align="center" />
           </div>
           {/* Language Switcher (right) */}
-          <div className="flex-1 flex justify-end items-center">
+          <div className="flex-1 flex justify-end items-center pr-4">
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
         </div>
