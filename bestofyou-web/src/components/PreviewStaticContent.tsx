@@ -16,11 +16,11 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
     <div className="relative min-h-screen flex flex-col">
       {/* Main Content */}
       <div className="flex-1 pt-48 md:pt-40 pb-8">
-        <div className="max-w-6xl mx-auto px-6 md:px-4">
+        <div className="max-w-full mx-auto px-8 md:px-16">
                     {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
-            <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[80vh] flex flex-col border-2 border-[#683C27]/20 p-6">
+            <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col border-2 border-[#683C27]/20 p-6">
               {/* Framed Title Section */}
               <div className="relative mb-8">
                 <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
@@ -56,7 +56,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                 alt="Aesthetic medicine illustration"
                 width={600}
                 height={800}
-                className="h-auto max-h-[80vh] w-[300%] object-contain"
+                className="h-auto max-h-[60vh] w-[300%] object-contain"
                 loading="lazy"
               />
             </div>
