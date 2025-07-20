@@ -11,6 +11,7 @@ interface PreviewStaticContentProps {
 
 export function PreviewStaticContent({ lang, children }: PreviewStaticContentProps) {
   const t = previewTranslations[lang] || previewTranslations.en;
+  const isRTL = lang === 'ar';
 
   return (
     <div className="relative min-h-screen flex flex-col">
@@ -20,7 +21,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
           {/* Two Column Section */}
           <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
-            <div className="w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col border-2 border-[#683C27]/20 p-6">
+            <div className={`w-full md:w-[60%] text-center md:text-left h-full min-h-[60vh] flex flex-col border-2 border-[#683C27]/20 p-6`} dir={isRTL ? 'rtl' : 'ltr'}>
               {/* Framed Title Section */}
               <div className="relative mb-8">
                 <div className="bg-gradient-to-br from-[#2C1810]/90 via-[#683C27]/90 to-[#8B4513]/90 p-8 md:p-12 shadow-2xl transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
@@ -41,7 +42,7 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
               </div>
 
               {/* Content below the frame */}
-              <div className="p-6 space-y-6 animate-fade-in-up-delayed flex flex-col justify-center">
+              <div className={`p-6 space-y-6 animate-fade-in-up-delayed flex flex-col justify-center ${isRTL ? 'text-right' : 'text-left'}`} dir={isRTL ? 'rtl' : 'ltr'}>
                 <p className="text-xl text-[#683C27] font-medium">{t.comingSoon}</p>
                 <p className="text-lg text-[#683C27] leading-relaxed">{t.description}</p>
                 <p className="text-lg text-[#683C27] font-medium">{t.location}</p>
