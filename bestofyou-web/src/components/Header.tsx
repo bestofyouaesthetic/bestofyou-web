@@ -1,5 +1,5 @@
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
-// import Menu from './Menu';
+import Menu from './Menu';
 import Logo from './Logo';
 import { Lang } from '@/types/translations';
 
@@ -15,7 +15,7 @@ export default function Header({ lang }: HeaderProps) {
     >
       <div className="max-w-6xl mx-auto px-6 md:px-4">
         {/* Desktop Header */}
-        <div className="hidden md:block py-3">
+        <div className="hidden md:block">
           {/* Top row: Logo and Language Switcher */}
           <div className="flex justify-between items-center my-6">
             {/* Logo */}
@@ -24,16 +24,16 @@ export default function Header({ lang }: HeaderProps) {
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
           {/* Bottom row: Menu */}
-          {/* <div className="flex justify-start">
+          <div className="flex justify-start items-end">
             <Menu />
-          </div> */}
+          </div>
         </div>
         {/* Mobile Header */}
         <div className="flex md:hidden justify-between items-center relative h-20">
           {/* Menu Button (left) */}
-          {/* <div className="flex-1 flex justify-start self-center">
+          <div className="flex-1 flex justify-start self-center">
             <Menu />
-          </div> */}
+          </div>
           {/* Logo (center) */}
           <div className="flex-1 flex justify-center items-center">
             <Logo lang={lang} align="center" />

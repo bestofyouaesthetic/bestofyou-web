@@ -9,11 +9,14 @@ interface MenuDropdownProps {
 export default function MenuDropdown({ isOpen }: MenuDropdownProps) {
   return (
     <div
-      className={`absolute top-full left-0 bg-white border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
+      className={`absolute left-0 bg-white border-l border-r border-b border-gray-200 shadow-lg z-40 transition-all duration-150 ease-in-out ${
         isOpen
           ? 'opacity-100 transform translate-y-0'
           : 'opacity-0 transform -translate-y-1 pointer-events-none'
       }`}
+      style={{
+        top: 'calc(100%)',
+      }}
       onMouseEnter={e => e.stopPropagation()}
       onMouseLeave={e => e.stopPropagation()}
     >

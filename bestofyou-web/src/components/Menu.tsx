@@ -10,23 +10,29 @@ export default function Menu() {
   const menuRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Close menu when clicking outside
+  // Close menu when clicking anywhere (including inside the menu)
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+    function handleClickAnywhere(event: MouseEvent) {
+      // Check if click is on the menu button - if so, don't close (let button handle it)
+      const target = event.target as HTMLElement;
+      const isMenuButton =
+        target.closest('button') && target.closest('button')?.textContent?.includes('BEHANDLUNGEN');
+
+      if (!isMenuButton) {
+        // Close menu when clicking anywhere except the menu button
         setOpen(false);
         setActiveMenu(null);
       }
     }
 
-    if (open) {
-      document.addEventListener('mousedown', handleClickOutside);
+    if (activeMenu) {
+      document.addEventListener('mousedown', handleClickAnywhere);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('mousedown', handleClickAnywhere);
     };
-  }, [open]);
+  }, [activeMenu]);
 
   // Cleanup timeout on unmount
   useEffect(() => {
