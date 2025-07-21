@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { menuConfig } from '@/config/menu';
+import { t, Lang } from '@/types/translations';
+import { menuTranslations } from '@/translations/menu';
 
 interface MobileMenuProps {
   open: boolean;
   onToggle: () => void;
+  lang: Lang;
 }
 
-export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
+export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   const [expandedCategories, setExpandedCategories] = useState<Set<number>>(new Set());
 
   const toggleCategory = (categoryIndex: number) => {
@@ -53,7 +56,7 @@ export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
         <div className="py-4 px-4">
           {/* BEHANDLUNGEN Section */}
           <div className="font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-4 text-left">
-            BEHANDLUNGEN
+            {t('behandlungen', lang, menuTranslations)}
           </div>
 
           {menuConfig.behandlungen.map((category, categoryIndex) => (
@@ -63,7 +66,7 @@ export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
                 onClick={() => toggleCategory(categoryIndex)}
                 className="w-full text-left font-semibold text-sm text-[#7A4D32] py-3 px-2 border-b border-gray-200 uppercase tracking-wide flex justify-between items-center hover:bg-gray-50 transition-colors duration-150"
               >
-                <span>{category.title}</span>
+                <span>{t(category.titleKey, lang, menuTranslations)}</span>
                 <svg
                   className={`w-4 h-4 transition-transform duration-200 ${
                     expandedCategories.has(categoryIndex) ? 'rotate-180' : ''
@@ -91,15 +94,20 @@ export default function MobileMenu({ open, onToggle }: MobileMenuProps) {
               >
                 <div className="overflow-y-auto min-h-0 max-h-96 py-2">
                   <ul className="space-y-1">
-                    {[...category.items]
-                      .sort((a, b) => a.localeCompare(b, 'de'))
-                      .map((item, itemIndex) => (
+                    {[...category.itemKeys]
+                      .sort((a, b) =>
+                        t(a, lang, menuTranslations).localeCompare(
+                          t(b, lang, menuTranslations),
+                          lang
+                        )
+                      )
+                      .map((itemKey, itemIndex) => (
                         <li key={itemIndex}>
                           <a
                             href="#"
                             className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left pl-6 pr-2 hover:bg-gray-50"
                           >
-                            {item}
+                            {t(itemKey, lang, menuTranslations)}
                           </a>
                         </li>
                       ))}

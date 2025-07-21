@@ -25,14 +25,14 @@ export default function Header({ lang }: HeaderProps) {
           </div>
           {/* Bottom row: Menu */}
           <div className="flex justify-start items-end">
-            <Menu />
+            <Menu lang={lang} />
           </div>
         </div>
         {/* Mobile Header */}
         <div className="flex md:hidden justify-between items-center relative h-20">
           {/* Menu Button (left) */}
           <div className="flex-1 flex justify-start self-center">
-            <Menu />
+            <Menu lang={lang} />
           </div>
           {/* Logo (center) */}
           <div className="flex-1 flex justify-center items-center">

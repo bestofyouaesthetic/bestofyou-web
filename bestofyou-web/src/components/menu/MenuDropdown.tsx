@@ -1,12 +1,14 @@
 import React from 'react';
 import MenuCategory from './MenuCategory';
 import { menuConfig } from '@/config/menu';
+import { Lang } from '@/types/translations';
 
 interface MenuDropdownProps {
   isOpen: boolean;
+  lang: Lang;
 }
 
-export default function MenuDropdown({ isOpen }: MenuDropdownProps) {
+export default function MenuDropdown({ isOpen, lang }: MenuDropdownProps) {
   return (
     <div
       className={`absolute shadow-lg z-40 transition-all duration-150 ease-in-out ${
@@ -24,7 +26,12 @@ export default function MenuDropdown({ isOpen }: MenuDropdownProps) {
       <div className="py-8 px-8 min-w-[1200px]">
         <div className="grid grid-cols-5 gap-8 items-start">
           {menuConfig.behandlungen.map((category, index) => (
-            <MenuCategory key={index} title={category.title} items={category.items} />
+            <MenuCategory
+              key={index}
+              titleKey={category.titleKey}
+              itemKeys={category.itemKeys}
+              lang={lang}
+            />
           ))}
         </div>
       </div>

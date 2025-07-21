@@ -3,11 +3,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import DesktopMenu from './menu/DesktopMenu';
 import MobileMenu from './menu/MobileMenu';
+import { Lang } from '@/types/translations';
+
+interface MenuProps {
+  lang: Lang;
+}
 
 const MENU_STICKY =
   typeof window !== 'undefined' ? process.env.NEXT_PUBLIC_MENU_STICKY === 'true' : false;
 
-export default function Menu() {
+export default function Menu({ lang }: MenuProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -63,10 +68,11 @@ export default function Menu() {
         activeMenu={activeMenu}
         onMenuHover={handleMenuHover}
         onMenuLeave={handleMenuLeave}
+        lang={lang}
       />
 
       {/* Mobile Menu */}
-      <MobileMenu open={false} onToggle={() => {}} />
+      <MobileMenu open={false} onToggle={() => {}} lang={lang} />
     </nav>
   );
 }

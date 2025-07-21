@@ -1,6 +1,6 @@
 export interface MenuItem {
-  title: string;
-  items: string[];
+  titleKey: string;
+  itemKeys: string[];
 }
 
 export interface MenuConfig {
@@ -10,67 +10,67 @@ export interface MenuConfig {
 export const menuConfig: MenuConfig = {
   behandlungen: [
     {
-      title: 'Botox ®',
-      items: [
-        'Augenbrauenlifting',
-        'Migräne Behandlung',
-        'Schwitzen Behandlung',
-        'Zähneknirschen Behandlung',
-        'Bunny Lines',
-        'Gesichtsverschmälerung',
-        'Gummy Smile',
-        'Krähenfüße entfernen',
-        'Lip Flip',
-        'Micro-Botox®',
-        'Mundwinkel anheben',
-        'Nasenspitze anheben',
-        'Stirnfalten',
-        'Zornesfalte',
+      titleKey: 'botox',
+      itemKeys: [
+        'augenbrauenlifting',
+        'migraeneBehandlung',
+        'schwitzenBehandlung',
+        'zaehneknirschenBehandlung',
+        'bunnyLines',
+        'gesichtsverschmaelerung',
+        'gummySmile',
+        'kraehenfuesse',
+        'lipFlip',
+        'microBotox',
+        'mundwinkelAnheben',
+        'nasenspitzeAnheben',
+        'stirnfalten',
+        'zornesfalte',
       ],
     },
     {
-      title: 'Hyaluron',
-      items: [
-        'Hyaluronidase',
-        'Jawline Contouring',
-        'Kinnaufbau',
-        'Lippen aufspritzen',
-        'Marionettenfalten',
-        'Mundfalten/Raucherfalten',
-        'Nasenkorrektur',
-        'Russian Lipps',
-        'Nasolabialfalte',
-        'Tränenrinne/Augenringe',
-        'V-Lift – Facelifting ohne OP',
-        'Wangenaufbau',
+      titleKey: 'hyaluron',
+      itemKeys: [
+        'hyaluronidase',
+        'jawlineContouring',
+        'kinnaufbau',
+        'lippenAufspritzen',
+        'marionettenfalten',
+        'mundfalten',
+        'nasenkorrektur',
+        'russianLipps',
+        'nasolabialfalte',
+        'traenenrinne',
+        'vLift',
+        'wangenaufbau',
       ],
     },
     {
-      title: 'Biostimulatoren & Skinbooster',
-      items: [
-        'Polynukleotide',
-        'PRP Behandlung',
-        'Profhilo®',
-        'Radiesse®',
-        'Sculptra®',
-        'Skinbooster',
+      titleKey: 'biostimulatoren',
+      itemKeys: [
+        'polynukleotide',
+        'prpBehandlung',
+        'profhilo',
+        'radiesse',
+        'sculptra',
+        'skinbooster',
       ],
     },
     {
-      title: 'Anti Aging',
-      items: [
-        'PRP-Behandlung',
-        'Mesotherapie',
-        'Halsstraffung',
-        'Dekolletéverjüngung',
-        'Handverjüngung',
-        'Fadenlifting',
-        'Sonnengeschädigte Haut',
+      titleKey: 'antiAging',
+      itemKeys: [
+        'prpBehandlungAntiAging',
+        'mesotherapie',
+        'halsstraffung',
+        'dekolleteVerjuengung',
+        'handverjuengung',
+        'fadenlifting',
+        'sonnengeschaedigteHaut',
       ],
     },
     {
-      title: 'Bodyshaping',
-      items: ['Abnehmespritze', 'Lipolyse (Fett-weg-Spritze)', 'Sculptra® Body'],
+      titleKey: 'bodyshaping',
+      itemKeys: ['abnehmespritze', 'lipolyse', 'sculptraBody'],
     },
   ],
 };

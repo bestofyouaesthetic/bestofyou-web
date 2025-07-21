@@ -1,13 +1,22 @@
 import React from 'react';
 import MenuDropdown from './MenuDropdown';
+import { t } from '@/types/translations';
+import { menuTranslations } from '@/translations/menu';
+import { Lang } from '@/types/translations';
 
 interface DesktopMenuProps {
   activeMenu: string | null;
   onMenuHover: (menuName: string) => void;
   onMenuLeave: () => void;
+  lang: Lang;
 }
 
-export default function DesktopMenu({ activeMenu, onMenuHover, onMenuLeave }: DesktopMenuProps) {
+export default function DesktopMenu({
+  activeMenu,
+  onMenuHover,
+  onMenuLeave,
+  lang,
+}: DesktopMenuProps) {
   return (
     <div className="hidden md:flex space-x-8 items-center">
       <div
@@ -23,10 +32,10 @@ export default function DesktopMenu({ activeMenu, onMenuHover, onMenuLeave }: De
           }`}
           tabIndex={0}
         >
-          BEHANDLUNGEN
+          {t('behandlungen', lang, menuTranslations)}
         </button>
         <div onMouseEnter={() => onMenuHover('behandlungen')} onMouseLeave={onMenuLeave}>
-          <MenuDropdown isOpen={activeMenu === 'behandlungen'} />
+          <MenuDropdown isOpen={activeMenu === 'behandlungen'} lang={lang} />
         </div>
       </div>
     </div>
