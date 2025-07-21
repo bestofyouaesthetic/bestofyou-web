@@ -32,7 +32,7 @@ export default function DesktopMenu({ activeMenu, onMenuClick }: DesktopMenuProp
     <div className="hidden md:flex space-x-8 items-center" onMouseLeave={handleMouseLeave}>
       <div className="relative pl-[1px]" onMouseEnter={() => handleMouseEnter('behandlungen')}>
         <button
-          className={`font-semibold text-base md:text-lg tracking-wide text-[#f9f6f0] hover:text-[#C7B78B] transition-colors duration-200 ${
+          className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] hover:text-[#C7B78B] transition-colors duration-200 ${
             activeMenu === 'behandlungen'
               ? isHovered
                 ? 'border-b-4 border-[#C7B78B]'
