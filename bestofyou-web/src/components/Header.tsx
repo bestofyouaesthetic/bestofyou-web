@@ -24,7 +24,7 @@ export default function Header({ lang }: HeaderProps) {
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
           {/* Bottom row: Menu */}
-          <div className="flex justify-start items-end">
+          <div className={`flex ${lang === 'ar' ? 'justify-end' : 'justify-start'} items-end`}>
             <Menu lang={lang} />
           </div>
         </div>

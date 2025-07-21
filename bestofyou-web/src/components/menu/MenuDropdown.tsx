@@ -18,7 +18,7 @@ export default function MenuDropdown({ isOpen, lang }: MenuDropdownProps) {
       }`}
       style={{
         top: 'calc(100%)',
-        left: '-3px',
+        [lang === 'ar' ? 'right' : 'left']: lang === 'ar' ? '-3px' : '-3px',
         background: '#E8DCC0',
         borderRadius: '0 0 8px 8px',
       }}

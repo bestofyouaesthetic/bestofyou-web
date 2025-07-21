@@ -52,6 +52,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
             ? 'opacity-100 transform translate-x-0'
             : 'opacity-0 transform -translate-x-full pointer-events-none'
         }`}
+        dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
         <div className="py-4 px-4">
           {/* BEHANDLUNGEN Section */}

@@ -62,7 +62,7 @@ export default function Menu({ lang }: MenuProps) {
   };
 
   return (
-    <nav ref={menuRef}>
+    <nav ref={menuRef} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {/* Desktop Menu */}
       <DesktopMenu
         activeMenu={activeMenu}
