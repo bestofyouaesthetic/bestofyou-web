@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate-sitemap": "node scripts/generate-sitemap.js",
-    "generate-treatment-pages": "node scripts/generate-treatment-pages.js"
+    "generate-treatment-pages": "node scripts/generate-treatment-pages.js && yarn format"
   },
   "dependencies": {
     "@netlify/functions": "^4.1.8",

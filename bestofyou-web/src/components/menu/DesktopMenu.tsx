@@ -28,7 +28,7 @@ export default function DesktopMenu({
       >
         <Link
           href={`/${lang}/behandlungen`}
-          className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] hover:text-[#7A4D32] hover:bg-[#E8DCC0] hover:rounded-t-lg focus:outline-none focus:ring-2 focus:ring-[#C7B78B] transition-colors duration-200 px-4 py-2 ${
+          className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] hover:text-[#7A4D32] hover:bg-[#E8DCC0] hover:rounded-t-lg focus:outline-none transition-colors duration-200 px-4 py-2 ${
             activeMenu === 'behandlungen'
               ? 'font-bold scale-105 bg-[#E8DCC0] text-[#7A4D32] rounded-t-lg'
               : ''
