@@ -61,6 +61,14 @@ export default function Menu({ lang }: MenuProps) {
     }, 120);
   };
 
+  // Force close menu (for clicks)
+  const handleMenuClose = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    setActiveMenu(null);
+  };
+
   return (
     <nav ref={menuRef} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {/* Desktop Menu */}
@@ -68,6 +76,7 @@ export default function Menu({ lang }: MenuProps) {
         activeMenu={activeMenu}
         onMenuHover={handleMenuHover}
         onMenuLeave={handleMenuLeave}
+        onMenuClose={handleMenuClose}
         lang={lang}
       />
 

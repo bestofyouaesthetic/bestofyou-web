@@ -9,6 +9,7 @@ interface DesktopMenuProps {
   activeMenu: string | null;
   onMenuHover: (menuName: string) => void;
   onMenuLeave: () => void;
+  onMenuClose: () => void;
   lang: Lang;
 }
 
@@ -16,6 +17,7 @@ export default function DesktopMenu({
   activeMenu,
   onMenuHover,
   onMenuLeave,
+  onMenuClose,
   lang,
 }: DesktopMenuProps) {
   return (
@@ -33,7 +35,7 @@ export default function DesktopMenu({
               ? 'font-bold scale-105 bg-[#E8DCC0] text-[#7A4D32] rounded-t-lg'
               : ''
           }`}
-          onClick={onMenuLeave}
+          onClick={onMenuClose}
         >
           {t('behandlungen', lang, menuTranslations)}
         </Link>
@@ -41,7 +43,7 @@ export default function DesktopMenu({
           <MenuDropdown
             isOpen={activeMenu === 'behandlungen'}
             lang={lang}
-            onItemClick={onMenuLeave}
+            onItemClick={onMenuClose}
           />
         </div>
       </div>
