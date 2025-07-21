@@ -16,9 +16,13 @@ export default async function lipolysePage({ params }: TreatmentPageProps) {
       <div className="max-w-4xl mx-auto px-6">
         <div className="mb-8">
           <nav className="text-sm text-gray-600 mb-4">
-            <Link href={`/${lang}`} className="hover:text-[#C7B78B]">Home</Link>
+            <Link href={`/${lang}`} className="hover:text-[#C7B78B]">
+              Home
+            </Link>
             <span className="mx-2">/</span>
-            <Link href={`/${lang}/behandlungen`} className="hover:text-[#C7B78B]">Behandlungen</Link>
+            <Link href={`/${lang}/behandlungen`} className="hover:text-[#C7B78B]">
+              Behandlungen
+            </Link>
             <span className="mx-2">/</span>
             <Link href={`/${lang}/behandlungen/bodyshaping`} className="hover:text-[#C7B78B]">
               Body Shaping
@@ -26,29 +30,25 @@ export default async function lipolysePage({ params }: TreatmentPageProps) {
             <span className="mx-2">/</span>
             <span className="text-[#7A4D32]">Lipolyse</span>
           </nav>
-          
+
           <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Lipolyse</h1>
           <p className="text-lg text-gray-700">
             Detailed information about lipolyse treatment will be displayed here.
           </p>
         </div>
-        
+
         <div className="prose prose-lg max-w-none">
           <h2>About Lipolyse</h2>
           <p>
-            This page will contain comprehensive information about the lipolyse treatment,
-            including procedure details, benefits, risks, and what to expect.
+            This page will contain comprehensive information about the lipolyse treatment, including
+            procedure details, benefits, risks, and what to expect.
           </p>
-          
+
           <h2>Treatment Process</h2>
-          <p>
-            Detailed explanation of the treatment process, duration, and recovery time.
-          </p>
-          
+          <p>Detailed explanation of the treatment process, duration, and recovery time.</p>
+
           <h2>Results</h2>
-          <p>
-            Information about expected results, timeline, and maintenance requirements.
-          </p>
+          <p>Information about expected results, timeline, and maintenance requirements.</p>
         </div>
       </div>
     </div>
@@ -56,9 +56,5 @@ export default async function lipolysePage({ params }: TreatmentPageProps) {
 }
 
 export async function generateStaticParams() {
-  return [
-    { lang: 'de' },
-    { lang: 'en' },
-    { lang: 'ar' }
-  ];
+  return [{ lang: 'de' }, { lang: 'en' }, { lang: 'ar' }];
 }

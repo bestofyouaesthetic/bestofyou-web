@@ -33,6 +33,7 @@ export default function DesktopMenu({
               ? 'font-bold scale-105 bg-[#E8DCC0] text-[#7A4D32] rounded-t-lg'
               : ''
           }`}
+          onClick={onMenuLeave}
         >
           {t('behandlungen', lang, menuTranslations)}
         </Link>
