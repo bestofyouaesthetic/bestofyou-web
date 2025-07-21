@@ -1,50 +1,33 @@
-import React, { useState } from 'react';
+import React from 'react';
 import MenuDropdown from './MenuDropdown';
 
 interface DesktopMenuProps {
   activeMenu: string | null;
-  onMenuClick: (menuName: string) => void;
+  onMenuHover: (menuName: string) => void;
+  onMenuLeave: () => void;
 }
 
-export default function DesktopMenu({ activeMenu, onMenuClick }: DesktopMenuProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseEnter = (menuName: string) => {
-    setIsHovered(true);
-    onMenuClick(menuName);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    onMenuClick(''); // Close menu when mouse leaves
-  };
-
-  const handleButtonClick = (menuName: string) => {
-    // Toggle menu on click
-    if (activeMenu === menuName) {
-      onMenuClick(''); // Close if already open
-    } else {
-      onMenuClick(menuName); // Open if closed
-    }
-  };
-
+export default function DesktopMenu({ activeMenu, onMenuHover, onMenuLeave }: DesktopMenuProps) {
   return (
-    <div className="hidden md:flex space-x-8 items-center" onMouseLeave={handleMouseLeave}>
-      <div className="relative pl-[1px]" onMouseEnter={() => handleMouseEnter('behandlungen')}>
+    <div className="hidden md:flex space-x-8 items-center">
+      <div
+        className="relative pl-[1px]"
+        onMouseEnter={() => onMenuHover('behandlungen')}
+        onMouseLeave={onMenuLeave}
+      >
         <button
           className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] hover:text-[#C7B78B] transition-colors duration-200 ${
             activeMenu === 'behandlungen'
-              ? isHovered
-                ? 'border-b-4 border-[#C7B78B]'
-                : 'border-b-4 border-[#f9f6f0]'
+              ? 'border-b-4 border-[#C7B78B]'
               : 'border-b-4 border-transparent'
           }`}
-          onClick={() => handleButtonClick('behandlungen')}
+          tabIndex={0}
         >
           BEHANDLUNGEN
         </button>
-
-        <MenuDropdown isOpen={activeMenu === 'behandlungen'} />
+        <div onMouseEnter={() => onMenuHover('behandlungen')} onMouseLeave={onMenuLeave}>
+          <MenuDropdown isOpen={activeMenu === 'behandlungen'} />
+        </div>
       </div>
     </div>
   );

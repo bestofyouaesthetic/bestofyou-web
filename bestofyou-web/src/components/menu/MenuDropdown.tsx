@@ -19,8 +19,6 @@ export default function MenuDropdown({ isOpen }: MenuDropdownProps) {
         background: '#E8DCC0',
         borderRadius: '0 0 8px 8px',
       }}
-      onMouseEnter={e => e.stopPropagation()}
-      onMouseLeave={e => e.stopPropagation()}
     >
       <div className="py-6 px-8 min-w-[1200px]">
         <div className="grid grid-cols-5 gap-8 items-start">
