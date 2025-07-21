@@ -4,12 +4,29 @@ import React, { useState, useRef, useEffect } from 'react';
 import DesktopMenu from './menu/DesktopMenu';
 import MobileMenu from './menu/MobileMenu';
 
+const MENU_STICKY =
+  typeof window !== 'undefined' ? process.env.NEXT_PUBLIC_MENU_STICKY === 'true' : false;
+
 export default function Menu() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Remove click-to-close logic (no document event listener for mousedown)
+  // If sticky, close menu only on outside click
+  useEffect(() => {
+    if (!MENU_STICKY) return;
+    function handleClickAnywhere(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setActiveMenu(null);
+      }
+    }
+    if (activeMenu) {
+      document.addEventListener('mousedown', handleClickAnywhere);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickAnywhere);
+    };
+  }, [activeMenu]);
 
   // Cleanup timeout on unmount
   useEffect(() => {
@@ -30,6 +47,7 @@ export default function Menu() {
 
   // Close menu when mouse leaves both menu item and dropdown
   const handleMenuLeave = () => {
+    if (MENU_STICKY) return;
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
