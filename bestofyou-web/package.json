@@ -11,7 +11,8 @@
     "lint:fix": "next lint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "generate-sitemap": "node scripts/generate-sitemap.js"
+    "generate-sitemap": "node scripts/generate-sitemap.js",
+    "generate-treatment-pages": "node scripts/generate-treatment-pages.js"
   },
   "dependencies": {
     "@netlify/functions": "^4.1.8",

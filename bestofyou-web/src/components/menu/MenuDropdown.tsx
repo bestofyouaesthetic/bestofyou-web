@@ -1,14 +1,15 @@
 import React from 'react';
-import MenuCategory from './MenuCategory';
 import { menuConfig } from '@/config/menu';
+import MenuCategory from './MenuCategory';
 import { Lang } from '@/types/translations';
 
 interface MenuDropdownProps {
   isOpen: boolean;
   lang: Lang;
+  onItemClick?: () => void;
 }
 
-export default function MenuDropdown({ isOpen, lang }: MenuDropdownProps) {
+export default function MenuDropdown({ isOpen, lang, onItemClick }: MenuDropdownProps) {
   return (
     <div
       className={`absolute shadow-lg z-40 transition-all duration-150 ease-in-out ${
@@ -31,6 +32,7 @@ export default function MenuDropdown({ isOpen, lang }: MenuDropdownProps) {
               titleKey={category.titleKey}
               itemKeys={category.itemKeys}
               lang={lang}
+              onItemClick={onItemClick}
             />
           ))}
         </div>

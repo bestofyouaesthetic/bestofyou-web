@@ -2,11 +2,34 @@ import React, { useState } from 'react';
 import { menuConfig } from '@/config/menu';
 import { t, Lang } from '@/types/translations';
 import { menuTranslations } from '@/translations/menu';
+import Link from 'next/link';
 
 interface MobileMenuProps {
   open: boolean;
   onToggle: () => void;
   lang: Lang;
+}
+
+// Helper function to create URL-friendly slug
+function createSlug(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+    .replace(/\s+/g, '-') // Replace spaces with hyphens
+    .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+    .trim();
+}
+
+// Helper function to create category slug
+function createCategorySlug(titleKey: string) {
+  const categorySlugs: Record<string, string> = {
+    botox: 'botox',
+    hyaluron: 'hyaluron',
+    biostimulatoren: 'biostimulatoren',
+    antiAging: 'anti-aging',
+    bodyshaping: 'bodyshaping',
+  };
+  return categorySlugs[titleKey] || titleKey;
 }
 
 export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
@@ -56,9 +79,13 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
       >
         <div className="py-4 px-4">
           {/* BEHANDLUNGEN Section */}
-          <div className="font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-4 text-left">
+          <Link
+            href={`/${lang}/behandlungen`}
+            className="block font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-4 text-left hover:text-[#C7B78B] transition-colors duration-150"
+            onClick={onToggle}
+          >
             {t('behandlungen', lang, menuTranslations)}
-          </div>
+          </Link>
 
           {menuConfig.behandlungen.map((category, categoryIndex) => (
             <div key={categoryIndex} className="mb-2">
@@ -104,12 +131,13 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                       )
                       .map((itemKey, itemIndex) => (
                         <li key={itemIndex}>
-                          <a
-                            href="#"
+                          <Link
+                            href={`/${lang}/behandlungen/${createCategorySlug(category.titleKey)}/${createSlug(itemKey)}`}
                             className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left pl-6 pr-2 hover:bg-gray-50"
+                            onClick={onToggle}
                           >
                             {t(itemKey, lang, menuTranslations)}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                   </ul>
