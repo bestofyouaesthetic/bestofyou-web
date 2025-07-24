@@ -55,14 +55,14 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className="flex items-center px-3 py-1.5 rounded-md text-sm font-normal bg-gray-100 hover:bg-gray-200 text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-300 transition border border-gray-300"
+        className="flex items-center px-3 py-1.5 rounded-lg text-sm font-medium bg-[#f9f6f0]/80 backdrop-blur-sm hover:bg-[#f9f6f0] text-[#7A4D32]/70 border border-[#f9f6f0]/60 focus:outline-none focus:ring-2 focus:ring-[#f9f6f0]/40 transition-all duration-200"
         onClick={() => setOpen(v => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <span className="mr-1">{langShort[currentLang]}</span>
         <svg
-          className="w-4 h-4 ml-1 text-gray-500"
+          className="w-4 h-4 ml-1 text-[#7A4D32]/60"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -71,16 +71,16 @@ export default function PreviewLanguageSwitcher({ currentLang }: PreviewLanguage
         </svg>
       </button>
       {open && (
-        <ul className="absolute right-0 top-full min-w-full w-auto bg-white rounded-b-md z-50 py-1 animate-fade-in shadow-lg border border-gray-300">
+        <ul className="absolute right-0 top-full min-w-full w-auto bg-[#f9f6f0]/90 backdrop-blur-sm rounded-lg z-50 py-1 animate-fade-in shadow-lg border border-[#f9f6f0]/60">
           {getAvailableLanguages().map(lang => (
             <li key={lang}>
               <button
                 type="button"
                 onClick={() => handleLangChange(lang)}
-                className={`w-full px-3 py-2 text-sm rounded-md text-left font-normal transition-colors duration-150 ${
+                className={`w-full px-3 py-2 text-sm rounded-md text-left font-medium transition-all duration-200 ${
                   lang === currentLang
-                    ? 'bg-gray-100 text-gray-900 font-semibold'
-                    : 'text-gray-700 hover:bg-gray-50'
+                    ? 'bg-[#f9f6f0] text-[#7A4D32]/80 font-semibold'
+                    : 'text-[#7A4D32]/60 hover:bg-[#f9f6f0]/70 hover:text-[#7A4D32]/80'
                 }`}
               >
                 {langShort[lang]}
