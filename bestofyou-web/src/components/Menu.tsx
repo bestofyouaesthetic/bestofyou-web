@@ -9,17 +9,13 @@ interface MenuProps {
   lang: Lang;
 }
 
-const MENU_STICKY =
-  typeof window !== 'undefined' ? process.env.NEXT_PUBLIC_MENU_STICKY === 'true' : false;
-
 export default function Menu({ lang }: MenuProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // If sticky, close menu only on outside click
+  // Close menu on outside click
   useEffect(() => {
-    if (!MENU_STICKY) return;
     function handleClickAnywhere(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setActiveMenu(null);
@@ -52,13 +48,8 @@ export default function Menu({ lang }: MenuProps) {
 
   // Close menu when mouse leaves both menu item and dropdown
   const handleMenuLeave = () => {
-    if (MENU_STICKY) return;
-    if (hoverTimeoutRef.current) {
-      clearTimeout(hoverTimeoutRef.current);
-    }
-    hoverTimeoutRef.current = setTimeout(() => {
-      setActiveMenu(null);
-    }, 120);
+    // Menu stays open on mouse leave - only closes on outside click or explicit close
+    // This mimics the behavior when MENU_STICKY was true
   };
 
   // Force close menu (for clicks)
