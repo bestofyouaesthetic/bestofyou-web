@@ -41,15 +41,15 @@ export default function Header({ lang }: HeaderProps) {
         {/* Mobile Header */}
         <div className="flex md:hidden justify-between items-center relative h-20">
           {/* Menu Button (left) */}
-          <div className="flex-1 flex justify-start self-center">
+          <div className="flex justify-start items-center z-10">
             <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
           </div>
-          {/* Logo (center) */}
-          <div className="flex-1 flex justify-center items-center">
+          {/* Logo (center) - absolutely positioned */}
+          <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
             <Logo lang={lang} align="center" />
           </div>
           {/* Language Switcher (right) */}
-          <div className="flex-1 flex justify-end items-center">
+          <div className="flex justify-end items-center z-10">
             <PreviewLanguageSwitcher currentLang={lang} />
           </div>
         </div>
