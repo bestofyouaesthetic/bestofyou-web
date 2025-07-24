@@ -42,7 +42,25 @@ export default function Header({ lang }: HeaderProps) {
         <div className="flex md:hidden justify-between items-center relative h-20">
           {/* Menu Button (left) */}
           <div className="flex justify-start items-center z-10">
-            <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
+            <button
+              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 focus:outline-none"
+              onClick={toggleMobileMenu}
+              aria-label="Open menu"
+            >
+              <svg
+                className="h-5 w-5 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
           </div>
           {/* Logo (center) - absolutely positioned */}
           <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
@@ -54,6 +72,9 @@ export default function Header({ lang }: HeaderProps) {
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu - positioned outside header */}
+      <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
     </header>
   );
 }

@@ -52,33 +52,17 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
   return (
     <>
-      {/* Mobile Menu Button */}
-      <button
-        className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 focus:outline-none"
-        onClick={onToggle}
-        aria-label="Open menu"
-      >
-        <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </svg>
-      </button>
-
       {/* Mobile Menu Overlay */}
       {open && (
         <div
-          className="md:hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+          className="md:hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-[9998]"
           onClick={onToggle}
         />
       )}
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-gradient-to-br from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] z-50 transition-all duration-300 ease-in-out overflow-hidden ${
+        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-gradient-to-br from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] z-[9999] transition-all duration-300 ease-in-out overflow-hidden ${
           open
             ? 'opacity-100 transform translate-x-0'
             : 'opacity-0 transform -translate-x-full pointer-events-none'
