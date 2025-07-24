@@ -62,11 +62,13 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-[#E8DCC0] z-[9999] transition-all duration-300 ease-in-out overflow-hidden ${
-          open
-            ? 'opacity-100 transform translate-x-0'
-            : 'opacity-0 transform -translate-x-full pointer-events-none'
-        }`}
+        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-[#E8DCC0] z-[9999] transition-all duration-300 ease-in-out overflow-hidden pt-safe pb-safe`}
+        style={{
+          transform: open ? 'translateX(0)' : 'translateX(-100%)',
+          opacity: open ? 1 : 0,
+          pointerEvents: open ? 'auto' : 'none',
+          minHeight: '100dvh',
+        }}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
         {/* Header */}
