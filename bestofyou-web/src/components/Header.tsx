@@ -1,5 +1,9 @@
+'use client';
+
+import { useState } from 'react';
 import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 import Menu from './Menu';
+import MobileMenu from './menu/MobileMenu';
 import Logo from './Logo';
 import { Lang } from '@/types/translations';
 
@@ -8,6 +12,12 @@ interface HeaderProps {
 }
 
 export default function Header({ lang }: HeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
   return (
     <header
       className="w-full fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] transition-colors duration-300"
@@ -32,7 +42,7 @@ export default function Header({ lang }: HeaderProps) {
         <div className="flex md:hidden justify-between items-center relative h-20">
           {/* Menu Button (left) */}
           <div className="flex-1 flex justify-start self-center">
-            <Menu lang={lang} />
+            <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
           </div>
           {/* Logo (center) */}
           <div className="flex-1 flex justify-center items-center">

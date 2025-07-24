@@ -33,27 +33,32 @@ function createCategorySlug(titleKey: string) {
 }
 
 export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
-  const [expandedCategories, setExpandedCategories] = useState<Set<number>>(new Set());
+  const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  const toggleCategory = (categoryIndex: number) => {
-    const newExpanded = new Set(expandedCategories);
-    if (newExpanded.has(categoryIndex)) {
-      newExpanded.delete(categoryIndex);
-    } else {
-      newExpanded.add(categoryIndex);
-    }
-    setExpandedCategories(newExpanded);
+  const handleCategoryClick = (categoryKey: string) => {
+    setSelectedCategory(categoryKey);
+    setCurrentView('category');
   };
+
+  const handleBackClick = () => {
+    setCurrentView('main');
+    setSelectedCategory(null);
+  };
+
+  const selectedCategoryData = selectedCategory
+    ? menuConfig.behandlungen.find(cat => cat.titleKey === selectedCategory)
+    : null;
 
   return (
     <>
       {/* Mobile Menu Button */}
       <button
-        className="md:hidden flex items-center px-3 py-2 border rounded text-[#7A4D32] border-[#7A4D32] focus:outline-none"
+        className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 focus:outline-none"
         onClick={onToggle}
         aria-label="Open menu"
       >
-        <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -65,86 +70,153 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
       {/* Mobile Menu Overlay */}
       {open && (
-        <div className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40" onClick={onToggle} />
+        <div
+          className="md:hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+          onClick={onToggle}
+        />
       )}
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed top-20 left-0 right-0 bottom-0 bg-white shadow-lg z-50 transition-all duration-300 ease-in-out overflow-y-auto ${
+        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-gradient-to-br from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] z-50 transition-all duration-300 ease-in-out overflow-hidden ${
           open
             ? 'opacity-100 transform translate-x-0'
             : 'opacity-0 transform -translate-x-full pointer-events-none'
         }`}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
-        <div className="py-4 px-4">
-          {/* BEHANDLUNGEN Section */}
-          <Link
-            href={`/${lang}/behandlungen`}
-            className="block font-semibold text-sm text-[#7A4D32] py-2 border-b-2 border-[#7A4D32] mb-4 text-left hover:text-[#C7B78B] transition-colors duration-150"
-            onClick={onToggle}
-          >
-            {t('behandlungen', lang, menuTranslations)}
-          </Link>
-
-          {menuConfig.behandlungen.map((category, categoryIndex) => (
-            <div key={categoryIndex} className="mb-2">
-              {/* Category Header - Clickable */}
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/20">
+          {currentView === 'category' ? (
+            <>
               <button
-                onClick={() => toggleCategory(categoryIndex)}
-                className="w-full text-left font-semibold text-sm text-[#7A4D32] py-3 px-2 border-b border-gray-200 uppercase tracking-wide flex justify-between items-center hover:bg-gray-50 transition-colors duration-150"
+                onClick={handleBackClick}
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white"
               >
-                <span>{t(category.titleKey, lang, menuTranslations)}</span>
-                <svg
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    expandedCategories.has(categoryIndex) ? 'rotate-180' : ''
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
+                    d="M15 19l-7-7 7-7"
                   />
                 </svg>
               </button>
-
-              {/* Category Items - Collapsible with Flexible Height */}
-              <div
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  expandedCategories.has(categoryIndex)
-                    ? 'max-h-screen opacity-100'
-                    : 'max-h-0 opacity-0'
-                }`}
+              <h2 className="text-lg font-semibold text-white">
+                {selectedCategory && t(selectedCategory, lang, menuTranslations)}
+              </h2>
+              <button
+                onClick={onToggle}
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white"
               >
-                <div className="overflow-y-auto min-h-0 max-h-96 py-2">
-                  <ul className="space-y-1">
-                    {[...category.itemKeys]
-                      .sort((a, b) =>
-                        t(a, lang, menuTranslations).localeCompare(
-                          t(b, lang, menuTranslations),
-                          lang
-                        )
-                      )
-                      .map((itemKey, itemIndex) => (
-                        <li key={itemIndex}>
-                          <Link
-                            href={`/${lang}/behandlungen/${createCategorySlug(category.titleKey)}/${createSlug(itemKey)}`}
-                            className="block py-2 text-sm text-gray-700 hover:text-[#7A4D32] transition-colors duration-150 text-left pl-6 pr-2 hover:bg-gray-50"
-                            onClick={onToggle}
-                          >
-                            {t(itemKey, lang, menuTranslations)}
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </>
+          ) : (
+            <>
+              <div></div>
+              <h2 className="text-lg font-semibold text-white">Menü</h2>
+              <button
+                onClick={onToggle}
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto px-6 py-4">
+          {currentView === 'main' ? (
+            <>
+              {/* Main Menu Items */}
+              <div className="space-y-2">
+                <Link
+                  href={`/${lang}/behandlungen`}
+                  className="flex items-center justify-between w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium border border-white/20 hover:bg-white/20 transition-all duration-200"
+                  onClick={onToggle}
+                >
+                  <span>{t('behandlungen', lang, menuTranslations)}</span>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </Link>
+
+                {menuConfig.behandlungen.map((category, categoryIndex) => (
+                  <button
+                    key={categoryIndex}
+                    onClick={() => handleCategoryClick(category.titleKey)}
+                    className="flex items-center justify-between w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium border border-white/20 hover:bg-white/20 transition-all duration-200"
+                  >
+                    <span>{t(category.titleKey, lang, menuTranslations)}</span>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </button>
+                ))}
               </div>
-            </div>
-          ))}
+            </>
+          ) : (
+            <>
+              {/* Category Items */}
+              {selectedCategoryData && (
+                <div className="space-y-2">
+                  {selectedCategoryData.itemKeys
+                    .sort((a, b) =>
+                      t(a, lang, menuTranslations).localeCompare(t(b, lang, menuTranslations), lang)
+                    )
+                    .map((itemKey, itemIndex) => (
+                      <Link
+                        key={itemIndex}
+                        href={`/${lang}/behandlungen/${createCategorySlug(selectedCategoryData.titleKey)}/${createSlug(itemKey)}`}
+                        className="flex items-center justify-between w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium border border-white/20 hover:bg-white/20 transition-all duration-200"
+                        onClick={onToggle}
+                      >
+                        <span>{t(itemKey, lang, menuTranslations)}</span>
+                        <svg
+                          className="w-5 h-5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </Link>
+                    ))}
+                </div>
+              )}
+            </>
+          )}
         </div>
       </div>
     </>
