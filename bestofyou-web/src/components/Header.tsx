@@ -13,9 +13,9 @@ export default function Header({ lang }: HeaderProps) {
       className="w-full fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] transition-colors duration-300"
       dir="ltr"
     >
-      <div className="max-w-6xl mx-auto px-6 md:px-4">
+      <div className="max-w-7xl mx-auto px-6 md:px-4">
         {/* Desktop Header */}
-        <div className="hidden md:block">
+        <div className="hidden md:block py-3">
           {/* Top row: Logo and Language Switcher */}
           <div className="flex justify-between items-center my-6">
             {/* Logo */}
