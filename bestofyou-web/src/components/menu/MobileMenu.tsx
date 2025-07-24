@@ -62,7 +62,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-gradient-to-br from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] z-[9999] transition-all duration-300 ease-in-out overflow-hidden ${
+        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-[#E8DCC0] z-[9999] transition-all duration-300 ease-in-out overflow-hidden ${
           open
             ? 'opacity-100 transform translate-x-0'
             : 'opacity-0 transform -translate-x-full pointer-events-none'
@@ -70,12 +70,12 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/20">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#7A4D32]/20">
           {currentView === 'category' ? (
             <>
               <button
                 onClick={handleBackClick}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-[#7A4D32]/20 text-[#7A4D32]"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -86,12 +86,12 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   />
                 </svg>
               </button>
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-[#7A4D32]">
                 {selectedCategory && t(selectedCategory, lang, menuTranslations)}
               </h2>
               <button
                 onClick={onToggle}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-[#7A4D32]/20 text-[#7A4D32]"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -106,10 +106,10 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
           ) : (
             <>
               <div></div>
-              <h2 className="text-lg font-semibold text-white">Menü</h2>
+              <h2 className="text-lg font-semibold text-[#7A4D32]">Menü</h2>
               <button
                 onClick={onToggle}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-[#7A4D32]/20 text-[#7A4D32]"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -132,7 +132,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
               <div className="space-y-2">
                 <Link
                   href={`/${lang}/behandlungen`}
-                  className="flex items-center justify-between w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium border border-white/20 hover:bg-white/20 transition-all duration-200"
+                  className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-[#7A4D32] font-medium border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200"
                   onClick={onToggle}
                 >
                   <span>{t('behandlungen', lang, menuTranslations)}</span>
@@ -150,7 +150,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   <button
                     key={categoryIndex}
                     onClick={() => handleCategoryClick(category.titleKey)}
-                    className="flex items-center justify-between w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium border border-white/20 hover:bg-white/20 transition-all duration-200"
+                    className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-[#7A4D32] font-medium border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200"
                   >
                     <span>{t(category.titleKey, lang, menuTranslations)}</span>
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,7 +178,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                       <Link
                         key={itemIndex}
                         href={`/${lang}/behandlungen/${createCategorySlug(selectedCategoryData.titleKey)}/${createSlug(itemKey)}`}
-                        className="flex items-center justify-between w-full p-4 rounded-xl bg-white/10 backdrop-blur-sm text-white font-medium border border-white/20 hover:bg-white/20 transition-all duration-200"
+                        className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-[#7A4D32] font-medium border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200"
                         onClick={onToggle}
                       >
                         <span>{t(itemKey, lang, menuTranslations)}</span>
