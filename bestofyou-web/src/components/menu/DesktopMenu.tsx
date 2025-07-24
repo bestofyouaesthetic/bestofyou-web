@@ -23,17 +23,17 @@ export default function DesktopMenu({
   return (
     <div className="hidden md:flex gap-8 items-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div
-        className="relative pl-[1px]"
+        className="relative"
         onMouseEnter={() => onMenuHover('behandlungen')}
         onMouseLeave={onMenuLeave}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
         <Link
           href={`/${lang}/behandlungen`}
-          className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] hover:text-[#7A4D32] hover:bg-[#E8DCC0] hover:rounded-t-lg focus:outline-none transition-colors duration-200 px-4 py-2 ${
+          className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] focus:outline-none transition-colors duration-200 px-4 py-2 rounded-t-lg -ml-4 ${
             activeMenu === 'behandlungen'
-              ? 'font-bold scale-105 bg-[#E8DCC0] text-[#7A4D32] rounded-t-lg'
-              : ''
+              ? 'font-bold bg-[#E8DCC0] text-[#7A4D32]'
+              : 'bg-transparent hover:bg-[#E8DCC0] hover:text-[#7A4D32]'
           }`}
           onClick={onMenuClose}
         >
