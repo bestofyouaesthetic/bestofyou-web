@@ -63,7 +63,10 @@ export default function Header({ lang }: HeaderProps) {
             </button>
           </div>
           {/* Logo (center) - absolutely positioned */}
-          <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+          <div
+            className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20"
+            style={{ left: 'calc(50% - 10px)' }}
+          >
             <Logo lang={lang} align="center" />
           </div>
           {/* Language Switcher (right) */}
