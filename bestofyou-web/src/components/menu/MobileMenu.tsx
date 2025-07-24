@@ -141,7 +141,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   >
                     <span>{t('behandlungen', lang, menuTranslations)}</span>
                     <svg
-                      className="w-5 h-5 transition-transform duration-200"
+                      className={`w-5 h-5 transition-transform duration-200 ${lang === 'ar' ? 'rotate-180' : ''}`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -171,7 +171,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                         >
                           <span>{t(category.titleKey, lang, menuTranslations)}</span>
                           <svg
-                            className="w-5 h-5 transition-transform duration-200"
+                            className={`w-5 h-5 transition-transform duration-200 ${lang === 'ar' ? 'rotate-180' : ''}`}
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -206,7 +206,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                             >
                               <span>{t(itemKey, lang, menuTranslations)}</span>
                               <svg
-                                className="w-5 h-5 transition-transform duration-200"
+                                className={`w-5 h-5 transition-transform duration-200 ${lang === 'ar' ? 'rotate-180' : ''}`}
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
