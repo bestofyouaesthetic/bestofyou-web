@@ -176,12 +176,18 @@ export default async function LocaleLayout({
     <html lang={lang} dir={dir} className={isRTL ? 'rtl' : 'ltr'}>
       <head>
         <meta charSet="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+        />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-[#EFE7D9] min-h-screen`}>
         <ScrollRestorer />
         <Header lang={lang} />
-        <main className="flex-1 pt-20">
+        <main className="pt-20">
           <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
         <Footer />
