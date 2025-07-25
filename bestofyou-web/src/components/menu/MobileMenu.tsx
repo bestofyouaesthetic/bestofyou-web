@@ -131,8 +131,11 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-4">
-          <div className="relative w-full max-w-full">
+        <div
+          className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-4"
+          style={{ height: 'calc(100vh - 80px)' }}
+        >
+          <div className="relative w-full max-w-full h-full">
             {/* Main View */}
             <div
               className={`w-full max-w-full transition-all duration-500 ease-out ${
@@ -172,7 +175,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   : 'translate-x-full opacity-0 absolute top-0 left-0'
               }`}
             >
-              <div className="space-y-2 pb-4">
+              <div className="space-y-2 pb-4 h-full overflow-y-auto">
                 {menuConfig.behandlungen.map((category, categoryIndex) => (
                   <button
                     key={categoryIndex}
@@ -209,7 +212,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   : 'translate-x-full opacity-0 absolute top-0 left-0'
               }`}
             >
-              <div className="space-y-2 pb-4">
+              <div className="space-y-2 pb-4 h-full overflow-y-auto">
                 {selectedCategoryData &&
                   selectedCategoryData.itemKeys
                     .sort((a, b) =>
