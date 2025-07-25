@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function schwitzenbehandlungPage({ params }: TreatmentPageProps) {
+export default async function schwitzenBehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function schwitzenbehandlungPage({ params }: TreatmentPageP
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Schwitzenbehandlung</span>
+            <span className="text-[#7A4D32]">Schwitzen Behandlung</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Schwitzenbehandlung</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Schwitzen Behandlung</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about schwitzenbehandlung treatment will be displayed here.
+            Detailed information about schwitzen behandlung treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Schwitzenbehandlung</h2>
+          <h2>About Schwitzen Behandlung</h2>
           <p>
-            This page will contain comprehensive information about the schwitzenbehandlung
+            This page will contain comprehensive information about the schwitzen behandlung
             treatment, including procedure details, benefits, risks, and what to expect.
           </p>
 

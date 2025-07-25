@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function prpbehandlungantiagingPage({ params }: TreatmentPageProps) {
+export default async function prpBehandlungAntiAgingPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function prpbehandlungantiagingPage({ params }: TreatmentPa
               Anti-Aging
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Prpbehandlungantiaging</span>
+            <span className="text-[#7A4D32]">Prp Behandlung Anti Aging</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Prpbehandlungantiaging</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Prp Behandlung Anti Aging</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about prpbehandlungantiaging treatment will be displayed here.
+            Detailed information about prp behandlung anti aging treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Prpbehandlungantiaging</h2>
+          <h2>About Prp Behandlung Anti Aging</h2>
           <p>
-            This page will contain comprehensive information about the prpbehandlungantiaging
+            This page will contain comprehensive information about the prp behandlung anti aging
             treatment, including procedure details, benefits, risks, and what to expect.
           </p>
 

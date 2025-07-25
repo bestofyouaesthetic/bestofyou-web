@@ -29,52 +29,58 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
 
           <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Biostimulatoren</h1>
           <p className="text-lg text-gray-700 mb-8">
-            Explore our biostimulatoren treatments and find the perfect solution for your needs.
+            Discover our comprehensive range of biostimulatoren treatments.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/polynukleotide`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Polynukleotide</h3>
-            <p className="text-gray-600">Learn more about polynukleotide treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Polynukleotide</h3>
+            <p className="text-gray-600">
+              Learn more about polynukleotide treatment and its benefits.
+            </p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/profhilo`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Profhilo</h3>
-            <p className="text-gray-600">Learn more about profhilo treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Profhilo</h3>
+            <p className="text-gray-600">Learn more about profhilo treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/prpbehandlung`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Prpbehandlung</h3>
-            <p className="text-gray-600">Learn more about prpbehandlung treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Prp Behandlung</h3>
+            <p className="text-gray-600">
+              Learn more about prp behandlung treatment and its benefits.
+            </p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/radiesse`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Radiesse</h3>
-            <p className="text-gray-600">Learn more about radiesse treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Radiesse</h3>
+            <p className="text-gray-600">Learn more about radiesse treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/sculptra`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Sculptra</h3>
-            <p className="text-gray-600">Learn more about sculptra treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Sculptra</h3>
+            <p className="text-gray-600">Learn more about sculptra treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/skinbooster`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Skinbooster</h3>
-            <p className="text-gray-600">Learn more about skinbooster treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Skinbooster</h3>
+            <p className="text-gray-600">
+              Learn more about skinbooster treatment and its benefits.
+            </p>
           </Link>
         </div>
       </div>

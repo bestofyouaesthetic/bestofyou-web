@@ -29,31 +29,35 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
 
           <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Body Shaping</h1>
           <p className="text-lg text-gray-700 mb-8">
-            Explore our body shaping treatments and find the perfect solution for your needs.
+            Discover our comprehensive range of body shaping treatments.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Link
             href={`/${lang}/behandlungen/bodyshaping/abnehmespritze`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Abnehmespritze</h3>
-            <p className="text-gray-600">Learn more about abnehmespritze treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Abnehmespritze</h3>
+            <p className="text-gray-600">
+              Learn more about abnehmespritze treatment and its benefits.
+            </p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/bodyshaping/lipolyse`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Lipolyse</h3>
-            <p className="text-gray-600">Learn more about lipolyse treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Lipolyse</h3>
+            <p className="text-gray-600">Learn more about lipolyse treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/bodyshaping/sculptrabody`}
-            className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+            className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-lg font-semibold text-[#7A4D32] mb-2">Sculptrabody</h3>
-            <p className="text-gray-600">Learn more about sculptrabody treatment.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Sculptra Body</h3>
+            <p className="text-gray-600">
+              Learn more about sculptra body treatment and its benefits.
+            </p>
           </Link>
         </div>
       </div>

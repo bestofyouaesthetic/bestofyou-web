@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function gummysmilePage({ params }: TreatmentPageProps) {
+export default async function gummySmilePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function gummysmilePage({ params }: TreatmentPageProps) {
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Gummysmile</span>
+            <span className="text-[#7A4D32]">Gummy Smile</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Gummysmile</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Gummy Smile</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about gummysmile treatment will be displayed here.
+            Detailed information about gummy smile treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Gummysmile</h2>
+          <h2>About Gummy Smile</h2>
           <p>
-            This page will contain comprehensive information about the gummysmile treatment,
+            This page will contain comprehensive information about the gummy smile treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 

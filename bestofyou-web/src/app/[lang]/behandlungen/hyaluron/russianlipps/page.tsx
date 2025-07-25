@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function russianlippsPage({ params }: TreatmentPageProps) {
+export default async function russianLippsPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function russianlippsPage({ params }: TreatmentPageProps) {
               Hyaluron
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Russianlipps</span>
+            <span className="text-[#7A4D32]">Russian Lipps</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Russianlipps</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Russian Lipps</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about russianlipps treatment will be displayed here.
+            Detailed information about russian lipps treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Russianlipps</h2>
+          <h2>About Russian Lipps</h2>
           <p>
-            This page will contain comprehensive information about the russianlipps treatment,
+            This page will contain comprehensive information about the russian lipps treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 

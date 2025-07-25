@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function zaehneknirschenbehandlungPage({ params }: TreatmentPageProps) {
+export default async function zaehneknirschenBehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function zaehneknirschenbehandlungPage({ params }: Treatmen
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Zaehneknirschenbehandlung</span>
+            <span className="text-[#7A4D32]">Zaehneknirschen Behandlung</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Zaehneknirschenbehandlung</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Zaehneknirschen Behandlung</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about zaehneknirschenbehandlung treatment will be displayed here.
+            Detailed information about zaehneknirschen behandlung treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Zaehneknirschenbehandlung</h2>
+          <h2>About Zaehneknirschen Behandlung</h2>
           <p>
-            This page will contain comprehensive information about the zaehneknirschenbehandlung
+            This page will contain comprehensive information about the zaehneknirschen behandlung
             treatment, including procedure details, benefits, risks, and what to expect.
           </p>
 

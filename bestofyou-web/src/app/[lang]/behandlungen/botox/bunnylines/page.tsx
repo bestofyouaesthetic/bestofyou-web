@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function bunnylinesPage({ params }: TreatmentPageProps) {
+export default async function bunnyLinesPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function bunnylinesPage({ params }: TreatmentPageProps) {
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Bunnylines</span>
+            <span className="text-[#7A4D32]">Bunny Lines</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Bunnylines</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Bunny Lines</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about bunnylines treatment will be displayed here.
+            Detailed information about bunny lines treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Bunnylines</h2>
+          <h2>About Bunny Lines</h2>
           <p>
-            This page will contain comprehensive information about the bunnylines treatment,
+            This page will contain comprehensive information about the bunny lines treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 

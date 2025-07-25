@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function sonnengeschaedigtehautPage({ params }: TreatmentPageProps) {
+export default async function sonnengeschaedigteHautPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function sonnengeschaedigtehautPage({ params }: TreatmentPa
               Anti-Aging
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Sonnengeschaedigtehaut</span>
+            <span className="text-[#7A4D32]">Sonnengeschaedigte Haut</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Sonnengeschaedigtehaut</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Sonnengeschaedigte Haut</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about sonnengeschaedigtehaut treatment will be displayed here.
+            Detailed information about sonnengeschaedigte haut treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Sonnengeschaedigtehaut</h2>
+          <h2>About Sonnengeschaedigte Haut</h2>
           <p>
-            This page will contain comprehensive information about the sonnengeschaedigtehaut
+            This page will contain comprehensive information about the sonnengeschaedigte haut
             treatment, including procedure details, benefits, risks, and what to expect.
           </p>
 

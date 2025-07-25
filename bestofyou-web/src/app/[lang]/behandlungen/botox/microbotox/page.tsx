@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function microbotoxPage({ params }: TreatmentPageProps) {
+export default async function microBotoxPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function microbotoxPage({ params }: TreatmentPageProps) {
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Microbotox</span>
+            <span className="text-[#7A4D32]">Micro Botox</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Microbotox</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Micro Botox</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about microbotox treatment will be displayed here.
+            Detailed information about micro botox treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Microbotox</h2>
+          <h2>About Micro Botox</h2>
           <p>
-            This page will contain comprehensive information about the microbotox treatment,
+            This page will contain comprehensive information about the micro botox treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 

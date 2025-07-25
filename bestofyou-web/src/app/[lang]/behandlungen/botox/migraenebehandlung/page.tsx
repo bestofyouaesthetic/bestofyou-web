@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function migraenebehandlungPage({ params }: TreatmentPageProps) {
+export default async function migraeneBehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,20 +28,20 @@ export default async function migraenebehandlungPage({ params }: TreatmentPagePr
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Migraenebehandlung</span>
+            <span className="text-[#7A4D32]">Migraene Behandlung</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Migraenebehandlung</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Migraene Behandlung</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about migraenebehandlung treatment will be displayed here.
+            Detailed information about migraene behandlung treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Migraenebehandlung</h2>
+          <h2>About Migraene Behandlung</h2>
           <p>
-            This page will contain comprehensive information about the migraenebehandlung treatment,
-            including procedure details, benefits, risks, and what to expect.
+            This page will contain comprehensive information about the migraene behandlung
+            treatment, including procedure details, benefits, risks, and what to expect.
           </p>
 
           <h2>Treatment Process</h2>

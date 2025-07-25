@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function lipflipPage({ params }: TreatmentPageProps) {
+export default async function lipFlipPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function lipflipPage({ params }: TreatmentPageProps) {
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Lipflip</span>
+            <span className="text-[#7A4D32]">Lip Flip</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Lipflip</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Lip Flip</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about lipflip treatment will be displayed here.
+            Detailed information about lip flip treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Lipflip</h2>
+          <h2>About Lip Flip</h2>
           <p>
-            This page will contain comprehensive information about the lipflip treatment, including
+            This page will contain comprehensive information about the lip flip treatment, including
             procedure details, benefits, risks, and what to expect.
           </p>
 

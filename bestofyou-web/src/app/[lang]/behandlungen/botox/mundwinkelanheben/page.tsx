@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function mundwinkelanhebenPage({ params }: TreatmentPageProps) {
+export default async function mundwinkelAnhebenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function mundwinkelanhebenPage({ params }: TreatmentPagePro
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Mundwinkelanheben</span>
+            <span className="text-[#7A4D32]">Mundwinkel Anheben</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Mundwinkelanheben</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Mundwinkel Anheben</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about mundwinkelanheben treatment will be displayed here.
+            Detailed information about mundwinkel anheben treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Mundwinkelanheben</h2>
+          <h2>About Mundwinkel Anheben</h2>
           <p>
-            This page will contain comprehensive information about the mundwinkelanheben treatment,
+            This page will contain comprehensive information about the mundwinkel anheben treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 

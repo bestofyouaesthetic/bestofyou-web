@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function sculptrabodyPage({ params }: TreatmentPageProps) {
+export default async function sculptraBodyPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function sculptrabodyPage({ params }: TreatmentPageProps) {
               Body Shaping
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Sculptrabody</span>
+            <span className="text-[#7A4D32]">Sculptra Body</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Sculptrabody</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Sculptra Body</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about sculptrabody treatment will be displayed here.
+            Detailed information about sculptra body treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Sculptrabody</h2>
+          <h2>About Sculptra Body</h2>
           <p>
-            This page will contain comprehensive information about the sculptrabody treatment,
+            This page will contain comprehensive information about the sculptra body treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 

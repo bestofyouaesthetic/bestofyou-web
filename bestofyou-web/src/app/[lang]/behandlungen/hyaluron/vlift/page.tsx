@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function vliftPage({ params }: TreatmentPageProps) {
+export default async function vLiftPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function vliftPage({ params }: TreatmentPageProps) {
               Hyaluron
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Vlift</span>
+            <span className="text-[#7A4D32]">V Lift</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Vlift</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">V Lift</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about vlift treatment will be displayed here.
+            Detailed information about v lift treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Vlift</h2>
+          <h2>About V Lift</h2>
           <p>
-            This page will contain comprehensive information about the vlift treatment, including
+            This page will contain comprehensive information about the v lift treatment, including
             procedure details, benefits, risks, and what to expect.
           </p>
 

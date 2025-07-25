@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function nasenspitzeanhebenPage({ params }: TreatmentPageProps) {
+export default async function nasenspitzeAnhebenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,20 +28,20 @@ export default async function nasenspitzeanhebenPage({ params }: TreatmentPagePr
               Botox
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Nasenspitzeanheben</span>
+            <span className="text-[#7A4D32]">Nasenspitze Anheben</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Nasenspitzeanheben</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Nasenspitze Anheben</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about nasenspitzeanheben treatment will be displayed here.
+            Detailed information about nasenspitze anheben treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Nasenspitzeanheben</h2>
+          <h2>About Nasenspitze Anheben</h2>
           <p>
-            This page will contain comprehensive information about the nasenspitzeanheben treatment,
-            including procedure details, benefits, risks, and what to expect.
+            This page will contain comprehensive information about the nasenspitze anheben
+            treatment, including procedure details, benefits, risks, and what to expect.
           </p>
 
           <h2>Treatment Process</h2>

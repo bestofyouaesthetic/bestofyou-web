@@ -8,7 +8,7 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function lippenaufspritzenPage({ params }: TreatmentPageProps) {
+export default async function lippenAufspritzenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
   return (
@@ -28,19 +28,19 @@ export default async function lippenaufspritzenPage({ params }: TreatmentPagePro
               Hyaluron
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Lippenaufspritzen</span>
+            <span className="text-[#7A4D32]">Lippen Aufspritzen</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Lippenaufspritzen</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Lippen Aufspritzen</h1>
           <p className="text-lg text-gray-700">
-            Detailed information about lippenaufspritzen treatment will be displayed here.
+            Detailed information about lippen aufspritzen treatment will be displayed here.
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none">
-          <h2>About Lippenaufspritzen</h2>
+          <h2>About Lippen Aufspritzen</h2>
           <p>
-            This page will contain comprehensive information about the lippenaufspritzen treatment,
+            This page will contain comprehensive information about the lippen aufspritzen treatment,
             including procedure details, benefits, risks, and what to expect.
           </p>
 
