@@ -16,9 +16,6 @@ interface ComingSoonTreatmentPageProps {
 export default function ComingSoonTreatmentPage({
   lang,
   treatmentName,
-  treatmentSlug,
-  categoryName,
-  categorySlug,
   description,
   useCases,
   breadcrumbPath,

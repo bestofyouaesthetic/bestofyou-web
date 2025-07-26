@@ -31,9 +31,10 @@ export default function Menu({ lang }: MenuProps) {
 
   // Cleanup timeout on unmount
   useEffect(() => {
+    const timeoutId = hoverTimeoutRef.current;
     return () => {
-      if (hoverTimeoutRef.current) {
-        clearTimeout(hoverTimeoutRef.current);
+      if (timeoutId) {
+        clearTimeout(timeoutId);
       }
     };
   }, []);

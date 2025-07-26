@@ -58,7 +58,7 @@ function getTreatmentDisplayName(itemKey: string): string {
 // Generate metadata for treatment pages
 export async function generateMetadata({ params }: TreatmentPageProps): Promise<Metadata> {
   const { lang, slug } = await params;
-  
+
   if (slug.length !== 2) {
     return {
       title: 'Behandlung nicht gefunden - Bestofyou Aesthetics',
@@ -67,9 +67,11 @@ export async function generateMetadata({ params }: TreatmentPageProps): Promise<
   }
 
   const [categorySlug, treatmentSlug] = slug;
-  
+
   // Find the category
-  const category = menuConfig.behandlungen.find(cat => createCategorySlug(cat.titleKey) === categorySlug);
+  const category = menuConfig.behandlungen.find(
+    cat => createCategorySlug(cat.titleKey) === categorySlug
+  );
   if (!category) {
     return {
       title: 'Behandlung nicht gefunden - Bestofyou Aesthetics',
@@ -90,7 +92,7 @@ export async function generateMetadata({ params }: TreatmentPageProps): Promise<
   const categoryDisplayName = getCategoryDisplayName(category.titleKey);
   const treatmentInfo = treatmentData[treatmentKey] || {
     description: `${treatmentDisplayName} ist eine bewährte Behandlungsmethode für verschiedene ästhetische Anliegen.`,
-    useCases: ["Behandlung", "Verjüngung", "Natürliche Ergebnisse", "Professionelle Anwendung"]
+    useCases: ['Behandlung', 'Verjüngung', 'Natürliche Ergebnisse', 'Professionelle Anwendung'],
   };
 
   const baseUrl = 'https://bestofyou-aesthetic.de';
@@ -106,7 +108,7 @@ export async function generateMetadata({ params }: TreatmentPageProps): Promise<
       'Bestofyou Aesthetics',
       'ästhetische Medizin',
       'Behandlung',
-      ...treatmentInfo.useCases
+      ...treatmentInfo.useCases,
     ],
     authors: [{ name: 'Bestofyou Aesthetics' }],
     creator: 'Bestofyou Aesthetics',
@@ -149,11 +151,11 @@ export async function generateMetadata({ params }: TreatmentPageProps): Promise<
 // Generate static params for all treatment pages
 export async function generateStaticParams() {
   const params: Array<{ lang: string; slug: string[] }> = [];
-  
+
   for (const lang of ['de', 'en', 'ar']) {
     for (const category of menuConfig.behandlungen) {
       const categorySlug = createCategorySlug(category.titleKey);
-      
+
       for (const treatmentKey of category.itemKeys) {
         const treatmentSlug = createSlug(treatmentKey);
         params.push({
@@ -163,21 +165,23 @@ export async function generateStaticParams() {
       }
     }
   }
-  
+
   return params;
 }
 
 export default async function TreatmentPage({ params }: TreatmentPageProps) {
   const { lang, slug } = await params;
-  
+
   if (slug.length !== 2) {
     notFound();
   }
 
   const [categorySlug, treatmentSlug] = slug;
-  
+
   // Find the category
-  const category = menuConfig.behandlungen.find(cat => createCategorySlug(cat.titleKey) === categorySlug);
+  const category = menuConfig.behandlungen.find(
+    cat => createCategorySlug(cat.titleKey) === categorySlug
+  );
   if (!category) {
     notFound();
   }
@@ -192,14 +196,14 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
   const categoryDisplayName = getCategoryDisplayName(category.titleKey);
   const treatmentInfo = treatmentData[treatmentKey] || {
     description: `${treatmentDisplayName} ist eine bewährte Behandlungsmethode für verschiedene ästhetische Anliegen.`,
-    useCases: ["Behandlung", "Verjüngung", "Natürliche Ergebnisse", "Professionelle Anwendung"]
+    useCases: ['Behandlung', 'Verjüngung', 'Natürliche Ergebnisse', 'Professionelle Anwendung'],
   };
 
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
     { name: categoryDisplayName, href: `/${lang}/behandlungen/${categorySlug}` },
-    { name: treatmentDisplayName }
+    { name: treatmentDisplayName },
   ];
 
   return (
@@ -214,4 +218,4 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
       breadcrumbPath={breadcrumbPath}
     />
   );
-} 
+}
