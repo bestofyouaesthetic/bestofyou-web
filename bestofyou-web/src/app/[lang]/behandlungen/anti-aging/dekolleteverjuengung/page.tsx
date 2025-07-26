@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import ComingSoonTreatmentPage from '@/components/ComingSoonTreatmentPage';
 import { Lang } from '@/types/translations';
 
 interface TreatmentPageProps {
@@ -11,47 +11,24 @@ interface TreatmentPageProps {
 export default async function dekolleteVerjuengungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
+  const breadcrumbPath = [
+    { name: 'Home', href: `/${lang}` },
+    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
+    { name: 'Anti-Aging', href: `/${lang}/behandlungen/anti-aging` },
+    { name: 'Dekollete Verjuengung' },
+  ];
+
   return (
-    <div className="min-h-screen pt-32 pb-16">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="mb-8">
-          <nav className="text-sm text-gray-600 mb-4">
-            <Link href={`/${lang}`} className="hover:text-[#C7B78B]">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href={`/${lang}/behandlungen`} className="hover:text-[#C7B78B]">
-              Behandlungen
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href={`/${lang}/behandlungen/anti-aging`} className="hover:text-[#C7B78B]">
-              Anti-Aging
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Dekollete Verjuengung</span>
-          </nav>
-
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Dekollete Verjuengung</h1>
-          <p className="text-lg text-gray-700">
-            Detailed information about dekollete verjuengung treatment will be displayed here.
-          </p>
-        </div>
-
-        <div className="prose prose-lg max-w-none">
-          <h2>About Dekollete Verjuengung</h2>
-          <p>
-            This page will contain comprehensive information about the dekollete verjuengung
-            treatment, including procedure details, benefits, risks, and what to expect.
-          </p>
-
-          <h2>Treatment Process</h2>
-          <p>Detailed explanation of the treatment process, duration, and recovery time.</p>
-
-          <h2>Results</h2>
-          <p>Information about expected results, timeline, and maintenance requirements.</p>
-        </div>
-      </div>
-    </div>
+    <ComingSoonTreatmentPage
+      lang={lang}
+      treatmentName="Dekollete Verjuengung"
+      treatmentSlug="dekolleteverjuengung"
+      categoryName="Anti-Aging"
+      categorySlug="anti-aging"
+      description="Dekolleté-Verjüngung für einen jugendlichen, gepflegten Brustbereich."
+      useCases={['Dekolleté-Verjüngung', 'Jugendlichkeit', 'Pflege', 'Harmonisches Aussehen']}
+      breadcrumbPath={breadcrumbPath}
+    />
   );
 }
 
