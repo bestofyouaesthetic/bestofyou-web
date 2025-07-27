@@ -162,11 +162,20 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     { name: treatmentKey },
   ];
 
+  // Map treatment slugs to their images
+  const treatmentImageMap: Record<string, string> = {
+    augenbrauenlifting: '/augenbrownlifting_1.jpeg',
+    // Add more mappings as needed
+  };
+
+  const treatmentImage = treatmentImageMap[treatmentSlug] || undefined;
+
   return (
     <ComingSoonTreatmentPage
       lang={lang}
       treatmentSlug={treatmentSlug}
       breadcrumbPath={breadcrumbPath}
+      treatmentImage={treatmentImage}
     />
   );
 }
