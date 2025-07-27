@@ -45,7 +45,7 @@ export default function ComingSoonTreatmentPage({
                 {t.comingSoon}
               </span>
               <div className="flex items-center">
-                <Link href={`/${lang}`} className="focus:outline-none flex items-center">
+                <Link href={`/${lang}`} className="focus:outline-none flex items-center" dir="ltr">
                   {/* Text with custom color */}
                   <div className="flex flex-col justify-center mr-1">
                     <span className="text-[14px] md:text-[17px] lg:text-[19px] font-serif font-semibold text-[#7A4D32] leading-tight tracking-[0.058em] md:tracking-[0.05em]">
