@@ -67,7 +67,9 @@
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["resend"]
-  included_files = ["netlify/functions/send-email/*.ts"]
+  included_files = ["netlify/functions/send-email/*.ts", "netlify/functions/form-notification/*.ts"]
+
+
 
 # Edge function for geo-restriction
 [[edge_functions]]

@@ -1,0 +1,13 @@
+{
+  "name": "form-notification",
+  "version": "1.0.0",
+  "description": "Netlify function to send notification emails for form submissions",
+  "main": "form-notification.ts",
+  "dependencies": {
+    "@netlify/functions": "^2.0.0",
+    "resend": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+} 

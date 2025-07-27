@@ -273,6 +273,24 @@ export default function VipSubscribeForm({
         }
       }
 
+      // Send notification to GbR team (don't wait for this to complete)
+      fetch('/.netlify/functions/form-notification', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          comment: comment ? comment.trim() : '',
+          lang: lang,
+          sourcePath: sourcePath || window.location.pathname,
+        }),
+      }).catch(error => {
+        // Log error but don't fail the form submission
+        console.error('Failed to send notification:', error);
+      });
+
       // If we get here, everything was successful
       setFormStatus('success', t.success);
 
