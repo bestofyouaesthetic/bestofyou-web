@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Home, Syringe } from 'lucide-react';
+import { Lang } from '@/types/translations';
+import { breadcrumbTranslations } from '@/translations/breadcrumb';
 
 interface BreadcrumbItem {
   name: string;
@@ -9,9 +11,12 @@ interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
+  lang: Lang;
 }
 
-export default function Breadcrumb({ items }: BreadcrumbProps) {
+export default function Breadcrumb({ items, lang }: BreadcrumbProps) {
+  const t = breadcrumbTranslations[lang] || breadcrumbTranslations.en;
+
   return (
     <nav className="text-xs md:text-sm text-gray-600 mb-8 flex items-center flex-wrap">
       {items.map((item, index) => (
@@ -24,12 +29,12 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
               {item.name === 'Home' ? (
                 <>
                   <Home className="w-3 h-3 md:w-4 md:h-4 mr-1" />
-                  {item.name}
+                  {t.home}
                 </>
               ) : item.name === 'Behandlungen' ? (
                 <>
                   <Syringe className="w-3 h-3 md:w-4 md:h-4 mr-1" />
-                  <span className="hidden md:inline">{item.name}</span>
+                  <span className="hidden md:inline">{t.treatments}</span>
                 </>
               ) : (
                 item.name

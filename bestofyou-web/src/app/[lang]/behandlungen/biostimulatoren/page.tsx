@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Lang } from '@/types/translations';
+import Breadcrumb from '@/components/Breadcrumb';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -11,21 +12,17 @@ interface CategoryPageProps {
 export default async function biostimulatorenPage({ params }: CategoryPageProps) {
   const { lang } = await params;
 
+  const breadcrumbPath = [
+    { name: 'Home', href: `/${lang}` },
+    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
+    { name: 'Biostimulatoren' },
+  ];
+
   return (
-    <div className="min-h-screen pt-32 pb-16">
+    <div className="min-h-screen pt-16 md:pt-32 pb-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-8">
-          <nav className="text-sm text-gray-600 mb-4">
-            <Link href={`/${lang}`} className="hover:text-[#C7B78B]">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href={`/${lang}/behandlungen`} className="hover:text-[#C7B78B]">
-              Behandlungen
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-[#7A4D32]">Biostimulatoren</span>
-          </nav>
+          <Breadcrumb items={breadcrumbPath} lang={lang} />
 
           <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Biostimulatoren</h1>
           <p className="text-lg text-gray-700 mb-8">

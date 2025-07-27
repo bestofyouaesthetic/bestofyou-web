@@ -18,7 +18,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
     <div className="min-h-screen pt-16 md:pt-32 pb-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-8">
-          <Breadcrumb items={breadcrumbPath} />
+          <Breadcrumb items={breadcrumbPath} lang={lang} />
 
           <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Behandlungen</h1>
           <p className="text-lg text-gray-700 mb-8">
