@@ -4,6 +4,7 @@ import { Lang } from '@/types/translations';
 import Breadcrumb from './Breadcrumb';
 import { getTreatment, getCategory } from '@/data/treatments';
 import { treatmentPageTranslations } from '@/translations/treatment-page';
+import VipSubscribeForm from './VipSubscribeForm';
 
 interface ComingSoonTreatmentPageProps {
   lang: Lang;
@@ -235,16 +236,7 @@ export default function ComingSoonTreatmentPage({
 
         {/* Call to Action - Frühbucher Formular */}
         <section className="mb-12">
-          <div className="bg-[#7A4D32] rounded-lg p-8 text-center text-white">
-            <h3 className="text-2xl font-semibold mb-4">{t.exclusiveEarlyBirdAccess}</h3>
-            <p className="text-lg mb-6 opacity-90">{t.earlyBirdBenefits}</p>
-            <Link
-              href={`/${lang}/fruehbucher`}
-              className="inline-block bg-[#C7B78B] text-[#7A4D32] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#C7B78B]/90 transition-colors duration-200 shadow-lg hover:shadow-xl"
-            >
-              {t.becomeEarlyBird}
-            </Link>
-          </div>
+          <VipSubscribeForm lang={lang} />
         </section>
 
         {/* Placeholder Sections */}
