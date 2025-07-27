@@ -30,15 +30,35 @@ export default function ComingSoonTreatmentPage({
         <Breadcrumb items={breadcrumbPath} />
 
         {/* Hero Section */}
-        <section className="mb-12">
-          <div className="text-center mb-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-[#7A4D32] mb-4">
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold text-[#7A4D32] mb-6">
               {treatmentName} in Bonn
             </h1>
-            <h2 className="text-xl md:text-2xl text-[#C7B78B] font-semibold mb-2">
-              Bald bei Bestofyou Aesthetics
-            </h2>
-            <p className="text-lg text-gray-700 mb-4">{description}</p>
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <span className="text-xl md:text-2xl text-[#C7B78B] font-semibold">Bald bei</span>
+              <div className="flex items-center">
+                <Link href={`/${lang}`} className="focus:outline-none flex items-center">
+                  {/* Text with custom color */}
+                  <div className="flex flex-col justify-center mr-1">
+                    <span className="text-[14px] md:text-[17px] lg:text-[19px] font-serif font-semibold text-[#7A4D32] leading-tight tracking-[0.058em] md:tracking-[0.05em]">
+                      Best of You
+                    </span>
+                    <span className="text-[9px] md:text-[10px] lg:text-[12px] font-medium text-[#7A4D32] leading-tight tracking-[0.4em]">
+                      AESTHETICS
+                    </span>
+                  </div>
+                  {/* Logo SVG */}
+                  <img
+                    src="/logo.svg"
+                    alt="Best of You Aesthetic Logo"
+                    className="h-20 md:h-24"
+                    style={{ cursor: 'pointer' }}
+                  />
+                </Link>
+              </div>
+            </div>
+            <p className="text-lg text-gray-700 mb-6">{description}</p>
             <div className="inline-block bg-[#7A4D32]/10 text-[#7A4D32] px-4 py-2 rounded-full text-sm font-medium">
               Eröffnung im September/Oktober 2025
             </div>
