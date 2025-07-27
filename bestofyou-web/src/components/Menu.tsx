@@ -14,18 +14,27 @@ export default function Menu({ lang }: MenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Close menu on outside click
+  // Close menu on outside click and ESC key
   useEffect(() => {
     function handleClickAnywhere(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setActiveMenu(null);
       }
     }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setActiveMenu(null);
+      }
+    }
+
     if (activeMenu) {
       document.addEventListener('mousedown', handleClickAnywhere);
+      document.addEventListener('keydown', handleKeyDown);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickAnywhere);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeMenu]);
 
