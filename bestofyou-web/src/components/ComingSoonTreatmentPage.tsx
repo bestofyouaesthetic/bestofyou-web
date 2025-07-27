@@ -127,28 +127,28 @@ export default function ComingSoonTreatmentPage({
                 </h4>
                 <div className="space-y-4">
                   <div className="flex items-start">
-                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">
+                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mx-3 mt-0.5 flex-shrink-0">
                       1
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <h5 className="font-medium text-[#7A4D32]">{t.consultationPlanning}</h5>
                       <p className="text-sm text-gray-600">{t.consultationDescription}</p>
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">
+                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mx-3 mt-0.5 flex-shrink-0">
                       2
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <h5 className="font-medium text-[#7A4D32]">{t.treatment}</h5>
                       <p className="text-sm text-gray-600">{t.treatmentDescription}</p>
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">
+                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mx-3 mt-0.5 flex-shrink-0">
                       3
                     </div>
-                    <div>
+                    <div className="flex-1">
                       <h5 className="font-medium text-[#7A4D32]">{t.aftercare}</h5>
                       <p className="text-sm text-gray-600">{t.aftercareDescription}</p>
                     </div>
@@ -214,9 +214,9 @@ export default function ComingSoonTreatmentPage({
             <h4 className="text-lg font-medium text-[#7A4D32] mb-3">{t.commonApplications}</h4>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-6">
               {treatmentData.useCases.map((useCase, index) => (
-                <li key={index} className="flex items-center text-gray-700">
-                  <span className="w-2 h-2 bg-[#C7B78B] rounded-full mr-3"></span>
-                  {useCase}
+                <li key={index} className="flex items-center text-gray-700" dir="ltr">
+                  <span className="w-2 h-2 bg-[#C7B78B] rounded-full mr-3 flex-shrink-0"></span>
+                  <span className="flex-1">{useCase}</span>
                 </li>
               ))}
             </ul>
