@@ -1,5 +1,7 @@
 interface TreatmentPageTranslations {
   // Hero Section
+  treat: string;
+  with: string;
   comingSoon: string;
   openingDate: string;
 
@@ -48,6 +50,8 @@ interface TreatmentPageTranslations {
 export const treatmentPageTranslations: Record<string, TreatmentPageTranslations> = {
   en: {
     // Hero Section
+    treat: 'Treat',
+    with: 'with',
     comingSoon: 'Coming Soon at',
     openingDate: 'Opening in September/October 2025',
 
@@ -96,6 +100,8 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
   },
   de: {
     // Hero Section
+    treat: 'Behandeln',
+    with: 'mit',
     comingSoon: 'Bald bei',
     openingDate: 'Eröffnung im September/Oktober 2025',
 
@@ -145,6 +151,8 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
   },
   ar: {
     // Hero Section
+    treat: 'العلاج',
+    with: 'مع',
     comingSoon: 'قريباً في',
     openingDate: 'الافتتاح في سبتمبر/أكتوبر 2025',
 

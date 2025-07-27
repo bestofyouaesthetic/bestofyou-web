@@ -38,7 +38,7 @@ export default function ComingSoonTreatmentPage({
         <section className="mb-16">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-[#7A4D32] mb-6">
-              {treatmentData.name}
+              {t.treat} {treatmentData.name} {t.with} {category.translations[lang].name}
             </h1>
             <div className="mb-4 flex items-center justify-center gap-3">
               <span className="text-xl md:text-2xl text-[#C7B78B] font-semibold">
