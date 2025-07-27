@@ -15,17 +15,17 @@ export default async function radiessePage({ params }: TreatmentPageProps) {
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
     { name: 'Biostimulatoren', href: `/${lang}/behandlungen/biostimulatoren` },
-    { name: 'Radiesse' },
+    { name: 'Radiesse®' },
   ];
 
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Radiesse"
+      treatmentName="Radiesse®"
       treatmentSlug="radiesse"
       categoryName="Biostimulatoren"
       categorySlug="biostimulatoren"
-      description="Radiesse-Behandlung für langanhaltende Volumenkorrektur und Hautstraffung."
+      description="Radiesse®-Behandlung für langanhaltende Volumenkorrektur und Hautstraffung."
       useCases={['Volumenkorrektur', 'Hautstraffung', 'Langanhaltend', 'Natürliche Form']}
       breadcrumbPath={breadcrumbPath}
     />

@@ -31,8 +31,8 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
             href={`/${lang}/behandlungen/botox`}
             className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Botox</h3>
-            <p className="text-gray-600 mb-4">Explore our 14 botox treatments.</p>
+            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Botox®</h3>
+            <p className="text-gray-600 mb-4">Explore our 14 Botox® treatments.</p>
             <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
           </Link>
           <Link

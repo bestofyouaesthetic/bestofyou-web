@@ -54,9 +54,9 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
             href={`/${lang}/behandlungen/bodyshaping/sculptrabody`}
             className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Sculptra Body</h3>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Sculptra® Body</h3>
             <p className="text-gray-600">
-              Learn more about sculptra body treatment and its benefits.
+              Learn more about Sculptra® Body treatment and its benefits.
             </p>
           </Link>
         </div>

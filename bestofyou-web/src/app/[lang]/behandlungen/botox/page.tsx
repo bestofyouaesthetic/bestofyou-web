@@ -15,7 +15,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox' },
+    { name: 'Botox®' },
   ];
 
   return (
@@ -24,9 +24,9 @@ export default async function botoxPage({ params }: CategoryPageProps) {
         <div className="mb-8">
           <Breadcrumb items={breadcrumbPath} />
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Botox</h1>
+          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Botox®</h1>
           <p className="text-lg text-gray-700 mb-8">
-            Discover our comprehensive range of botox treatments.
+            Discover our comprehensive range of Botox® treatments.
           </p>
         </div>
 
@@ -87,9 +87,9 @@ export default async function botoxPage({ params }: CategoryPageProps) {
             href={`/${lang}/behandlungen/botox/microbotox`}
             className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Micro Botox</h3>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Micro Botox®</h3>
             <p className="text-gray-600">
-              Learn more about micro botox treatment and its benefits.
+              Learn more about Micro Botox® treatment and its benefits.
             </p>
           </Link>
           <Link

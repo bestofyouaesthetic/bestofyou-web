@@ -47,8 +47,8 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
             href={`/${lang}/behandlungen/biostimulatoren/profhilo`}
             className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Profhilo</h3>
-            <p className="text-gray-600">Learn more about profhilo treatment and its benefits.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Profhilo®</h3>
+            <p className="text-gray-600">Learn more about Profhilo® treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/prpbehandlung`}
@@ -63,15 +63,15 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
             href={`/${lang}/behandlungen/biostimulatoren/radiesse`}
             className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Radiesse</h3>
-            <p className="text-gray-600">Learn more about radiesse treatment and its benefits.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Radiesse®</h3>
+            <p className="text-gray-600">Learn more about Radiesse® treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/sculptra`}
             className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
           >
-            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Sculptra</h3>
-            <p className="text-gray-600">Learn more about sculptra treatment and its benefits.</p>
+            <h3 className="text-xl font-semibold text-[#7A4D32] mb-2">Sculptra®</h3>
+            <p className="text-gray-600">Learn more about Sculptra® treatment and its benefits.</p>
           </Link>
           <Link
             href={`/${lang}/behandlungen/biostimulatoren/skinbooster`}

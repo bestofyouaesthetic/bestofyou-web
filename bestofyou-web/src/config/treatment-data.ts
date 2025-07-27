@@ -43,7 +43,7 @@ export const treatmentData: Record<string, TreatmentData> = {
     useCases: ['Lippenformung', 'Lächeln-Definition', 'Natürliche Lippen', 'Harmonisches Gesicht'],
   },
   microBotox: {
-    description: 'Mikro-Botox für feine, natürliche Verjüngung und Hautverbesserung.',
+    description: 'Mikro-Botox® für feine, natürliche Verjüngung und Hautverbesserung.',
     useCases: [
       'Feine Falten',
       'Hautverjüngung',
@@ -53,7 +53,7 @@ export const treatmentData: Record<string, TreatmentData> = {
   },
   migraeneBehandlung: {
     description:
-      'Therapeutische Botox-Behandlung zur Linderung von Migräne und Spannungskopfschmerzen.',
+      'Therapeutische Botox®-Behandlung zur Linderung von Migräne und Spannungskopfschmerzen.',
     useCases: [
       'Migräne',
       'Spannungskopfschmerzen',
@@ -161,15 +161,15 @@ export const treatmentData: Record<string, TreatmentData> = {
     useCases: ['Hautverjüngung', 'Körpereigene Faktoren', 'Natürliche Behandlung', 'Regeneration'],
   },
   profhilo: {
-    description: 'Profhilo-Behandlung für intensive Hautfeuchtigkeit und natürliche Verjüngung.',
+    description: 'Profhilo®-Behandlung für intensive Hautfeuchtigkeit und natürliche Verjüngung.',
     useCases: ['Hautfeuchtigkeit', 'Verjüngung', 'Intensive Pflege', 'Natürliche Ergebnisse'],
   },
   radiesse: {
-    description: 'Radiesse-Behandlung für langanhaltende Volumenkorrektur und Hautstraffung.',
+    description: 'Radiesse®-Behandlung für langanhaltende Volumenkorrektur und Hautstraffung.',
     useCases: ['Volumenkorrektur', 'Hautstraffung', 'Langanhaltend', 'Natürliche Form'],
   },
   sculptra: {
-    description: 'Sculptra-Behandlung für natürliche Kollagenstimulation und Gesichtsverjüngung.',
+    description: 'Sculptra®-Behandlung für natürliche Kollagenstimulation und Gesichtsverjüngung.',
     useCases: [
       'Kollagenstimulation',
       'Gesichtsverjüngung',
@@ -222,7 +222,7 @@ export const treatmentData: Record<string, TreatmentData> = {
     useCases: ['Fettreduktion', 'Körperstraffung', 'Effektive Behandlung', 'Natürliche Form'],
   },
   sculptraBody: {
-    description: 'Sculptra Body für natürliche Körperformung und -straffung.',
+    description: 'Sculptra® Body für natürliche Körperformung und -straffung.',
     useCases: ['Körperformung', 'Straffung', 'Natürliche Ergebnisse', 'Langanhaltend'],
   },
 };

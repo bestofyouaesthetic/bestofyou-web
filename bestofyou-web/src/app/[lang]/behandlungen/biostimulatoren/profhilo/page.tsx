@@ -15,17 +15,17 @@ export default async function profhiloPage({ params }: TreatmentPageProps) {
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
     { name: 'Biostimulatoren', href: `/${lang}/behandlungen/biostimulatoren` },
-    { name: 'Profhilo' },
+    { name: 'Profhilo®' },
   ];
 
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Profhilo"
+      treatmentName="Profhilo®"
       treatmentSlug="profhilo"
       categoryName="Biostimulatoren"
       categorySlug="biostimulatoren"
-      description="Profhilo-Behandlung für intensive Hautfeuchtigkeit und natürliche Verjüngung."
+      description="Profhilo®-Behandlung für intensive Hautfeuchtigkeit und natürliche Verjüngung."
       useCases={['Hautfeuchtigkeit', 'Verjüngung', 'Intensive Pflege', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />

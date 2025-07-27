@@ -14,7 +14,7 @@ export default async function augenbrauenliftingPage({ params }: TreatmentPagePr
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
+    { name: 'Botox®', href: `/${lang}/behandlungen/botox` },
     { name: 'Augenbrauenlifting' },
   ];
 
@@ -23,7 +23,7 @@ export default async function augenbrauenliftingPage({ params }: TreatmentPagePr
       lang={lang}
       treatmentName="Augenbrauenlifting"
       treatmentSlug="augenbrauenlifting"
-      categoryName="Botox"
+      categoryName="Botox®"
       categorySlug="botox"
       description="Professionelles Augenbrauenlifting für einen wachen, frischen Blick und natürliche Gesichtsverjüngung."
       useCases={[

@@ -14,7 +14,7 @@ export default async function migraeneBehandlungPage({ params }: TreatmentPagePr
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
+    { name: 'Botox®', href: `/${lang}/behandlungen/botox` },
     { name: 'Migraene Behandlung' },
   ];
 
@@ -23,9 +23,9 @@ export default async function migraeneBehandlungPage({ params }: TreatmentPagePr
       lang={lang}
       treatmentName="Migraene Behandlung"
       treatmentSlug="migraenebehandlung"
-      categoryName="Botox"
+      categoryName="Botox®"
       categorySlug="botox"
-      description="Therapeutische Botox-Behandlung zur Linderung von Migräne und Spannungskopfschmerzen."
+      description="Therapeutische Botox®-Behandlung zur Linderung von Migräne und Spannungskopfschmerzen."
       useCases={[
         'Migräne',
         'Spannungskopfschmerzen',
