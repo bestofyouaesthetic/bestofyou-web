@@ -19,7 +19,7 @@ export default function MenuDropdown({ isOpen, lang, onItemClick }: MenuDropdown
       }`}
       style={{
         top: 'calc(100%)',
-        [lang === 'ar' ? 'right' : 'left']: lang === 'ar' ? '0px' : '-16px',
+        [lang === 'ar' ? 'right' : 'left']: lang === 'ar' ? '-16px' : '-16px',
         background: '#E8DCC0',
         borderRadius: '0 0 8px 8px',
       }}
