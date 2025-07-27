@@ -31,7 +31,7 @@ export const handler: Handler = async event => {
 
     // Create notification email content
     const notificationSubject = `New VIP Subscription - ${name}`;
-    
+
     const notificationHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #333;">New VIP Subscription Received</h2>
@@ -98,7 +98,8 @@ export const handler: Handler = async event => {
     };
   } catch (error) {
     console.error('Error sending notification email:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Failed to send notification email';
+    const errorMessage =
+      error instanceof Error ? error.message : 'Failed to send notification email';
 
     return {
       statusCode: 500,
@@ -113,4 +114,4 @@ export const handler: Handler = async event => {
       }),
     };
   }
-}; 
+};
