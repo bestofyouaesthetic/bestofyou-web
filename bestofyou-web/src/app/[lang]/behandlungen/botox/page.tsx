@@ -15,7 +15,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox®' },
+    { name: 'botox' },
   ];
 
   return (

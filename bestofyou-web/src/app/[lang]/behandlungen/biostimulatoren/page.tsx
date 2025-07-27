@@ -15,7 +15,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Biostimulatoren' },
+    { name: 'biostimulatoren' },
   ];
 
   return (

@@ -15,7 +15,7 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Body Shaping' },
+    { name: 'bodyshaping' },
   ];
 
   return (

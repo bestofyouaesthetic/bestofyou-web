@@ -15,7 +15,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Anti-Aging' },
+    { name: 'antiAging' },
   ];
 
   return (

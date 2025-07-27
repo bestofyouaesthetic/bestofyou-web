@@ -28,14 +28,6 @@ function createCategorySlug(titleKey: string): string {
   return categorySlugs[titleKey] || titleKey;
 }
 
-// Helper function to get category display name
-function getCategoryDisplayName(titleKey: string): string {
-  const categoryNames: Record<string, string> = {
-    bodyshaping: 'Body Shaping',
-  };
-  return categoryNames[titleKey] || titleKey;
-}
-
 // Helper function to get treatment display name
 function getTreatmentDisplayName(itemKey: string): string {
   return itemKey
@@ -163,14 +155,13 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     notFound();
   }
 
-  const treatmentDisplayName = getTreatmentDisplayName(treatmentKey);
-  const categoryDisplayName = getCategoryDisplayName(category.titleKey);
+
 
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: categoryDisplayName, href: `/${lang}/behandlungen/${categorySlug}` },
-    { name: treatmentDisplayName },
+    { name: category.titleKey, href: `/${lang}/behandlungen/${categorySlug}` },
+    { name: treatmentKey },
   ];
 
   return (

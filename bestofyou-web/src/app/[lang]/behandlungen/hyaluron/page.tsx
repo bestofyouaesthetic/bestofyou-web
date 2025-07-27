@@ -15,7 +15,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Hyaluron' },
+    { name: 'hyaluron' },
   ];
 
   return (

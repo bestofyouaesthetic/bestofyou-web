@@ -17,6 +17,20 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items, lang }: BreadcrumbProps) {
   const t = breadcrumbTranslations[lang] || breadcrumbTranslations.en;
 
+  // Helper function to translate breadcrumb item names
+  const translateName = (name: string): string => {
+    // Convert name to lowercase and replace spaces/hyphens for lookup
+    const key = name.toLowerCase().replace(/[\s-]/g, '');
+    
+    // Check if the translation exists in our translations object
+    if (key in t) {
+      return (t as unknown as Record<string, string>)[key];
+    }
+    
+    // If no translation found, return the original name
+    return name;
+  };
+
   return (
     <nav className="text-xs md:text-sm text-gray-600 mb-8 flex items-center flex-wrap">
       {items.map((item, index) => (
@@ -37,11 +51,11 @@ export default function Breadcrumb({ items, lang }: BreadcrumbProps) {
                   <span className="hidden md:inline">{t.treatments}</span>
                 </>
               ) : (
-                item.name
+                translateName(item.name)
               )}
             </Link>
           ) : (
-            <span className="text-[#7A4D32]">{item.name}</span>
+            <span className="text-[#7A4D32]">{translateName(item.name)}</span>
           )}
           {index < items.length - 1 && <span className="mx-1 md:mx-2 text-gray-400">&gt;</span>}
         </React.Fragment>
