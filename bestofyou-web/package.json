@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && yarn generate-sitemap",
+    "build": "next build && yarn generate-sitemap && yarn copy-public",
     "postbuild": "yarn generate-sitemap",
     "start": "next start",
     "lint": "next lint",
@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate-sitemap": "node scripts/generate-sitemap.js",
+    "copy-public": "node scripts/copy-public.js",
     "generate-treatment-pages": "tsx scripts/generate-treatment-pages.ts && yarn format"
   },
   "dependencies": {
