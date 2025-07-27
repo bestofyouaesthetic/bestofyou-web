@@ -33,6 +33,7 @@ export default async function augenbrauenliftingPage({ params }: TreatmentPagePr
         'Natürliche Aufrichtung',
       ]}
       breadcrumbPath={breadcrumbPath}
+      treatmentImage="/augenbrownlifting_1.jpeg"
     />
   );
 }

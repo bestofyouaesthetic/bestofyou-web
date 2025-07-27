@@ -12,6 +12,7 @@ interface ComingSoonTreatmentPageProps {
   description: string;
   useCases: string[];
   breadcrumbPath: Array<{ name: string; href?: string }>;
+  treatmentImage?: string;
 }
 
 export default function ComingSoonTreatmentPage({
@@ -20,6 +21,7 @@ export default function ComingSoonTreatmentPage({
   description,
   useCases,
   breadcrumbPath,
+  treatmentImage,
 }: ComingSoonTreatmentPageProps) {
   return (
     <div className="min-h-screen pt-32 pb-16">
@@ -87,31 +89,39 @@ export default function ComingSoonTreatmentPage({
                   Vorher & Nachher
                 </h4>
                 <div className="relative aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-[#C7B78B] rounded-full mx-auto mb-4 flex items-center justify-center">
-                        <svg
-                          className="w-8 h-8 text-white"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                          />
-                        </svg>
+                  {treatmentImage ? (
+                    <img
+                      src={treatmentImage}
+                      alt={`${treatmentName} Behandlung`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="w-16 h-16 bg-[#C7B78B] rounded-full mx-auto mb-4 flex items-center justify-center">
+                          <svg
+                            className="w-8 h-8 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            />
+                          </svg>
+                        </div>
+                        <p className="text-gray-600 font-medium">
+                          Beispielbilder folgen zur Eröffnung
+                        </p>
+                        <p className="text-sm text-gray-500 mt-2">
+                          Professionelle Vorher-Nachher-Dokumentation
+                        </p>
                       </div>
-                      <p className="text-gray-600 font-medium">
-                        Beispielbilder folgen zur Eröffnung
-                      </p>
-                      <p className="text-sm text-gray-500 mt-2">
-                        Professionelle Vorher-Nachher-Dokumentation
-                      </p>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
 
@@ -157,7 +167,7 @@ export default function ComingSoonTreatmentPage({
             </div>
 
             {/* Key Benefits */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
               <div className="text-center">
                 <div className="w-12 h-12 bg-[#7A4D32] rounded-full mx-auto mb-3 flex items-center justify-center">
                   <svg
@@ -177,27 +187,6 @@ export default function ComingSoonTreatmentPage({
                 <h5 className="font-semibold text-[#7A4D32] mb-2">Erfahrene Ärzte</h5>
                 <p className="text-sm text-gray-600">
                   Spezialisierte Fachärzte für ästhetische Behandlungen
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-[#7A4D32] rounded-full mx-auto mb-3 flex items-center justify-center">
-                  <svg
-                    className="w-6 h-6 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <h5 className="font-semibold text-[#7A4D32] mb-2">Schnelle Ergebnisse</h5>
-                <p className="text-sm text-gray-600">
-                  Sichtbare Verbesserungen bereits nach kurzer Zeit
                 </p>
               </div>
               <div className="text-center">
@@ -263,16 +252,16 @@ export default function ComingSoonTreatmentPage({
         {/* Call to Action - Frühbucher Formular */}
         <section className="mb-12">
           <div className="bg-[#7A4D32] rounded-lg p-8 text-center text-white">
-            <h3 className="text-2xl font-semibold mb-4">Sichern Sie sich Ihren Vorteil</h3>
+            <h3 className="text-2xl font-semibold mb-4">Exklusiver Frühbucher-Zugang</h3>
             <p className="text-lg mb-6 opacity-90">
-              Werden Sie Teil unserer exklusiven Frühbucher-Liste und erhalten Sie als Erste
-              Informationen zu Eröffnungsangeboten und Terminen.
+              Als Frühbucher erhalten Sie exklusive Vorteile: Erste Terminvergabe, Sonderpreise und
+              persönliche Beratung vor der offiziellen Eröffnung.
             </p>
             <Link
               href={`/${lang}/fruehbucher`}
               className="inline-block bg-[#C7B78B] text-[#7A4D32] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#C7B78B]/90 transition-colors duration-200 shadow-lg hover:shadow-xl"
             >
-              Frühbucher-Vorteil sichern
+              Jetzt Frühbucher werden
             </Link>
           </div>
         </section>
@@ -282,28 +271,7 @@ export default function ComingSoonTreatmentPage({
           <h3 className="text-2xl font-semibold text-[#7A4D32] mb-6 text-center">
             Weitere Inhalte folgen zur Eröffnung
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Vorher-Nachher-Bilder */}
-            <div className="bg-gray-100 rounded-lg p-6 text-center">
-              <div className="w-16 h-16 bg-[#C7B78B] rounded-full mx-auto mb-4 flex items-center justify-center">
-                <svg
-                  className="w-8 h-8 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <h4 className="font-semibold text-[#7A4D32] mb-2">Vorher-Nachher-Bilder</h4>
-              <p className="text-sm text-gray-600">Wird zur Eröffnung freigeschaltet</p>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Unser Team */}
             <div className="bg-gray-100 rounded-lg p-6 text-center">
               <div className="w-16 h-16 bg-[#C7B78B] rounded-full mx-auto mb-4 flex items-center justify-center">
