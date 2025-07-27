@@ -25,7 +25,6 @@ export default function ComingSoonTreatmentPage({
   }
 
   const treatmentData = treatment.translations[lang];
-  const categoryData = category.translations[lang];
 
   return (
     <div className="min-h-screen pt-16 md:pt-32 pb-16">
@@ -127,81 +126,189 @@ export default function ComingSoonTreatmentPage({
                   Behandlungsablauf
                 </h4>
                 <div className="space-y-4">
-                  <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+                  <div className="flex items-start">
+                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">
                       1
                     </div>
                     <div>
-                      <h5 className="font-medium text-[#7A4D32]">Beratung</h5>
+                      <h5 className="font-medium text-[#7A4D32]">Beratung & Planung</h5>
                       <p className="text-sm text-gray-600">
-                        Persönliche Beratung und Behandlungsplanung
+                        Individuelle Analyse und Behandlungsplan
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+                  <div className="flex items-start">
+                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">
                       2
                     </div>
                     <div>
                       <h5 className="font-medium text-[#7A4D32]">Behandlung</h5>
-                      <p className="text-sm text-gray-600">
-                        Professionelle Durchführung durch erfahrene Ärzte
-                      </p>
+                      <p className="text-sm text-gray-600">Professionelle Durchführung</p>
                     </div>
                   </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+                  <div className="flex items-start">
+                    <div className="w-8 h-8 bg-[#C7B78B] rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">
                       3
                     </div>
                     <div>
                       <h5 className="font-medium text-[#7A4D32]">Nachsorge</h5>
-                      <p className="text-sm text-gray-600">Umfassende Nachsorge und Follow-up</p>
+                      <p className="text-sm text-gray-600">
+                        Optimale Ergebnisse durch fachkundige Betreuung
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Use Cases */}
-            <div className="bg-white rounded-lg p-6 shadow-lg">
-              <h4 className="text-lg font-medium text-[#7A4D32] mb-4 text-center">
-                Anwendungsbereiche
-              </h4>
-              <div className="flex flex-wrap justify-center gap-2">
-                {treatmentData.useCases.map((useCase, index) => (
-                  <span
-                    key={index}
-                    className="bg-[#7A4D32]/10 text-[#7A4D32] px-3 py-1 rounded-full text-sm font-medium"
+            {/* Key Benefits */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              <div className="text-center">
+                <div className="w-12 h-12 bg-[#7A4D32] rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <svg
+                    className="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
-                    {useCase}
-                  </span>
-                ))}
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </div>
+                <h5 className="font-semibold text-[#7A4D32] mb-2">Erfahrene Ärzte</h5>
+                <p className="text-sm text-gray-600">
+                  Spezialisierte Fachärzte für ästhetische Behandlungen
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-12 h-12 bg-[#7A4D32] rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <svg
+                    className="w-6 h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    />
+                  </svg>
+                </div>
+                <h5 className="font-semibold text-[#7A4D32] mb-2">Individuell</h5>
+                <p className="text-sm text-gray-600">
+                  Maßgeschneiderte Behandlung für optimale Ergebnisse
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="text-center">
-          <div className="bg-gradient-to-r from-[#C7B78B] to-[#7A4D32] rounded-xl p-8 text-white">
-            <h3 className="text-2xl font-bold mb-4">Bereit für Ihre Transformation?</h3>
-            <p className="text-lg mb-6 opacity-90">
-              Kontaktieren Sie uns für eine persönliche Beratung und erfahren Sie mehr über unsere
-              Behandlungen.
+        {/* Treatment Preview */}
+        <section className="mb-12">
+          <div className="bg-white rounded-lg shadow-lg p-8 border border-[#C7B78B]/20">
+            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-4">
+              Über {treatmentData.name}
+            </h3>
+            <p className="text-gray-700 mb-6">
+              {treatmentData.name} ist eine bewährte Behandlungsmethode für verschiedene ästhetische
+              Anliegen.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href={`/${lang}/fruehbucher`}
-                className="bg-white text-[#7A4D32] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
-              >
-                Frühbucher-Liste
-              </Link>
-              <Link
-                href={`/${lang}/behandlungen/${treatment.categorySlug}`}
-                className="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#7A4D32] transition-colors"
-              >
-                Weitere {categoryData.name} Behandlungen
-              </Link>
+
+            <h4 className="text-lg font-medium text-[#7A4D32] mb-3">Häufige Anwendungsbereiche:</h4>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-6">
+              {treatmentData.useCases.map((useCase, index) => (
+                <li key={index} className="flex items-center text-gray-700">
+                  <span className="w-2 h-2 bg-[#C7B78B] rounded-full mr-3"></span>
+                  {useCase}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Behandlungsdetails - Coming Soon */}
+        <section className="mb-12">
+          <div className="bg-gradient-to-r from-[#E8DCC0] to-[#f9f6f0] rounded-lg p-8 text-center">
+            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-4">
+              Details zur Behandlung folgen zur Eröffnung
+            </h3>
+            <p className="text-gray-700 max-w-2xl mx-auto">
+              Vollständige Informationen zu Ablauf, Ergebnissen, Risiken und Nachsorge werden bei
+              der Eröffnung unserer Klinik verfügbar sein. Unser erfahrenes Team wird Ihnen gerne
+              alle Details persönlich erklären.
+            </p>
+          </div>
+        </section>
+
+        {/* Call to Action - Frühbucher Formular */}
+        <section className="mb-12">
+          <div className="bg-[#7A4D32] rounded-lg p-8 text-center text-white">
+            <h3 className="text-2xl font-semibold mb-4">Exklusiver Frühbucher-Zugang</h3>
+            <p className="text-lg mb-6 opacity-90">
+              Als Frühbucher erhalten Sie exklusive Vorteile: Erste Terminvergabe, Sonderpreise und
+              persönliche Beratung vor der offiziellen Eröffnung.
+            </p>
+            <Link
+              href={`/${lang}/fruehbucher`}
+              className="inline-block bg-[#C7B78B] text-[#7A4D32] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#C7B78B]/90 transition-colors duration-200 shadow-lg hover:shadow-xl"
+            >
+              Jetzt Frühbucher werden
+            </Link>
+          </div>
+        </section>
+
+        {/* Placeholder Sections */}
+        <section className="mb-12">
+          <h3 className="text-2xl font-semibold text-[#7A4D32] mb-6 text-center">
+            Weitere Inhalte folgen zur Eröffnung
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {/* Unser Team */}
+            <div className="bg-gray-100 rounded-lg p-6 text-center">
+              <div className="w-16 h-16 bg-[#C7B78B] rounded-full mx-auto mb-4 flex items-center justify-center">
+                <svg
+                  className="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"
+                  />
+                </svg>
+              </div>
+              <h4 className="font-semibold text-[#7A4D32] mb-2">Unser Team</h4>
+              <p className="text-sm text-gray-600">Wird zur Eröffnung freigeschaltet</p>
+            </div>
+
+            {/* Patientenmeinungen */}
+            <div className="bg-gray-100 rounded-lg p-6 text-center">
+              <div className="w-16 h-16 bg-[#C7B78B] rounded-full mx-auto mb-4 flex items-center justify-center">
+                <svg
+                  className="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+              </div>
+              <h4 className="font-semibold text-[#7A4D32] mb-2">Patientenmeinungen</h4>
+              <p className="text-sm text-gray-600">Wird zur Eröffnung freigeschaltet</p>
             </div>
           </div>
         </section>
