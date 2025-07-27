@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Lang } from '@/types/translations';
+import { Home, Syringe } from 'lucide-react';
 
 interface ComingSoonTreatmentPageProps {
   lang: Lang;
@@ -24,17 +25,34 @@ export default function ComingSoonTreatmentPage({
     <div className="min-h-screen pt-32 pb-16">
       <div className="max-w-4xl mx-auto px-6">
         {/* Breadcrumb Navigation */}
-        <nav className="text-sm text-gray-600 mb-4">
+        <nav className="text-sm text-gray-600 mb-4 flex items-center flex-wrap">
           {breadcrumbPath.map((item, index) => (
             <React.Fragment key={index}>
               {item.href ? (
-                <Link href={item.href} className="hover:text-[#C7B78B]">
-                  {item.name}
+                <Link
+                  href={item.href}
+                  className={`hover:text-[#C7B78B] flex items-center ${item.name === 'Behandlungen' ? 'underline' : ''}`}
+                >
+                  {item.name === 'Home' ? (
+                    <>
+                      <Home className="w-4 h-4 mr-1" />
+                      {item.name}
+                    </>
+                  ) : item.name === 'Behandlungen' ? (
+                    <>
+                      <Syringe className="w-4 h-4 mr-1" />
+                      {item.name}
+                    </>
+                  ) : (
+                    item.name
+                  )}
                 </Link>
               ) : (
                 <span className="text-[#7A4D32]">{item.name}</span>
               )}
-              {index < breadcrumbPath.length - 1 && <span className="mx-2">/</span>}
+              {index < breadcrumbPath.length - 1 && (
+                <span className="mx-2 text-gray-400">&gt;</span>
+              )}
             </React.Fragment>
           ))}
         </nav>
