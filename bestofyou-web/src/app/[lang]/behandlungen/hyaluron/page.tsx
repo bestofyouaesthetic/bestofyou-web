@@ -19,7 +19,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
   ];
 
   return (
-    <div className="min-h-screen pt-32 pb-16">
+    <div className="min-h-screen pt-16 md:pt-32 pb-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-8">
           <Breadcrumb items={breadcrumbPath} />

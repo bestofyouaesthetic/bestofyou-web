@@ -24,7 +24,7 @@ export default function ComingSoonTreatmentPage({
   treatmentImage,
 }: ComingSoonTreatmentPageProps) {
   return (
-    <div className="min-h-screen pt-32 pb-16">
+    <div className="min-h-screen pt-16 md:pt-32 pb-16">
       <div className="max-w-7xl mx-auto px-6 md:px-4">
         {/* Breadcrumb Navigation */}
         <Breadcrumb items={breadcrumbPath} />
