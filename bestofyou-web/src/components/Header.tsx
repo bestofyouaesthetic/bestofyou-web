@@ -20,7 +20,11 @@ export default function Header({ lang }: HeaderProps) {
 
   return (
     <header
-      className="w-full fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-[#C7B78B] via-[#7A4D32] to-[#f9f6f0] md:from-[#7A4D32] md:via-[#C7B78B] md:to-[#f9f6f0] transition-colors duration-300"
+      className={`w-full fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        lang === 'ar'
+          ? 'bg-gradient-to-r from-[#C7B78B] via-[#7A4D32] to-[#E8DCC0] md:from-[#7A4D32] md:via-[#C7B78B] md:to-[#7A4D32]'
+          : 'bg-gradient-to-r from-[#C7B78B] via-[#7A4D32] to-[#E8DCC0] md:from-[#7A4D32] md:via-[#C7B78B] md:to-[#E8DCC0]'
+      }`}
       dir="ltr"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-4">

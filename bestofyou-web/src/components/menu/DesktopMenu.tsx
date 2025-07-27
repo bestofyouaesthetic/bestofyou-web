@@ -32,8 +32,8 @@ export default function DesktopMenu({
           href={`/${lang}/behandlungen`}
           className={`font-semibold text-sm md:text-base tracking-wide text-[#f9f6f0] focus:outline-none transition-colors duration-200 px-4 py-2 rounded-t-lg -ml-4 ${
             activeMenu === 'behandlungen'
-              ? 'font-bold bg-[#E8DCC0] text-[#7A4D32]'
-              : 'bg-transparent hover:bg-[#E8DCC0] hover:text-[#7A4D32]'
+              ? 'font-bold bg-[#E8DCC0] text-gray-600'
+              : 'bg-transparent hover:bg-[#E8DCC0] hover:text-gray-600'
           }`}
           onClick={onMenuClose}
         >
