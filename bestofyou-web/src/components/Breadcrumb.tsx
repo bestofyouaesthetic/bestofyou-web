@@ -13,7 +13,7 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
   return (
-    <nav className="text-sm text-gray-600 mb-8 flex items-center flex-wrap">
+    <nav className="text-xs md:text-sm text-gray-600 mb-8 flex items-center flex-wrap">
       {items.map((item, index) => (
         <React.Fragment key={index}>
           {item.href ? (
@@ -23,13 +23,13 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
             >
               {item.name === 'Home' ? (
                 <>
-                  <Home className="w-4 h-4 mr-1" />
+                  <Home className="w-3 h-3 md:w-4 md:h-4 mr-1" />
                   {item.name}
                 </>
               ) : item.name === 'Behandlungen' ? (
                 <>
-                  <Syringe className="w-4 h-4 mr-1" />
-                  {item.name}
+                  <Syringe className="w-3 h-3 md:w-4 md:h-4 mr-1" />
+                  <span className="hidden md:inline">{item.name}</span>
                 </>
               ) : (
                 item.name
@@ -38,7 +38,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
           ) : (
             <span className="text-[#7A4D32]">{item.name}</span>
           )}
-          {index < items.length - 1 && <span className="mx-2 text-gray-400">&gt;</span>}
+          {index < items.length - 1 && <span className="mx-1 md:mx-2 text-gray-400">&gt;</span>}
         </React.Fragment>
       ))}
     </nav>

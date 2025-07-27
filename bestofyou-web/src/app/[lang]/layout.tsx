@@ -187,7 +187,7 @@ export default async function LocaleLayout({
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} bg-[#EFE7D9] min-h-screen`}>
         <ScrollRestorer />
         <Header lang={lang} />
-        <main className="pt-20">
+        <main className="pt-8 md:pt-20">
           <div className={isRTL ? 'rtl-override' : ''}>{children}</div>
         </main>
         <Footer />
