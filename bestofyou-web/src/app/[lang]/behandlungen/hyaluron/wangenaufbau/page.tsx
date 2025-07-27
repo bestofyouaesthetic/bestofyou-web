@@ -21,12 +21,7 @@ export default async function wangenaufbauPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Wangenaufbau"
       treatmentSlug="wangenaufbau"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Harmonischer Wangenaufbau für eine jugendliche, strukturierte Gesichtsform."
-      useCases={['Wangenaufbau', 'Gesichtsstruktur', 'Jugendlichkeit', 'Harmonie']}
       breadcrumbPath={breadcrumbPath}
     />
   );

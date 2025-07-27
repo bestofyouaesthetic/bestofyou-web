@@ -21,12 +21,7 @@ export default async function fadenliftingPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Fadenlifting"
       treatmentSlug="fadenlifting"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="Fadenlifting für natürliche Gesichtsstraffung und -verjüngung."
-      useCases={['Gesichtsstraffung', 'Verjüngung', 'Fadenlifting', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />
   );

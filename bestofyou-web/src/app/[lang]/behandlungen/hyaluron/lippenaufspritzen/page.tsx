@@ -21,12 +21,7 @@ export default async function lippenAufspritzenPage({ params }: TreatmentPagePro
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Lippen Aufspritzen"
       treatmentSlug="lippenaufspritzen"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Natürlicher Lippenaufbau für vollere, definierte Lippen."
-      useCases={['Lippenaufbau', 'Volumen', 'Definition', 'Natürliche Form']}
       breadcrumbPath={breadcrumbPath}
     />
   );

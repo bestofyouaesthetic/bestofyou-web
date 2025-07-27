@@ -1,7 +1,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { menuConfig } from '@/config/menu';
-import { treatmentData } from '@/config/treatment-data';
 import ComingSoonTreatmentPage from '@/components/ComingSoonTreatmentPage';
 import { Lang } from '@/types/translations';
 import { Metadata } from 'next';
@@ -25,23 +24,13 @@ function createSlug(text: string): string {
 
 // Helper function to create category slug
 function createCategorySlug(titleKey: string): string {
-  const categorySlugs: Record<string, string> = {
-    botox: 'botox',
-    hyaluron: 'hyaluron',
-    biostimulatoren: 'biostimulatoren',
-    antiAging: 'anti-aging',
-    bodyshaping: 'bodyshaping',
-  };
+  const categorySlugs: Record<string, string> = {};
   return categorySlugs[titleKey] || titleKey;
 }
 
 // Helper function to get category display name
 function getCategoryDisplayName(titleKey: string): string {
   const categoryNames: Record<string, string> = {
-    botox: 'Botox',
-    hyaluron: 'Hyaluron',
-    biostimulatoren: 'Biostimulatoren',
-    antiAging: 'Anti-Aging',
     bodyshaping: 'Body Shaping',
   };
   return categoryNames[titleKey] || titleKey;
@@ -89,61 +78,43 @@ export async function generateMetadata({ params }: TreatmentPageProps): Promise<
   }
 
   const treatmentDisplayName = getTreatmentDisplayName(treatmentKey);
-  const categoryDisplayName = getCategoryDisplayName(category.titleKey);
-  const treatmentInfo = treatmentData[treatmentKey] || {
-    description: `${treatmentDisplayName} ist eine bewährte Behandlungsmethode für verschiedene ästhetische Anliegen.`,
-    useCases: ['Behandlung', 'Verjüngung', 'Natürliche Ergebnisse', 'Professionelle Anwendung'],
-  };
 
   const baseUrl = 'https://bestofyou-aesthetic.de';
-  const currentUrl = `${baseUrl}/${lang}/behandlungen/${categorySlug}/${treatmentSlug}`;
 
   return {
     title: `${treatmentDisplayName} Bonn – Bestofyou Aesthetics (ab Sept. 2025)`,
-    description: treatmentInfo.description,
     keywords: [
       treatmentDisplayName,
-      categoryDisplayName,
-      'Bonn',
       'Bestofyou Aesthetics',
-      'ästhetische Medizin',
+      'Bonn',
+      'Ästhetische Medizin',
       'Behandlung',
-      ...treatmentInfo.useCases,
     ],
     authors: [{ name: 'Bestofyou Aesthetics' }],
     creator: 'Bestofyou Aesthetics',
     publisher: 'Bestofyou Aesthetics',
     metadataBase: new URL(baseUrl),
     alternates: {
-      canonical: currentUrl,
       languages: {
         'de-DE': `/de/behandlungen/${categorySlug}/${treatmentSlug}`,
         'en-US': `/en/behandlungen/${categorySlug}/${treatmentSlug}`,
+        'ar-SA': `/ar/behandlungen/${categorySlug}/${treatmentSlug}`,
       },
     },
     openGraph: {
       title: `${treatmentDisplayName} Bonn – Bestofyou Aesthetics`,
-      description: treatmentInfo.description,
-      url: currentUrl,
       siteName: 'Bestofyou Aesthetics',
       locale: lang === 'de' ? 'de_DE' : lang === 'en' ? 'en_US' : 'ar_SA',
-      type: 'website',
       images: [
         {
           url: `${baseUrl}/logoWithTitel.png`,
-          width: 1200,
-          height: 630,
           alt: `${treatmentDisplayName} - Bestofyou Aesthetics`,
-          type: 'image/png',
         },
       ],
     },
     twitter: {
-      card: 'summary_large_image',
       site: 'Bestofyou Aesthetics',
       title: `${treatmentDisplayName} Bonn – Bestofyou Aesthetics`,
-      description: treatmentInfo.description,
-      images: [`${baseUrl}/logoWithTitel.png`],
     },
   };
 }
@@ -194,10 +165,6 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
 
   const treatmentDisplayName = getTreatmentDisplayName(treatmentKey);
   const categoryDisplayName = getCategoryDisplayName(category.titleKey);
-  const treatmentInfo = treatmentData[treatmentKey] || {
-    description: `${treatmentDisplayName} ist eine bewährte Behandlungsmethode für verschiedene ästhetische Anliegen.`,
-    useCases: ['Behandlung', 'Verjüngung', 'Natürliche Ergebnisse', 'Professionelle Anwendung'],
-  };
 
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
@@ -209,12 +176,7 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName={treatmentDisplayName}
       treatmentSlug={treatmentSlug}
-      categoryName={categoryDisplayName}
-      categorySlug={categorySlug}
-      description={treatmentInfo.description}
-      useCases={treatmentInfo.useCases}
       breadcrumbPath={breadcrumbPath}
     />
   );

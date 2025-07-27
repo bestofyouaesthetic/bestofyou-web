@@ -21,17 +21,7 @@ export default async function mundwinkelAnhebenPage({ params }: TreatmentPagePro
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Mundwinkel Anheben"
       treatmentSlug="mundwinkelanheben"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Lifting der Mundwinkel für einen freundlicheren, positiveren Gesichtsausdruck."
-      useCases={[
-        'Hängende Mundwinkel',
-        'Freundlicher Ausdruck',
-        'Gesichtsverjüngung',
-        'Positive Ausstrahlung',
-      ]}
       breadcrumbPath={breadcrumbPath}
     />
   );

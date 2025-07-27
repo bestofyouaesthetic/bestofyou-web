@@ -21,12 +21,7 @@ export default async function kraehenfuessePage({ params }: TreatmentPageProps) 
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Kraehenfuesse"
       treatmentSlug="kraehenfuesse"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Sanfte Behandlung der Lachfalten um die Augen für einen frischen, jugendlichen Ausdruck."
-      useCases={['Lachfalten', 'Augenfalten', 'Frischer Blick', 'Jugendlicher Ausdruck']}
       breadcrumbPath={breadcrumbPath}
     />
   );

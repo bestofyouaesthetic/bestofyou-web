@@ -19,16 +19,7 @@ export default async function lipolysePage({ params }: TreatmentPageProps) {
   ];
 
   return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentName="Lipolyse"
-      treatmentSlug="lipolyse"
-      categoryName="Body Shaping"
-      categorySlug="bodyshaping"
-      description="Lipolyse-Behandlung für effektive Fettreduktion und Körperstraffung."
-      useCases={['Fettreduktion', 'Körperstraffung', 'Effektive Behandlung', 'Natürliche Form']}
-      breadcrumbPath={breadcrumbPath}
-    />
+    <ComingSoonTreatmentPage lang={lang} treatmentSlug="lipolyse" breadcrumbPath={breadcrumbPath} />
   );
 }
 

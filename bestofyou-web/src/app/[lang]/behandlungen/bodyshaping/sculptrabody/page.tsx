@@ -21,12 +21,7 @@ export default async function sculptraBodyPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Sculptra® Body"
       treatmentSlug="sculptrabody"
-      categoryName="Body Shaping"
-      categorySlug="bodyshaping"
-      description="Sculptra® Body für natürliche Körperformung und -straffung."
-      useCases={['Körperformung', 'Straffung', 'Natürliche Ergebnisse', 'Langanhaltend']}
       breadcrumbPath={breadcrumbPath}
     />
   );

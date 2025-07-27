@@ -21,12 +21,7 @@ export default async function sonnengeschaedigteHautPage({ params }: TreatmentPa
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Sonnengeschaedigte Haut"
       treatmentSlug="sonnengeschaedigtehaut"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="Behandlung sonnengeschädigter Haut für Regeneration und Verjüngung."
-      useCases={['Sonnenschäden', 'Hautregeneration', 'Verjüngung', 'Schutz']}
       breadcrumbPath={breadcrumbPath}
     />
   );

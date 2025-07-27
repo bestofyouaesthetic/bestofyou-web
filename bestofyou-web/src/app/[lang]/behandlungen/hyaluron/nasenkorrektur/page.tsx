@@ -21,12 +21,7 @@ export default async function nasenkorrekturPage({ params }: TreatmentPageProps)
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Nasenkorrektur"
       treatmentSlug="nasenkorrektur"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Subtile Nasenkorrektur ohne Operation für eine harmonische Nasenform."
-      useCases={['Nasenkorrektur', 'Nasenform', 'Harmonie', 'Non-surgical']}
       breadcrumbPath={breadcrumbPath}
     />
   );

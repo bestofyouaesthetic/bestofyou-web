@@ -19,21 +19,7 @@ export default async function sculptraPage({ params }: TreatmentPageProps) {
   ];
 
   return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentName="Sculptra®"
-      treatmentSlug="sculptra"
-      categoryName="Biostimulatoren"
-      categorySlug="biostimulatoren"
-      description="Sculptra®-Behandlung für natürliche Kollagenstimulation und Gesichtsverjüngung."
-      useCases={[
-        'Kollagenstimulation',
-        'Gesichtsverjüngung',
-        'Natürliche Ergebnisse',
-        'Langanhaltend',
-      ]}
-      breadcrumbPath={breadcrumbPath}
-    />
+    <ComingSoonTreatmentPage lang={lang} treatmentSlug="sculptra" breadcrumbPath={breadcrumbPath} />
   );
 }
 

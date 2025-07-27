@@ -21,12 +21,7 @@ export default async function prpBehandlungAntiAgingPage({ params }: TreatmentPa
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Prp Behandlung Anti Aging"
       treatmentSlug="prpbehandlungantiaging"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="PRP-Anti-Aging-Behandlung für natürliche Hautverjüngung und -regeneration."
-      useCases={['Anti-Aging', 'Hautverjüngung', 'Regeneration', 'Natürliche Behandlung']}
       breadcrumbPath={breadcrumbPath}
     />
   );

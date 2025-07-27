@@ -21,12 +21,7 @@ export default async function russianLippsPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Russian Lipps"
       treatmentSlug="russianlipps"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Russische Lippen-Technik für natürliche, definierte Lippenform."
-      useCases={['Lippenformung', 'Definition', 'Natürliche Technik', 'Harmonische Lippen']}
       breadcrumbPath={breadcrumbPath}
     />
   );

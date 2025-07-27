@@ -21,12 +21,7 @@ export default async function hyaluronidasePage({ params }: TreatmentPageProps) 
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Hyaluronidase"
       treatmentSlug="hyaluronidase"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Professionelle Auflösung von Hyaluron-Füllern für natürliche Korrekturen."
-      useCases={['Füller-Auflösung', 'Korrektur', 'Natürliche Ergebnisse', 'Sicherheit']}
       breadcrumbPath={breadcrumbPath}
     />
   );

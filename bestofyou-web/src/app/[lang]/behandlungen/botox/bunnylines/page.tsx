@@ -21,12 +21,7 @@ export default async function bunnyLinesPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Bunny Lines"
       treatmentSlug="bunnylines"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Sanfte Behandlung der Nasenfalten für ein harmonisches und entspanntes Lächeln."
-      useCases={['Nasenfalten', 'Lachfalten', 'Gesichtsentspannung', 'Natürliches Lächeln']}
       breadcrumbPath={breadcrumbPath}
     />
   );

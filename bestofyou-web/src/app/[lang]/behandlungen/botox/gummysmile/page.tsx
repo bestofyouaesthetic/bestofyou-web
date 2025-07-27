@@ -21,17 +21,7 @@ export default async function gummySmilePage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Gummy Smile"
       treatmentSlug="gummysmile"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Korrektur des Zahnfleischlachens für ein ausgewogenes und selbstbewusstes Lächeln."
-      useCases={[
-        'Zahnfleischlachen',
-        'Lächeln-Korrektur',
-        'Harmonisches Lächeln',
-        'Selbstbewusstsein',
-      ]}
       breadcrumbPath={breadcrumbPath}
     />
   );

@@ -21,12 +21,7 @@ export default async function polynukleotidePage({ params }: TreatmentPageProps)
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Polynukleotide"
       treatmentSlug="polynukleotide"
-      categoryName="Biostimulatoren"
-      categorySlug="biostimulatoren"
-      description="Innovative Polynukleotid-Behandlung für natürliche Hautregeneration und -verjüngung."
-      useCases={['Hautregeneration', 'Verjüngung', 'Innovative Technik', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />
   );

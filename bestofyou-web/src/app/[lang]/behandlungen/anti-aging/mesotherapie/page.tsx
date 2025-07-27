@@ -21,12 +21,7 @@ export default async function mesotherapiePage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Mesotherapie"
       treatmentSlug="mesotherapie"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="Mesotherapie für intensive Hautpflege und natürliche Verjüngung."
-      useCases={['Hautpflege', 'Verjüngung', 'Intensive Behandlung', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />
   );

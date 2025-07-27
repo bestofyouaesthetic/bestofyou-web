@@ -21,17 +21,7 @@ export default async function prpBehandlungPage({ params }: TreatmentPageProps) 
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Prp Behandlung"
       treatmentSlug="prpbehandlung"
-      categoryName="Biostimulatoren"
-      categorySlug="biostimulatoren"
-      description="PRP-Behandlung mit körpereigenen Wachstumsfaktoren für natürliche Hautverjüngung."
-      useCases={[
-        'Hautverjüngung',
-        'Körpereigene Faktoren',
-        'Natürliche Behandlung',
-        'Regeneration',
-      ]}
       breadcrumbPath={breadcrumbPath}
     />
   );

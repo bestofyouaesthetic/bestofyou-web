@@ -27,6 +27,7 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
           </span>
         </div>
         {/* Logo SVG */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/logo.svg"
           alt="Best of You Aesthetic Logo"

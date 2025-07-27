@@ -21,12 +21,7 @@ export default async function abnehmespritzePage({ params }: TreatmentPageProps)
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Abnehmespritze"
       treatmentSlug="abnehmespritze"
-      categoryName="Body Shaping"
-      categorySlug="bodyshaping"
-      description="Professionelle Abnehmspritze für gezielte Fettreduktion und Körperformung."
-      useCases={['Fettreduktion', 'Körperformung', 'Gezielte Behandlung', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />
   );

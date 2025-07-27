@@ -19,16 +19,7 @@ export default async function vLiftPage({ params }: TreatmentPageProps) {
   ];
 
   return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentName="V Lift"
-      treatmentSlug="vlift"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="V-Lift Technik für eine natürliche Gesichtsverjüngung und -straffung."
-      useCases={['Gesichtsverjüngung', 'Straffung', 'V-Lift Technik', 'Natürliche Ergebnisse']}
-      breadcrumbPath={breadcrumbPath}
-    />
+    <ComingSoonTreatmentPage lang={lang} treatmentSlug="vlift" breadcrumbPath={breadcrumbPath} />
   );
 }
 

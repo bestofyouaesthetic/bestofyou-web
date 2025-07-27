@@ -21,12 +21,7 @@ export default async function halsstraffungPage({ params }: TreatmentPageProps) 
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Halsstraffung"
       treatmentSlug="halsstraffung"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="Professionelle Halsstraffung für einen jugendlichen, definierten Halsbereich."
-      useCases={['Halsstraffung', 'Jugendlichkeit', 'Definition', 'Harmonisches Profil']}
       breadcrumbPath={breadcrumbPath}
     />
   );

@@ -21,12 +21,7 @@ export default async function dekolleteVerjuengungPage({ params }: TreatmentPage
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Dekollete Verjuengung"
       treatmentSlug="dekolleteverjuengung"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="Dekolleté-Verjüngung für einen jugendlichen, gepflegten Brustbereich."
-      useCases={['Dekolleté-Verjüngung', 'Jugendlichkeit', 'Pflege', 'Harmonisches Aussehen']}
       breadcrumbPath={breadcrumbPath}
     />
   );

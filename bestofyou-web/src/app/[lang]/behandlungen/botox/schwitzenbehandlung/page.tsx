@@ -21,12 +21,7 @@ export default async function schwitzenBehandlungPage({ params }: TreatmentPageP
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Schwitzen Behandlung"
       treatmentSlug="schwitzenbehandlung"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Effektive Behandlung von übermäßigem Schwitzen für mehr Komfort und Selbstvertrauen."
-      useCases={['Übermäßiges Schwitzen', 'Hyperhidrose', 'Achseln', 'Hände und Füße']}
       breadcrumbPath={breadcrumbPath}
     />
   );

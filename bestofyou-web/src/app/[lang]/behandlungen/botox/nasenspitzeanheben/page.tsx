@@ -21,12 +21,7 @@ export default async function nasenspitzeAnhebenPage({ params }: TreatmentPagePr
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Nasenspitze Anheben"
       treatmentSlug="nasenspitzeanheben"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Subtile Anhebung der Nasenspitze für eine harmonische Nasenform."
-      useCases={['Nasenspitze', 'Nasenformung', 'Harmonisches Profil', 'Natürliche Korrektur']}
       breadcrumbPath={breadcrumbPath}
     />
   );

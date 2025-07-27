@@ -21,17 +21,7 @@ export default async function nasolabialfaltePage({ params }: TreatmentPageProps
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Nasolabialfalte"
       treatmentSlug="nasolabialfalte"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Sanfte Behandlung der Nasolabialfalten für einen frischen, verjüngten Ausdruck."
-      useCases={[
-        'Nasolabialfalten',
-        'Gesichtsverjüngung',
-        'Frischer Ausdruck',
-        'Natürliche Ergebnisse',
-      ]}
       breadcrumbPath={breadcrumbPath}
     />
   );

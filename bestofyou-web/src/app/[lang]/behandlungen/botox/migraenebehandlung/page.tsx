@@ -21,17 +21,7 @@ export default async function migraeneBehandlungPage({ params }: TreatmentPagePr
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Migraene Behandlung"
       treatmentSlug="migraenebehandlung"
-      categoryName="Botox®"
-      categorySlug="botox"
-      description="Therapeutische Botox®-Behandlung zur Linderung von Migräne und Spannungskopfschmerzen."
-      useCases={[
-        'Migräne',
-        'Spannungskopfschmerzen',
-        'Chronische Schmerzen',
-        'Therapeutische Anwendung',
-      ]}
       breadcrumbPath={breadcrumbPath}
     />
   );

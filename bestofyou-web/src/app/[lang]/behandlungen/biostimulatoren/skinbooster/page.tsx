@@ -21,12 +21,7 @@ export default async function skinboosterPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Skinbooster"
       treatmentSlug="skinbooster"
-      categoryName="Biostimulatoren"
-      categorySlug="biostimulatoren"
-      description="Skinbooster-Behandlung für intensive Hautfeuchtigkeit und natürliche Verjüngung."
-      useCases={['Hautfeuchtigkeit', 'Verjüngung', 'Intensive Pflege', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />
   );

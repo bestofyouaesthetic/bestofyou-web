@@ -21,12 +21,7 @@ export default async function stirnfaltenPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Stirnfalten"
       treatmentSlug="stirnfalten"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Professionelle Behandlung von Stirnfalten für einen entspannten, jugendlichen Ausdruck."
-      useCases={['Stirnfalten', 'Zornesfalten', 'Entspannung', 'Jugendlicher Ausdruck']}
       breadcrumbPath={breadcrumbPath}
     />
   );

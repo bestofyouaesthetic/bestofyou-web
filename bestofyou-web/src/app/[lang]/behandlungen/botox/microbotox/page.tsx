@@ -21,17 +21,7 @@ export default async function microBotoxPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Micro Botox"
       treatmentSlug="microbotox"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Mikro-Botox für feine, natürliche Verjüngung und Hautverbesserung."
-      useCases={[
-        'Feine Falten',
-        'Hautverjüngung',
-        'Natürliche Ergebnisse',
-        'Minimal-invasive Behandlung',
-      ]}
       breadcrumbPath={breadcrumbPath}
     />
   );

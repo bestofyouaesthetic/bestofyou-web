@@ -21,17 +21,7 @@ export default async function augenbrauenliftingPage({ params }: TreatmentPagePr
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Augenbrauenlifting"
       treatmentSlug="augenbrauenlifting"
-      categoryName="Botox®"
-      categorySlug="botox"
-      description="Professionelles Augenbrauenlifting für einen wachen, frischen Blick und natürliche Gesichtsverjüngung."
-      useCases={[
-        'Hängende Augenbrauen',
-        'Müder Blick',
-        'Gesichtsverjüngung',
-        'Natürliche Aufrichtung',
-      ]}
       breadcrumbPath={breadcrumbPath}
       treatmentImage="/augenbrownlifting_1.jpeg"
     />

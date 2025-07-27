@@ -21,12 +21,7 @@ export default async function handverjuengungPage({ params }: TreatmentPageProps
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Handverjuengung"
       treatmentSlug="handverjuengung"
-      categoryName="Anti-Aging"
-      categorySlug="anti-aging"
-      description="Handverjüngung für jugendliche, gepflegte Hände."
-      useCases={['Handverjüngung', 'Jugendlichkeit', 'Pflege', 'Natürliche Ergebnisse']}
       breadcrumbPath={breadcrumbPath}
     />
   );

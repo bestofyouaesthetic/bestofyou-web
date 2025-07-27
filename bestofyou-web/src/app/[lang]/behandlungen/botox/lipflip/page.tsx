@@ -19,21 +19,7 @@ export default async function lipFlipPage({ params }: TreatmentPageProps) {
   ];
 
   return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentName="Lip Flip"
-      treatmentSlug="lipflip"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Subtile Lippenkorrektur für ein volleres, definiertes Lächeln ohne Volumen."
-      useCases={[
-        'Lippenformung',
-        'Lächeln-Definition',
-        'Natürliche Lippen',
-        'Harmonisches Gesicht',
-      ]}
-      breadcrumbPath={breadcrumbPath}
-    />
+    <ComingSoonTreatmentPage lang={lang} treatmentSlug="lipflip" breadcrumbPath={breadcrumbPath} />
   );
 }
 

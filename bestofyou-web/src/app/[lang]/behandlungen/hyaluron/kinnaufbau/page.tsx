@@ -21,12 +21,7 @@ export default async function kinnaufbauPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Kinnaufbau"
       treatmentSlug="kinnaufbau"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Harmonischer Kinnaufbau für eine ausgewogene Gesichtsproportion."
-      useCases={['Kinnaufbau', 'Gesichtsproportion', 'Harmonie', 'Definition']}
       breadcrumbPath={breadcrumbPath}
     />
   );

@@ -21,12 +21,7 @@ export default async function zornesfaltePage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Zornesfalte"
       treatmentSlug="zornesfalte"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Sanfte Behandlung der Zornesfalte zwischen den Augenbrauen für einen entspannten Ausdruck."
-      useCases={['Zornesfalte', 'Glabella-Falten', 'Entspannung', 'Harmonischer Ausdruck']}
       breadcrumbPath={breadcrumbPath}
     />
   );

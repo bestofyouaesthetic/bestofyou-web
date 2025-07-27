@@ -21,12 +21,7 @@ export default async function gesichtsverschmaelerungPage({ params }: TreatmentP
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Gesichtsverschmaelerung"
       treatmentSlug="gesichtsverschmaelerung"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform."
-      useCases={['Breites Gesicht', 'Kieferverschmälerung', 'Gesichtsformung', 'Definition']}
       breadcrumbPath={breadcrumbPath}
     />
   );

@@ -21,12 +21,7 @@ export default async function mundfaltenPage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Mundfalten"
       treatmentSlug="mundfalten"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Professionelle Behandlung von Mundfalten für glatte, jugendliche Haut."
-      useCases={['Mundfalten', 'Periorale Falten', 'Glatte Haut', 'Verjüngung']}
       breadcrumbPath={breadcrumbPath}
     />
   );

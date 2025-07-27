@@ -21,12 +21,7 @@ export default async function marionettenfaltenPage({ params }: TreatmentPagePro
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Marionettenfalten"
       treatmentSlug="marionettenfalten"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Sanfte Behandlung der Marionettenfalten für einen positiveren Gesichtsausdruck."
-      useCases={['Marionettenfalten', 'Mundwinkel', 'Positiver Ausdruck', 'Verjüngung']}
       breadcrumbPath={breadcrumbPath}
     />
   );

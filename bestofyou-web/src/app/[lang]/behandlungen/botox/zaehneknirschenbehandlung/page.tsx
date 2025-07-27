@@ -21,12 +21,7 @@ export default async function zaehneknirschenBehandlungPage({ params }: Treatmen
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Zaehneknirschen Behandlung"
       treatmentSlug="zaehneknirschenbehandlung"
-      categoryName="Botox"
-      categorySlug="botox"
-      description="Therapeutische Behandlung von Zähneknirschen und Kieferverspannungen."
-      useCases={['Zähneknirschen', 'Kieferverspannungen', 'Bruxismus', 'Schmerzlinderung']}
       breadcrumbPath={breadcrumbPath}
     />
   );

@@ -21,12 +21,7 @@ export default async function jawlineContouringPage({ params }: TreatmentPagePro
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Jawline Contouring"
       treatmentSlug="jawlinecontouring"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Definierte Kieferlinie für eine elegante, strukturierte Gesichtsform."
-      useCases={['Kieferlinie', 'Gesichtsdefinition', 'Struktur', 'Elegante Form']}
       breadcrumbPath={breadcrumbPath}
     />
   );

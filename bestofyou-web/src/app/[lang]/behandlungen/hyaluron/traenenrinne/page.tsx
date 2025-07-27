@@ -21,12 +21,7 @@ export default async function traenenrinnePage({ params }: TreatmentPageProps) {
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="Traenenrinne"
       treatmentSlug="traenenrinne"
-      categoryName="Hyaluron"
-      categorySlug="hyaluron"
-      description="Behandlung der Tränenrinne für einen wachen, erholten Blick."
-      useCases={['Tränenrinne', 'Wacher Blick', 'Erholter Ausdruck', 'Augenverjüngung']}
       breadcrumbPath={breadcrumbPath}
     />
   );
