@@ -77,7 +77,7 @@ export const breadcrumbTranslations: Record<string, BreadcrumbTranslations> = {
     gummysmile: 'Gummy Smile',
     halsfalten: 'Neck Wrinkles',
     hyperhidrose: 'Hyperhidrosis',
-    kraehenfuesse: 'Crow\'s Feet',
+    kraehenfuesse: "Crow's Feet",
     lipflip: 'Lip Flip',
     masseter: 'Masseter',
     microbotox: 'Micro Botox',

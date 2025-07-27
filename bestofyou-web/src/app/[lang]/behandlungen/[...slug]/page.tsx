@@ -155,8 +155,6 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     notFound();
   }
 
-
-
   const breadcrumbPath = [
     { name: 'Home', href: `/${lang}` },
     { name: 'Behandlungen', href: `/${lang}/behandlungen` },

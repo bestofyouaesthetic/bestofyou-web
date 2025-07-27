@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Lang } from '@/types/translations';
 import Breadcrumb from './Breadcrumb';
 import { getTreatment, getCategory } from '@/data/treatments';
+import { treatmentPageTranslations } from '@/translations/treatment-page';
 
 interface ComingSoonTreatmentPageProps {
   lang: Lang;
@@ -21,10 +22,11 @@ export default function ComingSoonTreatmentPage({
   const category = treatment ? getCategory(treatment.categorySlug) : null;
 
   if (!treatment || !category) {
-    return <div>Treatment not found</div>;
+    return <div>{treatmentPageTranslations[lang]?.treatmentNotFound || 'Treatment not found'}</div>;
   }
 
   const treatmentData = treatment.translations[lang];
+  const t = treatmentPageTranslations[lang] || treatmentPageTranslations.en;
 
   return (
     <div className="min-h-screen pt-16 md:pt-32 pb-16">
@@ -39,7 +41,9 @@ export default function ComingSoonTreatmentPage({
               {treatmentData.name}
             </h1>
             <div className="mb-4 flex items-center justify-center gap-3">
-              <span className="text-xl md:text-2xl text-[#C7B78B] font-semibold">Bald bei</span>
+              <span className="text-xl md:text-2xl text-[#C7B78B] font-semibold">
+                {t.comingSoon}
+              </span>
               <div className="flex items-center">
                 <Link href={`/${lang}`} className="focus:outline-none flex items-center">
                   {/* Text with custom color */}
@@ -64,7 +68,7 @@ export default function ComingSoonTreatmentPage({
             </div>
             <p className="text-lg text-gray-700 mb-6">{treatmentData.description}</p>
             <div className="inline-block bg-[#7A4D32]/10 text-[#7A4D32] px-4 py-2 rounded-full text-sm font-medium">
-              Eröffnung im September/Oktober 2025
+              {t.openingDate}
             </div>
           </div>
         </section>
@@ -73,14 +77,14 @@ export default function ComingSoonTreatmentPage({
         <section className="mb-12">
           <div className="bg-gradient-to-br from-[#f9f6f0] to-[#E8DCC0] rounded-xl p-8">
             <h3 className="text-2xl font-semibold text-[#7A4D32] mb-6 text-center">
-              Behandlungsvorschau
+              {t.treatmentPreview}
             </h3>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
               {/* Before/After Comparison */}
               <div className="bg-white rounded-lg p-6 shadow-lg">
                 <h4 className="text-lg font-medium text-[#7A4D32] mb-4 text-center">
-                  Vorher & Nachher
+                  {t.beforeAfter}
                 </h4>
                 <div className="relative aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden">
                   {treatmentImage ? (
@@ -108,12 +112,8 @@ export default function ComingSoonTreatmentPage({
                             />
                           </svg>
                         </div>
-                        <p className="text-gray-600 font-medium">
-                          Beispielbilder folgen zur Eröffnung
-                        </p>
-                        <p className="text-sm text-gray-500 mt-2">
-                          Professionelle Vorher-Nachher-Dokumentation
-                        </p>
+                        <p className="text-gray-600 font-medium">{t.sampleImagesComingSoon}</p>
+                        <p className="text-sm text-gray-500 mt-2">{t.professionalDocumentation}</p>
                       </div>
                     </div>
                   )}
@@ -123,7 +123,7 @@ export default function ComingSoonTreatmentPage({
               {/* Treatment Process */}
               <div className="bg-white rounded-lg p-6 shadow-lg">
                 <h4 className="text-lg font-medium text-[#7A4D32] mb-4 text-center">
-                  Behandlungsablauf
+                  {t.treatmentProcess}
                 </h4>
                 <div className="space-y-4">
                   <div className="flex items-start">
@@ -131,10 +131,8 @@ export default function ComingSoonTreatmentPage({
                       1
                     </div>
                     <div>
-                      <h5 className="font-medium text-[#7A4D32]">Beratung & Planung</h5>
-                      <p className="text-sm text-gray-600">
-                        Individuelle Analyse und Behandlungsplan
-                      </p>
+                      <h5 className="font-medium text-[#7A4D32]">{t.consultationPlanning}</h5>
+                      <p className="text-sm text-gray-600">{t.consultationDescription}</p>
                     </div>
                   </div>
                   <div className="flex items-start">
@@ -142,8 +140,8 @@ export default function ComingSoonTreatmentPage({
                       2
                     </div>
                     <div>
-                      <h5 className="font-medium text-[#7A4D32]">Behandlung</h5>
-                      <p className="text-sm text-gray-600">Professionelle Durchführung</p>
+                      <h5 className="font-medium text-[#7A4D32]">{t.treatment}</h5>
+                      <p className="text-sm text-gray-600">{t.treatmentDescription}</p>
                     </div>
                   </div>
                   <div className="flex items-start">
@@ -151,10 +149,8 @@ export default function ComingSoonTreatmentPage({
                       3
                     </div>
                     <div>
-                      <h5 className="font-medium text-[#7A4D32]">Nachsorge</h5>
-                      <p className="text-sm text-gray-600">
-                        Optimale Ergebnisse durch fachkundige Betreuung
-                      </p>
+                      <h5 className="font-medium text-[#7A4D32]">{t.aftercare}</h5>
+                      <p className="text-sm text-gray-600">{t.aftercareDescription}</p>
                     </div>
                   </div>
                 </div>
@@ -179,10 +175,8 @@ export default function ComingSoonTreatmentPage({
                     />
                   </svg>
                 </div>
-                <h5 className="font-semibold text-[#7A4D32] mb-2">Erfahrene Ärzte</h5>
-                <p className="text-sm text-gray-600">
-                  Spezialisierte Fachärzte für ästhetische Behandlungen
-                </p>
+                <h5 className="font-semibold text-[#7A4D32] mb-2">{t.experiencedDoctors}</h5>
+                <p className="text-sm text-gray-600">{t.experiencedDoctorsDescription}</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-[#7A4D32] rounded-full mx-auto mb-3 flex items-center justify-center">
@@ -200,10 +194,8 @@ export default function ComingSoonTreatmentPage({
                     />
                   </svg>
                 </div>
-                <h5 className="font-semibold text-[#7A4D32] mb-2">Individuell</h5>
-                <p className="text-sm text-gray-600">
-                  Maßgeschneiderte Behandlung für optimale Ergebnisse
-                </p>
+                <h5 className="font-semibold text-[#7A4D32] mb-2">{t.individual}</h5>
+                <p className="text-sm text-gray-600">{t.individualDescription}</p>
               </div>
             </div>
           </div>
@@ -213,14 +205,13 @@ export default function ComingSoonTreatmentPage({
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-lg p-8 border border-[#C7B78B]/20">
             <h3 className="text-2xl font-semibold text-[#7A4D32] mb-4">
-              Über {treatmentData.name}
+              {t.aboutTreatment} {treatmentData.name}
             </h3>
             <p className="text-gray-700 mb-6">
-              {treatmentData.name} ist eine bewährte Behandlungsmethode für verschiedene ästhetische
-              Anliegen.
+              {treatmentData.name} {t.treatmentDescriptionText}
             </p>
 
-            <h4 className="text-lg font-medium text-[#7A4D32] mb-3">Häufige Anwendungsbereiche:</h4>
+            <h4 className="text-lg font-medium text-[#7A4D32] mb-3">{t.commonApplications}</h4>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-6">
               {treatmentData.useCases.map((useCase, index) => (
                 <li key={index} className="flex items-center text-gray-700">
@@ -236,29 +227,22 @@ export default function ComingSoonTreatmentPage({
         <section className="mb-12">
           <div className="bg-gradient-to-r from-[#E8DCC0] to-[#f9f6f0] rounded-lg p-8 text-center">
             <h3 className="text-2xl font-semibold text-[#7A4D32] mb-4">
-              Details zur Behandlung folgen zur Eröffnung
+              {t.treatmentDetailsComingSoon}
             </h3>
-            <p className="text-gray-700 max-w-2xl mx-auto">
-              Vollständige Informationen zu Ablauf, Ergebnissen, Risiken und Nachsorge werden bei
-              der Eröffnung unserer Klinik verfügbar sein. Unser erfahrenes Team wird Ihnen gerne
-              alle Details persönlich erklären.
-            </p>
+            <p className="text-gray-700 max-w-2xl mx-auto">{t.treatmentDetailsDescription}</p>
           </div>
         </section>
 
         {/* Call to Action - Frühbucher Formular */}
         <section className="mb-12">
           <div className="bg-[#7A4D32] rounded-lg p-8 text-center text-white">
-            <h3 className="text-2xl font-semibold mb-4">Exklusiver Frühbucher-Zugang</h3>
-            <p className="text-lg mb-6 opacity-90">
-              Als Frühbucher erhalten Sie exklusive Vorteile: Erste Terminvergabe, Sonderpreise und
-              persönliche Beratung vor der offiziellen Eröffnung.
-            </p>
+            <h3 className="text-2xl font-semibold mb-4">{t.exclusiveEarlyBirdAccess}</h3>
+            <p className="text-lg mb-6 opacity-90">{t.earlyBirdBenefits}</p>
             <Link
               href={`/${lang}/fruehbucher`}
               className="inline-block bg-[#C7B78B] text-[#7A4D32] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#C7B78B]/90 transition-colors duration-200 shadow-lg hover:shadow-xl"
             >
-              Jetzt Frühbucher werden
+              {t.becomeEarlyBird}
             </Link>
           </div>
         </section>
@@ -266,7 +250,7 @@ export default function ComingSoonTreatmentPage({
         {/* Placeholder Sections */}
         <section className="mb-12">
           <h3 className="text-2xl font-semibold text-[#7A4D32] mb-6 text-center">
-            Weitere Inhalte folgen zur Eröffnung
+            {t.moreContentComingSoon}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Unser Team */}
@@ -286,8 +270,8 @@ export default function ComingSoonTreatmentPage({
                   />
                 </svg>
               </div>
-              <h4 className="font-semibold text-[#7A4D32] mb-2">Unser Team</h4>
-              <p className="text-sm text-gray-600">Wird zur Eröffnung freigeschaltet</p>
+              <h4 className="font-semibold text-[#7A4D32] mb-2">{t.ourTeam}</h4>
+              <p className="text-sm text-gray-600">{t.teamComingSoon}</p>
             </div>
 
             {/* Patientenmeinungen */}
@@ -307,8 +291,8 @@ export default function ComingSoonTreatmentPage({
                   />
                 </svg>
               </div>
-              <h4 className="font-semibold text-[#7A4D32] mb-2">Patientenmeinungen</h4>
-              <p className="text-sm text-gray-600">Wird zur Eröffnung freigeschaltet</p>
+              <h4 className="font-semibold text-[#7A4D32] mb-2">{t.patientReviews}</h4>
+              <p className="text-sm text-gray-600">{t.reviewsComingSoon}</p>
             </div>
           </div>
         </section>

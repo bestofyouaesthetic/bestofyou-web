@@ -21,12 +21,12 @@ export default function Breadcrumb({ items, lang }: BreadcrumbProps) {
   const translateName = (name: string): string => {
     // Convert name to lowercase and replace spaces/hyphens for lookup
     const key = name.toLowerCase().replace(/[\s-]/g, '');
-    
+
     // Check if the translation exists in our translations object
     if (key in t) {
       return (t as unknown as Record<string, string>)[key];
     }
-    
+
     // If no translation found, return the original name
     return name;
   };
