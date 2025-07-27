@@ -236,7 +236,12 @@ export default function ComingSoonTreatmentPage({
 
         {/* Call to Action - Frühbucher Formular */}
         <section className="mb-12">
-          <VipSubscribeForm lang={lang} />
+          <VipSubscribeForm
+            lang={lang}
+            sourcePath={`/${lang}/behandlungen/${treatmentSlug}`}
+            customTitle={`${t.exclusiveEarlyBirdAccess} - ${treatmentData.name}`}
+            customDescription={`${t.earlyBirdBenefits} ${treatmentData.name}.`}
+          />
         </section>
 
         {/* Placeholder Sections */}

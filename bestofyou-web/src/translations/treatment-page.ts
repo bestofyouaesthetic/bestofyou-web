@@ -80,7 +80,7 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
     // Treatment Details Section
     treatmentDetailsComingSoon: 'Treatment details will follow at opening',
     treatmentDetailsDescription:
-      'Complete information about procedure, results, risks and aftercare will be available at the opening of our clinic. Our experienced team will be happy to explain all details personally.',
+      'Complete information about procedure, results, risks and aftercare will be available at opening.',
 
     // Call to Action Section
     exclusiveEarlyBirdAccess: 'Exclusive Early Bird Access',
@@ -131,7 +131,7 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
     // Treatment Details Section
     treatmentDetailsComingSoon: 'Details zur Behandlung folgen zur Eröffnung',
     treatmentDetailsDescription:
-      'Vollständige Informationen zu Ablauf, Ergebnissen, Risiken und Nachsorge werden bei der Eröffnung unserer Klinik verfügbar sein. Unser erfahrenes Team wird Ihnen gerne alle Details persönlich erklären.',
+      'Vollständige Informationen zu Ablauf, Ergebnissen, Risiken und Nachsorge werden bei der Eröffnung verfügbar sein.',
 
     // Call to Action Section
     exclusiveEarlyBirdAccess: 'Exklusiver Frühbucher-Zugang',
@@ -181,7 +181,7 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
     // Treatment Details Section
     treatmentDetailsComingSoon: 'تفاصيل العلاج ستتبع عند الافتتاح',
     treatmentDetailsDescription:
-      'المعلومات الكاملة حول الإجراء والنتائج والمخاطر والرعاية اللاحقة ستكون متاحة عند افتتاح عيادتنا. فريقنا ذو الخبرة سيكون سعيداً بشرح جميع التفاصيل شخصياً.',
+      'المعلومات الكاملة حول الإجراء والنتائج والمخاطر والرعاية اللاحقة ستكون متاحة عند الافتتاح.',
 
     // Call to Action Section
     exclusiveEarlyBirdAccess: 'وصول حصري للمبكرين',

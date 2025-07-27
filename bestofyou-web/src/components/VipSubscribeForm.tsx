@@ -64,9 +64,17 @@ const FORM_NAME = 'vip-subscribe';
 
 interface VipSubscribeFormProps {
   lang: string;
+  sourcePath?: string;
+  customTitle?: string;
+  customDescription?: string;
 }
 
-export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
+export default function VipSubscribeForm({
+  lang,
+  sourcePath,
+  customTitle,
+  customDescription,
+}: VipSubscribeFormProps) {
   // Get translations based on language
   const t = previewTranslations[lang as keyof typeof previewTranslations] || previewTranslations.de;
   const formName = FORM_NAME;
@@ -221,6 +229,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
           email: email.trim(),
           comment: comment ? comment.trim() : '',
           lang: lang, // Pass the user's language preference
+          sourcePath: sourcePath || window.location.pathname, // Pass the source path
         }),
       });
 
@@ -244,6 +253,7 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       params.append('email', email);
       if (comment) params.append('comment', comment);
       params.append('consent', consent ? 'yes' : 'no');
+      params.append('sourcePath', sourcePath || window.location.pathname);
 
       // In development, mock the Netlify form submission
       if (process.env.NODE_ENV === 'development') {
@@ -372,8 +382,8 @@ export default function VipSubscribeForm({ lang }: VipSubscribeFormProps) {
       dir={isRTL ? 'rtl' : 'ltr'}
     >
       <div className="mb-6">
-        <h3 className="text-2xl font-light text-[#7A4D32] mb-2">{t.vipTitle}</h3>
-        <p className="text-base text-[#7A4D32]">{t.vipDescription}</p>
+        <h3 className="text-2xl font-light text-[#7A4D32] mb-2">{customTitle || t.vipTitle}</h3>
+        <p className="text-base text-[#7A4D32]">{customDescription || t.vipDescription}</p>
       </div>
 
       <form
