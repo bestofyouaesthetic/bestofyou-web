@@ -24,13 +24,13 @@ function copyPublicToOut() {
     }
 
     const files = fs.readdirSync(src);
-    
+
     for (const file of files) {
       const srcPath = path.join(src, file);
       const destPath = path.join(dest, file);
-      
+
       const stat = fs.statSync(srcPath);
-      
+
       if (stat.isDirectory()) {
         copyDirectory(srcPath, destPath);
       } else {
@@ -49,4 +49,4 @@ function copyPublicToOut() {
   }
 }
 
-copyPublicToOut(); 
+copyPublicToOut();
