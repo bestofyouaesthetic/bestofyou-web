@@ -129,7 +129,7 @@ export default function Header({ lang }: HeaderProps) {
       {/* Primary Navigation */}
       <div className="bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="hidden lg:flex justify-end pt-0 pb-2 mb-4">
+          <div className="hidden lg:flex justify-end pt-0 pb-6 mb-4">
             <Menu lang={lang} />
           </div>
         </div>

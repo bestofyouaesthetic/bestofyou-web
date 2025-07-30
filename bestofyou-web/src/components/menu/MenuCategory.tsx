@@ -46,7 +46,8 @@ export default function MenuCategory({ titleKey, itemKeys, lang, onItemClick }: 
           <li key={index}>
             <Link
               href={`/${lang}/behandlungen/${createCategorySlug(titleKey)}/${createSlug(itemKey)}`}
-              className="block py-2 px-3 text-base text-[#7A4D32] hover:text-[#f9f6f0] hover:bg-[#7A4D32] focus:text-[#f9f6f0] focus:bg-[#7A4D32] focus:outline-none transition-colors duration-150 rounded"
+              className="block py-2 px-3 text-base text-black hover:text-[#C7B78B] hover:bg-gray-50 focus:text-[#C7B78B] focus:bg-gray-50 focus:outline-none transition-colors duration-150 rounded font-light"
+              style={{ fontFamily: '"Nunito Sans", sans-serif' }}
               onClick={onItemClick}
             >
               {t(itemKey, lang, menuTranslations)}
