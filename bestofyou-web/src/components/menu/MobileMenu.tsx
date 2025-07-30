@@ -91,9 +91,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                 </svg>
               </button>
               <h2 className="text-lg font-semibold text-[#7A4D32]">
-                {selectedCategory === 'behandlungen'
-                  ? t('behandlungen', lang, menuTranslations)
-                  : selectedCategory && t(selectedCategory, lang, menuTranslations)}
+                {selectedCategory && t(selectedCategory, lang, menuTranslations)}
               </h2>
               <button
                 onClick={onToggle}
@@ -145,37 +143,6 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
               }`}
             >
               <div className="space-y-2 pb-4">
-                <button
-                  onClick={() => handleCategoryClick('behandlungen')}
-                  className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-[#7A4D32] font-medium border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200 hover:scale-[1.02]"
-                >
-                  <span>{t('behandlungen', lang, menuTranslations)}</span>
-                  <svg
-                    className={`w-5 h-5 transition-transform duration-200 ${lang === 'ar' ? 'rotate-180' : ''}`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Category View */}
-            <div
-              className={`w-full max-w-full transition-all duration-500 ease-out ${
-                currentView === 'category' && selectedCategory === 'behandlungen'
-                  ? 'translate-x-0 opacity-100'
-                  : 'translate-x-full opacity-0 absolute top-0 left-0'
-              }`}
-            >
-              <div className="space-y-2 pb-4 h-full overflow-y-auto">
                 {menuConfig.behandlungen.map((category, categoryIndex) => (
                   <button
                     key={categoryIndex}
@@ -202,12 +169,10 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
               </div>
             </div>
 
-            {/* Subcategory View */}
+            {/* Category View */}
             <div
               className={`w-full max-w-full transition-all duration-500 ease-out ${
-                currentView === 'category' &&
-                selectedCategory !== 'behandlungen' &&
-                selectedCategoryData
+                currentView === 'category' && selectedCategoryData
                   ? 'translate-x-0 opacity-100'
                   : 'translate-x-full opacity-0 absolute top-0 left-0'
               }`}

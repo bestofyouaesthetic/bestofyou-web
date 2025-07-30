@@ -47,12 +47,12 @@ export default function Header({ lang }: HeaderProps) {
           {/* Menu Button (left) */}
           <div className="flex justify-start items-center z-10">
             <button
-              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 focus:outline-none"
+              className="md:hidden flex items-center justify-center w-14 h-14 focus:outline-none"
               onClick={toggleMobileMenu}
               aria-label="Open menu"
             >
               <svg
-                className="h-5 w-5 text-white"
+                className="h-7 w-7 text-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -61,7 +61,7 @@ export default function Header({ lang }: HeaderProps) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
+                  d="M4 6h20M4 12h14M4 18h16"
                 />
               </svg>
             </button>
