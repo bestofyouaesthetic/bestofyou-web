@@ -27,7 +27,7 @@ export default function ComingSoonTreatmentPage({
   }
 
   const treatmentData = treatment.translations[lang];
-  const t = treatmentPageTranslations[lang] || treatmentPageTranslations.en;
+  const t = treatmentPageTranslations[lang] || treatmentPageTranslations.de;
 
   return (
     <div className="min-h-screen pt-16 md:pt-32 pb-16">

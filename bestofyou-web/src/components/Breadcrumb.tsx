@@ -15,7 +15,7 @@ interface BreadcrumbProps {
 }
 
 export default function Breadcrumb({ items, lang }: BreadcrumbProps) {
-  const t = breadcrumbTranslations[lang] || breadcrumbTranslations.en;
+  const t = breadcrumbTranslations[lang] || breadcrumbTranslations.de;
 
   // Helper function to translate breadcrumb item names
   const translateName = (name: string): string => {

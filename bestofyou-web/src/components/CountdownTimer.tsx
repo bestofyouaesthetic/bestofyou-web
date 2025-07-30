@@ -17,7 +17,7 @@ export function CountdownTimer({ lang }: CountdownTimerProps) {
   });
   const [isMounted, setIsMounted] = useState(false);
 
-  const t = previewTranslations[lang] || previewTranslations.en;
+  const t = previewTranslations[lang] || previewTranslations.de;
   const launchDate = new Date('2025-09-16T00:00:00').getTime(); // Mid-September 2025
 
   useEffect(() => {

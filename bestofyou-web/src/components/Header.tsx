@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
+// import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
 import Menu from './Menu';
 import MobileMenu from './menu/MobileMenu';
 import Logo from './Logo';
@@ -35,7 +35,7 @@ export default function Header({ lang }: HeaderProps) {
             {/* Logo */}
             <Logo lang={lang} align="left" />
             {/* Language Switcher */}
-            <PreviewLanguageSwitcher currentLang={lang} />
+            {/* <PreviewLanguageSwitcher currentLang={lang} /> */}
           </div>
           {/* Bottom row: Menu */}
           <div className={`flex ${lang === 'ar' ? 'justify-end' : 'justify-start'} items-center`}>
@@ -75,7 +75,7 @@ export default function Header({ lang }: HeaderProps) {
           </div>
           {/* Language Switcher (right) */}
           <div className="flex justify-end items-center z-10">
-            <PreviewLanguageSwitcher currentLang={lang} />
+            {/* <PreviewLanguageSwitcher currentLang={lang} /> */}
           </div>
         </div>
       </div>

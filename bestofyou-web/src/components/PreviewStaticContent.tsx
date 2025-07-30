@@ -10,7 +10,7 @@ interface PreviewStaticContentProps {
 }
 
 export function PreviewStaticContent({ lang, children }: PreviewStaticContentProps) {
-  const t = previewTranslations[lang] || previewTranslations.en;
+  const t = previewTranslations[lang] || previewTranslations.de;
   const isRTL = lang === 'ar';
 
   return (
