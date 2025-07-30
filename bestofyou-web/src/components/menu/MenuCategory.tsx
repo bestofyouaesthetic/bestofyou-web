@@ -41,15 +41,12 @@ export default function MenuCategory({ titleKey, itemKeys, lang, onItemClick }: 
 
   return (
     <div className="h-full">
-      <div className="font-semibold text-lg uppercase text-[#7A4D32] py-2 border-b border-[#C7B78B] mb-2 tracking-wide h-16 flex items-center leading-tight">
-        <span className="break-words">{t(titleKey, lang, menuTranslations)}</span>
-      </div>
-      <ul className="space-y-1">
+      <ul className="space-y-2">
         {sortedItems.map((itemKey, index) => (
           <li key={index}>
             <Link
               href={`/${lang}/behandlungen/${createCategorySlug(titleKey)}/${createSlug(itemKey)}`}
-              className="block py-1 text-base text-[#7A4D32] hover:text-[#f9f6f0] focus:text-[#f9f6f0] focus:outline-none transition-colors duration-150"
+              className="block py-2 px-3 text-base text-[#7A4D32] hover:text-[#f9f6f0] hover:bg-[#7A4D32] focus:text-[#f9f6f0] focus:bg-[#7A4D32] focus:outline-none transition-colors duration-150 rounded"
               onClick={onItemClick}
             >
               {t(itemKey, lang, menuTranslations)}
