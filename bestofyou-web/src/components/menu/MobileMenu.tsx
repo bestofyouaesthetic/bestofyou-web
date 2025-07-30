@@ -147,7 +147,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   <button
                     key={categoryIndex}
                     onClick={() => handleCategoryClick(category.titleKey)}
-                    className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-[#7A4D32] font-medium border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200 hover:scale-[1.02]"
+                    className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-gray-700 font-light border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200 hover:scale-[1.02]"
                     style={{ animationDelay: `${categoryIndex * 50}ms` }}
                   >
                     <span>{t(category.titleKey, lang, menuTranslations)}</span>
@@ -187,7 +187,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                       <Link
                         key={itemIndex}
                         href={`/${lang}/behandlungen/${createCategorySlug(selectedCategoryData.titleKey)}/${createSlug(itemKey)}`}
-                        className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-[#7A4D32] font-medium border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200 hover:scale-[1.02]"
+                        className="flex items-center justify-between w-full p-4 rounded-xl bg-[#7A4D32]/10 text-gray-700 font-light border border-[#7A4D32]/20 hover:bg-[#7A4D32]/20 transition-all duration-200 hover:scale-[1.02]"
                         onClick={onToggle}
                         style={{ animationDelay: `${itemIndex * 50}ms` }}
                       >

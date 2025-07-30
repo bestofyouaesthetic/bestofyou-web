@@ -21,8 +21,10 @@ export default function MenuDropdown({ isOpen, lang, onItemClick, category }: Me
       style={{
         top: 'calc(100%)',
         [lang === 'ar' ? 'right' : 'left']: lang === 'ar' ? '-16px' : '-16px',
-        background: '#E8DCC0',
+        background: '#f9f6f0',
         borderRadius: '0 0 8px 8px',
+        border: '1px solid #e5e7eb',
+        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
       }}
     >
       <div className="py-8 px-8 min-w-[400px]">

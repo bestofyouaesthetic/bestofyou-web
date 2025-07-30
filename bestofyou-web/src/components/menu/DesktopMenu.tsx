@@ -34,7 +34,7 @@ export default function DesktopMenu({
   lang,
 }: DesktopMenuProps) {
   return (
-    <div className="hidden md:flex gap-8 items-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="hidden md:flex gap-6 items-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {menuConfig.behandlungen.map((category, index) => (
         <div
           key={index}
@@ -45,15 +45,10 @@ export default function DesktopMenu({
         >
           <Link
             href={`/${lang}/behandlungen/${createCategorySlug(category.titleKey)}`}
-            className={`font-semibold tracking-wide text-[#f9f6f0] focus:outline-none transition-colors duration-200 rounded-t-lg ${
-              lang === 'ar'
-                ? 'px-4 py-2 -mr-4 text-base md:text-lg'
-                : 'px-4 py-2 -ml-4 text-sm md:text-base'
-            } ${
-              activeMenu === category.titleKey
-                ? 'font-bold bg-[#E8DCC0] text-gray-600'
-                : 'bg-transparent hover:bg-[#E8DCC0] hover:text-gray-600'
-            }`}
+            className={`font-light tracking-wide text-gray-700 hover:text-[#C7B78B] focus:outline-none transition-colors uppercase ${
+              lang === 'ar' ? 'py-4 text-base md:text-lg' : 'py-4 text-sm md:text-base'
+            } ${activeMenu === category.titleKey ? 'text-[#C7B78B]' : ''}`}
+            style={{ fontFamily: '"Nunito Sans", sans-serif' }}
             onClick={onMenuClose}
           >
             {t(category.titleKey, lang, menuTranslations)}
