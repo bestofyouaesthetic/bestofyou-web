@@ -58,8 +58,10 @@ export default function Menu({ lang }: MenuProps) {
 
   // Close menu when mouse leaves both menu item and dropdown
   const handleMenuLeave = () => {
-    // Menu stays open on mouse leave - only closes on outside click or explicit close
-    // This mimics the behavior when MENU_STICKY was true
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    setActiveMenu(null);
   };
 
   // Force close menu (for clicks)

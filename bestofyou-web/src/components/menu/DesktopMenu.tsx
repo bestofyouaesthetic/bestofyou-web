@@ -53,14 +53,12 @@ export default function DesktopMenu({
           >
             {t(category.titleKey, lang, menuTranslations)}
           </Link>
-          <div onMouseEnter={() => onMenuHover(category.titleKey)} onMouseLeave={onMenuLeave}>
-            <MenuDropdown
-              isOpen={activeMenu === category.titleKey}
-              lang={lang}
-              onItemClick={onMenuClose}
-              category={category}
-            />
-          </div>
+          <MenuDropdown
+            isOpen={activeMenu === category.titleKey}
+            lang={lang}
+            onItemClick={onMenuClose}
+            category={category}
+          />
         </div>
       ))}
     </div>
