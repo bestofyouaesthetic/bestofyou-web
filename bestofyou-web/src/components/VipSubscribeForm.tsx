@@ -383,7 +383,7 @@ export default function VipSubscribeForm({
         <button
           type="button"
           onClick={() => setFormStatus('idle')}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-[#7A4D32] to-[#C7B78B] hover:from-[#683C27] hover:to-[#B8A67A] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7A4D32]"
+          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800"
         >
           {t.tryAgain}
         </button>
@@ -400,8 +400,10 @@ export default function VipSubscribeForm({
       dir={isRTL ? 'rtl' : 'ltr'}
     >
       <div className="mb-4">
-        <h3 className="text-xl font-light text-[#7A4D32] mb-2">{customTitle || t.vipTitle}</h3>
-        <p className="text-sm text-[#7A4D32]">{customDescription || t.vipDescription}</p>
+        <h3 className="text-2xl md:text-3xl font-serif font-light text-gray-800 mb-2">
+          {customTitle || t.vipTitle}
+        </h3>
+        <p className="text-base text-gray-800">{customDescription || t.vipDescription}</p>
       </div>
 
       <form
@@ -416,10 +418,10 @@ export default function VipSubscribeForm({
         <input type="hidden" name="bot-field" />
         <div>
           <div className="mb-1">
-            <label htmlFor="name" className="text-sm font-medium text-[#7A4D32]">
+            <label htmlFor="name" className="text-sm font-medium text-gray-800">
               Name <span className="text-red-500">*</span>
             </label>
-            {lang !== 'de' && <span className="text-sm text-[#7A4D32] ml-1">({t.nameLabel})</span>}
+            {lang !== 'de' && <span className="text-sm text-gray-800 ml-1">({t.nameLabel})</span>}
           </div>
           <div className="relative">
             <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -439,10 +441,10 @@ export default function VipSubscribeForm({
 
         <div>
           <div className="mb-1">
-            <label htmlFor="email" className="text-sm font-medium text-[#7A4D32]">
+            <label htmlFor="email" className="text-sm font-medium text-gray-800">
               E-Mail <span className="text-red-500">*</span>
             </label>
-            {lang !== 'de' && <span className="text-sm text-[#7A4D32] ml-1">({t.emailLabel})</span>}
+            {lang !== 'de' && <span className="text-sm text-gray-800 ml-1">({t.emailLabel})</span>}
           </div>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -462,11 +464,11 @@ export default function VipSubscribeForm({
 
         <div>
           <div className="mb-1">
-            <label htmlFor="comment" className="text-sm font-medium text-[#7A4D32]">
+            <label htmlFor="comment" className="text-sm font-medium text-gray-800">
               Nachricht <span className="text-gray-400 font-normal">({t.optional})</span>
             </label>
             {lang !== 'de' && (
-              <span className="text-sm text-[#7A4D32] ml-1">({t.commentLabel})</span>
+              <span className="text-sm text-gray-800 ml-1">({t.commentLabel})</span>
             )}
           </div>
           <textarea
@@ -493,7 +495,7 @@ export default function VipSubscribeForm({
                 required
               />
             </div>
-            <label htmlFor="consent" className="ml-2 block text-sm text-[#7A4D32]">
+            <label htmlFor="consent" className="ml-2 block text-sm text-gray-800">
               {lang === 'de'
                 ? t.consentText
                 : `Ich stimme zu, dass meine Daten zur Kontaktaufnahme gespeichert werden. (${t.consentText})`}
@@ -505,7 +507,7 @@ export default function VipSubscribeForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gradient-to-r from-[#7A4D32] to-[#C7B78B] hover:from-[#683C27] hover:to-[#B8A67A] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7A4D32] ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+            className={`w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
             {isSubmitting ? (
               <>
@@ -525,7 +527,7 @@ export default function VipSubscribeForm({
             </p>
           )}
 
-          <p className="text-xs text-[#7A4D32] mt-4 text-center">{t.vipBenefit}</p>
+          <p className="text-xs text-gray-800 mt-4 text-center">{t.vipBenefit}</p>
         </div>
       </form>
     </div>
