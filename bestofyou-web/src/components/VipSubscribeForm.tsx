@@ -499,17 +499,6 @@ export default function VipSubscribeForm({
                 : `Ich stimme zu, dass meine Daten zur Kontaktaufnahme gespeichert werden. (${t.consentText})`}
             </label>
           </div>
-          <p className="text-xs text-[#7A4D32] mt-1.5">
-            {t.consentNotice}{' '}
-            <Link
-              href={`/${lang}/datenschutz`}
-              className="text-[#7A4D32] hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.privacyPolicy}
-            </Link>
-          </p>
         </div>
 
         <div className="pt-2">
