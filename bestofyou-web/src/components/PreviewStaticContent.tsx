@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import { Lang } from '@/types/translations';
-import { previewTranslations } from '@/translations/preview';
 import VipSubscribeForm from './VipSubscribeForm';
 import MapSection from './MapSection';
 
@@ -10,57 +9,56 @@ interface PreviewStaticContentProps {
 }
 
 export function PreviewStaticContent({ lang, children }: PreviewStaticContentProps) {
-  const t = previewTranslations[lang] || previewTranslations.de;
   const isRTL = lang === 'ar';
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      {/* Main Content */}
-      <div className="flex-1 pt-20 md:pt-40 pb-8">
+    <div className="relative min-h-screen flex flex-col bg-white">
+      {/* Hero Section */}
+      <div className="flex-1 pt-20 md:pt-0 pb-8">
         <div className="max-w-7xl mx-auto px-6 md:px-4">
-          {/* Two Column Section */}
-          <div className="flex flex-col md:flex-row items-start gap-4 md:gap-12 mb-12">
+          {/* Two Column Hero Section */}
+          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 mb-12">
             {/* Left Column - Text Content */}
             <div
-              className={`w-full md:w-[60%] text-left h-full min-h-[60vh] flex flex-col`}
+              className={`w-full md:w-1/2 text-left h-full flex flex-col justify-center`}
               dir={isRTL ? 'rtl' : 'ltr'}
             >
-              {/* Framed Title Section */}
-              <div className="relative mb-8">
-                <div className="bg-gradient-to-br from-[#7A4D32] via-[#C7B78B] to-[#f9f6f0] p-8 md:p-12 shadow-lg transform transition-all duration-700 hover:scale-105 animate-fade-in-up">
-                  <div className="flex items-center justify-center md:justify-start space-x-6">
-                    <div className="flex flex-col justify-center space-y-2">
-                      <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-[0.05em] animate-slide-in-left">
-                        Best Of You
-                      </h1>
-                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-medium text-white leading-tight tracking-[0.4em] md:tracking-[0.55em] uppercase animate-slide-in-right">
-                        AESTHETICS
-                      </h2>
-                    </div>
-                  </div>
-                </div>
+              {/* Brand Name */}
+              <div className="flex items-center mb-6">
+                <div className="w-8 h-px bg-gray-800 mr-4"></div>
+                <span className="text-sm font-medium text-gray-800 tracking-wide">BEST OF YOU</span>
               </div>
 
-              {/* Content below the frame */}
-              <div
-                className={`space-y-6 animate-fade-in-up-delayed flex flex-col justify-center ${isRTL ? 'text-right' : 'text-left'}`}
-                dir={isRTL ? 'rtl' : 'ltr'}
-              >
-                <p className="text-xl text-[#7A4D32] font-medium">{t.comingSoon}</p>
-                <p className="text-lg text-[#7A4D32] leading-relaxed">{t.description}</p>
-                <p className="text-lg text-[#7A4D32] font-medium">{t.location}</p>
-                <p className="text-lg text-[#7A4D32]">{t.launchDate}</p>
+              {/* Main Heading */}
+              <div className="space-y-2 mb-8">
+                <h1
+                  className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-gray-800"
+                  style={{ lineHeight: '1.3' }}
+                >
+                  Ihre Experten für
+                  <br />
+                  ästhetische
+                  <br />
+                  Behandlungen in
+                  <br />
+                  Bonn
+                </h1>
               </div>
+
+              {/* CTA Button - Hidden for now */}
+              {/* <button className="bg-gray-800 text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-700 transition-colors">
+                LEISTUNGEN
+              </button> */}
             </div>
 
             {/* Right Column - Image */}
-            <div className="w-full md:w-[40%] flex items-start justify-center animate-slide-in-right">
+            <div className="w-full md:w-1/2 flex items-center justify-center">
               <img
                 src="/countdown_girl2-removebg-preview.webp"
                 alt="Aesthetic medicine illustration"
                 width={600}
                 height={800}
-                className="h-auto max-h-[60vh] w-[300%] object-contain"
+                className="h-auto max-h-[70vh] w-full object-cover"
                 loading="lazy"
               />
             </div>
