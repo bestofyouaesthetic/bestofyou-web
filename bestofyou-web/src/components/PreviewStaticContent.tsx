@@ -2,13 +2,13 @@
 import { Lang } from '@/types/translations';
 import VipSubscribeForm from './VipSubscribeForm';
 import MapSection from './MapSection';
+import { DaysCountdown } from './DaysCountdown';
 
 interface PreviewStaticContentProps {
   lang: Lang;
-  children: React.ReactNode;
 }
 
-export function PreviewStaticContent({ lang, children }: PreviewStaticContentProps) {
+export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
   const isRTL = lang === 'ar';
 
   return (
@@ -45,6 +45,9 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                 </h1>
               </div>
 
+              {/* Days Countdown */}
+              <DaysCountdown />
+
               {/* CTA Button - Hidden for now */}
               {/* <button className="bg-gray-800 text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-700 transition-colors">
                 LEISTUNGEN
@@ -62,11 +65,6 @@ export function PreviewStaticContent({ lang, children }: PreviewStaticContentPro
                 loading="lazy"
               />
             </div>
-          </div>
-
-          {/* Countdown Row */}
-          <div className="w-full flex justify-center mb-16">
-            <div className="w-full max-w-4xl">{children}</div>
           </div>
 
           {/* VIP List Section */}
