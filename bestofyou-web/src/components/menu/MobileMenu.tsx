@@ -132,7 +132,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
         <div className="px-6 py-4 border-b border-gray-200">
           <a
             href={`/${lang}/termin-buchen`}
-            className="w-full bg-[#D3C392] text-white px-6 py-3 rounded-lg hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium flex items-center justify-center uppercase tracking-wide"
+            className="w-full bg-[#c7a97c] text-white px-6 py-3 rounded-lg hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium flex items-center justify-center uppercase tracking-wide"
             style={{ fontFamily: '"Nunito Sans", sans-serif' }}
           >
             TERMIN BUCHEN

@@ -21,7 +21,7 @@ export default function Header({ lang }: HeaderProps) {
   return (
     <header className="w-full fixed top-0 left-0 right-0 z-50" dir="ltr">
       {/* Contact Bar */}
-      <div className="bg-[#C8A87C] py-2">
+      <div className="bg-[#c7a97c] py-2">
         <div className="max-w-7xl mx-auto px-6">
           <ul className="flex justify-end items-center m-0 space-x-6">
             <li>
@@ -89,7 +89,7 @@ export default function Header({ lang }: HeaderProps) {
               </a>
               <a
                 href={`/${lang}/termin-buchen`}
-                className="bg-[#C8A87C] text-white px-6 py-3 rounded-lg hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium flex items-center uppercase tracking-wide"
+                className="bg-[#c7a97c] text-white px-6 py-3 rounded-lg hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium flex items-center uppercase tracking-wide"
                 style={{ fontFamily: '"Nunito Sans", sans-serif' }}
               >
                 TERMIN BUCHEN
@@ -140,10 +140,10 @@ export default function Header({ lang }: HeaderProps) {
 
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
       {!mobileMenuOpen && (
-        <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40">
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
           <a
             href={`/${lang}/termin-buchen`}
-            className="w-full bg-[#C8A87C] text-white px-6 py-4 rounded-lg hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium flex items-center justify-center uppercase tracking-wide shadow-lg"
+            className="w-full bg-[#c7a97c] text-white px-6 py-4 hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium flex items-center justify-center uppercase tracking-wide shadow-lg"
             style={{ fontFamily: '"Nunito Sans", sans-serif' }}
           >
             TERMIN BUCHEN
