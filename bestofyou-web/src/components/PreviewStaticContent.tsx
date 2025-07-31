@@ -69,13 +69,24 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
 
           {/* VIP List Section */}
           <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-gradient-to-r from-[#f9f6f0] via-[#C7B78B] to-[#7A4D32] py-16 px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-serif font-light text-gray-800 mb-4">
-                  Frühbucher-Rabatt sichern
-                </h2>
+            <div className="max-w-7xl mx-auto">
+              {/* Two Column VIP Section - Mirroring the hero section */}
+              <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                {/* Left Column - Title */}
+                <div
+                  className={`w-full md:w-1/2 text-center md:text-left h-full flex flex-col justify-center`}
+                  dir={isRTL ? 'rtl' : 'ltr'}
+                >
+                  <h2 className="text-3xl md:text-4xl font-serif font-light text-gray-800 mb-4">
+                    Frühbucher-Rabatt sichern
+                  </h2>
+                </div>
+
+                {/* Right Column - Form */}
+                <div className="w-full md:w-1/2">
+                  <VipSubscribeForm lang={lang} />
+                </div>
               </div>
-              <VipSubscribeForm lang={lang} />
             </div>
           </div>
 

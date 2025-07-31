@@ -396,12 +396,12 @@ export default function VipSubscribeForm({
 
   return (
     <div
-      className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300"
+      className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-xl border border-white/20 transition-transform hover:scale-105 duration-300 w-full h-full"
       dir={isRTL ? 'rtl' : 'ltr'}
     >
-      <div className="mb-6">
-        <h3 className="text-2xl font-light text-[#7A4D32] mb-2">{customTitle || t.vipTitle}</h3>
-        <p className="text-base text-[#7A4D32]">{customDescription || t.vipDescription}</p>
+      <div className="mb-4">
+        <h3 className="text-xl font-light text-[#7A4D32] mb-2">{customTitle || t.vipTitle}</h3>
+        <p className="text-sm text-[#7A4D32]">{customDescription || t.vipDescription}</p>
       </div>
 
       <form
@@ -410,7 +410,7 @@ export default function VipSubscribeForm({
         data-netlify="true"
         data-netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
-        className="space-y-4"
+        className="space-y-3"
       >
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="bot-field" />
