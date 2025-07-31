@@ -35,16 +35,16 @@ export function DaysCountdown() {
 
   return (
     <div className="mb-8">
-      <div className="flex items-center space-x-4">
+      <div className="flex items-center justify-center space-x-2 sm:space-x-4">
         <div className="text-center">
-          <div className="text-2xl md:text-3xl font-light text-gray-600">Noch</div>
+          <div className="text-sm sm:text-2xl md:text-3xl font-light text-gray-600">Noch</div>
         </div>
         <div className="text-center">
-          <div className="text-4xl md:text-5xl font-light text-gray-800">{timeLeft.days}</div>
-          <div className="text-sm md:text-base text-gray-600">Tage</div>
+          <div className="text-2xl sm:text-4xl md:text-5xl font-light text-gray-800">{timeLeft.days}</div>
+          <div className="text-xs sm:text-sm md:text-base text-gray-600">Tage</div>
         </div>
         <div className="text-center">
-          <div className="text-2xl md:text-3xl font-light text-gray-600">bis zur Eröffnung</div>
+          <div className="text-sm sm:text-2xl md:text-3xl font-light text-gray-600">bis zur Eröffnung</div>
         </div>
       </div>
     </div>
