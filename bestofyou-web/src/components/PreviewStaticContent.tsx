@@ -17,7 +17,7 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
       <div className="flex-1 pt-20 md:pt-0 pb-8">
         <div className="max-w-7xl mx-auto px-6 md:px-4">
           {/* Two Column Hero Section */}
-          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 mb-12">
+          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
             {/* Left Column - Text Content */}
             <div
               className={`w-full md:w-1/2 text-left h-full flex flex-col justify-center`}
