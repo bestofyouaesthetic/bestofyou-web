@@ -62,14 +62,16 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-white z-[9999] transition-all duration-500 ease-out overflow-hidden pt-safe pb-safe`}
+        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-white z-[9999] transition-all duration-500 ease-out overflow-hidden`}
         style={{
           transform: open ? 'translateX(0)' : 'translateX(-100%)',
           opacity: open ? 1 : 0,
           pointerEvents: open ? 'auto' : 'none',
-          minHeight: '100dvh',
+          height: '100dvh',
           width: '100vw',
           maxWidth: '100vw',
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
         }}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
@@ -146,7 +148,11 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
         {/* Content */}
         <div
           className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-4"
-          style={{ height: 'calc(100vh - 80px)' }}
+          style={{
+            height: 'calc(100dvh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
+            maxHeight:
+              'calc(100dvh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
+          }}
         >
           <div className="relative w-full max-w-full h-full">
             {/* Main View */}
@@ -208,7 +214,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   : 'translate-x-full opacity-0 absolute top-0 left-0'
               }`}
             >
-              <div className="space-y-2 pb-4 h-full overflow-y-auto">
+              <div className="space-y-2 pb-24 h-full overflow-y-auto">
                 {selectedCategoryData &&
                   selectedCategoryData.itemKeys
                     .sort((a, b) =>
