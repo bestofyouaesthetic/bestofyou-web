@@ -65,7 +65,7 @@ export default function Header({ lang }: HeaderProps) {
       {/* Logo Row */}
       <div className="bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between py-2">
+          <div className="flex items-center justify-between py-1">
             {/* Logo */}
             <div className="flex-shrink-0">
               <Logo lang={lang} align="left" />
@@ -129,7 +129,7 @@ export default function Header({ lang }: HeaderProps) {
       {/* Primary Navigation */}
       <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="hidden lg:flex justify-end pt-0 pb-6 mb-4">
+          <div className="hidden lg:flex justify-end pt-0 pb-3 mb-2">
             <Menu lang={lang} />
           </div>
         </div>
