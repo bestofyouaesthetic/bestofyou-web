@@ -14,7 +14,7 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white">
       {/* Hero Section */}
-      <div className="flex-1 pt-20 md:pt-0 pb-8">
+      <div className="flex-1 pb-8">
         <div className="max-w-7xl mx-auto px-6 md:px-4">
           {/* Two Column Hero Section */}
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
