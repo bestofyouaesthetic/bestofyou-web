@@ -31,7 +31,7 @@ export default function Logo({ lang, className = '', align = 'left' }: LogoProps
         <img
           src="/logo.svg"
           alt="Best of You Aesthetic Logo"
-          className={`${className} h-16 md:h-20 lg:h-24`}
+          className={`${className} h-14 md:h-16 lg:h-20`}
           style={{ cursor: 'pointer' }}
         />
       </Link>
