@@ -51,7 +51,7 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
               </div>
 
               <p className="text-lg text-gray-700 max-w-3xl">
-                Discover our comprehensive range of body shaping treatments.
+                Entdecken Sie unser umfassendes Angebot an Body Shaping Behandlungen.
               </p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
                     Abnehmespritze
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about abnehmespritze treatment and its benefits.
+                    Erfahren Sie mehr über die Abnehmespritze Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -77,7 +77,7 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Lipolyse</h3>
                   <p className="text-gray-600">
-                    Learn more about lipolyse treatment and its benefits.
+                    Erfahren Sie mehr über die Lipolyse Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -88,7 +88,7 @@ export default async function bodyshapingPage({ params }: CategoryPageProps) {
                     Sculptra® Body
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about Sculptra® Body treatment and its benefits.
+                    Erfahren Sie mehr über die Sculptra® Body Behandlung und ihre Vorteile.
                   </p>
                 </Link>
               </div>

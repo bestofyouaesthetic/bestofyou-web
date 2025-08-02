@@ -47,7 +47,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
               </div>
 
               <p className="text-lg text-gray-700 max-w-3xl">
-                Discover our comprehensive range of aesthetic treatments and procedures.
+                Entdecken Sie unser umfassendes Angebot an ästhetischen Behandlungen und Verfahren.
               </p>
             </div>
           </div>
@@ -61,16 +61,20 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
                   className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
                 >
                   <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Botox®</h3>
-                  <p className="text-gray-600 mb-4">Explore our 14 Botox® treatments.</p>
-                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                  <p className="text-gray-600 mb-4">
+                    Entdecken Sie unsere 14 Botox® Behandlungen.
+                  </p>
+                  <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
                 </Link>
                 <Link
                   href={`/${lang}/behandlungen/hyaluron`}
                   className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
                 >
                   <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Hyaluron</h3>
-                  <p className="text-gray-600 mb-4">Explore our 12 hyaluron treatments.</p>
-                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                  <p className="text-gray-600 mb-4">
+                    Entdecken Sie unsere 12 Hyaluron Behandlungen.
+                  </p>
+                  <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
                 </Link>
                 <Link
                   href={`/${lang}/behandlungen/biostimulatoren`}
@@ -79,16 +83,20 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
                   <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">
                     Biostimulatoren
                   </h3>
-                  <p className="text-gray-600 mb-4">Explore our 6 biostimulatoren treatments.</p>
-                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                  <p className="text-gray-600 mb-4">
+                    Entdecken Sie unsere 6 Biostimulatoren Behandlungen.
+                  </p>
+                  <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
                 </Link>
                 <Link
                   href={`/${lang}/behandlungen/anti-aging`}
                   className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
                 >
                   <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Anti-Aging</h3>
-                  <p className="text-gray-600 mb-4">Explore our 7 anti-aging treatments.</p>
-                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                  <p className="text-gray-600 mb-4">
+                    Entdecken Sie unsere 7 Anti-Aging Behandlungen.
+                  </p>
+                  <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
                 </Link>
                 <Link
                   href={`/${lang}/behandlungen/bodyshaping`}
@@ -97,8 +105,10 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
                   <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">
                     Body Shaping
                   </h3>
-                  <p className="text-gray-600 mb-4">Explore our 3 body shaping treatments.</p>
-                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                  <p className="text-gray-600 mb-4">
+                    Entdecken Sie unsere 3 Body Shaping Behandlungen.
+                  </p>
+                  <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
                 </Link>
               </div>
             </div>

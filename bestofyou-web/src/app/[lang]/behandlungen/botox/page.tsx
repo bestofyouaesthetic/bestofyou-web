@@ -49,7 +49,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               </div>
 
               <p className="text-lg text-gray-700 max-w-3xl">
-                Discover our comprehensive range of Botox® treatments.
+                Entdecken Sie unser umfassendes Angebot an Botox® Behandlungen.
               </p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Augenbrauenlifting
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about augenbrauenlifting treatment and its benefits.
+                    Erfahren Sie mehr über die Augenbrauenlifting Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -75,7 +75,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Bunny Lines</h3>
                   <p className="text-gray-600">
-                    Learn more about bunny lines treatment and its benefits.
+                    Erfahren Sie mehr über die Bunny Lines Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -86,7 +86,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Gesichtsverschmaelerung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about gesichtsverschmaelerung treatment and its benefits.
+                    Erfahren Sie mehr über die Gesichtsverschmälerung Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -95,7 +95,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Gummy Smile</h3>
                   <p className="text-gray-600">
-                    Learn more about gummy smile treatment and its benefits.
+                    Erfahren Sie mehr über die Gummy Smile Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -106,7 +106,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Kraehenfuesse
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about kraehenfuesse treatment and its benefits.
+                    Erfahren Sie mehr über die Krähenfüße Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -115,7 +115,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Lip Flip</h3>
                   <p className="text-gray-600">
-                    Learn more about lip flip treatment and its benefits.
+                    Erfahren Sie mehr über die Lip Flip Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -126,7 +126,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Micro Botox®
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about Micro Botox® treatment and its benefits.
+                    Erfahren Sie mehr über die Micro Botox® Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -137,7 +137,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Migraene Behandlung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about migraene behandlung treatment and its benefits.
+                    Erfahren Sie mehr über die Migräne Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -148,7 +148,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Mundwinkel Anheben
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about mundwinkel anheben treatment and its benefits.
+                    Erfahren Sie mehr über die Mundwinkel Anheben Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -159,7 +159,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Nasenspitze Anheben
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about nasenspitze anheben treatment and its benefits.
+                    Erfahren Sie mehr über die Nasenspitze Anheben Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -170,7 +170,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Schwitzen Behandlung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about schwitzen behandlung treatment and its benefits.
+                    Erfahren Sie mehr über die Schwitzen Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -179,7 +179,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Stirnfalten</h3>
                   <p className="text-gray-600">
-                    Learn more about stirnfalten treatment and its benefits.
+                    Erfahren Sie mehr über die Stirnfalten Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -190,7 +190,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                     Zaehneknirschen Behandlung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about zaehneknirschen behandlung treatment and its benefits.
+                    Erfahren Sie mehr über die Zähneknirschen Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -199,7 +199,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Zornesfalte</h3>
                   <p className="text-gray-600">
-                    Learn more about zornesfalte treatment and its benefits.
+                    Erfahren Sie mehr über die Zornesfalte Behandlung und ihre Vorteile.
                   </p>
                 </Link>
               </div>

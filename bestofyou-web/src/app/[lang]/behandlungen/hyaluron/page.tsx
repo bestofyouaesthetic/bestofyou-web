@@ -49,7 +49,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
               </div>
 
               <p className="text-lg text-gray-700 max-w-3xl">
-                Discover our comprehensive range of hyaluron treatments.
+                Entdecken Sie unser umfassendes Angebot an Hyaluron Behandlungen.
               </p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Hyaluronidase
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about hyaluronidase treatment and its benefits.
+                    Erfahren Sie mehr über die Hyaluronidase Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -77,7 +77,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Jawline Contouring
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about jawline contouring treatment and its benefits.
+                    Erfahren Sie mehr über die Jawline Contouring Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -86,7 +86,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Kinnaufbau</h3>
                   <p className="text-gray-600">
-                    Learn more about kinnaufbau treatment and its benefits.
+                    Erfahren Sie mehr über die Kinnaufbau Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -97,7 +97,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Lippen Aufspritzen
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about lippen aufspritzen treatment and its benefits.
+                    Erfahren Sie mehr über die Lippen Aufspritzen Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -108,7 +108,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Marionettenfalten
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about marionettenfalten treatment and its benefits.
+                    Erfahren Sie mehr über die Marionettenfalten Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -117,7 +117,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Mundfalten</h3>
                   <p className="text-gray-600">
-                    Learn more about mundfalten treatment and its benefits.
+                    Erfahren Sie mehr über die Mundfalten Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -128,7 +128,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Nasenkorrektur
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about nasenkorrektur treatment and its benefits.
+                    Erfahren Sie mehr über die Nasenkorrektur Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -139,7 +139,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Nasolabialfalte
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about nasolabialfalte treatment and its benefits.
+                    Erfahren Sie mehr über die Nasolabialfalte Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -150,7 +150,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                     Russian Lipps
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about russian lipps treatment and its benefits.
+                    Erfahren Sie mehr über die Russian Lipps Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -159,7 +159,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Traenenrinne</h3>
                   <p className="text-gray-600">
-                    Learn more about traenenrinne treatment and its benefits.
+                    Erfahren Sie mehr über die Tränenrinne Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -168,7 +168,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">V Lift</h3>
                   <p className="text-gray-600">
-                    Learn more about v lift treatment and its benefits.
+                    Erfahren Sie mehr über die V Lift Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -177,7 +177,7 @@ export default async function hyaluronPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Wangenaufbau</h3>
                   <p className="text-gray-600">
-                    Learn more about wangenaufbau treatment and its benefits.
+                    Erfahren Sie mehr über die Wangenaufbau Behandlung und ihre Vorteile.
                   </p>
                 </Link>
               </div>

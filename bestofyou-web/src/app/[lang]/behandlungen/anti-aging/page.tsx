@@ -49,7 +49,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
               </div>
 
               <p className="text-lg text-gray-700 max-w-3xl">
-                Discover our comprehensive range of anti-aging treatments.
+                Entdecken Sie unser umfassendes Angebot an Anti-Aging Behandlungen.
               </p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                     Dekollete Verjuengung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about dekollete verjuengung treatment and its benefits.
+                    Erfahren Sie mehr über die Dekollete Verjüngung Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -75,7 +75,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Fadenlifting</h3>
                   <p className="text-gray-600">
-                    Learn more about fadenlifting treatment and its benefits.
+                    Erfahren Sie mehr über die Fadenlifting Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -86,7 +86,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                     Halsstraffung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about halsstraffung treatment and its benefits.
+                    Erfahren Sie mehr über die Halsstraffung Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -97,7 +97,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                     Handverjuengung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about handverjuengung treatment and its benefits.
+                    Erfahren Sie mehr über die Handverjüngung Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -106,7 +106,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Mesotherapie</h3>
                   <p className="text-gray-600">
-                    Learn more about mesotherapie treatment and its benefits.
+                    Erfahren Sie mehr über die Mesotherapie Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -117,7 +117,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                     Prp Behandlung Anti Aging
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about prp behandlung anti aging treatment and its benefits.
+                    Erfahren Sie mehr über die PRP Anti-Aging Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -128,7 +128,7 @@ export default async function antiAgingPage({ params }: CategoryPageProps) {
                     Sonnengeschaedigte Haut
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about sonnengeschaedigte haut treatment and its benefits.
+                    Erfahren Sie mehr über die Behandlung sonnengeschädigter Haut und ihre Vorteile.
                   </p>
                 </Link>
               </div>

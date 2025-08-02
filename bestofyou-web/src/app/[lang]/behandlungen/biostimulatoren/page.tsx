@@ -51,7 +51,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
               </div>
 
               <p className="text-lg text-gray-700 max-w-3xl">
-                Discover our comprehensive range of biostimulatoren treatments.
+                Entdecken Sie unser umfassendes Angebot an Biostimulatoren Behandlungen.
               </p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
                     Polynukleotide
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about polynukleotide treatment and its benefits.
+                    Erfahren Sie mehr über die Polynukleotide Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -77,7 +77,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Profhilo®</h3>
                   <p className="text-gray-600">
-                    Learn more about Profhilo® treatment and its benefits.
+                    Erfahren Sie mehr über die Profhilo® Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -88,7 +88,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
                     Prp Behandlung
                   </h3>
                   <p className="text-gray-600">
-                    Learn more about prp behandlung treatment and its benefits.
+                    Erfahren Sie mehr über die PRP Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -97,7 +97,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Radiesse®</h3>
                   <p className="text-gray-600">
-                    Learn more about Radiesse® treatment and its benefits.
+                    Erfahren Sie mehr über die Radiesse® Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -106,7 +106,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Sculptra®</h3>
                   <p className="text-gray-600">
-                    Learn more about Sculptra® treatment and its benefits.
+                    Erfahren Sie mehr über die Sculptra® Behandlung und ihre Vorteile.
                   </p>
                 </Link>
                 <Link
@@ -115,7 +115,7 @@ export default async function biostimulatorenPage({ params }: CategoryPageProps)
                 >
                   <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Skinbooster</h3>
                   <p className="text-gray-600">
-                    Learn more about skinbooster treatment and its benefits.
+                    Erfahren Sie mehr über die Skinbooster Behandlung und ihre Vorteile.
                   </p>
                 </Link>
               </div>
