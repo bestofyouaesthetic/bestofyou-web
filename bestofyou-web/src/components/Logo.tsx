@@ -17,7 +17,7 @@ export default function Logo({
     right: 'justify-end',
   };
 
-  const textColorClass = 'text-gray-800';
+  const textColorClass = 'text-gray-700';
   const svgFilterClass =
     'filter brightness-0 saturate-100 invert-27 sepia-51 saturate-2871 hue-rotate-5 brightness-95 contrast-86';
 
@@ -40,7 +40,7 @@ export default function Logo({
               Best of You
             </span>
             <span
-              className={`text-[8px] md:text-[9px] lg:text-[11px] font-medium leading-tight tracking-[0.1em] text-center ${textColorClass}`}
+              className={`text-[8px] md:text-[9px] lg:text-[11px] font-medium leading-tight tracking-[0.1em] text-center pl-[1px] ${textColorClass}`}
             >
               AESTHETICS
             </span>
@@ -61,7 +61,7 @@ export default function Logo({
             Best of You
           </span>
           <span
-            className={`text-[9px] md:text-[10px] lg:text-[12px] font-medium leading-tight tracking-[0.4em] ${textColorClass}`}
+            className={`text-[9px] md:text-[10px] lg:text-[12px] font-medium leading-tight tracking-[0.4em] pl-[1px] ${textColorClass}`}
           >
             AESTHETICS
           </span>
