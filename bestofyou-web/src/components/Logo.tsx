@@ -1,15 +1,12 @@
 import Link from 'next/link';
-import { Lang } from '@/types/translations';
 
 interface LogoProps {
-  lang: Lang;
   className?: string;
   align?: 'left' | 'right' | 'center';
   variant?: 'horizontal' | 'vertical';
 }
 
 export default function Logo({
-  lang,
   className = '',
   align = 'left',
   variant = 'horizontal',
@@ -20,23 +17,31 @@ export default function Logo({
     right: 'justify-end',
   };
 
+  const textColorClass = 'text-[#7f6921]';
+  const svgFilterClass =
+    'filter brightness-0 saturate-100 invert-27 sepia-51 saturate-2871 hue-rotate-5 brightness-95 contrast-86';
+
   if (variant === 'vertical') {
     return (
       <div className={`flex flex-col items-center ${alignmentClasses[align]}`}>
-        <Link href={`/${lang}`} className="focus:outline-none flex flex-col items-center">
+        <Link href="/" className="focus:outline-none flex flex-col items-center">
           {/* Logo SVG */}
           <img
             src="/logo.svg"
             alt="Best of You Aesthetic Logo"
-            className={`${className} h-14 md:h-16 lg:h-20 mb-2`}
+            className={`${className} h-14 md:h-16 lg:h-20 mb-2 ${svgFilterClass}`}
             style={{ cursor: 'pointer' }}
           />
           {/* Text below logo */}
           <div className="flex flex-col items-center">
-            <span className="text-[14px] md:text-[17px] lg:text-[19px] font-serif font-semibold text-gray-800 leading-tight tracking-[0.058em] md:tracking-[0.05em]">
+            <span
+              className={`text-[14px] md:text-[17px] lg:text-[19px] font-serif font-semibold leading-tight tracking-[0.058em] md:tracking-[0.05em] ${textColorClass}`}
+            >
               Best of You
             </span>
-            <span className="text-[9px] md:text-[10px] lg:text-[12px] font-medium text-gray-800 leading-tight tracking-[0.4em]">
+            <span
+              className={`text-[8px] md:text-[9px] lg:text-[11px] font-medium leading-tight tracking-[0.1em] text-center ${textColorClass}`}
+            >
               AESTHETICS
             </span>
           </div>
@@ -47,13 +52,17 @@ export default function Logo({
 
   return (
     <div className={`flex items-center ${alignmentClasses[align]}`}>
-      <Link href={`/${lang}`} className="focus:outline-none flex items-center">
+      <Link href="/" className="focus:outline-none flex items-center">
         {/* Text */}
         <div className="flex flex-col justify-center mr-1">
-          <span className="text-[14px] md:text-[17px] lg:text-[19px] font-serif font-semibold text-gray-800 leading-tight tracking-[0.058em] md:tracking-[0.05em]">
+          <span
+            className={`text-[14px] md:text-[17px] lg:text-[19px] font-serif font-semibold leading-tight tracking-[0.058em] md:tracking-[0.05em] ${textColorClass}`}
+          >
             Best of You
           </span>
-          <span className="text-[9px] md:text-[10px] lg:text-[12px] font-medium text-gray-800 leading-tight tracking-[0.4em]">
+          <span
+            className={`text-[9px] md:text-[10px] lg:text-[12px] font-medium leading-tight tracking-[0.4em] ${textColorClass}`}
+          >
             AESTHETICS
           </span>
         </div>
@@ -62,7 +71,7 @@ export default function Logo({
         <img
           src="/logo.svg"
           alt="Best of You Aesthetic Logo"
-          className={`${className} h-14 md:h-16 lg:h-20`}
+          className={`${className} h-14 md:h-16 lg:h-20 ${svgFilterClass}`}
           style={{ cursor: 'pointer' }}
         />
       </Link>

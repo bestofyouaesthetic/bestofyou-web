@@ -69,7 +69,7 @@ export default function Header({ lang }: HeaderProps) {
           <div className="flex items-center justify-between py-1">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <Logo lang={lang} align="left" />
+              <Logo />
             </div>
 
             {/* Desktop Top Navigation */}
