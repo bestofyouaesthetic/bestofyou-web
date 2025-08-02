@@ -1,5 +1,6 @@
 import React from 'react';
 import Logo from '@/components/Logo';
+import CTAButton from '@/components/CTAButton';
 
 export default function StorybookPage() {
   return (
@@ -37,9 +38,63 @@ export default function StorybookPage() {
           </div>
         </div>
 
+        {/* CTA Button Component */}
+        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+          <h2 className="text-xl font-semibold text-gray-800 mb-3">CTA Button Component</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Reusable call-to-action button with consistent styling.
+          </p>
+
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Primary CTA Button (Gray)</h3>
+              <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                <CTAButton href="/de/behandlungen">
+                  BEHANDLUNGEN ENTDECKEN
+                </CTAButton>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Secondary CTA Button (Gold)</h3>
+              <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                <CTAButton href="/de/termin-buchen" variant="secondary">
+                  TERMIN BUCHEN
+                </CTAButton>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Full Width Button</h3>
+              <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                <CTAButton href="/de/termin-buchen" variant="secondary" fullWidth>
+                  TERMIN BUCHEN
+                </CTAButton>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Usage Examples</h3>
+              <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                {`<CTAButton href="/de/behandlungen">
+  BEHANDLUNGEN
+</CTAButton>
+
+<CTAButton href="/de/termin-buchen" variant="secondary">
+  TERMIN BUCHEN
+</CTAButton>
+
+<CTAButton href="/de/termin-buchen" variant="secondary" fullWidth>
+  TERMIN BUCHEN
+</CTAButton>`}
+              </pre>
+            </div>
+          </div>
+        </div>
+
         {/* Usage Examples */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">Usage Examples</h2>
+          <h2 className="text-xl font-semibold text-gray-800 mb-3">Logo Usage Examples</h2>
           <div className="space-y-3">
             <div>
               <h3 className="text-sm font-medium text-gray-700 mb-2">Horizontal Logo</h3>

@@ -3,6 +3,7 @@ import { Lang } from '@/types/translations';
 import VipSubscribeForm from './VipSubscribeForm';
 import MapSection from './MapSection';
 import { DaysCountdown } from './DaysCountdown';
+import CTAButton from './CTAButton';
 
 interface PreviewStaticContentProps {
   lang: Lang;
@@ -60,10 +61,10 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
               {/* Days Countdown */}
               <DaysCountdown />
 
-              {/* CTA Button - Hidden for now */}
-              {/* <button className="bg-gray-800 text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-700 transition-colors">
+              {/* CTA Button */}
+              <CTAButton href={`/${lang}/behandlungen`} className="mt-6">
                 LEISTUNGEN
-              </button> */}
+              </CTAButton>
             </div>
           </div>
 
