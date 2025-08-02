@@ -36,6 +36,21 @@ export default function Footer() {
 
             {/* Contact Information */}
             <div className="space-y-6">
+              {/* Instagram Icon */}
+              <div className="mb-4">
+                <a
+                  href="https://www.instagram.com/bestofyou_aesthetics"
+                  target="_blank"
+                  className="text-white hover:text-[#C7B78B] transition-colors"
+                >
+                  <svg className="w-10 h-10" fill="currentColor" viewBox="0 0 64 64">
+                    <path d="M43.8,0.3H20.1C9.2,0.3,0.4,9.1,0.4,20v23.7c0,10.9,8.8,19.7,19.7,19.7h23.7c10.9,0,19.7-8.8,19.7-19.7V20C63.6,9.1,54.7,0.3,43.8,0.3z M57.6,43.7c0,7.6-6.2,13.8-13.8,13.8H20.1c-7.6,0-13.8-6.2-13.8-13.8V20c0-7.6,6.2-13.8,13.8-13.8h23.7c7.6,0,13.8,6.2,13.8,13.8V43.7z" />
+                    <path d="M32,16c-8.7,0-15.8,7.1-15.8,15.8S23.3,47.6,32,47.6s15.8-7.1,15.8-15.8S40.7,16,32,16L32,16z M32,41.7c-5.5,0-9.9-4.4-9.9-9.9S26.5,22,32,22s9.9,4.4,9.9,9.9C41.8,37.3,37.4,41.7,32,41.7z" />
+                    <ellipse cx="49" cy="14.9" rx="2.1" ry="2.1" />
+                  </svg>
+                </a>
+              </div>
+              
               <div>
                 <h4 className="text-white font-medium mb-2">Best of You Aesthetics Bonn</h4>
                 <p className="text-white text-sm">Am Michaelshof 4A 3.OG</p>
