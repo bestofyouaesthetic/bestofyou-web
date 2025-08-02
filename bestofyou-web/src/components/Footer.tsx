@@ -11,7 +11,7 @@ export default function Footer() {
   const lang = langMatch ? langMatch[1] : 'de';
 
   return (
-    <footer className="bg-[#2C2C2C] text-white">
+    <footer className="bg-[#2C2C2C] text-white pb-20 md:pb-0">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -96,7 +96,8 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             {/* Copyright */}
             <div className="text-white">
-              © {new Date().getFullYear()} Best of You Aesthetics GmbH
+              <div>© {new Date().getFullYear()} Best of You Aesthetics</div>
+              <div className="text-gray-500 text-[11px] text-center">Haddad & Shubei Management GbR</div>
             </div>
 
             {/* Legal Links */}
