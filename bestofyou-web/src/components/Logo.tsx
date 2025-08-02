@@ -17,7 +17,7 @@ export default function Logo({
     right: 'justify-end',
   };
 
-  const textColorClass = 'text-[#7f6921]';
+  const textColorClass = 'text-gray-800';
   const svgFilterClass =
     'filter brightness-0 saturate-100 invert-27 sepia-51 saturate-2871 hue-rotate-5 brightness-95 contrast-86';
 
