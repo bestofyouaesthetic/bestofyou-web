@@ -47,7 +47,7 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <button className="bg-gradient-to-r from-[#7A4D32] to-[#C7B78B] text-white px-6 py-3 rounded-lg font-medium hover:from-[#683C27] hover:to-[#B8A67A] transition-colors">
+              <button className="bg-[#2C2C2C] border border-[#C7B78B] text-[#C7B78B] px-6 py-3 rounded-lg font-medium hover:bg-[#C7B78B] hover:text-[#2C2C2C] transition-colors">
                 Termin buchen
               </button>
             </div>
