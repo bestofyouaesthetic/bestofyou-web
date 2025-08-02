@@ -8,7 +8,12 @@ interface LogoProps {
   variant?: 'horizontal' | 'vertical';
 }
 
-export default function Logo({ lang, className = '', align = 'left', variant = 'horizontal' }: LogoProps) {
+export default function Logo({
+  lang,
+  className = '',
+  align = 'left',
+  variant = 'horizontal',
+}: LogoProps) {
   const alignmentClasses = {
     left: 'justify-start',
     center: 'justify-center',

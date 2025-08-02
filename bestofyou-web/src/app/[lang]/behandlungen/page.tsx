@@ -44,10 +44,12 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
                 Ihre Experten für ästhetische Behandlungen
               </h2>
               <p className="text-lg text-gray-700 mb-6">
-                Mit jahrelanger Erfahrung und modernster Technologie bieten wir Ihnen maßgeschneiderte Lösungen für Ihr individuelles Wohlbefinden.
+                Mit jahrelanger Erfahrung und modernster Technologie bieten wir Ihnen
+                maßgeschneiderte Lösungen für Ihr individuelles Wohlbefinden.
               </p>
               <p className="text-lg text-gray-700">
-                Entdecken Sie unsere umfassende Palette an Behandlungen, die von erfahrenen Ärzten mit höchster Präzision durchgeführt werden.
+                Entdecken Sie unsere umfassende Palette an Behandlungen, die von erfahrenen Ärzten
+                mit höchster Präzision durchgeführt werden.
               </p>
             </div>
 
@@ -72,9 +74,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           {/* Brand Name */}
           <div className="flex items-center justify-center mb-6">
             <div className="w-8 h-px bg-gray-800 mr-4"></div>
-            <span className="text-sm font-medium text-gray-800 tracking-wide">
-              BEST OF YOU
-            </span>
+            <span className="text-sm font-medium text-gray-800 tracking-wide">BEST OF YOU</span>
           </div>
 
           <div className="text-center mb-12">
@@ -83,10 +83,13 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
             </h2>
             <div className="max-w-4xl mx-auto">
               <p className="text-lg text-gray-700 mb-6">
-                Ästhetische Behandlungen sind mehr als nur Schönheit. Sie sind ein Weg, Ihr Selbstvertrauen zu stärken und sich in Ihrer Haut wohlzufühlen. Mit modernsten Techniken und individueller Beratung helfen wir Ihnen, Ihr bestes Ich zu entdecken.
+                Ästhetische Behandlungen sind mehr als nur Schönheit. Sie sind ein Weg, Ihr
+                Selbstvertrauen zu stärken und sich in Ihrer Haut wohlzufühlen. Mit modernsten
+                Techniken und individueller Beratung helfen wir Ihnen, Ihr bestes Ich zu entdecken.
               </p>
               <p className="text-lg text-gray-700">
-                Für Frauen und Männer gleichermaßen bieten wir maßgeschneiderte Lösungen, die natürliche Ergebnisse erzielen und Ihr Wohlbefinden steigern.
+                Für Frauen und Männer gleichermaßen bieten wir maßgeschneiderte Lösungen, die
+                natürliche Ergebnisse erzielen und Ihr Wohlbefinden steigern.
               </p>
             </div>
           </div>
@@ -109,16 +112,14 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
               Unsere Behandlungsbereiche
             </h2>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Link
               href={`/${lang}/behandlungen/botox`}
               className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
               <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Botox®</h3>
-              <p className="text-gray-600 mb-4">
-                Entdecken Sie unsere 14 Botox® Behandlungen.
-              </p>
+              <p className="text-gray-600 mb-4">Entdecken Sie unsere 14 Botox® Behandlungen.</p>
               <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
             </Link>
             <Link
@@ -126,18 +127,14 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
               className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
               <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Hyaluron</h3>
-              <p className="text-gray-600 mb-4">
-                Entdecken Sie unsere 12 Hyaluron Behandlungen.
-              </p>
+              <p className="text-gray-600 mb-4">Entdecken Sie unsere 12 Hyaluron Behandlungen.</p>
               <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
             </Link>
             <Link
               href={`/${lang}/behandlungen/biostimulatoren`}
               className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
-              <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">
-                Biostimulatoren
-              </h3>
+              <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Biostimulatoren</h3>
               <p className="text-lg text-gray-600 mb-4">
                 Entdecken Sie unsere 6 Biostimulatoren Behandlungen.
               </p>
@@ -148,18 +145,14 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
               className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
               <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Anti-Aging</h3>
-              <p className="text-gray-600 mb-4">
-                Entdecken Sie unsere 7 Anti-Aging Behandlungen.
-              </p>
+              <p className="text-gray-600 mb-4">Entdecken Sie unsere 7 Anti-Aging Behandlungen.</p>
               <div className="text-sm text-[#C7B78B] font-medium">Behandlungen ansehen →</div>
             </Link>
             <Link
               href={`/${lang}/behandlungen/bodyshaping`}
               className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
-              <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">
-                Body Shaping
-              </h3>
+              <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Body Shaping</h3>
               <p className="text-gray-600 mb-4">
                 Entdecken Sie unsere 3 Body Shaping Behandlungen.
               </p>
