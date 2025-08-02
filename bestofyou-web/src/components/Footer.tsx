@@ -30,15 +30,16 @@ export default function Footer() {
             {/* Practice Name */}
             <div className="mb-8">
               <h3 className="text-3xl font-serif font-light text-white mb-6">
-                Best of You<br />
+                Best of You
+                <br />
                 <span className="tracking-wider">Aesthetics</span>
               </h3>
             </div>
 
             {/* Contact Information */}
             <div className="space-y-6">
-              {/* Instagram Icon */}
-              <div className="mb-4">
+              {/* Social Media Icons */}
+              <div className="mb-4 flex space-x-4">
                 <a
                   href="https://www.instagram.com/bestofyou_aesthetics"
                   target="_blank"
@@ -50,8 +51,17 @@ export default function Footer() {
                     <ellipse cx="49" cy="14.9" rx="2.1" ry="2.1" />
                   </svg>
                 </a>
+                <a
+                  href="https://www.facebook.com/bestofyouaesthetics"
+                  target="_blank"
+                  className="text-white hover:text-[#C7B78B] transition-colors"
+                >
+                  <svg className="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                  </svg>
+                </a>
               </div>
-              
+
               <div>
                 <h4 className="text-white font-medium mb-2">Best of You Aesthetics Bonn</h4>
                 <p className="text-white text-sm">Am Michaelshof 4A 3.OG</p>
@@ -85,18 +95,22 @@ export default function Footer() {
 
             {/* Treatments List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {menuConfig.behandlungen.map((category, categoryIndex) => (
+              {menuConfig.behandlungen.map((category) => (
                 <div key={category.titleKey} className="space-y-3">
                   <div className="text-[#C7B78B] font-medium text-sm mb-2">
-                    {menuTranslations[category.titleKey as keyof typeof menuTranslations]?.[lang as keyof typeof menuTranslations[keyof typeof menuTranslations]] || category.titleKey}
+                    {menuTranslations[category.titleKey as keyof typeof menuTranslations]?.[
+                      lang as keyof (typeof menuTranslations)[keyof typeof menuTranslations]
+                    ] || category.titleKey}
                   </div>
-                  {category.itemKeys.slice(0, 4).map((itemKey) => (
+                  {category.itemKeys.slice(0, 4).map(itemKey => (
                     <Link
                       key={itemKey}
                       href={`/${lang}/behandlungen/${category.titleKey}/${itemKey}`}
                       className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
                     >
-                      {menuTranslations[itemKey as keyof typeof menuTranslations]?.[lang as keyof typeof menuTranslations[keyof typeof menuTranslations]] || itemKey}
+                      {menuTranslations[itemKey as keyof typeof menuTranslations]?.[
+                        lang as keyof (typeof menuTranslations)[keyof typeof menuTranslations]
+                      ] || itemKey}
                     </Link>
                   ))}
                 </div>
@@ -113,7 +127,9 @@ export default function Footer() {
             {/* Copyright */}
             <div className="text-white">
               <div>© {new Date().getFullYear()} Best of You Aesthetics</div>
-              <div className="text-gray-500 text-[11px] text-center">Haddad & Shubei Management GbR</div>
+              <div className="text-gray-500 text-[11px] text-center">
+                Haddad & Shubei Management GbR
+              </div>
             </div>
 
             {/* Legal Links */}
@@ -129,8 +145,6 @@ export default function Footer() {
               </Link>
               <CookieSettingsButton label="Cookie-Einstellungen" mode="settings" />
             </div>
-
-
           </div>
         </div>
       </div>
