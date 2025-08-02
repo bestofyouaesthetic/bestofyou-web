@@ -95,7 +95,7 @@ export default function Footer() {
 
             {/* Treatments List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {menuConfig.behandlungen.map((category) => (
+              {menuConfig.behandlungen.map(category => (
                 <div key={category.titleKey} className="space-y-3">
                   <div className="text-[#C7B78B] font-medium text-sm mb-2">
                     {menuTranslations[category.titleKey as keyof typeof menuTranslations]?.[

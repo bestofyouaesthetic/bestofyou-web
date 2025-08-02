@@ -26,7 +26,7 @@ export default function MapSection({ lang }: MapSectionProps) {
             Am Michaelshof 4A, 3. OG • 53177 Bonn
           </p>
         </div>
-        
+
         <div className="w-full h-[500px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
           <CookieConsent lang={lang}>
             <iframe

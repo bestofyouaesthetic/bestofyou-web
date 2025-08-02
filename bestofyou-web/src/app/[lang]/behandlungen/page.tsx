@@ -15,58 +15,94 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
   const breadcrumbPath = [{ name: 'Home', href: `/${lang}` }, { name: 'Behandlungen' }];
 
   return (
-    <div className="min-h-screen pt-16 md:pt-32 pb-16">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-8">
-          <Breadcrumb items={breadcrumbPath} lang={lang} />
+    <div className="relative min-h-screen flex flex-col bg-white">
+      {/* Hero Section */}
+      <div className="flex-1 pb-8">
+        <div className="max-w-7xl mx-auto px-6 md:px-4">
+          {/* Header Section */}
+          <div className="mb-12">
+            <div className="pt-8 md:pt-12 pb-4">
+              <Breadcrumb items={breadcrumbPath} lang={lang} />
+            </div>
 
-          <h1 className="text-4xl font-bold text-[#7A4D32] mb-4">Behandlungen</h1>
-          <p className="text-lg text-gray-700 mb-8">
-            Discover our comprehensive range of aesthetic treatments and procedures.
-          </p>
-        </div>
+            <div className="mt-8">
+              {/* Brand Name */}
+              <div className="flex items-center mb-6">
+                <div className="w-8 h-px bg-gray-800 mr-4"></div>
+                <span className="text-sm font-medium text-gray-800 tracking-wide">
+                  BEHANDLUNGEN
+                </span>
+              </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Link
-            href={`/${lang}/behandlungen/botox`}
-            className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
-          >
-            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Botox®</h3>
-            <p className="text-gray-600 mb-4">Explore our 14 Botox® treatments.</p>
-            <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
-          </Link>
-          <Link
-            href={`/${lang}/behandlungen/hyaluron`}
-            className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
-          >
-            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Hyaluron</h3>
-            <p className="text-gray-600 mb-4">Explore our 12 hyaluron treatments.</p>
-            <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
-          </Link>
-          <Link
-            href={`/${lang}/behandlungen/biostimulatoren`}
-            className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
-          >
-            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Biostimulatoren</h3>
-            <p className="text-gray-600 mb-4">Explore our 6 biostimulatoren treatments.</p>
-            <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
-          </Link>
-          <Link
-            href={`/${lang}/behandlungen/anti-aging`}
-            className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
-          >
-            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Anti-Aging</h3>
-            <p className="text-gray-600 mb-4">Explore our 7 anti-aging treatments.</p>
-            <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
-          </Link>
-          <Link
-            href={`/${lang}/behandlungen/bodyshaping`}
-            className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
-          >
-            <h3 className="text-2xl font-semibold text-[#7A4D32] mb-3">Body Shaping</h3>
-            <p className="text-gray-600 mb-4">Explore our 3 body shaping treatments.</p>
-            <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
-          </Link>
+              {/* Main Heading */}
+              <div className="space-y-2 mb-8">
+                <h1
+                  className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-gray-800"
+                  style={{ lineHeight: '1.3' }}
+                >
+                  Unsere
+                  <br />
+                  Behandlungen
+                </h1>
+              </div>
+
+              <p className="text-lg text-gray-700 max-w-3xl">
+                Discover our comprehensive range of aesthetic treatments and procedures.
+              </p>
+            </div>
+          </div>
+
+          {/* Gold Gradient Section */}
+          <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] bg-gradient-to-r from-[#f9f6f0] via-[#C7B78B] to-[#7A4D32] py-16 px-4">
+            <div className="max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Link
+                  href={`/${lang}/behandlungen/botox`}
+                  className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
+                >
+                  <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Botox®</h3>
+                  <p className="text-gray-600 mb-4">Explore our 14 Botox® treatments.</p>
+                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                </Link>
+                <Link
+                  href={`/${lang}/behandlungen/hyaluron`}
+                  className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
+                >
+                  <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Hyaluron</h3>
+                  <p className="text-gray-600 mb-4">Explore our 12 hyaluron treatments.</p>
+                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                </Link>
+                <Link
+                  href={`/${lang}/behandlungen/biostimulatoren`}
+                  className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
+                >
+                  <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">
+                    Biostimulatoren
+                  </h3>
+                  <p className="text-gray-600 mb-4">Explore our 6 biostimulatoren treatments.</p>
+                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                </Link>
+                <Link
+                  href={`/${lang}/behandlungen/anti-aging`}
+                  className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
+                >
+                  <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">Anti-Aging</h3>
+                  <p className="text-gray-600 mb-4">Explore our 7 anti-aging treatments.</p>
+                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                </Link>
+                <Link
+                  href={`/${lang}/behandlungen/bodyshaping`}
+                  className="block p-8 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
+                >
+                  <h3 className="text-2xl font-serif font-light text-gray-800 mb-3">
+                    Body Shaping
+                  </h3>
+                  <p className="text-gray-600 mb-4">Explore our 3 body shaping treatments.</p>
+                  <div className="text-sm text-[#C7B78B] font-medium">View Treatments →</div>
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
