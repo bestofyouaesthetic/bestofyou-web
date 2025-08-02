@@ -18,9 +18,21 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
         <div className="max-w-7xl mx-auto px-6 md:px-4">
           {/* Two Column Hero Section */}
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-            {/* Left Column - Text Content */}
+            {/* Image Column - First on mobile, second on desktop */}
+            <div className="w-full md:w-1/2 flex items-center justify-center order-1 md:order-2">
+              <img
+                src="/countdown_girl2-removebg-preview.webp"
+                alt="Aesthetic medicine illustration"
+                width={600}
+                height={800}
+                className="h-auto max-h-[70vh] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            {/* Text Content Column - Second on mobile, first on desktop */}
             <div
-              className={`w-full md:w-1/2 text-left h-full flex flex-col justify-center`}
+              className={`w-full md:w-1/2 text-left h-full flex flex-col justify-center order-2 md:order-1`}
               dir={isRTL ? 'rtl' : 'ltr'}
             >
               {/* Brand Name */}
@@ -52,18 +64,6 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
               {/* <button className="bg-gray-800 text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-700 transition-colors">
                 LEISTUNGEN
               </button> */}
-            </div>
-
-            {/* Right Column - Image */}
-            <div className="w-full md:w-1/2 flex items-center justify-center">
-              <img
-                src="/countdown_girl2-removebg-preview.webp"
-                alt="Aesthetic medicine illustration"
-                width={600}
-                height={800}
-                className="h-auto max-h-[70vh] w-full object-cover"
-                loading="lazy"
-              />
             </div>
           </div>
 
