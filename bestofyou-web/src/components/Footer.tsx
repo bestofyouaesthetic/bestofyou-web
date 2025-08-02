@@ -113,8 +113,7 @@ export default function Footer() {
               <CookieSettingsButton label="Cookie-Einstellungen" mode="settings" />
             </div>
 
-            {/* Branding */}
-            <div className="text-white text-sm">we create for you // best of you</div>
+
           </div>
         </div>
       </div>
