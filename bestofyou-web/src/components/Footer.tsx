@@ -30,7 +30,8 @@ export default function Footer() {
             {/* Practice Name */}
             <div className="mb-8">
               <h3 className="text-3xl font-serif font-light text-white mb-6">
-                Best of You Aesthetics
+                Best of You<br />
+                <span className="tracking-wider">Aesthetics</span>
               </h3>
             </div>
 
