@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import CookieSettingsButton from './CookieSettingsButton';
+import { menuConfig } from '@/config/menu';
+import { menuTranslations } from '@/translations/menu';
 
 export default function Footer() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
@@ -67,58 +69,22 @@ export default function Footer() {
 
             {/* Treatments List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-3">
-                <Link
-                  href={`/${lang}/behandlungen/botox`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Botox®-Behandlung
-                </Link>
-                <Link
-                  href={`/${lang}/behandlungen/hyaluron`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Hyaluron-Behandlung
-                </Link>
-                <Link
-                  href={`/${lang}/behandlungen/bodyshaping`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Fett-weg-Spritze
-                </Link>
-                <Link
-                  href={`/${lang}/behandlungen/anti-aging`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Anti-Aging
-                </Link>
-              </div>
-              <div className="space-y-3">
-                <Link
-                  href={`/${lang}/behandlungen/hyaluron/lippenaufspritzen`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Lippen aufspritzen
-                </Link>
-                <Link
-                  href={`/${lang}/behandlungen/biostimulatoren/profhilo`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Profhilo®-Behandlung
-                </Link>
-                <Link
-                  href={`/${lang}/behandlungen/hyaluron/jawlinecontouring`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Jawline
-                </Link>
-                <Link
-                  href={`/${lang}/behandlungen`}
-                  className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                >
-                  Vor- & Nachsorge
-                </Link>
-              </div>
+              {menuConfig.behandlungen.map((category, categoryIndex) => (
+                <div key={category.titleKey} className="space-y-3">
+                  <div className="text-[#C7B78B] font-medium text-sm mb-2">
+                    {menuTranslations[category.titleKey as keyof typeof menuTranslations]?.[lang as keyof typeof menuTranslations[keyof typeof menuTranslations]] || category.titleKey}
+                  </div>
+                  {category.itemKeys.slice(0, 4).map((itemKey) => (
+                    <Link
+                      key={itemKey}
+                      href={`/${lang}/behandlungen/${category.titleKey}/${itemKey}`}
+                      className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
+                    >
+                      {menuTranslations[itemKey as keyof typeof menuTranslations]?.[lang as keyof typeof menuTranslations[keyof typeof menuTranslations]] || itemKey}
+                    </Link>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
