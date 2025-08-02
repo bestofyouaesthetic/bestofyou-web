@@ -62,7 +62,7 @@ export function PreviewStaticContent({ lang }: PreviewStaticContentProps) {
               <DaysCountdown />
 
               {/* CTA Button */}
-              <CTAButton href={`/${lang}/behandlungen`} className="mt-6">
+              <CTAButton href={`/${lang}/behandlungen`} className="mt-6 mb-8 md:mb-0">
                 LEISTUNGEN
               </CTAButton>
             </div>
