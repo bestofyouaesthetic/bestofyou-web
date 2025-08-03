@@ -1,7 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import { Lang } from '@/types/translations';
 import { renderIcon, IconType } from '@/util/icons';
+
+interface CTAConfig {
+  href: string;
+  text: string;
+  icon?: IconType;
+}
 
 interface HeroSectionProps {
   image: {
@@ -11,20 +16,15 @@ interface HeroSectionProps {
   category: string;
   title: React.ReactNode;
   description: string;
-  lang: Lang;
-  ctaHref?: string;
-  ctaText?: string;
-  icon?: IconType;
+  cta?: CTAConfig;
 }
 
-export default function HeroSection({
-  image,
-  category,
-  title,
-  description,
-  ctaHref,
-  ctaText,
-  icon,
+export default function HeroSection({ 
+  image, 
+  category, 
+  title, 
+  description, 
+  cta 
 }: HeroSectionProps) {
   return (
     <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none bg-gray-50">
@@ -54,14 +54,14 @@ export default function HeroSection({
             </p>
 
             {/* CTA Button */}
-            {ctaHref && ctaText && (
+            {cta && (
               <div className="pt-6 border-0 outline-none">
                 <Link
-                  href={ctaHref}
+                  href={cta.href}
                   className="inline-flex items-center px-8 py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none"
                 >
-                  {ctaText}
-                  {icon && renderIcon(icon)}
+                  {cta.text}
+                  {cta.icon && renderIcon(cta.icon)}
                 </Link>
               </div>
             )}
