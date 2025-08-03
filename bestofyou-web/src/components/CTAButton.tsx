@@ -15,7 +15,7 @@ export default function CTAButton({
   variant = 'primary',
   fullWidth = false,
 }: CTAButtonProps) {
-  const baseClasses = `inline-block px-6 py-3 rounded-lg font-light transition-colors tracking-[0.1em] text-sm ${fullWidth ? 'w-full' : 'w-fit'}`;
+  const baseClasses = `inline-block px-6 py-3 rounded-lg font-light transition-colors tracking-[0.1em] text-sm ${fullWidth ? 'w-full text-center' : 'w-fit'}`;
 
   const variantClasses = {
     primary: 'bg-gray-800 text-white hover:bg-gray-700',
