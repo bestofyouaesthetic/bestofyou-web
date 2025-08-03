@@ -45,7 +45,7 @@ export default function Shield({ variant = 'elevator', className = '' }: ShieldP
         </div>
 
         {/* Right - Floor Info and Website */}
-        <div className="text-left">
+        <div className="text-left pl-4">
           <div className="text-3xl text-gray-700 font-medium mb-2">
             3. Etage
           </div>
