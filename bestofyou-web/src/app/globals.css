@@ -25,7 +25,6 @@ body {
   height: 100%;
   height: 100dvh;
   overflow-x: hidden;
-  background-color: #efe7d9;
   /* Ensure background covers the entire viewport */
   background-attachment: fixed;
   background-size: cover;
@@ -57,11 +56,6 @@ body {
     min-height: -webkit-fill-available;
     height: -webkit-fill-available;
   }
-}
-
-/* Page background - pure white for clean aesthetic */
-body {
-  background-color: #efe7d9;
 }
 
 /* RTL overrides */
