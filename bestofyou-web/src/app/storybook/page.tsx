@@ -1,6 +1,7 @@
 import React from 'react';
 import Logo from '@/components/Logo';
 import CTAButton from '@/components/CTAButton';
+import Shield from '@/components/Shield';
 
 export default function StorybookPage() {
   return (
@@ -38,6 +39,38 @@ export default function StorybookPage() {
           </div>
         </div>
 
+        {/* Shield Component */}
+        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+          <h2 className="text-xl font-semibold text-gray-800 mb-3">Shield Component</h2>
+          <p className="text-sm text-gray-600 mb-4">
+            Physical shield designs for clinic elevator and street entry.
+          </p>
+
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Elevator Shield</h3>
+              <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                <Shield variant="elevator" />
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Street Entry Shield</h3>
+              <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                <Shield variant="street" />
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Usage Examples</h3>
+              <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                {`<Shield variant="elevator" />
+<Shield variant="street" />`}
+              </pre>
+            </div>
+          </div>
+        </div>
+
         {/* CTA Button Component */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-6">
           <h2 className="text-xl font-semibold text-gray-800 mb-3">CTA Button Component</h2>
@@ -50,7 +83,7 @@ export default function StorybookPage() {
               <h3 className="text-sm font-medium text-gray-700 mb-2">Primary CTA Button (Gray)</h3>
               <div className="border border-gray-200 rounded p-4 bg-gray-50">
                 <CTAButton href="/de/behandlungen">
-                  BEHANDLUNGEN ENTDECKEN
+                  BEHANDLUNGEN
                 </CTAButton>
               </div>
             </div>
