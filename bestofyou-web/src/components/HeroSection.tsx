@@ -17,15 +17,14 @@ interface HeroSectionProps {
   icon?: IconType;
 }
 
-export default function HeroSection({ 
-  image, 
-  category, 
-  title, 
-  description, 
-  lang, 
-  ctaHref, 
+export default function HeroSection({
+  image,
+  category,
+  title,
+  description,
+  ctaHref,
   ctaText,
-  icon 
+  icon,
 }: HeroSectionProps) {
   return (
     <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none bg-gray-50">
@@ -82,4 +81,4 @@ export default function HeroSection({
       </div>
     </section>
   );
-} 
+}

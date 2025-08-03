@@ -14,4 +14,4 @@ export const renderIcon = (iconType: IconType): React.ReactElement | null => {
     default:
       return null;
   }
-}; 
+};
