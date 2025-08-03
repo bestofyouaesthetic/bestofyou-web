@@ -17,17 +17,8 @@ export default async function botoxPage({ params }: CategoryPageProps) {
       <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none">
         {/* Hero Content */}
         <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-center border-0 outline-none">
-          {/* Background Image - Mobile First */}
-          <div className="relative w-full h-64 lg:absolute lg:inset-0 z-0 border-0 outline-none order-1 lg:order-none">
-            <img
-              src="/botox_3_tr.jpg"
-              alt="Botox Behandlung - Faltenfreie und straffe Haut"
-              className="w-full h-full object-cover object-center lg:object-cover border-0 outline-none"
-            />
-          </div>
-
-          {/* Text Content Overlay */}
-          <div className="relative z-10 max-w-7xl px-6 md:px-4 ml-0 lg:ml-52 border-0 outline-none order-2 lg:order-none py-8 lg:py-0">
+          {/* Text Content - Left Column */}
+          <section className="relative z-10 max-w-7xl px-6 md:px-4 ml-0 lg:ml-52 border-0 outline-none order-2 lg:order-none py-8 lg:py-0 lg:w-1/2">
             <div className="max-w-2xl border-0 outline-none">
               {/* Golden Line and Category */}
               <div className="flex items-center mb-6 border-0 outline-none">
@@ -69,7 +60,18 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                 </Link>
               </div>
             </div>
-          </div>
+          </section>
+
+          {/* Image - Right Column */}
+          <section className="relative w-full h-64 lg:w-1/2 lg:h-auto lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
+            <picture>
+              <img
+                src="/botox_3_tr_cropped_square.png"
+                alt="Botox Behandlung - Faltenfreie und straffe Haut"
+                className="w-full h-full object-cover object-center lg:object-cover border-0 outline-none"
+              />
+            </picture>
+          </section>
         </div>
       </section>
 
