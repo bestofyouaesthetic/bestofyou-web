@@ -75,14 +75,14 @@ export default function StorybookPage() {
             <div>
               <h3 className="text-sm font-medium text-gray-700 mb-2">Primary CTA Button (Gray)</h3>
               <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                <CTAButton href="/de/behandlungen">
-                  BEHANDLUNGEN
-                </CTAButton>
+                <CTAButton href="/de/behandlungen">BEHANDLUNGEN</CTAButton>
               </div>
             </div>
 
             <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Secondary CTA Button (Gold)</h3>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">
+                Secondary CTA Button (Gold)
+              </h3>
               <div className="border border-gray-200 rounded p-4 bg-gray-50">
                 <CTAButton href="/de/termin-buchen" variant="secondary">
                   TERMIN BUCHEN

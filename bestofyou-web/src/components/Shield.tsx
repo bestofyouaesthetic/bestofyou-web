@@ -1,5 +1,4 @@
 import React from 'react';
-import Logo from './Logo';
 
 interface ShieldProps {
   className?: string;
@@ -7,7 +6,9 @@ interface ShieldProps {
 
 export default function Shield({ className = '' }: ShieldProps) {
   return (
-    <div className={`bg-white/90 backdrop-blur-sm rounded-lg shadow-lg border border-gray-200 p-6 w-[450px] h-[300px] ${className}`}>
+    <div
+      className={`bg-white/90 backdrop-blur-sm rounded-lg shadow-lg border border-gray-200 p-6 w-[450px] h-[300px] ${className}`}
+    >
       {/* Upper part - Logo component full width */}
       <div className="mb-3">
         <div className="w-full">
@@ -36,8 +37,8 @@ export default function Shield({ className = '' }: ShieldProps) {
       <div className="flex items-center mb-3">
         {/* Left - QR Code */}
         <div className="mr-4">
-          <img 
-            src="/bestofyou-aesthetic.de.jpeg" 
+          <img
+            src="/bestofyou-aesthetic.de.jpeg"
             alt="QR Code"
             className="w-24 h-24 object-cover rounded"
           />
@@ -45,9 +46,7 @@ export default function Shield({ className = '' }: ShieldProps) {
 
         {/* Right - Floor Info and Website */}
         <div className="text-left pl-4">
-          <div className="text-3xl text-gray-700 font-medium mb-2">
-            3. Etage
-          </div>
+          <div className="text-3xl text-gray-700 font-medium mb-2">3. Etage</div>
           <div className="text-base text-gray-600 font-medium tracking-wide">
             www.bestofyou-aesthetic.de
           </div>
@@ -55,4 +54,4 @@ export default function Shield({ className = '' }: ShieldProps) {
       </div>
     </div>
   );
-} 
+}
