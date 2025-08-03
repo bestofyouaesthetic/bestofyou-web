@@ -195,7 +195,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                         <span>{t(category.titleKey, lang, menuTranslations)}</span>
                       </div>
                     </Link>
-                    
+
                     {/* Submenu button */}
                     <button
                       onClick={() => handleCategoryClick(category.titleKey)}

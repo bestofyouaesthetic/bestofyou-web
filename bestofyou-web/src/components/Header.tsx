@@ -27,18 +27,18 @@ export default function Header({ lang }: HeaderProps) {
           <ul className="flex justify-end items-center m-0 space-x-6">
             <li>
               <a
-                href="tel:+49123456789"
+                href="tel:+4915563299932"
                 className="flex items-center text-white hover:text-[#C7B78B] transition-colors"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 64 64">
                   <path d="M49.8,40.7l11.5,6.4c1.7,0.9,2.4,2.9,1.7,4.7c-3.1,9-12.9,13.7-21.9,10.6c-0.1,0-0.2-0.1-0.2-0.1C22.5,55.7,8,41.3,1.5,22.9C-1.7,13.9,2.9,4.1,11.8,0.8c0.1,0,0.2-0.1,0.2-0.1c1.8-0.7,3.8,0.1,4.7,1.7L23.1,14c1,1.8,0.8,4-0.6,5.5l-5.4,6.1c4,9.5,11.6,17.1,21.1,21.1l6.1-5.4C45.8,39.9,48,39.7,49.8,40.7L49.8,40.7z" />
                 </svg>
-                <span className="font-bold text-white ml-2">+49 123 456789</span>
+                <span className="font-bold text-white ml-2">+49 155 63299932</span>
               </a>
             </li>
             <li>
               <a
-                href="https://www.instagram.com/bestofyou_aesthetics"
+                href="https://www.instagram.com/bestofyou_aesthetic/"
                 target="_blank"
                 className="text-white hover:text-[#C7B78B] transition-colors"
               >
@@ -52,7 +52,7 @@ export default function Header({ lang }: HeaderProps) {
 
             <li>
               <a
-                href="https://wa.me/49123456789"
+                href="https://wa.me/4915563299932"
                 className="text-white hover:text-[#C7B78B] transition-colors"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 64 64">
