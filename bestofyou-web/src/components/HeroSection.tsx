@@ -29,11 +29,13 @@ export default function HeroSection({
   bgColor = 'bg-gray-100',
 }: HeroSectionProps) {
   return (
-    <section className={`relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none ${bgColor}`}>
+    <section
+      className={`relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none ${bgColor}`}
+    >
       {/* Hero Content */}
-      <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-center border-0 outline-none">
+      <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-stretch border-0 outline-none">
         {/* Text Content - Left Column */}
-        <section className="relative z-10 max-w-7xl px-6 md:px-8 lg:px-12 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 lg:w-1/2 lg:ml-0 xl:ml-52">
+        <section className="relative z-10 max-w-7xl px-6 md:px-8 lg:px-12 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 lg:w-1/2 lg:ml-0 xl:ml-52 flex items-center">
           <div className="max-w-2xl border-0 outline-none">
             {/* Golden Line and Category */}
             <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
@@ -72,11 +74,11 @@ export default function HeroSection({
 
         {/* Image - Right Column */}
         <section className="relative w-full lg:w-1/2 lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
-          <picture className="block w-full">
+          <picture className="block w-full h-full">
             <img
               src={image.src}
               alt={image.alt}
-              className="w-full h-auto max-h-[50vh] lg:max-h-none lg:h-full object-cover object-center border-0 outline-none"
+              className="w-full h-full object-cover object-center border-0 outline-none"
             />
           </picture>
         </section>
