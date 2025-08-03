@@ -178,22 +178,24 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                       className="flex-1 flex items-center justify-between"
                       onClick={onToggle}
                     >
-                      <span>{t(category.titleKey, lang, menuTranslations)}</span>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-500 font-normal">Übersicht</span>
-                        <svg
-                          className="w-4 h-4 text-gray-400"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                          />
-                        </svg>
+                      <div className="flex items-center space-x-3">
+                        <span>{t(category.titleKey, lang, menuTranslations)}</span>
+                        <div className="flex items-center space-x-1">
+                          <span className="text-sm text-gray-500 font-normal">Übersicht</span>
+                          <svg
+                            className="w-4 h-4 text-gray-400"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                            />
+                          </svg>
+                        </div>
                       </div>
                     </Link>
 
