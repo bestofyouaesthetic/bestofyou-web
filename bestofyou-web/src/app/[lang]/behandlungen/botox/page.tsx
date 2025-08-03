@@ -39,9 +39,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
 
               {/* Main Heading */}
               <div className="space-y-4">
-                <h1
-                  className="text-5xl md:text-6xl lg:text-7xl font-serif font-light text-gray-800 leading-tight"
-                >
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-light text-gray-800 leading-tight">
                   Faltenfreie und
                   <br />
                   straffe Haut mit
@@ -52,9 +50,9 @@ export default async function botoxPage({ params }: CategoryPageProps) {
 
               {/* Description */}
               <p className="text-xl text-gray-700 max-w-2xl leading-relaxed mt-6">
-                Entdecken Sie die transformative Kraft von Botox® für ein jugendliches, 
-                faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte 
-                Behandlungen für natürliche, strahlende Ergebnisse.
+                Entdecken Sie die transformative Kraft von Botox® für ein jugendliches,
+                faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte Behandlungen
+                für natürliche, strahlende Ergebnisse.
               </p>
 
               {/* CTA Button */}
@@ -83,7 +81,8 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               Unsere Botox® Behandlungen
             </h2>
             <p className="text-white/90 text-lg max-w-3xl mx-auto">
-              Entdecken Sie unser umfassendes Angebot an Botox® Behandlungen für ein jugendliches Aussehen.
+              Entdecken Sie unser umfassendes Angebot an Botox® Behandlungen für ein jugendliches
+              Aussehen.
             </p>
           </div>
 
@@ -132,9 +131,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               href={`/${lang}/behandlungen/botox/kraehenfuesse`}
               className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
-              <h3 className="text-xl font-serif font-light text-gray-800 mb-2">
-                Kraehenfuesse
-              </h3>
+              <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Kraehenfuesse</h3>
               <p className="text-gray-600">
                 Erfahren Sie mehr über die Krähenfüße Behandlung und ihre Vorteile.
               </p>
@@ -152,9 +149,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               href={`/${lang}/behandlungen/botox/microbotox`}
               className="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 hover:border-[#C7B78B]"
             >
-              <h3 className="text-xl font-serif font-light text-gray-800 mb-2">
-                Micro Botox®
-              </h3>
+              <h3 className="text-xl font-serif font-light text-gray-800 mb-2">Micro Botox®</h3>
               <p className="text-gray-600">
                 Erfahren Sie mehr über die Micro Botox® Behandlung und ihre Vorteile.
               </p>
