@@ -2,11 +2,10 @@ import React from 'react';
 import Logo from './Logo';
 
 interface ShieldProps {
-  variant?: 'elevator' | 'street';
   className?: string;
 }
 
-export default function Shield({ variant = 'elevator', className = '' }: ShieldProps) {
+export default function Shield({ className = '' }: ShieldProps) {
   return (
     <div className={`bg-white/90 backdrop-blur-sm rounded-lg shadow-lg border border-gray-200 p-8 w-[500px] ${className}`}>
       {/* Upper part - Logo component full width */}

@@ -48,24 +48,17 @@ export default function StorybookPage() {
 
           <div className="space-y-4">
             <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Elevator Shield</h3>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Shield Component</h3>
               <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                <Shield variant="elevator" />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Street Entry Shield</h3>
-              <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                <Shield variant="street" />
+                <Shield />
               </div>
             </div>
 
             <div>
               <h3 className="text-sm font-medium text-gray-700 mb-2">Usage Examples</h3>
               <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                {`<Shield variant="elevator" />
-<Shield variant="street" />`}
+                {`<Shield />
+<Shield className="custom-class" />`}
               </pre>
             </div>
           </div>
