@@ -19,46 +19,46 @@ interface HeroSectionProps {
   cta?: CTAConfig;
 }
 
-export default function HeroSection({ 
-  image, 
-  category, 
-  title, 
-  description, 
-  cta 
+export default function HeroSection({
+  image,
+  category,
+  title,
+  description,
+  cta,
 }: HeroSectionProps) {
   return (
     <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none bg-gray-50">
       {/* Hero Content */}
       <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-center border-0 outline-none">
         {/* Text Content - Left Column */}
-        <section className="relative z-10 max-w-7xl px-6 md:px-4 ml-0 lg:ml-52 border-0 outline-none order-2 lg:order-none py-8 lg:py-0 lg:w-1/2">
+        <section className="relative z-10 max-w-7xl px-6 md:px-8 lg:px-12 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 lg:w-1/2 lg:ml-0 xl:ml-52">
           <div className="max-w-2xl border-0 outline-none">
             {/* Golden Line and Category */}
-            <div className="flex items-center mb-6 border-0 outline-none">
-              <div className="w-8 h-px bg-[#C7B78B] mr-4"></div>
-              <span className="text-sm font-medium text-[#c7a97c] tracking-wide uppercase">
+            <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
+              <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
+              <span className="text-xs md:text-sm font-medium text-[#c7a97c] tracking-wide uppercase">
                 {category}
               </span>
             </div>
 
             {/* Main Heading */}
-            <div className="space-y-4 border-0 outline-none">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
+            <div className="space-y-2 md:space-y-4 border-0 outline-none">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
                 {title}
               </h1>
             </div>
 
             {/* Description */}
-            <p className="text-xl text-gray-700 max-w-2xl leading-relaxed mt-6 border-0 outline-none">
+            <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
               {description}
             </p>
 
             {/* CTA Button */}
             {cta && (
-              <div className="pt-6 border-0 outline-none">
+              <div className="pt-4 md:pt-6 border-0 outline-none">
                 <Link
                   href={cta.href}
-                  className="inline-flex items-center px-8 py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none"
+                  className="inline-flex items-center px-6 md:px-8 py-3 md:py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none text-sm md:text-base"
                 >
                   {cta.text}
                   {cta.icon && renderIcon(cta.icon)}
@@ -69,12 +69,12 @@ export default function HeroSection({
         </section>
 
         {/* Image - Right Column */}
-        <section className="relative w-full h-64 lg:w-1/2 lg:h-auto lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
-          <picture>
+        <section className="relative w-full lg:w-1/2 lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
+          <picture className="block w-full">
             <img
               src={image.src}
               alt={image.alt}
-              className="w-full h-full object-cover object-center lg:object-cover border-0 outline-none"
+              className="w-full h-auto max-h-[50vh] lg:max-h-none lg:h-full object-cover object-center border-0 outline-none"
             />
           </picture>
         </section>

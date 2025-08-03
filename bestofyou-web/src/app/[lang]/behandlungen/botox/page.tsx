@@ -15,10 +15,10 @@ export default async function botoxPage({ params }: CategoryPageProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white">
       {/* Hero Section */}
-      <HeroSection 
+      <HeroSection
         image={{
-          src: "/botox_lp.png",
-          alt: "Botox Behandlung - Faltenfreie und straffe Haut"
+          src: '/botox_lp.png',
+          alt: 'Botox Behandlung - Faltenfreie und straffe Haut',
         }}
         category="Botox®"
         title={
@@ -33,8 +33,8 @@ export default async function botoxPage({ params }: CategoryPageProps) {
         description="Entdecken Sie die transformative Kraft von Botox® für ein jugendliches, faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte Behandlungen für natürliche, strahlende Ergebnisse."
         cta={{
           href: `/${lang}/termin-buchen`,
-          text: "Termin buchen",
-          icon: "CALENDAR"
+          text: 'Termin buchen',
+          icon: 'CALENDAR',
         }}
       />
 
