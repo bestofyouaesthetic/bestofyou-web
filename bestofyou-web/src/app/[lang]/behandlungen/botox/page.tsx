@@ -12,7 +12,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
   const { lang } = await params;
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <>
       {/* Hero Section */}
       <HeroSection
         image={{
@@ -36,7 +36,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
           icon: 'CALENDAR',
         }}
       />
-    </div>
+    </>
   );
 }
 
