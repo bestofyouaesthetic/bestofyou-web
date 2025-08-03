@@ -14,23 +14,23 @@ export default async function botoxPage({ params }: CategoryPageProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white">
       {/* Hero Section */}
-      <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw]">
+      <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none">
         {/* Hero Content */}
-        <div className="relative min-h-[70vh] flex items-center">
-          {/* Background Image */}
-          <div className="absolute inset-0 z-0">
+        <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-center border-0 outline-none">
+          {/* Background Image - Mobile First */}
+          <div className="relative w-full h-64 lg:absolute lg:inset-0 z-0 border-0 outline-none order-1 lg:order-none">
             <img
               src="/botox_3_tr.jpg"
               alt="Botox Behandlung - Faltenfreie und straffe Haut"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center lg:object-cover border-0 outline-none"
             />
           </div>
 
           {/* Text Content Overlay */}
-          <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-4">
-            <div className="max-w-2xl">
+          <div className="relative z-10 max-w-7xl px-6 md:px-4 ml-0 lg:ml-52 border-0 outline-none order-2 lg:order-none py-8 lg:py-0">
+            <div className="max-w-2xl border-0 outline-none">
               {/* Golden Line and Category */}
-              <div className="flex items-center mb-6">
+              <div className="flex items-center mb-6 border-0 outline-none">
                 <div className="w-8 h-px bg-[#C7B78B] mr-4"></div>
                 <span className="text-sm font-medium text-[#C7B78B] tracking-wide uppercase">
                   BOTOX®-BEHANDLUNG IN BONN
@@ -38,8 +38,8 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               </div>
 
               {/* Main Heading */}
-              <div className="space-y-4">
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-light text-gray-800 leading-tight">
+              <div className="space-y-4 border-0 outline-none">
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
                   Faltenfreie und
                   <br />
                   straffe Haut mit
@@ -49,17 +49,17 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               </div>
 
               {/* Description */}
-              <p className="text-xl text-gray-700 max-w-2xl leading-relaxed mt-6">
+              <p className="text-xl text-gray-700 max-w-2xl leading-relaxed mt-6 border-0 outline-none">
                 Entdecken Sie die transformative Kraft von Botox® für ein jugendliches,
                 faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte Behandlungen
                 für natürliche, strahlende Ergebnisse.
               </p>
 
               {/* CTA Button */}
-              <div className="pt-6">
+              <div className="pt-6 border-0 outline-none">
                 <Link
                   href={`/${lang}/termin-buchen`}
-                  className="inline-flex items-center px-8 py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200"
+                  className="inline-flex items-center px-8 py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none"
                 >
                   Termin buchen
                   <svg className="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 64 64">
