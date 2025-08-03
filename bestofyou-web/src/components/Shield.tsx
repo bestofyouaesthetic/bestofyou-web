@@ -10,7 +10,7 @@ export default function Shield({ variant = 'elevator', className = '' }: ShieldP
   return (
     <div className={`bg-white/90 backdrop-blur-sm rounded-lg shadow-lg border border-gray-200 p-8 w-[500px] ${className}`}>
       {/* Upper part - Logo component full width */}
-      <div className="mb-6">
+      <div className="mb-4">
         <div className="w-full">
           <div className="flex items-center justify-between w-full">
             {/* Text */}
@@ -34,23 +34,23 @@ export default function Shield({ variant = 'elevator', className = '' }: ShieldP
       </div>
 
       {/* Bottom layout */}
-      <div className="flex justify-between items-start mb-4">
+      <div className="flex items-center mb-4">
         {/* Left - QR Code */}
-        <div className="flex-1">
+        <div className="mr-4">
           <img 
             src="/bestofyou-aesthetic.de.jpeg" 
             alt="QR Code"
-            className="w-20 h-20 object-cover rounded"
+            className="w-28 h-28 object-cover rounded"
           />
         </div>
 
         {/* Right - Floor Info and Website */}
-        <div className="flex-1 text-right">
-          <div className="text-2xl text-gray-700 font-medium mb-2">
+        <div className="text-left">
+          <div className="text-3xl text-gray-700 font-medium mb-2">
             3. Etage
           </div>
-          <div className="text-sm text-gray-600 font-medium">
-            www.bestofyouaesthetic.de
+          <div className="text-lg text-gray-600 font-medium tracking-widest">
+            www.bestofyou-aesthetic.de
           </div>
         </div>
       </div>
