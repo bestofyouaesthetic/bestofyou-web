@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Lang } from '@/types/translations';
+import HeroSection from '@/components/HeroSection';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -14,66 +15,27 @@ export default async function botoxPage({ params }: CategoryPageProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white">
       {/* Hero Section */}
-      <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none">
-        {/* Hero Content */}
-        <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-center border-0 outline-none">
-          {/* Text Content - Left Column */}
-          <section className="relative z-10 max-w-7xl px-6 md:px-4 ml-0 lg:ml-52 border-0 outline-none order-2 lg:order-none py-8 lg:py-0 lg:w-1/2">
-            <div className="max-w-2xl border-0 outline-none">
-              {/* Golden Line and Category */}
-              <div className="flex items-center mb-6 border-0 outline-none">
-                <div className="w-8 h-px bg-[#C7B78B] mr-4"></div>
-                <span className="text-sm font-medium text-[#C7B78B] tracking-wide uppercase">
-                  BOTOX®-BEHANDLUNG IN BONN
-                </span>
-              </div>
-
-              {/* Main Heading */}
-              <div className="space-y-4 border-0 outline-none">
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
-                  Faltenfreie und
-                  <br />
-                  straffe Haut mit
-                  <br />
-                  <span className="text-[#C7B78B]">Botox®</span>
-                </h1>
-              </div>
-
-              {/* Description */}
-              <p className="text-xl text-gray-700 max-w-2xl leading-relaxed mt-6 border-0 outline-none">
-                Entdecken Sie die transformative Kraft von Botox® für ein jugendliches,
-                faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte Behandlungen
-                für natürliche, strahlende Ergebnisse.
-              </p>
-
-              {/* CTA Button */}
-              <div className="pt-6 border-0 outline-none">
-                <Link
-                  href={`/${lang}/termin-buchen`}
-                  className="inline-flex items-center px-8 py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none"
-                >
-                  Termin buchen
-                  <svg className="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 64 64">
-                    <path d="M8.5,63.5c-4.5,0-8.1-3.7-8.1-8.1V14.3c0-4.5,3.6-8.1,8.1-8.1h9.5V2.5c0-1.3,1-2.3,2.3-2.3c1.3,0,2.3,1,2.3,2.3v3.6h18.9V2.5c0-1.3,1-2.3,2.3-2.3c1.3,0,2.3,1,2.3,2.3v3.6h9.5c3.3,0,6.2,2,7.5,5c0.4,1,0.6,2.1,0.6,3.2v41.1c0,4.5-3.7,8.1-8.1,8.1H8.5z M4.9,55.3c0,2,1.6,3.6,3.6,3.6h47c2,0,3.6-1.6,3.6-3.6v-30H4.9V55.3z M59,20.8v-6.5c0-2-1.6-3.6-3.6-3.6H46v3.6c0,1.3-1,2.3-2.3,2.3s-2.3-1-2.3-2.3v-3.6H22.5v3.6c0,1.3-1,2.3-2.3,2.3c-1.3,0-2.3-1-2.3-2.3v-3.6H8.5c-2,0-3.6,1.6-3.6,3.6v6.5H59z" />
-                    <path d="M28.9,49c-0.6,0-1.2-0.2-1.6-0.7l-9.1-9.1c-0.8-0.9-0.8-2.2,0-3.1c0.4-0.5,1.1-0.8,1.8-0.8c0.6,0,1.1,0.2,1.5,0.6l7.5,7.5l13.6-13.6c0.5-0.4,1-0.6,1.6-0.6s1.1,0.2,1.5,0.6c0.5,0.4,0.7,1,0.8,1.6c0,0.6-0.2,1.2-0.6,1.7L30.5,48.3C30.1,48.8,29.5,49,28.9,49z" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* Image - Right Column */}
-          <section className="relative w-full h-64 lg:w-1/2 lg:h-auto lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
-            <picture>
-              <img
-                src="/botox_3_tr_cropped_square.png"
-                alt="Botox Behandlung - Faltenfreie und straffe Haut"
-                className="w-full h-full object-cover object-center lg:object-cover border-0 outline-none"
-              />
-            </picture>
-          </section>
-        </div>
-      </section>
+      <HeroSection 
+        image={{
+          src: "/botox_3_tr_cropped_square.png",
+          alt: "Botox Behandlung - Faltenfreie und straffe Haut"
+        }}
+        category="BOTOX®"
+        title={
+          <>
+            Faltenfreie und
+            <br />
+            straffe Haut mit
+            <br />
+            <span className="text-[#C7B78B]">Botox®</span>
+          </>
+        }
+        description="Entdecken Sie die transformative Kraft von Botox® für ein jugendliches, faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte Behandlungen für natürliche, strahlende Ergebnisse."
+        lang={lang}
+        ctaHref={`/${lang}/termin-buchen`}
+        ctaText="Termin buchen"
+        icon="CALENDAR"
+      />
 
       {/* Treatments Grid Section */}
       <section className="py-16 bg-gradient-to-r from-[#f9f6f0] via-[#C7B78B] to-[#7A4D32]">
