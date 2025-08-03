@@ -18,7 +18,7 @@ export default function Shield({ variant = 'elevator', className = '' }: ShieldP
               <span className="text-[32px] md:text-[36px] lg:text-[40px] font-serif font-semibold leading-tight tracking-[0.058em] md:tracking-[0.05em] text-gray-700 mb-1">
                 Best of You
               </span>
-              <span className="text-[22px] md:text-[24px] lg:text-[26px] font-medium leading-tight tracking-[0.4em] pl-[1px] text-gray-700">
+              <span className="text-[22px] md:text-[24px] lg:text-[26px] font-medium leading-tight tracking-[0.4em] pl-[3px] text-gray-700">
                 AESTHETICS
               </span>
             </div>
