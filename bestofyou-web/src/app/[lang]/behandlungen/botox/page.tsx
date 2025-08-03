@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { Lang } from '@/types/translations';
-import Breadcrumb from '@/components/Breadcrumb';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -12,28 +11,24 @@ interface CategoryPageProps {
 export default async function botoxPage({ params }: CategoryPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-  ];
-
   return (
     <div className="relative min-h-screen flex flex-col bg-white">
       {/* Hero Section */}
-      <section className="relative">
-        <div className="max-w-7xl mx-auto px-6 md:px-4">
-          {/* Header Section */}
-          <div>
-            <div className="pt-8 md:pt-12 pb-4">
-              <Breadcrumb items={breadcrumbPath} lang={lang} />
-            </div>
+      <section className="relative w-screen left-1/2 right-1/2 -mx-[50vw]">
+        {/* Hero Content */}
+        <div className="relative min-h-[70vh] flex items-center">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="/botox_3_tr.jpg"
+              alt="Botox Behandlung - Faltenfreie und straffe Haut"
+              className="w-full h-full object-cover"
+            />
           </div>
 
-          {/* Hero Content */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[70vh]">
-            {/* Left Section - Text Content */}
-            <div className="space-y-8">
+          {/* Text Content Overlay */}
+          <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-4">
+            <div className="max-w-2xl">
               {/* Golden Line and Category */}
               <div className="flex items-center mb-6">
                 <div className="w-8 h-px bg-[#C7B78B] mr-4"></div>
@@ -56,17 +51,17 @@ export default async function botoxPage({ params }: CategoryPageProps) {
               </div>
 
               {/* Description */}
-              <p className="text-xl text-gray-700 max-w-2xl leading-relaxed">
+              <p className="text-xl text-gray-700 max-w-2xl leading-relaxed mt-6">
                 Entdecken Sie die transformative Kraft von Botox® für ein jugendliches, 
                 faltenfreies Aussehen. Unsere erfahrenen Ärzte bieten maßgeschneiderte 
                 Behandlungen für natürliche, strahlende Ergebnisse.
               </p>
 
               {/* CTA Button */}
-              <div className="pt-4">
+              <div className="pt-6">
                 <Link
                   href={`/${lang}/termin-buchen`}
-                  className="inline-flex items-center px-8 py-4 bg-[#C7B78B] text-white font-medium rounded-lg hover:bg-[#B8A87A] transition-colors duration-200"
+                  className="inline-flex items-center px-8 py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200"
                 >
                   Termin buchen
                   <svg className="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 64 64">
@@ -75,16 +70,6 @@ export default async function botoxPage({ params }: CategoryPageProps) {
                   </svg>
                 </Link>
               </div>
-            </div>
-
-            {/* Right Section - Image */}
-            <div className="relative">
-              <img
-                src="/botox_lp.png"
-                alt="Botox Behandlung - Faltenfreie und straffe Haut"
-                className="w-full h-auto object-cover rounded-lg shadow-2xl"
-                style={{ maxHeight: '80vh' }}
-              />
             </div>
           </div>
         </div>
