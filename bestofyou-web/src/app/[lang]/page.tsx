@@ -25,7 +25,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
       {/* Hero Section */}
       <HeroSection
         image={{
-          src: '/countdown_girl2-removebg-preview.webp',
+          src: '/home2.png',
           alt: 'Aesthetic medicine illustration',
         }}
         category="BEST OF YOU"
