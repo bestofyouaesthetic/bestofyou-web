@@ -17,7 +17,7 @@ export default async function botoxPage({ params }: CategoryPageProps) {
       {/* Hero Section */}
       <HeroSection 
         image={{
-          src: "/botox_3_tr_cropped_square.png",
+          src: "/botox_lp.png",
           alt: "Botox Behandlung - Faltenfreie und straffe Haut"
         }}
         category="BOTOX®"
