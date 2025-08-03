@@ -2,6 +2,7 @@ import React from 'react';
 import Logo from '@/components/Logo';
 import CTAButton from '@/components/CTAButton';
 import Shield from '@/components/Shield';
+import Accordion from '@/components/Accordion';
 
 export default function StorybookPage() {
   return (
@@ -16,7 +17,7 @@ export default function StorybookPage() {
             Different logo variants for various use cases.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
             {/* Horizontal variant */}
             <div>
               <h3 className="text-sm font-medium text-gray-700 mb-2">
@@ -37,6 +38,24 @@ export default function StorybookPage() {
               </div>
             </div>
           </div>
+
+          <Accordion title="Usage Examples">
+            <div className="space-y-3">
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 mb-2">Horizontal Logo</h3>
+                <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                  {`<Logo variant="horizontal" />`}
+                </pre>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 mb-2">Vertical Logo</h3>
+                <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                  {`<Logo variant="vertical" />`}
+                </pre>
+              </div>
+            </div>
+          </Accordion>
         </div>
 
         {/* Shield Component */}
@@ -54,13 +73,12 @@ export default function StorybookPage() {
               </div>
             </div>
 
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Usage Examples</h3>
+            <Accordion title="Usage Examples">
               <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
                 {`<Shield />
 <Shield className="custom-class" />`}
               </pre>
-            </div>
+            </Accordion>
           </div>
         </div>
 
@@ -99,8 +117,7 @@ export default function StorybookPage() {
               </div>
             </div>
 
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Usage Examples</h3>
+            <Accordion title="Usage Examples">
               <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
                 {`<CTAButton href="/de/behandlungen">
   BEHANDLUNGEN
@@ -114,27 +131,7 @@ export default function StorybookPage() {
   TERMIN BUCHEN
 </CTAButton>`}
               </pre>
-            </div>
-          </div>
-        </div>
-
-        {/* Usage Examples */}
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-xl font-semibold text-gray-800 mb-3">Logo Usage Examples</h2>
-          <div className="space-y-3">
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Horizontal Logo</h3>
-              <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                {`<Logo variant="horizontal" />`}
-              </pre>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Vertical Logo</h3>
-              <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                {`<Logo variant="vertical" />`}
-              </pre>
-            </div>
+            </Accordion>
           </div>
         </div>
       </div>
