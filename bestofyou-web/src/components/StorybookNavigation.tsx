@@ -30,6 +30,11 @@ const components: ComponentItem[] = [
     name: 'CTA Button',
     description: 'Call-to-action buttons',
   },
+  {
+    id: 'hero-section',
+    name: 'Hero Section',
+    description: 'Reusable hero sections',
+  },
 ];
 
 export default function StorybookNavigation({

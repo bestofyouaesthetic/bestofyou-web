@@ -18,6 +18,7 @@ interface HeroSectionProps {
   description: string;
   cta?: CTAConfig;
   bgColor?: string;
+  contained?: boolean; // For Storybook or contained layouts
 }
 
 export default function HeroSection({
@@ -27,15 +28,22 @@ export default function HeroSection({
   description,
   cta,
   bgColor = 'bg-gray-100',
+  contained = false,
 }: HeroSectionProps) {
   return (
     <section
-      className={`relative w-screen left-1/2 right-1/2 -mx-[50vw] border-0 outline-none ${bgColor}`}
+      className={`relative border-0 outline-none ${bgColor} ${
+        contained ? 'w-full' : 'w-screen left-1/2 right-1/2 -mx-[50vw]'
+      }`}
     >
       {/* Hero Content */}
       <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-stretch border-0 outline-none">
         {/* Text Content - Left Column */}
-        <section className="relative z-10 max-w-7xl px-6 md:px-8 lg:px-12 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 lg:w-1/2 lg:ml-0 xl:ml-52 flex items-center">
+        <section
+          className={`relative z-10 px-6 md:px-8 lg:px-12 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 lg:w-1/2 flex items-center ${
+            contained ? 'lg:ml-0' : 'max-w-7xl lg:ml-0 xl:ml-52'
+          }`}
+        >
           <div className="max-w-2xl border-0 outline-none">
             {/* Golden Line and Category */}
             <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
