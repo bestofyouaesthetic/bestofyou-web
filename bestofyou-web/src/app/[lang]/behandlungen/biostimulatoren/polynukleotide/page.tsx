@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function polynukleotidePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Biostimulatoren', href: `/${lang}/behandlungen/biostimulatoren` },
-    { name: 'Polynukleotide' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="polynukleotide"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="polynukleotide" />;
 }
 
 export async function generateStaticParams() {

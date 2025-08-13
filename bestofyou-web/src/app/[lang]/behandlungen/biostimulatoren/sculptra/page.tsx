@@ -11,16 +11,7 @@ interface TreatmentPageProps {
 export default async function sculptraPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Biostimulatoren', href: `/${lang}/behandlungen/biostimulatoren` },
-    { name: 'Sculptra®' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage lang={lang} treatmentSlug="sculptra" breadcrumbPath={breadcrumbPath} />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="sculptra" />;
 }
 
 export async function generateStaticParams() {

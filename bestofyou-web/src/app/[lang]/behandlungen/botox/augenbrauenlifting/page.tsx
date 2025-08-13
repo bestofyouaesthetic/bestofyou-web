@@ -11,21 +11,7 @@ interface TreatmentPageProps {
 export default async function augenbrauenliftingPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox®', href: `/${lang}/behandlungen/botox` },
-    { name: 'Augenbrauenlifting' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="augenbrauenlifting"
-      breadcrumbPath={breadcrumbPath}
-      treatmentImage="/augenbrownlifting_1.jpeg"
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="augenbrauenlifting" />;
 }
 
 export async function generateStaticParams() {

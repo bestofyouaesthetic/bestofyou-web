@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function schwitzenBehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-    { name: 'Schwitzen Behandlung' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="schwitzenbehandlung"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="schwitzenbehandlung" />;
 }
 
 export async function generateStaticParams() {

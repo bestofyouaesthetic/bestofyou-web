@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function lippenAufspritzenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Hyaluron', href: `/${lang}/behandlungen/hyaluron` },
-    { name: 'Lippen Aufspritzen' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="lippenaufspritzen"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="lippenaufspritzen" />;
 }
 
 export async function generateStaticParams() {

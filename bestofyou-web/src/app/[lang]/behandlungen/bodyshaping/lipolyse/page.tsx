@@ -11,16 +11,7 @@ interface TreatmentPageProps {
 export default async function lipolysePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Body Shaping', href: `/${lang}/behandlungen/bodyshaping` },
-    { name: 'Lipolyse' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage lang={lang} treatmentSlug="lipolyse" breadcrumbPath={breadcrumbPath} />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="lipolyse" />;
 }
 
 export async function generateStaticParams() {

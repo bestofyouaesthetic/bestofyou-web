@@ -68,23 +68,10 @@ interface TreatmentPageProps {
 export default async function ${treatmentKey}Page({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: \`/\${lang}\` },
-    { name: 'Behandlungen', href: \`/\${lang}/behandlungen\` },
-    { name: '${categoryDisplayName}', href: \`/\${lang}/behandlungen/${categorySlug}\` },
-    { name: '${treatmentDisplayName}' }
-  ];
-
   return (
     <ComingSoonTreatmentPage
       lang={lang}
-      treatmentName="${treatmentDisplayName}"
       treatmentSlug="${treatmentSlug}"
-      categoryName="${categoryDisplayName}"
-      categorySlug="${categorySlug}"
-      description="${treatmentData.description}"
-      useCases={${JSON.stringify(treatmentData.useCases)}}
-      breadcrumbPath={breadcrumbPath}
     />
   );
 }

@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function gummySmilePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-    { name: 'Gummy Smile' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="gummysmile"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="gummysmile" />;
 }
 
 export async function generateStaticParams() {

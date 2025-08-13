@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function marionettenfaltenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Hyaluron', href: `/${lang}/behandlungen/hyaluron` },
-    { name: 'Marionettenfalten' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="marionettenfalten"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="marionettenfalten" />;
 }
 
 export async function generateStaticParams() {

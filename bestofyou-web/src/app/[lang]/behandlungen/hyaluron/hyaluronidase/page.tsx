@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function hyaluronidasePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Hyaluron', href: `/${lang}/behandlungen/hyaluron` },
-    { name: 'Hyaluronidase' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="hyaluronidase"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="hyaluronidase" />;
 }
 
 export async function generateStaticParams() {

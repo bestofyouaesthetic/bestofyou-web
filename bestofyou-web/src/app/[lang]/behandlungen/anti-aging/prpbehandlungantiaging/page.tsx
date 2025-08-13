@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function prpBehandlungAntiAgingPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Anti-Aging', href: `/${lang}/behandlungen/anti-aging` },
-    { name: 'Prp Behandlung Anti Aging' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="prpbehandlungantiaging"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="prpbehandlungantiaging" />;
 }
 
 export async function generateStaticParams() {

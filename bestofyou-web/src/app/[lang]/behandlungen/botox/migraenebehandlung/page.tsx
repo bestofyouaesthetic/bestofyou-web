@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function migraeneBehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox®', href: `/${lang}/behandlungen/botox` },
-    { name: 'Migraene Behandlung' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="migraenebehandlung"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="migraenebehandlung" />;
 }
 
 export async function generateStaticParams() {

@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function sonnengeschaedigteHautPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Anti-Aging', href: `/${lang}/behandlungen/anti-aging` },
-    { name: 'Sonnengeschaedigte Haut' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="sonnengeschaedigtehaut"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="sonnengeschaedigtehaut" />;
 }
 
 export async function generateStaticParams() {

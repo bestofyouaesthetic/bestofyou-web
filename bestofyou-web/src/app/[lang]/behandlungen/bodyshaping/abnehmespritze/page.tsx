@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function abnehmespritzePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Body Shaping', href: `/${lang}/behandlungen/bodyshaping` },
-    { name: 'Abnehmespritze' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="abnehmespritze"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="abnehmespritze" />;
 }
 
 export async function generateStaticParams() {

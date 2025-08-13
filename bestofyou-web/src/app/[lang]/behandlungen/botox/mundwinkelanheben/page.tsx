@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function mundwinkelAnhebenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-    { name: 'Mundwinkel Anheben' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="mundwinkelanheben"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="mundwinkelanheben" />;
 }
 
 export async function generateStaticParams() {

@@ -14,7 +14,6 @@ export default async function FruhbucherPage({ params }: FruhbucherPageProps) {
   return (
     <div className="min-h-screen pt-32 pb-16">
       <div className="max-w-4xl mx-auto px-6">
-        {/* Breadcrumb Navigation */}
         <nav className="text-sm text-gray-600 mb-4 flex items-center flex-wrap">
           <Link href={`/${lang}`} className="hover:text-[#C7B78B] flex items-center">
             <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

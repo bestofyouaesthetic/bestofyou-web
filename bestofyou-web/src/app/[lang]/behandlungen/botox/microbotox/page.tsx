@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function microBotoxPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-    { name: 'Micro Botox' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="microbotox"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="microbotox" />;
 }
 
 export async function generateStaticParams() {

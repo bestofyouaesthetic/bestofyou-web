@@ -11,16 +11,7 @@ interface TreatmentPageProps {
 export default async function radiessePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Biostimulatoren', href: `/${lang}/behandlungen/biostimulatoren` },
-    { name: 'Radiesse®' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage lang={lang} treatmentSlug="radiesse" breadcrumbPath={breadcrumbPath} />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="radiesse" />;
 }
 
 export async function generateStaticParams() {

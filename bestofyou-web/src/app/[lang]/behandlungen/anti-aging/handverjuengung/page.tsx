@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function handverjuengungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Anti-Aging', href: `/${lang}/behandlungen/anti-aging` },
-    { name: 'Handverjuengung' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="handverjuengung"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="handverjuengung" />;
 }
 
 export async function generateStaticParams() {

@@ -11,16 +11,7 @@ interface TreatmentPageProps {
 export default async function lipFlipPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-    { name: 'Lip Flip' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage lang={lang} treatmentSlug="lipflip" breadcrumbPath={breadcrumbPath} />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="lipflip" />;
 }
 
 export async function generateStaticParams() {

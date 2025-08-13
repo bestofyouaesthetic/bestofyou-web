@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function kinnaufbauPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Hyaluron', href: `/${lang}/behandlungen/hyaluron` },
-    { name: 'Kinnaufbau' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="kinnaufbau"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="kinnaufbau" />;
 }
 
 export async function generateStaticParams() {

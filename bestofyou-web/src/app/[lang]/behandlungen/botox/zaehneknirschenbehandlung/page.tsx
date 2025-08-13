@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function zaehneknirschenBehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Botox', href: `/${lang}/behandlungen/botox` },
-    { name: 'Zaehneknirschen Behandlung' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="zaehneknirschenbehandlung"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="zaehneknirschenbehandlung" />;
 }
 
 export async function generateStaticParams() {

@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function mesotherapiePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Anti-Aging', href: `/${lang}/behandlungen/anti-aging` },
-    { name: 'Mesotherapie' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="mesotherapie"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="mesotherapie" />;
 }
 
 export async function generateStaticParams() {

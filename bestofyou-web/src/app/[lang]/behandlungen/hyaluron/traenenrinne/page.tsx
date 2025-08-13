@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function traenenrinnePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Hyaluron', href: `/${lang}/behandlungen/hyaluron` },
-    { name: 'Traenenrinne' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="traenenrinne"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="traenenrinne" />;
 }
 
 export async function generateStaticParams() {

@@ -11,20 +11,7 @@ interface TreatmentPageProps {
 export default async function halsstraffungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Anti-Aging', href: `/${lang}/behandlungen/anti-aging` },
-    { name: 'Halsstraffung' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage
-      lang={lang}
-      treatmentSlug="halsstraffung"
-      breadcrumbPath={breadcrumbPath}
-    />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="halsstraffung" />;
 }
 
 export async function generateStaticParams() {

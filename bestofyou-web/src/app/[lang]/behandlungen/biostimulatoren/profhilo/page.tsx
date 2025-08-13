@@ -11,16 +11,7 @@ interface TreatmentPageProps {
 export default async function profhiloPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: 'Biostimulatoren', href: `/${lang}/behandlungen/biostimulatoren` },
-    { name: 'Profhilo®' },
-  ];
-
-  return (
-    <ComingSoonTreatmentPage lang={lang} treatmentSlug="profhilo" breadcrumbPath={breadcrumbPath} />
-  );
+  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="profhilo" />;
 }
 
 export async function generateStaticParams() {

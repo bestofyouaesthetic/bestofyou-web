@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Lang } from '@/types/translations';
-import Breadcrumb from './Breadcrumb';
+
 import { getTreatment, getCategory } from '@/data/treatments';
 import { treatmentPageTranslations } from '@/translations/treatment-page';
 import VipSubscribeForm from './VipSubscribeForm';
@@ -9,14 +9,12 @@ import VipSubscribeForm from './VipSubscribeForm';
 interface ComingSoonTreatmentPageProps {
   lang: Lang;
   treatmentSlug: string;
-  breadcrumbPath: Array<{ name: string; href?: string }>;
   treatmentImage?: string;
 }
 
 export default function ComingSoonTreatmentPage({
   lang,
   treatmentSlug,
-  breadcrumbPath,
   treatmentImage,
 }: ComingSoonTreatmentPageProps) {
   const treatment = getTreatment(treatmentSlug);
@@ -32,9 +30,6 @@ export default function ComingSoonTreatmentPage({
   return (
     <div className="min-h-screen pt-16 md:pt-32 pb-16">
       <div className="max-w-7xl mx-auto px-6 md:px-4">
-        {/* Breadcrumb Navigation */}
-        <Breadcrumb items={breadcrumbPath} lang={lang} />
-
         {/* Hero Section */}
         <section className="mb-16">
           <div className="text-center mb-12">

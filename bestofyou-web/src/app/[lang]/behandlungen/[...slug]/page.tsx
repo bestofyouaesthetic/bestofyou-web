@@ -155,13 +155,6 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     notFound();
   }
 
-  const breadcrumbPath = [
-    { name: 'Home', href: `/${lang}` },
-    { name: 'Behandlungen', href: `/${lang}/behandlungen` },
-    { name: category.titleKey, href: `/${lang}/behandlungen/${categorySlug}` },
-    { name: treatmentKey },
-  ];
-
   // Map treatment slugs to their images
   const treatmentImageMap: Record<string, string> = {
     augenbrauenlifting: '/augenbrownlifting_1.jpeg',
@@ -174,7 +167,6 @@ export default async function TreatmentPage({ params }: TreatmentPageProps) {
     <ComingSoonTreatmentPage
       lang={lang}
       treatmentSlug={treatmentSlug}
-      breadcrumbPath={breadcrumbPath}
       treatmentImage={treatmentImage}
     />
   );
