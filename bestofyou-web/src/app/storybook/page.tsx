@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Logo from '@/components/Logo';
 import GenericHeader from '@/components/GenericHeader';
+import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
 import CTAButton from '@/components/CTAButton';
 import Shield from '@/components/Shield';
 import HeroSection from '@/components/HeroSection';
@@ -132,6 +133,145 @@ export default function StorybookPage() {
                   <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
                     {`<GenericHeader 
   topText="CUSTOM BRAND"
+/>`}
+                  </pre>
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'generic-two-column-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">
+                GenericTwoColumnSection Component
+              </h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                  GenericTwoColumnSection Variants
+                </h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Generic two-column section component with configurable image position, content,
+                  and button.
+                </p>
+
+                <div className="space-y-8">
+                  {/* Image Left Variant */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Image on Left</h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <GenericTwoColumnSection
+                        image={{
+                          src: '/faltenbehandlung.png',
+                          alt: 'Woman with closed eyes and gentle smile',
+                        }}
+                        imagePosition="left"
+                        title="Faltenbehandlungen"
+                        description="Die Haut verändert sich im Laufe der Zeit durch Muskelbewegungen, altersbedingten Feuchtigkeitsverlust oder Umwelteinflüssen. Wir behandeln verschiedene Arten von Falten und bieten zahlreiche Möglichkeiten, die Haut wieder fest und frisch erscheinen zu lassen."
+                        button={{
+                          text: 'ALLE FALTENBEHANDLUNGEN',
+                          href: '/de/behandlungen/anti-aging',
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Image Right Variant */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Image on Right</h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <GenericTwoColumnSection
+                        image={{
+                          src: '/faltenbehandlung.png',
+                          alt: 'Woman with closed eyes and gentle smile',
+                        }}
+                        imagePosition="right"
+                        title="Anti-Aging Behandlungen"
+                        description="Moderne Behandlungsmethoden für natürliche Verjüngung und Hautverbesserung. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für strahlende, jugendliche Haut."
+                        button={{
+                          text: 'MEHR ERFAHREN',
+                          href: '/de/behandlungen/anti-aging',
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Props Documentation */}
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Props</h2>
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="font-medium text-gray-700">image</h3>
+                    <p className="text-sm text-gray-600">
+                      Image object with src and alt properties
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-700">imagePosition</h3>
+                    <p className="text-sm text-gray-600">
+                      Position of image: &quot;left&quot; or &quot;right&quot;
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-700">title</h3>
+                    <p className="text-sm text-gray-600">Section title text</p>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-700">description</h3>
+                    <p className="text-sm text-gray-600">Section description text</p>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-700">button</h3>
+                    <p className="text-sm text-gray-600">
+                      Button object with text and href properties
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-700">className</h3>
+                    <p className="text-sm text-gray-600">Optional additional CSS classes</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Usage Examples */}
+              <div className="bg-white rounded-lg shadow-md p-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Usage Examples</h2>
+                <Accordion title="Basic Usage - Image Left">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<GenericTwoColumnSection
+  image={{
+    src: "/image.jpg",
+    alt: "Description"
+  }}
+  imagePosition="left"
+  title="Section Title"
+  description="Section description text goes here..."
+  button={{
+    text: "BUTTON TEXT",
+    href: "/link"
+  }}
+/>`}
+                  </pre>
+                </Accordion>
+                <Accordion title="Image Right">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<GenericTwoColumnSection
+  image={{
+    src: "/image.jpg",
+    alt: "Description"
+  }}
+  imagePosition="right"
+  title="Section Title"
+  description="Section description text goes here..."
+  button={{
+    text: "BUTTON TEXT",
+    href: "/link"
+  }}
 />`}
                   </pre>
                 </Accordion>

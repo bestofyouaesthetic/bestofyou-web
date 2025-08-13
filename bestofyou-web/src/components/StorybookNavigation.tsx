@@ -26,6 +26,11 @@ const components: ComponentItem[] = [
     description: 'Generic header component',
   },
   {
+    id: 'generic-two-column-section',
+    name: 'Generic Two-Column Section',
+    description: 'Two-column layout with image and content',
+  },
+  {
     id: 'shield',
     name: 'Shield',
     description: 'Physical shield designs',
