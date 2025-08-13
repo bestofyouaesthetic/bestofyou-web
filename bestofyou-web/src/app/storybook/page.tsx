@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Logo from '@/components/Logo';
+import GenericHeader from '@/components/GenericHeader';
 import CTAButton from '@/components/CTAButton';
 import Shield from '@/components/Shield';
 import HeroSection from '@/components/HeroSection';
@@ -63,6 +64,76 @@ export default function StorybookPage() {
                       </pre>
                     </div>
                   </div>
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'generic-header':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">GenericHeader Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">GenericHeader Variants</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Generic header component with configurable top text and main title. Can be used
+                  for any page or section.
+                </p>
+
+                <div>
+                  <div className="border border-gray-200 rounded overflow-hidden">
+                    <GenericHeader
+                      topText="BEST OF YOU"
+                      mainTitle="Ästhetische Behandlungen in Bonn"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Props Documentation */}
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Props</h2>
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="font-medium text-gray-700">topText</h3>
+                    <p className="text-sm text-gray-600">
+                      Top decorative text (optional, defaults to &quot;TOP TEXT&quot;)
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-700">mainTitle</h3>
+                    <p className="text-sm text-gray-600">
+                      Main title text (optional, defaults to &quot;Main Title&quot;)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Usage Examples */}
+              <div className="bg-white rounded-lg shadow-md p-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Usage Examples</h2>
+                <Accordion title="Basic Usage">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<GenericHeader 
+  topText="BEST OF YOU"
+  mainTitle="Ästhetische Behandlungen in Bonn"
+/>`}
+                  </pre>
+                </Accordion>
+                <Accordion title="With Defaults">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<GenericHeader />`}
+                  </pre>
+                </Accordion>
+                <Accordion title="Custom Top Text Only">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<GenericHeader 
+  topText="CUSTOM BRAND"
+/>`}
+                  </pre>
                 </Accordion>
               </div>
             </div>

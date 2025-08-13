@@ -1,18 +1,19 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
+import GenericHeader from '@/components/GenericHeader';
 
 interface TreatmentsPageProps {
   params: Promise<{
-    lang: Lang;
+    lang?: Lang;
   }>;
 }
 
 export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
-  const { lang } = await params;
+  await params; // Await params but don't destructure unused lang
 
   return (
     <div>
-      {/* Page content will be built using components */}
+      <GenericHeader topText="BEST OF YOU" mainTitle="Schönheitsbehandlungen in Bonn" />
     </div>
   );
 }

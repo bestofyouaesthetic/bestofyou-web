@@ -21,6 +21,11 @@ const components: ComponentItem[] = [
     description: 'Logo component variants',
   },
   {
+    id: 'generic-header',
+    name: 'Generic Header',
+    description: 'Generic header component',
+  },
+  {
     id: 'shield',
     name: 'Shield',
     description: 'Physical shield designs',
