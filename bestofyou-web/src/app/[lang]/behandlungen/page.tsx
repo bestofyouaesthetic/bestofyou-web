@@ -22,7 +22,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           src: '/faltenbehandlung.png',
           alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
         }}
-        imagePosition="left"
+        imagePosition="right"
         title="Faltenbehandlungen"
         description="Die Haut verändert sich im Laufe der Zeit durch Muskelbewegungen, altersbedingten Feuchtigkeitsverlust oder Umwelteinflüsse. Wir behandeln verschiedene Arten von Falten wie Zornesfalten, Krähenfüße und Stirnfalten sowie dunkle Augenringe und bieten zahlreiche Möglichkeiten, die Haut im Gesicht und Dekolleté wieder fest und frisch erscheinen zu lassen."
         button={{
@@ -37,7 +37,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           src: '/faltenbehandlung.png',
           alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
         }}
-        imagePosition="right"
+        imagePosition="left"
         title="Anti-Aging Behandlungen"
         description="Moderne Behandlungsmethoden für natürliche Verjüngung und Hautverbesserung. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für strahlende, jugendliche Haut. Entdecken Sie unsere umfassenden Anti-Aging-Protokolle, die auf Ihre individuellen Bedürfnisse zugeschnitten sind."
         button={{
