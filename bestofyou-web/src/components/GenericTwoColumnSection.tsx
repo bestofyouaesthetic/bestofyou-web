@@ -26,8 +26,8 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
 }) => {
   const ImageSection = (
     <div className="w-full lg:w-2/5 relative z-10">
-      <div className="bg-gray-50 rounded-lg shadow-lg">
-        <div className="relative aspect-[4/3] lg:aspect-square overflow-hidden rounded-lg">
+      <div className={`bg-gray-50 rounded-none shadow-lg`}>
+        <div className={`relative aspect-[4/3] lg:aspect-square overflow-hidden rounded-none`}>
           <img src={image.src} alt={image.alt} className="w-full h-full object-cover" />
         </div>
       </div>
@@ -37,7 +37,7 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
   const ContentSection = (
     <div className="w-full flex flex-col justify-center relative z-0 lg:w-3/5">
       <div
-        className={`bg-gray-50 p-8 lg:p-36 rounded-lg shadow-lg lg:-mt-8 ${
+        className={`bg-gray-50 p-8 lg:p-36 rounded-none shadow-lg lg:-mt-8 ${
           imagePosition === 'left' ? 'lg:-ml-8' : 'lg:-mr-8'
         }`}
       >
