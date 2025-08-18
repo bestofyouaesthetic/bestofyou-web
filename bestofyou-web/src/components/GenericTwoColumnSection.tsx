@@ -56,7 +56,7 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
 
   return (
     <section className={`py-4 lg:py-16 bg-white ${className}`}>
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full">
         <div className="flex flex-col lg:flex-row items-center gap-0">
           {/* Mobile: Image always on top, text box full width */}
           {/* Desktop: Respect imagePosition */}
