@@ -147,7 +147,7 @@ export default function Header({ lang }: HeaderProps) {
             href={`/${lang}/termin-buchen`}
             variant="secondary"
             fullWidth
-            className="flex items-center justify-center shadow-lg"
+            className="flex items-center justify-center shadow-lg !py-5 text-lg !rounded-none"
           >
             TERMIN BUCHEN
             <svg className="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 64 64">
