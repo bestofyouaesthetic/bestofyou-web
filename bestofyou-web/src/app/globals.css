@@ -58,7 +58,6 @@ body {
   }
 }
 
-
 /* RTL support */
 [dir='rtl'] {
   direction: rtl;

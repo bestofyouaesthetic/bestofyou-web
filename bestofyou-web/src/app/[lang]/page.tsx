@@ -24,29 +24,29 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
   return (
     <div>
       <HeroSection
-          bgColor="bg-gray-100"
-          image={{
-            src: '/home2.png',
-            alt: 'Aesthetic medicine illustration',
-          }}
-          category="BEST OF YOU"
-          title={
-            <>
-              Ihre Experten für
-              <br />
-              ästhetische
-              <br />
-              Behandlungen in
-              <br />
-              Bonn
-            </>
-          }
-          description="Entdecken Sie unsere professionellen ästhetischen Behandlungen in Bonn. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
-          cta={{
-            href: `/${lang}/behandlungen`,
-            text: 'LEISTUNGEN',
-          }}
-        />
+        bgColor="bg-gray-100"
+        image={{
+          src: '/home2.png',
+          alt: 'Aesthetic medicine illustration',
+        }}
+        category="BEST OF YOU"
+        title={
+          <>
+            Ihre Experten für
+            <br />
+            ästhetische
+            <br />
+            Behandlungen in
+            <br />
+            Bonn
+          </>
+        }
+        description="Entdecken Sie unsere professionellen ästhetischen Behandlungen in Bonn. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
+        cta={{
+          href: `/${lang}/behandlungen`,
+          text: 'LEISTUNGEN',
+        }}
+      />
 
       <TwoColumnLayout1
         title="Frühbucher-Rabatt sichern"

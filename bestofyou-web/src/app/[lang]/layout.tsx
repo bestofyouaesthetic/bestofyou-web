@@ -187,9 +187,7 @@ export default async function LocaleLayout({
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`}>
         <ScrollRestorer />
         <Header lang={lang} />
-        <main>
-          {children}
-        </main>
+        <main>{children}</main>
         <Footer />
         <CookieBanner lang={lang} />
         <GAScript />
