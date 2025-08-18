@@ -58,17 +58,6 @@ body {
   }
 }
 
-/* RTL overrides */
-.rtl-override header,
-.rtl-override .ltr-force {
-  direction: ltr;
-  text-align: left;
-}
-
-.rtl-override header * {
-  direction: ltr !important;
-  text-align: left !important;
-}
 
 /* RTL support */
 [dir='rtl'] {

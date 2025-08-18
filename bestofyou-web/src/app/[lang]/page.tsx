@@ -23,9 +23,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
 
   return (
     <div>
-      {/* Hero Section */}
-      <div className="bg-gray-100">
-        <HeroSection
+      <HeroSection
+          bgColor="bg-gray-100"
           image={{
             src: '/home2.png',
             alt: 'Aesthetic medicine illustration',
@@ -48,20 +47,14 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             text: 'LEISTUNGEN',
           }}
         />
-      </div>
 
-      {/* VIP List Section */}
-      <div className="bg-gray-50">
-        <TwoColumnLayout1
-          title="Frühbucher-Rabatt sichern"
-          rightComponent={<VipSubscribeForm lang={lang} />}
-        />
-      </div>
+      <TwoColumnLayout1
+        title="Frühbucher-Rabatt sichern"
+        rightComponent={<VipSubscribeForm lang={lang} />}
+        className="bg-gray-50"
+      />
 
-      {/* Map Section */}
-      <div className="bg-gray-100">
-        <MapSection lang={lang} />
-      </div>
+      <MapSection lang={lang} className="bg-gray-100" />
     </div>
   );
 }

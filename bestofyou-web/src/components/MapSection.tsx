@@ -5,11 +5,12 @@ const mapSectionHeading = 'Unser Standort in Bonn';
 
 interface MapSectionProps {
   lang: Lang;
+  className?: string;
 }
 
-export default function MapSection({ lang }: MapSectionProps) {
+export default function MapSection({ lang, className = '' }: MapSectionProps) {
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -mx-[50vw] pt-8 pb-20">
+    <div className={`w-screen relative left-1/2 right-1/2 -mx-[50vw] pt-8 pb-20 ${className}`}>
       <section className="w-full max-w-6xl mx-auto px-6">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
