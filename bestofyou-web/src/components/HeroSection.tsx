@@ -38,54 +38,54 @@ export default function HeroSection({
     >
       {/* Hero Content */}
       <div className="relative border-0 outline-none">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[70vh] gap-y-8 gap-x-6 md:gap-x-10 xl:gap-x-16">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[70vh] gap-y-8 gap-x-6 md:gap-x-10 xl:gap-x-16 overflow-visible">
           {/* Text Content - Left Column */}
           <section
             className={`relative z-10 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 flex items-center`}
           >
             <div className="max-w-2xl border-0 outline-none">
-            {/* Golden Line and Category */}
-            <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
-              <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
-              <span className="text-xs md:text-sm font-medium text-[#c7a97c] tracking-wide uppercase">
-                {category}
-              </span>
-            </div>
-
-            {/* Main Heading */}
-            <div className="space-y-2 md:space-y-4 border-0 outline-none">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
-                {title}
-              </h1>
-            </div>
-
-            {/* Description */}
-            <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
-              {description}
-            </p>
-
-            {/* CTA Button */}
-            {cta && (
-              <div className="pt-4 md:pt-6 border-0 outline-none">
-                <Link
-                  href={cta.href}
-                  className="inline-flex items-center px-6 md:px-8 py-3 md:py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none text-sm md:text-base"
-                >
-                  {cta.text}
-                  {cta.icon && renderIcon(cta.icon)}
-                </Link>
+              {/* Golden Line and Category */}
+              <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
+                <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
+                <span className="text-xs md:text-sm font-medium text-[#c7a97c] tracking-wide uppercase">
+                  {category}
+                </span>
               </div>
-            )}
+
+              {/* Main Heading */}
+              <div className="space-y-2 md:space-y-4 border-0 outline-none">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
+                  {title}
+                </h1>
+              </div>
+
+              {/* Description */}
+              <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
+                {description}
+              </p>
+
+              {/* CTA Button */}
+              {cta && (
+                <div className="pt-4 md:pt-6 border-0 outline-none">
+                  <Link
+                    href={cta.href}
+                    className="inline-flex items-center px-6 md:px-8 py-3 md:py-4 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200 border-0 outline-none text-sm md:text-base"
+                  >
+                    {cta.text}
+                    {cta.icon && renderIcon(cta.icon)}
+                  </Link>
+                </div>
+              )}
             </div>
           </section>
 
           {/* Image - Right Column */}
-          <section className="relative w-full h-full lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
+          <section className="relative w-full h-full lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none overflow-visible">
             <picture className="block w-full h-full">
               <img
                 src={image.src}
                 alt={image.alt}
-                className="w-full h-full object-cover object-bottom border-0 outline-none lg:absolute lg:bottom-0 lg:right-0 lg:h-full lg:w-auto lg:max-w-none lg:object-contain"
+                className="w-full h-full object-cover object-bottom border-0 outline-none lg:absolute lg:bottom-0 lg:-right-12 2xl:-right-64 lg:h-full lg:w-auto lg:max-w-none lg:object-contain lg:object-right-bottom"
               />
             </picture>
           </section>
