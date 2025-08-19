@@ -37,14 +37,13 @@ export default function HeroSection({
       }`}
     >
       {/* Hero Content */}
-      <div className="relative min-h-[70vh] flex flex-col lg:flex-row items-stretch border-0 outline-none">
-        {/* Text Content - Left Column */}
-        <section
-          className={`relative z-10 px-6 md:px-8 lg:px-12 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 lg:w-1/2 flex items-center ${
-            contained ? 'lg:ml-0' : 'max-w-7xl lg:ml-0 xl:ml-52'
-          }`}
-        >
-          <div className="max-w-2xl border-0 outline-none">
+      <div className="relative border-0 outline-none">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[70vh] gap-y-8 gap-x-6 md:gap-x-10 xl:gap-x-16">
+          {/* Text Content - Left Column */}
+          <section
+            className={`relative z-10 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 flex items-center`}
+          >
+            <div className="max-w-2xl border-0 outline-none">
             {/* Golden Line and Category */}
             <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
               <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
@@ -77,19 +76,20 @@ export default function HeroSection({
                 </Link>
               </div>
             )}
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* Image - Right Column */}
-        <section className="relative w-full lg:w-1/2 lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
-          <picture className="block w-full h-full">
-            <img
-              src={image.src}
-              alt={image.alt}
-              className="w-full h-full object-cover object-center border-0 outline-none"
-            />
-          </picture>
-        </section>
+          {/* Image - Right Column */}
+          <section className="relative w-full h-full lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none">
+            <picture className="block w-full h-full">
+              <img
+                src={image.src}
+                alt={image.alt}
+                className="w-full h-full object-cover object-bottom border-0 outline-none lg:absolute lg:bottom-0 lg:right-0 lg:h-full lg:w-auto lg:max-w-none lg:object-contain"
+              />
+            </picture>
+          </section>
+        </div>
       </div>
     </section>
   );
