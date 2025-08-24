@@ -9,6 +9,7 @@ import Shield from '@/components/Shield';
 import HeroSection from '@/components/HeroSection';
 import Accordion from '@/components/Accordion';
 import StorybookNavigation from '@/components/StorybookNavigation';
+import { DaysCountdown } from '@/components/DaysCountdown';
 
 export default function StorybookPage() {
   const [activeComponent, setActiveComponent] = useState('logo');
@@ -530,6 +531,39 @@ export default function StorybookPage() {
 }`}
                     </pre>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'days-countdown':
+        return (
+          <div className="p-8">
+            <div className="max-w-4xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">DaysCountdown Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                  DaysCountdown Component
+                </h2>
+                <p className="text-sm text-gray-600 mb-4">
+                  A countdown component that displays the remaining days until the clinic opening.
+                </p>
+
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Default Countdown</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-[#c7a97c]">
+                      <DaysCountdown />
+                    </div>
+                  </div>
+
+                  <Accordion title="Usage Examples">
+                    <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                      {`<DaysCountdown />`}
+                    </pre>
+                  </Accordion>
                 </div>
               </div>
             </div>

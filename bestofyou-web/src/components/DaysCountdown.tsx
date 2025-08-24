@@ -71,14 +71,14 @@ export function DaysCountdown() {
   }
 
   return (
-    <div className="mb-8">
-      <div className="flex items-center justify-center space-x-2 sm:space-x-4">
+    <div className="mb-0">
+      <div className="flex items-center justify-center space-x-2 sm:space-x-3">
         <div className="text-center">
-          <div className="text-sm sm:text-2xl md:text-3xl font-light text-gray-600">Noch</div>
+          <div className="text-sm sm:text-lg md:text-xl font-light text-white">Noch</div>
         </div>
         <div className="text-center">
           <div
-            className={`text-2xl sm:text-4xl md:text-5xl font-light text-gray-800 transition-all duration-300 ${
+            className={`text-lg sm:text-2xl md:text-3xl font-light text-white transition-all duration-300 ${
               isAnimating ? 'animate-pulse scale-110' : ''
             }`}
             style={{
@@ -88,11 +88,10 @@ export function DaysCountdown() {
           >
             {displayDays}
           </div>
-          <div className="text-xs sm:text-sm md:text-base text-gray-600">Tage</div>
         </div>
         <div className="text-center">
-          <div className="text-sm sm:text-2xl md:text-3xl font-light text-gray-600">
-            bis zur Eröffnung
+          <div className="text-sm sm:text-lg md:text-xl font-light text-white">
+            Tage bis zur Eröffnung
           </div>
         </div>
       </div>

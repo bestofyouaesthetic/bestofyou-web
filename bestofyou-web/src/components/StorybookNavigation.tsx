@@ -45,6 +45,11 @@ const components: ComponentItem[] = [
     name: 'Hero Section',
     description: 'Reusable hero sections',
   },
+  {
+    id: 'days-countdown',
+    name: 'Days Countdown',
+    description: 'Countdown to clinic opening',
+  },
 ];
 
 export default function StorybookNavigation({
