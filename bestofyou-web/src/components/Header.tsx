@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 // import PreviewLanguageSwitcher from './PreviewLanguageSwitcher';
-import Menu from './Menu';
 import MobileMenu from './menu/MobileMenu';
 import Logo from './Logo';
 import CTAButton from './CTAButton';
@@ -67,7 +66,7 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
       <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="hidden lg:flex justify-end pt-0 pb-3 mb-2">
-            <Menu lang={lang} />
+            {/* Desktop navigation is now handled by DesktopTopNavigation above */}
           </div>
         </div>
       </div>
