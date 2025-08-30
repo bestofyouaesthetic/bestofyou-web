@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import MobileMenu from './menu/MobileMenu';
 import Logo from './Logo';
 import CTAButton from './CTAButton';
 import ContactBar from './ContactBar';
 import DesktopTopNavigation from './DesktopTopNavigation';
+import DesktopMenu from './menu/DesktopMenu';
 import { Lang } from '@/types/translations';
 
 interface HeaderProps {
@@ -15,9 +16,49 @@ interface HeaderProps {
 
 export default function Header({ lang, showCountdown = false }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
+  };
+
+  // Close menu on outside click and ESC key
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setActiveMenu(null);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveMenu(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  // Open menu on hover
+  const handleMenuHover = (menuName: string) => {
+    setActiveMenu(menuName);
+  };
+
+  // Close menu when mouse leaves both menu item and dropdown
+  const handleMenuLeave = () => {
+    setActiveMenu(null);
+  };
+
+  // Force close menu (for clicks)
+  const handleMenuClose = () => {
+    setActiveMenu(null);
   };
 
   return (
@@ -62,10 +103,16 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
       </div>
 
       {/* Primary Navigation */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
+      <div className="bg-white shadow-sm border-b border-gray-200" ref={menuRef}>
         <div className="max-w-7xl mx-auto px-6">
           <div className="hidden lg:flex justify-end pt-0 pb-3 mb-2">
-            {/* Desktop navigation is now handled by DesktopTopNavigation above */}
+            <DesktopMenu
+              activeMenu={activeMenu}
+              onMenuHover={handleMenuHover}
+              onMenuLeave={handleMenuLeave}
+              onMenuClose={handleMenuClose}
+              lang={lang}
+            />
           </div>
         </div>
       </div>
