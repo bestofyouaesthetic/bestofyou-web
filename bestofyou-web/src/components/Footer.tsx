@@ -1,14 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import CookieSettingsButton from './CookieSettingsButton';
+import TerminBuchenButton from './TerminBuchenButton';
 import { menuConfig } from '@/config/menu';
 import { menuTranslations } from '@/translations/menu';
+import { Lang } from '@/types/translations';
 
 export default function Footer() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
   // Try to extract the language from the current path, fallback to 'de'
   const langMatch = pathname.match(/^\/(\w{2})/);
-  const lang = langMatch ? langMatch[1] : 'de';
+  const lang: Lang = (langMatch ? langMatch[1] : 'de') as Lang;
 
   return (
     <footer className="bg-[#2C2C2C] text-white pb-20 md:pb-0">
@@ -77,9 +79,7 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <button className="bg-[#2C2C2C] border border-[#C7B78B] text-[#C7B78B] px-6 py-3 rounded-lg font-medium hover:bg-[#C7B78B] hover:text-[#2C2C2C] transition-colors">
-                Termin buchen
-              </button>
+              <TerminBuchenButton lang={lang} showCountdown={false} variant="footer" />
             </div>
           </div>
 
