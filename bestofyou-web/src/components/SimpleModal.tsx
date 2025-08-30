@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 
 interface SimpleModalProps {
   isOpen: boolean;
@@ -10,11 +11,12 @@ interface SimpleModalProps {
 export default function SimpleModal({ isOpen, onClose, title, message }: SimpleModalProps) {
   if (!isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+  // Use portal to render modal at document body level
+  return createPortal(
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black bg-opacity-50"
+        className="fixed inset-0 bg-black bg-opacity-50"
         onClick={onClose}
       />
       
@@ -48,6 +50,7 @@ export default function SimpleModal({ isOpen, onClose, title, message }: SimpleM
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

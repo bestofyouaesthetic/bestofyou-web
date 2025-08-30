@@ -73,7 +73,7 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
       </div>
 
       {/* Mobile Menu */}
-      <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
+      <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} showCountdown={showCountdown} />
 
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
       {!mobileMenuOpen && (
