@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import MobileMenu from './menu/MobileMenu';
 import Logo from './Logo';
-import TerminBuchenButton from './TerminBuchenButton';
+import BookAppointmentButton from './BookAppointmentButton';
 import ContactBar from './ContactBar';
 import DesktopTopNavigation from './DesktopTopNavigation';
 import DesktopMenu from './menu/DesktopMenu';
@@ -128,7 +128,7 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
       {!mobileMenuOpen && (
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
-          <TerminBuchenButton
+          <BookAppointmentButton
             lang={lang}
             showCountdown={showCountdown}
             variant="primary"

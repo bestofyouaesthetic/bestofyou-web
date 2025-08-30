@@ -2,13 +2,13 @@ import React from 'react';
 import { Lang } from '@/types/translations';
 import SimpleModal from './SimpleModal';
 
-interface PreiseCTAProps {
+interface PricesCTAProps {
   lang: Lang;
   showCountdown?: boolean;
   className?: string;
 }
 
-export default function PreiseCTA({ lang, showCountdown = false, className = '' }: PreiseCTAProps) {
+export default function PricesCTA({ lang, showCountdown = false, className = '' }: PricesCTAProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
 
   const commonStyles = `text-gray-700 hover:text-[#C7B78B] font-light transition-colors ${className}`;

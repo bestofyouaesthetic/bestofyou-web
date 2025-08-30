@@ -1,17 +1,17 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import TerminBuchenButton from './TerminBuchenButton';
+import BookAppointmentButton from './BookAppointmentButton';
 
-interface TerminBuchenCTAProps {
+interface BookAppointmentCTAProps {
   lang: Lang;
   showCountdown?: boolean;
   className?: string;
 }
 
-export default function TerminBuchenCTA({
+export default function BookAppointmentCTA({
   lang,
   showCountdown = false,
   className = '',
-}: TerminBuchenCTAProps) {
-  return <TerminBuchenButton lang={lang} showCountdown={showCountdown} className={className} />;
+}: BookAppointmentCTAProps) {
+  return <BookAppointmentButton lang={lang} showCountdown={showCountdown} className={className} />;
 }

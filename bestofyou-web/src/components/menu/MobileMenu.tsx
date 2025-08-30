@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { menuConfig } from '@/config/menu';
 import { t, Lang } from '@/types/translations';
 import { menuTranslations } from '@/translations/menu';
-import PreiseCTA from '../PreiseCTA';
-import TerminBuchenCTA from '../TerminBuchenCTA';
+import PricesCTA from '../PricesCTA';
+import BookAppointmentCTA from '../BookAppointmentCTA';
 import Link from 'next/link';
 
 interface MobileMenuProps {
@@ -135,7 +135,7 @@ export default function MobileMenu({ open, onToggle, lang, showCountdown }: Mobi
 
         {/* Termin Buchen Button */}
         <div className="px-6 py-4 border-b border-gray-200">
-          <TerminBuchenCTA lang={lang} showCountdown={showCountdown} className="w-full" />
+          <BookAppointmentCTA lang={lang} showCountdown={showCountdown} className="w-full" />
         </div>
 
         {/* Content */}
@@ -212,7 +212,7 @@ export default function MobileMenu({ open, onToggle, lang, showCountdown }: Mobi
 
                 {/* Lower Menu Items */}
                 <div className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200">
-                  <PreiseCTA lang={lang} showCountdown={showCountdown} />
+                  <PricesCTA lang={lang} showCountdown={showCountdown} />
                   <div></div>
                 </div>
                 <a

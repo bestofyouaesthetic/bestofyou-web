@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import CookieSettingsButton from './CookieSettingsButton';
-import TerminBuchenButton from './TerminBuchenButton';
+import BookAppointmentButton from './BookAppointmentButton';
 import { menuConfig } from '@/config/menu';
 import { menuTranslations } from '@/translations/menu';
 import { Lang } from '@/types/translations';
@@ -79,7 +79,7 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <TerminBuchenButton lang={lang} showCountdown={false} variant="footer" />
+              <BookAppointmentButton lang={lang} showCountdown={false} variant="footer" />
             </div>
           </div>
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import PreiseCTA from './PreiseCTA';
-import TerminBuchenCTA from './TerminBuchenCTA';
+import PricesCTA from './PricesCTA';
+import BookAppointmentCTA from './BookAppointmentCTA';
 
 interface DesktopTopNavigationProps {
   lang: Lang;
@@ -14,7 +14,7 @@ export default function DesktopTopNavigation({
 }: DesktopTopNavigationProps) {
   return (
     <div className="hidden lg:flex items-center space-x-8">
-      <PreiseCTA lang={lang} showCountdown={showCountdown} />
+      <PricesCTA lang={lang} showCountdown={showCountdown} />
       <a
         href={`/${lang}/impressum`}
         className="text-gray-700 hover:text-[#C7B78B] font-light transition-colors"
@@ -22,7 +22,7 @@ export default function DesktopTopNavigation({
       >
         Kontakt
       </a>
-      <TerminBuchenCTA lang={lang} showCountdown={showCountdown} />
+      <BookAppointmentCTA lang={lang} showCountdown={showCountdown} />
     </div>
   );
 }
