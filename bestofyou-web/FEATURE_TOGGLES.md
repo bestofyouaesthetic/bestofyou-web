@@ -22,6 +22,22 @@ This project now uses a flexible feature toggle system that allows you to contro
 - **Modal**: Shows "coming soon" message when clicked
 - **Fallback URL**: `/impressum`
 
+## 🔒 Security
+
+### Admin Panel Protection:
+- **Password Protection** required to access `/admin/features`
+- **Password**: `boy@2025` (Base64 encoded in source code)
+- **Browser Native Prompt**: Uses `prompt()` for password input
+- **Session Persistence**: Authentication state saved in localStorage
+- **Logout Function**: Secure logout button to clear session
+
+### Security Notes:
+- **Client-side Authentication**: This is basic protection for non-critical admin functions
+- **Production Recommendation**: Consider implementing server-side authentication for production use
+- **Password Storage**: Password is Base64 encoded (not encrypted) - suitable for basic protection
+- **Access Control**: Anyone with the password can access the admin panel
+- **Simple UX**: No login forms - just a clean password prompt
+
 ## 🚀 How to Control Features
 
 ### Option 1: Environment Variables (Recommended)
@@ -44,12 +60,15 @@ NEXT_PUBLIC_FEATURE_APPOINTMENT_MESSAGE="Custom appointment message here"
 - `false` = Feature disabled (shows modal)
 - `undefined` = Uses default configuration
 
-### Option 2: Hidden Admin Panel
+### Option 2: Admin Panel
 
-1. **Access**: Press `Ctrl+Shift+F` (works on all platforms including Mac)
-2. **Location**: Hidden gear icon in top-right corner (20% opacity)
-3. **Features**: Toggle features on/off in real-time
-4. **Save**: Click "Save & Reload" to apply changes
+1. **Access**: Navigate to `/admin/features` in your browser
+2. **Authentication**: 
+   - Password: `boy@2025` (prompted via browser native alert)
+3. **Location**: Dedicated admin page with full feature management
+4. **Features**: Toggle features on/off in real-time
+5. **Save**: Click "Save Changes" to apply changes to localStorage
+6. **Security**: Basic password protection using browser native prompts
 
 ### Option 3: Code Configuration
 
@@ -117,10 +136,9 @@ NEXT_PUBLIC_FEATURE_APPOINTMENT_ENABLED=false # Appointments still coming soon
 ### Files Modified:
 - `src/config/features.ts` - Feature configuration
 - `src/hooks/useFeatures.ts` - Feature hook
-- `src/components/FeatureTogglePanel.tsx` - Admin panel
+- `src/app/[lang]/admin/features/page.tsx` - Admin panel page
 - `src/components/NavItem.tsx` - Updated to use features
 - `src/components/BookAppointmentButton.tsx` - Updated to use features
-- `src/components/Header.tsx` - Added admin panel
 - `src/components/ContactBar.tsx` - Updated to use features
 
 ### Backward Compatibility:
@@ -144,6 +162,6 @@ const { showCountdown } = useFeatures();
 
 1. **Environment Variables**: Must start with `NEXT_PUBLIC_` to work in browser
 2. **Restart Required**: Changes to `.env.local` require server restart
-3. **Admin Panel**: Only visible when `Ctrl+Shift+F` is pressed
+3. **Admin Panel**: Accessible at `/admin/features` route
 4. **Local Storage**: Admin panel changes are saved to localStorage
 5. **Fallback URLs**: Ensure these routes exist when enabling features

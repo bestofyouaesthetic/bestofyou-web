@@ -1,64 +1,36 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import MobileMenu from './menu/MobileMenu';
-import Logo from './Logo';
-import BookAppointmentButton from './BookAppointmentButton';
+import { useState, useEffect } from 'react';
+import { Lang } from '@/types/translations';
 import ContactBar from './ContactBar';
 import DesktopTopNavigation from './DesktopTopNavigation';
+import MobileMenu from './menu/MobileMenu';
 import DesktopMenu from './menu/DesktopMenu';
-import FeatureTogglePanel from './FeatureTogglePanel';
-import { Lang } from '@/types/translations';
+import Logo from './Logo';
+import BookAppointmentButton from './BookAppointmentButton';
 
 interface HeaderProps {
   lang: Lang;
 }
 
 export default function Header({ lang }: HeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  // Show feature toggle panel in development or when admin key is pressed
-  const [showFeaturePanel, setShowFeaturePanel] = useState(false);
-
-  useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      // Ctrl+Shift+F to toggle feature panel
-      if (e.ctrlKey && e.shiftKey && e.key === 'F') {
-        setShowFeaturePanel(prev => !prev);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyPress);
-    return () => document.removeEventListener('keydown', handleKeyPress);
-  }, []);
 
   const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
+    setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setActiveMenu(null);
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (activeMenu && !(event.target as Element).closest('.menu-dropdown')) {
         setActiveMenu(null);
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, []);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [activeMenu]);
 
   const handleMenuHover = (menuKey: string) => {
     setActiveMenu(menuKey);
@@ -93,7 +65,7 @@ export default function Header({ lang }: HeaderProps) {
                 onClick={toggleMobileMenu}
                 className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-700"
               >
-                {mobileMenuOpen ? (
+                {isMobileMenuOpen ? (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
@@ -119,7 +91,7 @@ export default function Header({ lang }: HeaderProps) {
       </div>
 
       {/* Primary Navigation */}
-      <div className="bg-white shadow-sm border-b border-gray-200" ref={menuRef}>
+      <div className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="hidden lg:flex justify-end pt-0 pb-3 mb-2">
             <DesktopMenu
@@ -134,10 +106,10 @@ export default function Header({ lang }: HeaderProps) {
       </div>
 
       {/* Mobile Menu */}
-      <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
+      <MobileMenu open={isMobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
 
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
-      {!mobileMenuOpen && (
+      {!isMobileMenuOpen && (
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
           <BookAppointmentButton
             lang={lang}
@@ -147,9 +119,6 @@ export default function Header({ lang }: HeaderProps) {
           />
         </div>
       )}
-
-      {/* Feature Toggle Panel */}
-      <FeatureTogglePanel isVisible={showFeaturePanel} />
     </header>
   );
 }
