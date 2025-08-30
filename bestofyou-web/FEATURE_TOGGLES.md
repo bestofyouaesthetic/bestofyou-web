@@ -18,8 +18,8 @@ This project now uses a flexible feature toggle system that allows you to contro
 
 ### 3. **Contact** (`contact`)
 - **Description**: Contact information and legal pages
-- **Default State**: Enabled (can be disabled)
-- **Modal**: None (when disabled, shows as non-clickable)
+- **Default State**: Disabled with modal
+- **Modal**: Shows "coming soon" message when clicked
 - **Fallback URL**: `/impressum`
 
 ## 🚀 How to Control Features
@@ -74,14 +74,15 @@ export const defaultFeatures: FeaturesState = {
 ## 🔄 Feature States
 
 ### When Feature is **Disabled with Modal**:
-- Shows modal with custom message
+- Shows as clickable button/link
+- Opens modal with custom message when clicked
 - No navigation to fallback URL
 - User sees "coming soon" information
 
 ### When Feature is **Disabled without Modal**:
-- Shows as non-clickable, dimmed text
-- No navigation to fallback URL
-- User sees the feature but cannot interact with it
+- Feature is completely hidden
+- No visual presence in the UI
+- Clean, uncluttered interface
 
 ### When Feature is **Enabled**:
 - Works normally
@@ -94,7 +95,7 @@ export const defaultFeatures: FeaturesState = {
 ```typescript
 // Prices: Disabled → Shows modal
 // Appointment: Disabled → Shows modal  
-// Contact: Enabled → Works normally (can be disabled)
+// Contact: Disabled → Shows modal
 ```
 
 ### Live Mode:

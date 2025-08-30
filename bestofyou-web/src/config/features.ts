@@ -40,7 +40,9 @@ export const defaultFeatures: FeaturesState = {
     name: 'Kontakt',
     description: 'Contact information and legal pages',
     enabled: true,
-    showModal: false,
+    showModal: true,
+    modalTitle: 'Kontakt',
+    modalMessage: 'Kontaktinformationen werden ab September verfügbar sein.',
     fallbackUrl: '/impressum',
   },
 };

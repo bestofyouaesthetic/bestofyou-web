@@ -51,13 +51,9 @@ export default function NavItem({ href, children, featureId, className = '' }: N
     );
   }
 
-  // If feature is disabled but doesn't show modal, render as disabled span
+  // If feature is disabled and doesn't show modal, don't render anything
   if (!isEnabled(featureId)) {
-    return (
-      <span className={`${commonStyles} cursor-not-allowed opacity-50`} style={fontStyle}>
-        {children}
-      </span>
-    );
+    return null;
   }
 
   // Otherwise render as normal link
