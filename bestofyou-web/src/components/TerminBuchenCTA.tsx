@@ -8,7 +8,11 @@ interface TerminBuchenCTAProps {
   className?: string;
 }
 
-export default function TerminBuchenCTA({ lang, showCountdown = false, className = '' }: TerminBuchenCTAProps) {
+export default function TerminBuchenCTA({
+  lang,
+  showCountdown = false,
+  className = '',
+}: TerminBuchenCTAProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
 
   const commonStyles = `bg-[#c7a97c] text-white px-6 py-3 rounded-lg hover:bg-[#E8DCC0] hover:text-[#7A4D32] transition-colors font-medium ${className}`;
@@ -21,15 +25,13 @@ export default function TerminBuchenCTA({ lang, showCountdown = false, className
   };
 
   const Element = showCountdown ? 'button' : 'a';
-  const elementProps = showCountdown 
+  const elementProps = showCountdown
     ? { onClick: handleClick, className: commonStyles, style: fontStyle }
     : { href: `/${lang}/fruehbucher`, className: commonStyles, style: fontStyle };
 
   return (
     <>
-      <Element {...elementProps}>
-        TERMIN BUCHEN
-      </Element>
+      <Element {...elementProps}>TERMIN BUCHEN</Element>
 
       {showCountdown && (
         <SimpleModal

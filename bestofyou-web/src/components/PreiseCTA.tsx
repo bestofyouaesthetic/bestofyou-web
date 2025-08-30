@@ -21,15 +21,13 @@ export default function PreiseCTA({ lang, showCountdown = false, className = '' 
   };
 
   const Element = showCountdown ? 'button' : 'a';
-  const elementProps = showCountdown 
+  const elementProps = showCountdown
     ? { onClick: handleClick, className: commonStyles, style: fontStyle }
     : { href: `/${lang}/preise`, className: commonStyles, style: fontStyle };
 
   return (
     <>
-      <Element {...elementProps}>
-        Preise
-      </Element>
+      <Element {...elementProps}>Preise</Element>
 
       {showCountdown && (
         <SimpleModal

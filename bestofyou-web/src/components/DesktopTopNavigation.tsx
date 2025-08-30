@@ -8,7 +8,10 @@ interface DesktopTopNavigationProps {
   showCountdown?: boolean;
 }
 
-export default function DesktopTopNavigation({ lang, showCountdown = false }: DesktopTopNavigationProps) {
+export default function DesktopTopNavigation({
+  lang,
+  showCountdown = false,
+}: DesktopTopNavigationProps) {
   return (
     <div className="hidden lg:flex items-center space-x-8">
       <PreiseCTA lang={lang} showCountdown={showCountdown} />
