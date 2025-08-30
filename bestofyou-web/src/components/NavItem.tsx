@@ -4,18 +4,18 @@ import SimpleModal from './SimpleModal';
 interface NavItemProps {
   href: string;
   children: React.ReactNode;
-  showCountdown?: boolean;
-  modalTitle?: string;
-  modalMessage?: string;
+  isFeatureLive?: boolean;
+  disabledTitle?: string;
+  disabledMessage?: string;
   className?: string;
 }
 
 export default function NavItem({
   href,
   children,
-  showCountdown = false,
-  modalTitle,
-  modalMessage,
+  isFeatureLive = true,
+  disabledTitle,
+  disabledMessage,
   className = '',
 }: NavItemProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -24,13 +24,13 @@ export default function NavItem({
   const fontStyle = { fontFamily: '"Nunito Sans", sans-serif' };
 
   const handleClick = () => {
-    if (showCountdown && modalTitle && modalMessage) {
+    if (!isFeatureLive && disabledTitle && disabledMessage) {
       setIsModalOpen(true);
     }
   };
 
-  // If countdown mode with modal, render as button
-  if (showCountdown && modalTitle && modalMessage) {
+  // If feature is not live and has disabled info, render as button with modal
+  if (!isFeatureLive && disabledTitle && disabledMessage) {
     return (
       <>
         <button onClick={handleClick} className={commonStyles} style={fontStyle}>
@@ -40,8 +40,8 @@ export default function NavItem({
         <SimpleModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          title={modalTitle}
-          message={modalMessage}
+          title={disabledTitle}
+          message={disabledMessage}
         />
       </>
     );

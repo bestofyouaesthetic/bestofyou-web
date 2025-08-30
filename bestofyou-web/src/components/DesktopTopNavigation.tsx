@@ -16,9 +16,9 @@ export default function DesktopTopNavigation({
     <div className="hidden lg:flex items-center space-x-8">
       <NavItem
         href={`/${lang}/preise`}
-        showCountdown={showCountdown}
-        modalTitle="Preise"
-        modalMessage="Unsere Preise werden ab September bekanntgegeben."
+        isFeatureLive={!showCountdown}
+        disabledTitle="Preise"
+        disabledMessage="Unsere Preise werden ab September bekanntgegeben."
       >
         Preise
       </NavItem>

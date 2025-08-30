@@ -214,21 +214,18 @@ export default function MobileMenu({ open, onToggle, lang, showCountdown }: Mobi
                 <div className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200">
                   <NavItem
                     href={`/${lang}/preise`}
-                    showCountdown={showCountdown}
-                    modalTitle="Preise"
-                    modalMessage="Unsere Preise werden ab September bekanntgegeben."
+                    isFeatureLive={!showCountdown}
+                    disabledTitle="Preise"
+                    disabledMessage="Unsere Preise werden ab September bekanntgegeben."
                   >
                     Preise
                   </NavItem>
                   <div></div>
                 </div>
-                <a
-                  href={`/${lang}/kontakt`}
-                  className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
-                >
-                  <span>Kontakt</span>
+                <div className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200">
+                  <NavItem href={`/${lang}/impressum`}>Kontakt</NavItem>
                   <div></div>
-                </a>
+                </div>
               </div>
             </div>
 
