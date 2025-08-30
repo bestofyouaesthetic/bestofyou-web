@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import PricesCTA from './PricesCTA';
-import BookAppointmentCTA from './BookAppointmentCTA';
+import NavItem from './NavItem';
+import BookAppointmentButton from './BookAppointmentButton';
 
 interface DesktopTopNavigationProps {
   lang: Lang;
@@ -14,15 +14,18 @@ export default function DesktopTopNavigation({
 }: DesktopTopNavigationProps) {
   return (
     <div className="hidden lg:flex items-center space-x-8">
-      <PricesCTA lang={lang} showCountdown={showCountdown} />
-      <a
-        href={`/${lang}/impressum`}
-        className="text-gray-700 hover:text-[#C7B78B] font-light transition-colors"
-        style={{ fontFamily: '"Nunito Sans", sans-serif' }}
+      <NavItem
+        href={`/${lang}/preise`}
+        showCountdown={showCountdown}
+        modalTitle="Preise"
+        modalMessage="Unsere Preise werden ab September bekanntgegeben."
       >
-        Kontakt
-      </a>
-      <BookAppointmentCTA lang={lang} showCountdown={showCountdown} />
+        Preise
+      </NavItem>
+
+      <NavItem href={`/${lang}/impressum`}>Kontakt</NavItem>
+
+      <BookAppointmentButton lang={lang} showCountdown={showCountdown} />
     </div>
   );
 }
