@@ -5,27 +5,20 @@ import BookAppointmentButton from './BookAppointmentButton';
 
 interface DesktopTopNavigationProps {
   lang: Lang;
-  showCountdown?: boolean;
 }
 
-export default function DesktopTopNavigation({
-  lang,
-  showCountdown = false,
-}: DesktopTopNavigationProps) {
+export default function DesktopTopNavigation({ lang }: DesktopTopNavigationProps) {
   return (
     <div className="hidden lg:flex items-center space-x-8">
-      <NavItem
-        href={`/${lang}/preise`}
-        isFeatureLive={!showCountdown}
-        disabledTitle="Preise"
-        disabledMessage="Unsere Preise werden ab September bekanntgegeben."
-      >
+      <NavItem href={`/${lang}/preise`} featureId="prices">
         Preise
       </NavItem>
 
-      <NavItem href={`/${lang}/impressum`}>Kontakt</NavItem>
+      <NavItem href={`/${lang}/impressum`} featureId="contact">
+        Kontakt
+      </NavItem>
 
-      <BookAppointmentButton lang={lang} showCountdown={showCountdown} />
+      <BookAppointmentButton lang={lang} />
     </div>
   );
 }

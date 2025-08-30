@@ -7,23 +7,37 @@ import BookAppointmentButton from './BookAppointmentButton';
 import ContactBar from './ContactBar';
 import DesktopTopNavigation from './DesktopTopNavigation';
 import DesktopMenu from './menu/DesktopMenu';
+import FeatureTogglePanel from './FeatureTogglePanel';
 import { Lang } from '@/types/translations';
 
 interface HeaderProps {
   lang: Lang;
-  showCountdown?: boolean;
 }
 
-export default function Header({ lang, showCountdown = false }: HeaderProps) {
+export default function Header({ lang }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // Show feature toggle panel in development or when admin key is pressed
+  const [showFeaturePanel, setShowFeaturePanel] = useState(false);
+
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      // Ctrl+Shift+F to toggle feature panel
+      if (e.ctrlKey && e.shiftKey && e.key === 'F') {
+        setShowFeaturePanel(prev => !prev);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyPress);
+    return () => document.removeEventListener('keydown', handleKeyPress);
+  }, []);
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
   };
 
-  // Close menu on outside click and ESC key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -46,17 +60,14 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
     };
   }, []);
 
-  // Open menu on hover
-  const handleMenuHover = (menuName: string) => {
-    setActiveMenu(menuName);
+  const handleMenuHover = (menuKey: string) => {
+    setActiveMenu(menuKey);
   };
 
-  // Close menu when mouse leaves both menu item and dropdown
   const handleMenuLeave = () => {
     setActiveMenu(null);
   };
 
-  // Force close menu (for clicks)
   const handleMenuClose = () => {
     setActiveMenu(null);
   };
@@ -64,7 +75,7 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
   return (
     <header className="w-full sticky top-0 left-0 right-0 z-50" dir="ltr">
       {/* Contact Bar or Countdown */}
-      <ContactBar showCountdown={showCountdown} />
+      <ContactBar />
 
       {/* Logo Row */}
       <div className="bg-white">
@@ -74,28 +85,33 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
             <Logo />
 
             {/* Desktop Top Navigation */}
-            <DesktopTopNavigation lang={lang} showCountdown={showCountdown} />
+            <DesktopTopNavigation lang={lang} />
 
             {/* Mobile Menu Button */}
             <div className="lg:hidden">
               <button
-                className="flex items-center justify-center w-14 h-14 focus:outline-none"
                 onClick={toggleMobileMenu}
-                aria-label="Open menu"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-700"
               >
-                <svg
-                  className="h-7 w-7 text-black"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h20M4 12h14M4 18h16"
-                  />
-                </svg>
+                {mobileMenuOpen ? (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                ) : (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
+                )}
               </button>
             </div>
           </div>
@@ -118,25 +134,22 @@ export default function Header({ lang, showCountdown = false }: HeaderProps) {
       </div>
 
       {/* Mobile Menu */}
-      <MobileMenu
-        open={mobileMenuOpen}
-        onToggle={toggleMobileMenu}
-        lang={lang}
-        showCountdown={showCountdown}
-      />
+      <MobileMenu open={mobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
 
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
       {!mobileMenuOpen && (
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
           <BookAppointmentButton
             lang={lang}
-            showCountdown={showCountdown}
             variant="primary"
             fullWidth
             className="shadow-lg !py-5 text-lg !rounded-none"
           />
         </div>
       )}
+
+      {/* Feature Toggle Panel */}
+      <FeatureTogglePanel isVisible={showFeaturePanel} />
     </header>
   );
 }

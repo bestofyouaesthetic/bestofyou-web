@@ -172,11 +172,8 @@ export default async function LocaleLayout({
   const isRTL = lang === 'ar';
   const dir = isRTL ? 'rtl' : 'ltr';
 
-  // Toggle this to false when going live to show contact info instead of countdown
-  const showCountdown = true;
-
   return (
-    <html lang={lang} dir={dir} className={isRTL ? 'rtl' : 'ltr'}>
+    <html lang={lang} dir={dir} className={isRTL ? 'font-sans-ar' : 'font-sans'}>
       <head>
         <meta charSet="UTF-8" />
         <meta
@@ -189,9 +186,9 @@ export default async function LocaleLayout({
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`}>
         <ScrollRestorer />
-        <Header lang={lang} showCountdown={showCountdown} />
+        <Header lang={lang} />
         <main>{children}</main>
-        <Footer showCountdown={showCountdown} />
+        <Footer />
         <CookieBanner lang={lang} />
         <GAScript />
       </body>

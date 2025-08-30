@@ -3,10 +3,10 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
 import SimpleModal from './SimpleModal';
+import { useFeatures } from '@/hooks/useFeatures';
 
 interface BookAppointmentButtonProps {
   lang: Lang;
-  showCountdown?: boolean;
   className?: string;
   variant?: 'primary' | 'secondary' | 'footer';
   fullWidth?: boolean;
@@ -14,12 +14,13 @@ interface BookAppointmentButtonProps {
 
 export default function BookAppointmentButton({
   lang,
-  showCountdown = false,
   className = '',
   variant = 'primary',
   fullWidth = false,
 }: BookAppointmentButtonProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const { isEnabled, shouldShowModal, getFeature } = useFeatures();
+  const feature = getFeature('appointment');
 
   // Base styles for all variants
   const baseStyles = `flex items-center justify-center font-medium transition-colors ${fullWidth ? 'w-full' : ''} ${className}`;
@@ -37,15 +38,20 @@ export default function BookAppointmentButton({
   const fontStyle = { fontFamily: '"Nunito Sans", sans-serif' };
 
   const handleClick = () => {
-    if (showCountdown) {
+    if (!isEnabled('appointment') && shouldShowModal('appointment')) {
       setIsModalOpen(true);
     }
   };
 
-  const Element = showCountdown ? 'button' : 'a';
-  const elementProps = showCountdown
-    ? { onClick: handleClick, className: commonStyles, style: fontStyle }
-    : { href: `/${lang}/fruehbucher`, className: commonStyles, style: fontStyle };
+  const Element = !isEnabled('appointment') && shouldShowModal('appointment') ? 'button' : 'a';
+  const elementProps =
+    !isEnabled('appointment') && shouldShowModal('appointment')
+      ? { onClick: handleClick, className: commonStyles, style: fontStyle }
+      : {
+          href: feature?.fallbackUrl || `/${lang}/fruehbucher`,
+          className: commonStyles,
+          style: fontStyle,
+        };
 
   return (
     <>
@@ -59,14 +65,17 @@ export default function BookAppointmentButton({
         </span>
       </Element>
 
-      {showCountdown && (
-        <SimpleModal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          title="Termin buchen"
-          message="Terminbuchungen werden ab September möglich sein."
-        />
-      )}
+      {!isEnabled('appointment') &&
+        shouldShowModal('appointment') &&
+        feature?.modalTitle &&
+        feature?.modalMessage && (
+          <SimpleModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            title={feature.modalTitle}
+            message={feature.modalMessage}
+          />
+        )}
     </>
   );
 }
