@@ -114,7 +114,6 @@ export default function MobileMenu({ open, onToggle, lang, showCountdown }: Mobi
             </>
           ) : (
             <>
-              <div></div>
               <h2 className="text-lg font-semibold text-gray-700">Menü</h2>
               <button
                 onClick={onToggle}
@@ -220,11 +219,9 @@ export default function MobileMenu({ open, onToggle, lang, showCountdown }: Mobi
                   >
                     Preise
                   </NavItem>
-                  <div></div>
                 </div>
                 <div className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200">
                   <NavItem href={`/${lang}/impressum`}>Kontakt</NavItem>
-                  <div></div>
                 </div>
               </div>
             </div>
