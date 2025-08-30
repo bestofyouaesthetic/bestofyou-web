@@ -191,7 +191,7 @@ export default async function LocaleLayout({
         <ScrollRestorer />
         <Header lang={lang} showCountdown={showCountdown} />
         <main>{children}</main>
-        <Footer />
+        <Footer showCountdown={showCountdown} />
         <CookieBanner lang={lang} />
         <GAScript />
       </body>

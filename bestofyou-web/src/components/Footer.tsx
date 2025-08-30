@@ -6,7 +6,11 @@ import { menuConfig } from '@/config/menu';
 import { menuTranslations } from '@/translations/menu';
 import { Lang } from '@/types/translations';
 
-export default function Footer() {
+interface FooterProps {
+  showCountdown?: boolean;
+}
+
+export default function Footer({ showCountdown = false }: FooterProps) {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
   // Try to extract the language from the current path, fallback to 'de'
   const langMatch = pathname.match(/^\/(\w{2})/);
@@ -79,7 +83,7 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <BookAppointmentButton lang={lang} showCountdown={false} variant="footer" />
+              <BookAppointmentButton lang={lang} showCountdown={showCountdown} variant="footer" />
             </div>
           </div>
 
