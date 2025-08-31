@@ -26,7 +26,7 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
 }) => {
   const ImageSection = (
     <div
-      className={`w-full lg:w-[36%] relative z-10 ${imagePosition === 'left' ? 'lg:translate-x-16' : 'lg:-translate-x-16'}`}
+      className={`w-full lg:w-[36%] relative z-10 ${imagePosition === 'left' ? 'lg:translate-x-8' : 'lg:-translate-x-16'}`}
     >
       <div className={`bg-gray-50 rounded-none shadow-lg`}>
         <div className={`relative aspect-[4/3] lg:aspect-square overflow-hidden rounded-none`}>
@@ -55,27 +55,24 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
   );
 
   return (
-    <section className={`container-content-y-16 bg-white ${className}`}>
-      <div className="flex flex-col lg:flex-row items-center gap-0">
-        {/* Mobile: Image always on top, text box full width */}
-        {/* Desktop: Respect imagePosition */}
-        <div className="lg:hidden w-full">{ImageSection}</div>
-        <div className="lg:hidden w-full">{ContentSection}</div>
+    <section className={`container-content-y-8 bg-white ${className}`}>
+      {/* Mobile: Image always on top, text box full width */}
+      <div className="lg:hidden w-full">{ImageSection}</div>
+      <div className="lg:hidden w-full">{ContentSection}</div>
 
-        {/* Desktop layout */}
-        <div className="hidden lg:flex w-full items-center">
-          {imagePosition === 'left' ? (
-            <>
-              {ImageSection}
-              {ContentSection}
-            </>
-          ) : (
-            <>
-              {ContentSection}
-              {ImageSection}
-            </>
-          )}
-        </div>
+      {/* Desktop layout */}
+      <div className="hidden lg:flex w-full items-center">
+        {imagePosition === 'left' ? (
+          <>
+            {ImageSection}
+            {ContentSection}
+          </>
+        ) : (
+          <>
+            {ContentSection}
+            {ImageSection}
+          </>
+        )}
       </div>
     </section>
   );
