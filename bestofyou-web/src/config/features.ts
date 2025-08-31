@@ -50,7 +50,11 @@ export function loadFeatures(): FeaturesState {
         // Merge saved features with defaults
         Object.keys(parsed).forEach(key => {
           if (features[key] && typeof parsed[key] === 'object') {
-            features[key] = { ...features[key], ...parsed[key] };
+            // Only merge the enabled state, preserve default messages and other config
+            features[key] = {
+              ...features[key],
+              enabled: parsed[key].enabled,
+            };
           }
         });
       }

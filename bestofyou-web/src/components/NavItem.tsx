@@ -32,6 +32,16 @@ export default function NavItem({ href, children, featureId, className = '' }: N
   // Get feature state
   const feature = getFeature(featureId);
 
+  // Debug logging
+  console.log('NavItem Debug:', {
+    featureId,
+    feature,
+    isEnabled: isEnabled(featureId),
+    shouldShowModal: shouldShowModal(featureId),
+    hasModalTitle: !!feature?.modalTitle,
+    hasModalMessage: !!feature?.modalMessage,
+  });
+
   // If feature is not enabled and has modal info, render as button with modal
   if (
     !isEnabled(featureId) &&
@@ -39,6 +49,7 @@ export default function NavItem({ href, children, featureId, className = '' }: N
     feature?.modalTitle &&
     feature?.modalMessage
   ) {
+    console.log('Rendering modal for feature:', featureId, 'with message:', feature.modalMessage);
     return (
       <>
         <button onClick={handleClick} className={commonStyles} style={fontStyle}>
