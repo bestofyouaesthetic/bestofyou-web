@@ -13,7 +13,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
   await params; // Await params but don't destructure unused lang
 
   return (
-    <div>
+    <>
       <GenericHeader topText="BEST OF YOU" mainTitle="Schönheitsbehandlungen in Bonn" />
 
       {/* Example Two-Column Section */}
@@ -45,7 +45,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           href: '/de/behandlungen/anti-aging',
         }}
       />
-    </div>
+    </>
   );
 }
 

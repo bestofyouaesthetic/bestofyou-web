@@ -10,7 +10,7 @@ const GenericHeader: React.FC<GenericHeaderProps> = ({
   mainTitle = 'Main Title',
 }) => {
   return (
-    <section className="py-8 lg:py-16 bg-white">
+    <section className="pt-8 bg-white">
       <div className="max-w-6xl mx-auto px-4 lg:px-6 text-left">
         {/* Top Text Section */}
         <div className="mb-6 lg:mb-8">
