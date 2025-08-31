@@ -31,6 +31,16 @@ const components: ComponentItem[] = [
     description: 'Two-column layout with image and content',
   },
   {
+    id: 'text-section',
+    name: 'Text Section',
+    description: 'Centered text content component',
+  },
+  {
+    id: 'contact-form',
+    name: 'Contact Form',
+    description: 'Contact form with validation',
+  },
+  {
     id: 'shield',
     name: 'Shield',
     description: 'Physical shield designs',

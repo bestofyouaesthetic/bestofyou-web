@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Logo from '@/components/Logo';
 import GenericHeader from '@/components/GenericHeader';
 import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
+import TextSection from '@/components/TextSection';
+import ContactForm from '@/components/ContactForm';
 import CTAButton from '@/components/CTAButton';
 import Shield from '@/components/Shield';
 import HeroSection from '@/components/HeroSection';
@@ -532,6 +534,186 @@ export default function StorybookPage() {
                     </pre>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'text-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-4xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">TextSection Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">TextSection Variants</h2>
+                <p className="text-sm text-gray-600 mb-4">
+                  A simple component for displaying centered text content with consistent styling.
+                </p>
+
+                <div className="space-y-6 mb-4">
+                  {/* Default variant */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">
+                      Default TextSection
+                    </h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                      <TextSection
+                        text="Wir sind für Sie da, wenn es um Ihre Fragen und detaillierte Informationen zu unseren Behandlungen geht. Nehmen Sie gerne Kontakt mit uns auf – vielleicht begrüßen wir Sie bald persönlich in unserer modernen Praxis im Herzen Bonns. Sie erreichen uns bequem per Telefon, E-Mail oder direkt über unser praktisches Kontaktformular. Wir freuen uns darauf, von Ihnen zu hören und Ihre individuellen Wünsche zu besprechen!"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Short text variant */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">
+                      Short Text Content
+                    </h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                      <TextSection
+                        text="Ihre Zufriedenheit steht bei uns an erster Stelle. Daher gehen unsere Experten genauestens auf Ihre Fragen und Wünsche ein."
+                      />
+                    </div>
+                  </div>
+
+                  {/* Custom styled variant */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">
+                      Custom Background Color
+                    </h3>
+                    <div className="border border-gray-200 rounded p-4">
+                      <TextSection
+                        text="Entdecken Sie unsere vielfältigen Möglichkeiten, Ihre Gesichtshaut und das Dekolleté wieder straff und revitalisiert wirken zu lassen."
+                        className="bg-blue-50"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Usage Examples">
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Basic Usage</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<TextSection
+  text="Your text content here..."
+/>`}
+                      </pre>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">With Custom Styling</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<TextSection
+  text="Your text content here..."
+  className="bg-blue-50 text-blue-800"
+/>`}
+                      </pre>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Props</h3>
+                      <div className="bg-gray-100 p-3 rounded text-xs">
+                        <div><strong>text:</strong> string (required) - The text content to display</div>
+                        <div><strong>className:</strong> string (optional) - Additional CSS classes for custom styling</div>
+                      </div>
+                    </div>
+                  </div>
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'contact-form':
+        return (
+          <div className="p-8">
+            <div className="max-w-4xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">ContactForm Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                
+                <div className="space-y-6 mb-4">
+                  {/* Main form */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">
+                      Contact Form (German)
+                    </h3>
+                    <div className="border border-gray-200 rounded p-6 bg-gray-50">
+                      <ContactForm lang="de" />
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Component Features">
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">✨ Custom Validation</h3>
+                      <p className="text-xs text-gray-600">
+                        No browser popups - custom validation with inline error messages for each field.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">📧 Netlify Integration</h3>
+                      <p className="text-xs text-gray-600">
+                        Automatically submits to Netlify Forms with notification emails to the team.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">🌐 Multi-language Support</h3>
+                      <p className="text-xs text-gray-600">
+                        Supports German, English, and Arabic with proper RTL support.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">🔄 State Management</h3>
+                      <p className="text-xs text-gray-600">
+                        Loading states, success messages, and form reset functionality.
+                      </p>
+                    </div>
+                  </div>
+                </Accordion>
+
+                <Accordion title="Usage Examples">
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Basic Usage</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<ContactForm lang="de" />`}
+                      </pre>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Props</h3>
+                      <div className="bg-gray-100 p-3 rounded text-xs">
+                        <div><strong>lang:</strong> Lang (required) - Language code (&apos;de&apos;, &apos;en&apos;, &apos;ar&apos;)</div>
+                      </div>
+                    </div>
+                  </div>
+                </Accordion>
+
+                <Accordion title="Form Fields">
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">📝 Required Fields</h3>
+                      <ul className="text-xs text-gray-600 space-y-1">
+                        <li><strong>Name:</strong> Minimum 2 characters</li>
+                        <li><strong>E-Mail:</strong> Valid email format required</li>
+                        <li><strong>Nachricht:</strong> Minimum 10 characters</li>
+                        <li><strong>Consent:</strong> Must be checked to submit</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">📞 Optional Fields</h3>
+                      <ul className="text-xs text-gray-600 space-y-1">
+                        <li><strong>Telefon:</strong> Optional phone number</li>
+                      </ul>
+                    </div>
+                  </div>
+                </Accordion>
               </div>
             </div>
           </div>
