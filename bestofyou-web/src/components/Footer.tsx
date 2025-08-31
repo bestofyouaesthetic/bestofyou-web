@@ -129,9 +129,6 @@ export default function Footer() {
             {/* Copyright */}
             <div className="text-white">
               <div>© {new Date().getFullYear()} Best of You Aesthetics</div>
-              <div className="text-gray-500 text-[11px] text-center">
-                Haddad & Shubei Management GbR
-              </div>
             </div>
 
             {/* Legal Links */}
