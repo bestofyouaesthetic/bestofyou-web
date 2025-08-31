@@ -17,33 +17,23 @@ export default function TextSectionPage() {
           <div className="space-y-6 mb-4">
             {/* Default variant */}
             <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">
-                Default TextSection
-              </h3>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Default TextSection</h3>
               <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                <TextSection
-                  text="Wir sind für Sie da, wenn es um Ihre Fragen und detaillierte Informationen zu unseren Behandlungen geht. Nehmen Sie gerne Kontakt mit uns auf – vielleicht begrüßen wir Sie bald persönlich in unserer modernen Praxis im Herzen Bonns."
-                />
+                <TextSection text="Wir sind für Sie da, wenn es um Ihre Fragen und detaillierte Informationen zu unseren Behandlungen geht. Nehmen Sie gerne Kontakt mit uns auf – vielleicht begrüßen wir Sie bald persönlich in unserer modernen Praxis im Herzen Bonns." />
               </div>
             </div>
 
             {/* Short text variant */}
             <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">
-                Short Text Content
-              </h3>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Short Text Content</h3>
               <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                <TextSection
-                  text="Ihre Zufriedenheit steht bei uns an erster Stelle. Daher gehen unsere Experten genauestens auf Ihre Fragen und Wünsche ein."
-                />
+                <TextSection text="Ihre Zufriedenheit steht bei uns an erster Stelle. Daher gehen unsere Experten genauestens auf Ihre Fragen und Wünsche ein." />
               </div>
             </div>
 
             {/* Custom styled variant */}
             <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-2">
-                Custom Background Color
-              </h3>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Custom Background Color</h3>
               <div className="border border-gray-200 rounded p-4">
                 <TextSection
                   text="Entdecken Sie unsere vielfältigen Möglichkeiten, Ihre Gesichtshaut und das Dekolleté wieder straff und revitalisiert wirken zu lassen."
@@ -77,8 +67,13 @@ export default function TextSectionPage() {
               <div>
                 <h3 className="text-sm font-medium text-gray-700 mb-2">Props</h3>
                 <div className="bg-gray-100 p-3 rounded text-xs">
-                  <div><strong>text:</strong> string (required) - The text content to display</div>
-                  <div><strong>className:</strong> string (optional) - Additional CSS classes for custom styling</div>
+                  <div>
+                    <strong>text:</strong> string (required) - The text content to display
+                  </div>
+                  <div>
+                    <strong>className:</strong> string (optional) - Additional CSS classes for
+                    custom styling
+                  </div>
                 </div>
               </div>
             </div>

@@ -14,17 +14,15 @@ export default function ContactFormPage() {
             A comprehensive contact form with validation and Netlify integration (German).
           </p>
 
-                          <div className="space-y-6 mb-4">
-                  {/* Main form */}
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">
-                      Contact Form
-                    </h3>
-                    <div className="border border-gray-200 rounded p-6 bg-gray-50">
-                      <ContactForm lang="de" />
-                    </div>
-                  </div>
-                </div>
+          <div className="space-y-6 mb-4">
+            {/* Main form */}
+            <div>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">Contact Form</h3>
+              <div className="border border-gray-200 rounded p-6 bg-gray-50">
+                <ContactForm lang="de" />
+              </div>
+            </div>
+          </div>
 
           <Accordion title="Component Features">
             <div className="space-y-4">
@@ -42,12 +40,10 @@ export default function ContactFormPage() {
                 </p>
               </div>
 
-                                  <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">🌐 Language Support</h3>
-                      <p className="text-xs text-gray-600">
-                        Currently implemented in German only.
-                      </p>
-                    </div>
+              <div>
+                <h3 className="text-sm font-medium text-gray-700 mb-2">🌐 Language Support</h3>
+                <p className="text-xs text-gray-600">Currently implemented in German only.</p>
+              </div>
 
               <div>
                 <h3 className="text-sm font-medium text-gray-700 mb-2">🔄 State Management</h3>
@@ -67,12 +63,13 @@ export default function ContactFormPage() {
                 </pre>
               </div>
 
-
-
               <div>
                 <h3 className="text-sm font-medium text-gray-700 mb-2">Props</h3>
                 <div className="bg-gray-100 p-3 rounded text-xs">
-                  <div><strong>lang:</strong> Lang (required) - Language code (&apos;de&apos;) - Currently only German is implemented</div>
+                  <div>
+                    <strong>lang:</strong> Lang (required) - Language code (&apos;de&apos;) -
+                    Currently only German is implemented
+                  </div>
                 </div>
               </div>
             </div>
@@ -83,17 +80,27 @@ export default function ContactFormPage() {
               <div>
                 <h3 className="text-sm font-medium text-gray-700 mb-2">📝 Required Fields</h3>
                 <ul className="text-xs text-gray-600 space-y-1">
-                  <li><strong>Name:</strong> Minimum 2 characters</li>
-                  <li><strong>E-Mail:</strong> Valid email format required</li>
-                  <li><strong>Nachricht:</strong> Minimum 10 characters</li>
-                  <li><strong>Consent:</strong> Must be checked to submit</li>
+                  <li>
+                    <strong>Name:</strong> Minimum 2 characters
+                  </li>
+                  <li>
+                    <strong>E-Mail:</strong> Valid email format required
+                  </li>
+                  <li>
+                    <strong>Nachricht:</strong> Minimum 10 characters
+                  </li>
+                  <li>
+                    <strong>Consent:</strong> Must be checked to submit
+                  </li>
                 </ul>
               </div>
 
               <div>
                 <h3 className="text-sm font-medium text-gray-700 mb-2">📞 Optional Fields</h3>
                 <ul className="text-xs text-gray-600 space-y-1">
-                  <li><strong>Telefon:</strong> Optional phone number</li>
+                  <li>
+                    <strong>Telefon:</strong> Optional phone number
+                  </li>
                 </ul>
               </div>
             </div>
