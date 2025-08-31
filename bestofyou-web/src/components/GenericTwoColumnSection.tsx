@@ -38,7 +38,7 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
 
   const ContentSection = (
     <div className="w-full flex flex-col justify-center relative z-0 lg:w-3/5">
-      <div className={`bg-gray-50 p-8 lg:px-36 lg:py-72 rounded-none shadow-lg`}>
+      <div className={`bg-gray-50 p-8 lg:px-16 lg:py-20 rounded-none shadow-lg`}>
         <div
           className={`space-y-6 lg:space-y-8 ${imagePosition === 'left' ? 'lg:pr-6' : 'lg:pl-6'}`}
         >
@@ -55,28 +55,26 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
   );
 
   return (
-    <section className={`pt-8 lg:pt-8 bg-white ${className}`}>
-      <div className="container-content">
-        <div className="flex flex-col lg:flex-row items-center gap-0">
-          {/* Mobile: Image always on top, text box full width */}
-          {/* Desktop: Respect imagePosition */}
-          <div className="lg:hidden w-full">{ImageSection}</div>
-          <div className="lg:hidden w-full">{ContentSection}</div>
+    <section className={`container-content-y-16 bg-white ${className}`}>
+      <div className="flex flex-col lg:flex-row items-center gap-0">
+        {/* Mobile: Image always on top, text box full width */}
+        {/* Desktop: Respect imagePosition */}
+        <div className="lg:hidden w-full">{ImageSection}</div>
+        <div className="lg:hidden w-full">{ContentSection}</div>
 
-          {/* Desktop layout */}
-          <div className="hidden lg:flex w-full items-center">
-            {imagePosition === 'left' ? (
-              <>
-                {ImageSection}
-                {ContentSection}
-              </>
-            ) : (
-              <>
-                {ContentSection}
-                {ImageSection}
-              </>
-            )}
-          </div>
+        {/* Desktop layout */}
+        <div className="hidden lg:flex w-full items-center">
+          {imagePosition === 'left' ? (
+            <>
+              {ImageSection}
+              {ContentSection}
+            </>
+          ) : (
+            <>
+              {ContentSection}
+              {ImageSection}
+            </>
+          )}
         </div>
       </div>
     </section>

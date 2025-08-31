@@ -106,9 +106,42 @@ CONTAINER USAGE GUIDELINES - ALWAYS REFERENCE THIS FOR NEW COMPONENTS!
    - Use for: Background colors/images extending to viewport edges
    - Example: <div className="container-full-bleed bg-gray-100">
 
+🎯 NEW: CONTAINER CLASSES WITH BUILT-IN VERTICAL SPACING:
+
+6. .container-content-y-8
+   - Standard container + py-8 (32px vertical spacing)
+   - Use for: Compact sections, headers
+   - Example: <section className="container-content-y-8 bg-white">
+
+7. .container-content-y-12
+   - Standard container + py-12 (48px vertical spacing)
+   - Use for: Medium content sections
+   - Example: <section className="container-content-y-12 bg-white">
+
+8. .container-content-y-16
+   - Standard container + py-16 (64px vertical spacing)
+   - Use for: Standard content sections (most common)
+   - Example: <section className="container-content-y-16 bg-white">
+
+9. .container-content-y-20
+   - Standard container + py-20 (80px vertical spacing)
+   - Use for: Large content sections
+   - Example: <section className="container-content-y-20 bg-white">
+
+10. .container-content-y-24
+    - Standard container + py-24 (96px vertical spacing)
+    - Use for: Hero sections, major content blocks
+    - Example: <section className="container-content-y-24 bg-white">
+
 🚀 IMPLEMENTATION PATTERN:
 
-✅ GOOD - Using new container system:
+✅ GOOD - Using new container system with built-in spacing:
+<section className="container-content-y-16 bg-gray-100">
+  <h2>Your Content</h2>
+  <p>This will align perfectly with header</p>
+</section>
+
+✅ ALSO GOOD - Using container-content with custom spacing:
 <section className="bg-gray-100">
   <div className="container-content py-16">
     <h2>Your Content</h2>
@@ -125,8 +158,9 @@ CONTAINER USAGE GUIDELINES - ALWAYS REFERENCE THIS FOR NEW COMPONENTS!
 </section>
 
 📋 ALWAYS REMEMBER:
-- Use .container-content for new content sections
-- Apply .container-full-bleed when backgrounds need full viewport width
+- Use .container-content-y-* for built-in vertical spacing (cleaner code)
+- Use .container-content when you need custom vertical spacing
+- Apply classes directly to <section> when possible to eliminate unnecessary divs
 - Maintain consistent alignment with existing components
 - Ensure mobile and desktop consistency
 - Reference this file before creating new components!
