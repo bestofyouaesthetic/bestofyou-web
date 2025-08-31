@@ -1,32 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import SimpleModal from './SimpleModal';
 import { useFeatures } from '@/hooks/useFeatures';
 
 interface NavItemProps {
   href: string;
   children: React.ReactNode;
-  featureId: string;
+  featureId?: string;
   className?: string;
 }
 
 export default function NavItem({ href, children, featureId, className = '' }: NavItemProps) {
-  const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { isEnabled, shouldShowModal, getFeature } = useFeatures();
-  const feature = getFeature(featureId);
 
-  const commonStyles = `text-gray-700 hover:text-[#C7B78B] font-light transition-colors ${className}`;
-  const fontStyle = { fontFamily: '"Nunito Sans", sans-serif' };
+  const commonStyles = `text-gray-700 hover:text-[#C7B78B] transition-colors font-light ${className}`;
+  const fontStyle = { fontFamily: 'Inter, system-ui, sans-serif' };
 
   const handleClick = () => {
-    if (
-      !isEnabled(featureId) &&
-      shouldShowModal(featureId) &&
-      feature?.modalTitle &&
-      feature?.modalMessage
-    ) {
-      setIsModalOpen(true);
-    }
+    setIsModalOpen(true);
   };
+
+  // If no featureId is provided, render as normal link
+  if (!featureId) {
+    return (
+      <a href={href} className={commonStyles} style={fontStyle}>
+        {children}
+      </a>
+    );
+  }
+
+  // Get feature state
+  const feature = getFeature(featureId);
 
   // If feature is not enabled and has modal info, render as button with modal
   if (

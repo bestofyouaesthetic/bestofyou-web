@@ -2,25 +2,25 @@
 
 This project now uses a flexible feature toggle system that allows you to control features from outside the code.
 
-## 🎯 Features Available
+## 🎯 Available Features
 
 ### 1. **Prices** (`prices`)
 - **Description**: Pricing information and booking
-- **Default State**: Disabled (shows modal)
-- **Modal Message**: "Unsere Preise werden ab September bekanntgegeben."
+- **Default State**: Disabled with modal
+- **Modal**: Shows "coming soon" message when clicked
 - **Fallback URL**: `/preise`
 
-### 2. **Appointment Booking** (`appointment`)
+### 2. **Appointment** (`appointment`)
 - **Description**: Appointment booking system
-- **Default State**: Disabled (shows modal)
-- **Modal Message**: "Terminbuchungen werden ab September möglich sein."
+- **Default State**: Disabled with modal
+- **Modal**: Shows "coming soon" message when clicked
 - **Fallback URL**: `/fruehbucher`
 
 ### 3. **Contact** (`contact`)
 - **Description**: Contact information and legal pages
-- **Default State**: Disabled with modal
-- **Modal**: Shows "coming soon" message when clicked
-- **Fallback URL**: `/impressum`
+- **Status**: Always enabled (not part of feature toggle system)
+- **URL**: `/impressum`
+- **Note**: This feature is always live and links directly to the impressum page
 
 ## 🔒 Security
 
@@ -48,7 +48,6 @@ Create a `.env.local` file in your project root:
 # Enable/Disable Features
 NEXT_PUBLIC_FEATURE_PRICES_ENABLED=true
 NEXT_PUBLIC_FEATURE_APPOINTMENT_ENABLED=true
-NEXT_PUBLIC_FEATURE_CONTACT_ENABLED=false
 
 # Custom Modal Messages (Optional)
 NEXT_PUBLIC_FEATURE_PRICES_MESSAGE="Custom pricing message here"
@@ -114,7 +113,7 @@ export const defaultFeatures: FeaturesState = {
 ```typescript
 // Prices: Disabled → Shows modal
 // Appointment: Disabled → Shows modal  
-// Contact: Disabled → Shows modal
+// Contact: Always enabled → Links to /impressum (not toggleable)
 ```
 
 ### Live Mode:

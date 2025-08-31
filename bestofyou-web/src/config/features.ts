@@ -35,16 +35,6 @@ export const defaultFeatures: FeaturesState = {
     modalMessage: 'Terminbuchungen werden ab September möglich sein.',
     fallbackUrl: '/fruehbucher',
   },
-  contact: {
-    id: 'contact',
-    name: 'Kontakt',
-    description: 'Contact information and legal pages',
-    enabled: true,
-    showModal: true,
-    modalTitle: 'Kontakt',
-    modalMessage: 'Kontaktinformationen werden ab September verfügbar sein.',
-    fallbackUrl: '/impressum',
-  },
 };
 
 // Load features from environment variables or fallback to default
@@ -76,10 +66,6 @@ export function loadFeatures(): FeaturesState {
 
   if (process.env.NEXT_PUBLIC_FEATURE_APPOINTMENT_ENABLED !== undefined) {
     features.appointment.enabled = process.env.NEXT_PUBLIC_FEATURE_APPOINTMENT_ENABLED === 'true';
-  }
-
-  if (process.env.NEXT_PUBLIC_FEATURE_CONTACT_ENABLED !== undefined) {
-    features.contact.enabled = process.env.NEXT_PUBLIC_FEATURE_CONTACT_ENABLED === 'true';
   }
 
   // Override modal messages if provided
