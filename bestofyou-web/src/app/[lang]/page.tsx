@@ -26,7 +26,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
       <HeroSection
         bgColor="bg-gray-200"
         image={{
-          src: '/homeGirlNew.png',
+          src: '/homeGirlNew.webp',
           alt: 'Aesthetic medicine illustration',
         }}
         category="BEST OF YOU"

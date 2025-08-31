@@ -19,7 +19,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
       {/* Example Two-Column Section */}
       <GenericTwoColumnSection
         image={{
-          src: '/faltenbehandlung.png',
+          src: '/faltenbehandlung.webp',
           alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
         }}
         imagePosition="right"
@@ -34,7 +34,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
       {/* Second Section - Image on Right */}
       <GenericTwoColumnSection
         image={{
-          src: '/faltenbehandlung.png',
+          src: '/faltenbehandlung.webp',
           alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
         }}
         imagePosition="left"

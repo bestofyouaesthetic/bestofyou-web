@@ -186,7 +186,7 @@ export default function StorybookPage() {
                     <div className="border border-gray-200 rounded overflow-hidden">
                       <GenericTwoColumnSection
                         image={{
-                          src: '/faltenbehandlung.png',
+                          src: '/faltenbehandlung.webp',
                           alt: 'Woman with closed eyes and gentle smile',
                         }}
                         imagePosition="right"
