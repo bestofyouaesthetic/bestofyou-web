@@ -5,6 +5,7 @@ import { menuTranslations } from '@/translations/menu';
 import NavItem from '../NavItem';
 import BookAppointmentButton from '../BookAppointmentButton';
 import Link from 'next/link';
+import { createContactUrl, TRACKING_SOURCES } from '@/util/tracking';
 
 interface MobileMenuProps {
   open: boolean;
@@ -215,7 +216,11 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   </NavItem>
                 </div>
                 <div className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200">
-                  <NavItem href={`/${lang}/impressum`}>Kontakt</NavItem>
+                  <NavItem
+                    href={createContactUrl(lang, { source: TRACKING_SOURCES.MOBILE_MENU_CONTACT })}
+                  >
+                    Kontakt
+                  </NavItem>
                 </div>
               </div>
             </div>

@@ -2,7 +2,7 @@ import React from 'react';
 import { Lang, getAvailableLanguages, isLang } from '@/types/translations';
 import GenericHeader from '@/components/GenericHeader';
 import TextSection from '@/components/TextSection';
-import ContactForm from '@/components/ContactForm';
+import ContactFormTracker from '@/components/ContactFormTracker';
 
 interface KontaktPageProps {
   params: Promise<{
@@ -27,7 +27,7 @@ export default async function KontaktPage({ params }: KontaktPageProps) {
       <div id="formular" className="container-content-y-16 bg-white">
         <div className="max-w-2xl">
           <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">Kontaktformular</h2>
-          <ContactForm lang={lang} />
+          <ContactFormTracker lang={lang} />
         </div>
       </div>
     </>

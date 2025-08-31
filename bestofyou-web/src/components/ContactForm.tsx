@@ -6,17 +6,36 @@ import { Lang } from '@/types/translations';
 
 interface ContactFormProps {
   lang: Lang;
+  sourceButton?: string;
+  sourcePath?: string;
 }
 
 const FORM_NAME = 'contact-form';
 
-export default function ContactForm({ lang }: ContactFormProps) {
+export default function ContactForm({ lang, sourceButton, sourcePath }: ContactFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
 
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
+
+  // Detect tracking information
+  const getTrackingInfo = () => {
+    const currentPath =
+      sourcePath || (typeof window !== 'undefined' ? window.location.pathname : '');
+    const urlParams =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
+
+    return {
+      sourcePath: currentPath,
+      sourceButton: sourceButton || urlParams.get('source') || 'direct',
+      referrer: typeof window !== 'undefined' ? document.referrer : '',
+      timestamp: new Date().toISOString(),
+    };
+  };
 
   type FormStatus = 'idle' | 'loading' | 'success' | 'error';
   const [formState, setFormState] = useState<FormStatus>('idle');
@@ -96,6 +115,8 @@ export default function ContactForm({ lang }: ContactFormProps) {
     setFormState('loading');
 
     try {
+      const trackingInfo = getTrackingInfo();
+
       const params = new URLSearchParams();
       params.append('form-name', FORM_NAME);
       params.append('name', name);
@@ -103,6 +124,10 @@ export default function ContactForm({ lang }: ContactFormProps) {
       params.append('phone', phone);
       params.append('message', message);
       params.append('consent', consent ? 'yes' : 'no');
+      params.append('sourcePath', trackingInfo.sourcePath);
+      params.append('sourceButton', trackingInfo.sourceButton);
+      params.append('referrer', trackingInfo.referrer);
+      params.append('timestamp', trackingInfo.timestamp);
 
       // In development, mock the Netlify form submission
       if (process.env.NODE_ENV === 'development') {
@@ -134,7 +159,10 @@ export default function ContactForm({ lang }: ContactFormProps) {
           phone: phone.trim(),
           message: message.trim(),
           lang: lang,
-          sourcePath: window.location.pathname,
+          sourcePath: trackingInfo.sourcePath,
+          sourceButton: trackingInfo.sourceButton,
+          referrer: trackingInfo.referrer,
+          timestamp: trackingInfo.timestamp,
         }),
       }).catch(error => {
         console.error('Failed to send notification:', error);
@@ -204,6 +232,10 @@ export default function ContactForm({ lang }: ContactFormProps) {
       >
         <input type="hidden" name="form-name" value={FORM_NAME} />
         <input type="hidden" name="bot-field" />
+        <input type="hidden" name="sourcePath" value={getTrackingInfo().sourcePath} />
+        <input type="hidden" name="sourceButton" value={getTrackingInfo().sourceButton} />
+        <input type="hidden" name="referrer" value={getTrackingInfo().referrer} />
+        <input type="hidden" name="timestamp" value={getTrackingInfo().timestamp} />
 
         <div className="grid md:grid-cols-2 gap-6">
           {/* Name */}

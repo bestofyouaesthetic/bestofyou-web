@@ -4,6 +4,7 @@ import React from 'react';
 import { Lang } from '@/types/translations';
 import SimpleModal from './SimpleModal';
 import { useFeatures } from '@/hooks/useFeatures';
+import { createContactUrl, TRACKING_SOURCES } from '@/util/tracking';
 
 interface BookAppointmentButtonProps {
   lang: Lang;
@@ -48,7 +49,9 @@ export default function BookAppointmentButton({
     !isEnabled('appointment') && shouldShowModal('appointment')
       ? { onClick: handleClick, className: commonStyles, style: fontStyle }
       : {
-          href: feature?.fallbackUrl || `/${lang}/fruehbucher`,
+          href:
+            feature?.fallbackUrl ||
+            createContactUrl(lang, { source: TRACKING_SOURCES.APPOINTMENT_BUTTON }),
           className: commonStyles,
           style: fontStyle,
         };
