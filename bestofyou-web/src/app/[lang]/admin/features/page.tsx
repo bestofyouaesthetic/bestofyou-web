@@ -121,6 +121,9 @@ export default function AdminFeaturesPage() {
         {/* Feature Toggles */}
         <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Feature Toggles</h2>
+          <p className="text-gray-600 mb-4">
+            Toggle features on/off for all users. Contact feature is always enabled and links to the impressum page.
+          </p>
 
           <div className="space-y-4">
             {Object.entries(features).map(([key, feature]) => (
@@ -203,15 +206,14 @@ export default function AdminFeaturesPage() {
             <div className="text-sm font-mono text-gray-800 space-y-2">
               <div>NEXT_PUBLIC_FEATURE_PRICES_ENABLED=true/false</div>
               <div>NEXT_PUBLIC_FEATURE_APPOINTMENT_ENABLED=true/false</div>
-              <div>NEXT_PUBLIC_FEATURE_CONTACT_ENABLED=true/false</div>
-              <div>NEXT_PUBLIC_FEATURE_PRICES_MESSAGE=&quot;Custom message&quot;</div>
-              <div>NEXT_PUBLIC_FEATURE_APPOINTMENT_MESSAGE=&quot;Custom message&quot;</div>
+              <div>NEXT_PUBLIC_FEATURE_PRICES_MESSAGE="Custom message"</div>
+              <div>NEXT_PUBLIC_FEATURE_APPOINTMENT_MESSAGE="Custom message"</div>
             </div>
           </div>
-
+          
           <p className="text-sm text-gray-500 mt-3">
-            <strong>Note:</strong> Environment variables override localStorage settings and apply to
-            all users worldwide.
+            <strong>Note:</strong> Environment variables override localStorage settings and apply to all users worldwide. 
+            Contact feature is always enabled and not controlled by environment variables.
           </p>
         </div>
       </div>
