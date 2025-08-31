@@ -14,8 +14,8 @@ const TwoColumnLayout1: React.FC<TwoColumnLayout1Props> = ({
   titleClassName = '',
 }) => {
   return (
-    <div className={`w-screen relative left-1/2 right-1/2 -mx-[50vw] py-16 px-4 ${className}`}>
-      <div className="max-w-7xl mx-auto">
+    <div className={`w-screen relative left-1/2 right-1/2 -mx-[50vw] py-16 ${className}`}>
+      <div className="container-content">
         {/* Two Column Layout - Title left, Component right */}
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
           {/* Left Column - Title */}

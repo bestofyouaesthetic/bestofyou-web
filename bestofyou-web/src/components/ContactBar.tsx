@@ -15,7 +15,7 @@ export default function ContactBar() {
 
   return (
     <div className="bg-[#c7a97c] py-2">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="container-content">
         <div className="flex items-center justify-center space-x-8 text-white text-sm">
           {/* Phone */}
           <a

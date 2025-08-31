@@ -56,25 +56,27 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
 
   return (
     <section className={`pt-8 lg:pt-8 bg-white ${className}`}>
-      <div className="flex flex-col lg:flex-row items-center gap-0">
-        {/* Mobile: Image always on top, text box full width */}
-        {/* Desktop: Respect imagePosition */}
-        <div className="lg:hidden w-full px-4 lg:px-6">{ImageSection}</div>
-        <div className="lg:hidden w-full">{ContentSection}</div>
+      <div className="container-content">
+        <div className="flex flex-col lg:flex-row items-center gap-0">
+          {/* Mobile: Image always on top, text box full width */}
+          {/* Desktop: Respect imagePosition */}
+          <div className="lg:hidden w-full">{ImageSection}</div>
+          <div className="lg:hidden w-full">{ContentSection}</div>
 
-        {/* Desktop layout */}
-        <div className="hidden lg:flex w-full items-center">
-          {imagePosition === 'left' ? (
-            <>
-              {ImageSection}
-              {ContentSection}
-            </>
-          ) : (
-            <>
-              {ContentSection}
-              {ImageSection}
-            </>
-          )}
+          {/* Desktop layout */}
+          <div className="hidden lg:flex w-full items-center">
+            {imagePosition === 'left' ? (
+              <>
+                {ImageSection}
+                {ContentSection}
+              </>
+            ) : (
+              <>
+                {ContentSection}
+                {ImageSection}
+              </>
+            )}
+          </div>
         </div>
       </div>
     </section>

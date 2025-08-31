@@ -11,7 +11,7 @@ interface MapSectionProps {
 export default function MapSection({ lang, className = '' }: MapSectionProps) {
   return (
     <div className={`w-screen relative left-1/2 right-1/2 -mx-[50vw] pt-8 pb-20 ${className}`}>
-      <section className="w-full max-w-6xl mx-auto px-6">
+      <section className="w-full container-content">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
             <div className="w-4 h-px bg-gray-300 mr-3"></div>

@@ -51,7 +51,7 @@ export default function Header({ lang }: HeaderProps) {
 
       {/* Logo Row */}
       <div className="bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="container-content">
           <div className="flex items-center justify-between py-1">
             {/* Logo */}
             <Logo />
@@ -92,7 +92,7 @@ export default function Header({ lang }: HeaderProps) {
 
       {/* Primary Navigation */}
       <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="container-content">
           <div className="hidden lg:flex justify-end pt-0 pb-3 mb-2">
             <DesktopMenu
               activeMenu={activeMenu}

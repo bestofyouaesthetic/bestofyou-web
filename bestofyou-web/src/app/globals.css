@@ -81,6 +81,29 @@ body {
     sans-serif;
 }
 
+/* Custom container system for consistent alignment */
+@layer components {
+  .container-content {
+    @apply max-w-7xl mx-auto px-6;
+  }
+
+  .container-content-wide {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .container-content-narrow {
+    @apply max-w-4xl mx-auto px-6;
+  }
+
+  .container-full {
+    @apply w-full px-6;
+  }
+
+  .container-full-bleed {
+    @apply w-screen left-1/2 right-1/2 -mx-[50vw];
+  }
+}
+
 /* Mobile menu and language switcher styles */
 @layer components {
   .mobile-menu {

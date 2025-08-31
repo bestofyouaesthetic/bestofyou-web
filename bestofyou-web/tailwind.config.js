@@ -51,7 +51,85 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-inter)'],
       },
+      // Custom container system for consistent alignment
+      container: {
+        center: true,
+        padding: {
+          DEFAULT: '1.5rem', // 24px
+          sm: '1.5rem', // 24px
+          lg: '1.5rem', // 24px
+          xl: '1.5rem', // 24px
+          '2xl': '1.5rem', // 24px
+        },
+        screens: {
+          sm: '640px',
+          md: '768px',
+          lg: '1024px',
+          xl: '1280px',
+          '2xl': '1536px',
+        },
+      },
     },
   },
   plugins: [],
 };
+
+/*
+===============================================================================
+CONTAINER USAGE GUIDELINES - ALWAYS REFERENCE THIS FOR NEW COMPONENTS!
+===============================================================================
+
+🎯 CONTAINER CLASSES AVAILABLE (defined in globals.css):
+
+1. .container-content
+   - Standard content container (max-w-7xl mx-auto px-6)
+   - Use for: Most content sections, text that should align with header
+   - Example: <div className="container-content py-16">
+
+2. .container-content-wide  
+   - Wide content with larger padding on large screens
+   - Use for: Spacious layouts, hero sections needing more horizontal space
+   - Example: <div className="container-content-wide py-16">
+
+3. .container-content-narrow
+   - Narrow content container (max-w-4xl mx-auto px-6)
+   - Use for: Focused content, forms, testimonials
+   - Example: <div className="container-content-narrow py-16">
+
+4. .container-full
+   - Full width with consistent padding (w-full px-6)
+   - Use for: Background sections that extend to edges
+   - Example: <div className="container-full py-16">
+
+5. .container-full-bleed
+   - Full viewport width (w-screen left-1/2 right-1/2 -mx-[50vw])
+   - Use for: Background colors/images extending to viewport edges
+   - Example: <div className="container-full-bleed bg-gray-100">
+
+🚀 IMPLEMENTATION PATTERN:
+
+✅ GOOD - Using new container system:
+<section className="bg-gray-100">
+  <div className="container-content py-16">
+    <h2>Your Content</h2>
+    <p>This will align perfectly with header</p>
+  </div>
+</section>
+
+❌ AVOID - Old inconsistent approach:
+<section className="bg-gray-100">
+  <div className="max-w-7xl mx-auto px-6 py-16">
+    <h2>Your Content</h2>
+    <p>This works but isn't consistent with the system</p>
+  </div>
+</section>
+
+📋 ALWAYS REMEMBER:
+- Use .container-content for new content sections
+- Apply .container-full-bleed when backgrounds need full viewport width
+- Maintain consistent alignment with existing components
+- Ensure mobile and desktop consistency
+- Reference this file before creating new components!
+
+===============================================================================
+*/

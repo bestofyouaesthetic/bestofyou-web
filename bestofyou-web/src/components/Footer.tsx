@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#2C2C2C] text-white pb-20 md:pb-0">
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="container-content py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Left Section - Practice Information */}
           <div>

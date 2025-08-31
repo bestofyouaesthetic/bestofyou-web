@@ -38,7 +38,7 @@ export default function HeroSection({
     >
       {/* Hero Content */}
       <div className="relative border-0 outline-none">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[70vh] gap-y-8 gap-x-6 md:gap-x-10 xl:gap-x-16 overflow-visible">
+        <div className="container-content grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[70vh] gap-y-8 gap-x-6 md:gap-x-10 xl:gap-x-16 overflow-visible">
           {/* Text Content - Left Column */}
           <section
             className={`relative z-10 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 flex items-center`}
