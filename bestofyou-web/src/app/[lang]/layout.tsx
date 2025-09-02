@@ -6,7 +6,6 @@ import { CookieBanner } from '@/components/CookieConsent';
 
 import GAScript from '@/components/GAScript';
 import '../globals.css';
-import ScrollRestorer from '@/components/ScrollRestorer';
 
 export const generateStaticParams = async () => {
   return getAvailableLanguages().map(lang => ({
@@ -185,7 +184,6 @@ export default async function LocaleLayout({
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`}>
-        <ScrollRestorer />
         <Header lang={lang} />
         <main>{children}</main>
         <Footer />

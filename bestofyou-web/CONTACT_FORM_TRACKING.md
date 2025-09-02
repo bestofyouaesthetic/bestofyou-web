@@ -23,10 +23,10 @@ Users can be directed to the contact form with tracking parameters:
 ```
 
 ### 2. Automatic Detection
-The `ContactFormTracker` component automatically:
+The `ContactForm` component automatically:
 - Extracts URL parameters when the contact page loads
 - Detects the current path
-- Passes this information to the `ContactForm` component
+- Uses this information internally for tracking
 
 ### 3. Form Submission
 When the form is submitted, tracking data is included in:
@@ -88,8 +88,8 @@ import { createContactUrl, TRACKING_SOURCES } from '@/util/tracking';
 ## Data Flow
 
 1. **User clicks tracked button** → URL includes `?source=button-type`
-2. **Contact page loads** → `ContactFormTracker` extracts parameters
-3. **User fills form** → `ContactForm` receives tracking props
+2. **Contact page loads** → `ContactForm` extracts parameters internally
+3. **User fills form** → `ContactForm` uses tracking data
 4. **Form submission** → Tracking data included in both:
    - Netlify form submission
    - Team notification email
