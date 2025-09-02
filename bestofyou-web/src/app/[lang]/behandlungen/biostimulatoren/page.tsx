@@ -8,7 +8,7 @@ interface BiostimulatorenPageProps {
 }
 
 export default async function BiostimulatorenPage({ params }: BiostimulatorenPageProps) {
-  const { lang } = await params;
+  await params; // Await params but don't destructure unused lang
 
   return (
     <div className="min-h-screen pt-32 pb-16">
