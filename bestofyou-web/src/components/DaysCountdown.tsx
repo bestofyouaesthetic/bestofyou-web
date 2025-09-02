@@ -7,7 +7,7 @@ export function DaysCountdown() {
   const [displayDays, setDisplayDays] = useState('00');
   const [isMounted, setIsMounted] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const launchDate = new Date('2025-09-16T00:00:00').getTime();
+  const launchDate = new Date('2025-09-30T00:00:00').getTime();
 
   useEffect(() => {
     setIsMounted(true);
