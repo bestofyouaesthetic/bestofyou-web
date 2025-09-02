@@ -9,7 +9,7 @@ interface TextSectionProps {
 export default function TextSection({ text, className = '', align = 'left' }: TextSectionProps) {
   const textAlignClass = align === 'center' ? 'text-center' : 'text-left';
   const containerAlignClass = align === 'center' ? 'mx-auto' : 'mr-auto';
-  
+
   return (
     <section className={`container-content-y-12 bg-white ${className}`}>
       <div className={`max-w-4xl ${containerAlignClass}`}>
