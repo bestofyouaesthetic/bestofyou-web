@@ -48,7 +48,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
       {/* Third Section */}
       <GenericTwoColumnSection
         image={{
-          src: '/beratung-kontakt.png',
+          src: '/kontakt_beratung.webp',
           alt: 'Persönliche Beratung für Schönheitsbehandlungen mit unseren Experten',
         }}
         imagePosition="left"
