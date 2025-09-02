@@ -10,7 +10,7 @@ interface TreatmentsPageProps {
 }
 
 export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
-  await params; // Await params but don't destructure unused lang
+  const { lang } = await params;
 
   return (
     <>
@@ -27,7 +27,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
         description="Mit der Zeit zeigen sich Spuren der Zeit auf der Haut durch mimische Bewegungen, Feuchtigkeitsverlust und externe Einflüsse. Wir widmen uns gezielt verschiedenen Faltenarten wie Stirnfalten, Zornesfalten und Krähenfüßen sowie dunklen Augenringen. Entdecken Sie unsere vielfältigen Möglichkeiten, Ihre Gesichtshaut und das Dekolleté wieder straff und revitalisiert wirken zu lassen."
         button={{
           text: 'ALLE FALTENBEHANDLUNGEN',
-          href: '/de/behandlungen/anti-aging',
+          href: `/${lang}/behandlungen/anti-aging`,
         }}
       />
 
@@ -42,7 +42,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
         description="Innovative Behandlungsansätze für eine natürliche Hauterneuerung und deutliche Verbesserung der Hautqualität. Unsere spezialisierten Fachärzte entwickeln individuelle Konzepte für leuchtende, verjüngte Haut. Lernen Sie unsere ganzheitlichen Anti-Aging-Behandlungskonzepte kennen, die perfekt auf Ihre persönlichen Anforderungen abgestimmt werden."
         button={{
           text: 'MEHR ERFAHREN',
-          href: '/de/behandlungen/anti-aging',
+          href: `/${lang}/behandlungen/anti-aging`,
         }}
       />
       {/* Third Section */}
@@ -56,7 +56,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
         description="Interessiert an einer unserer Behandlungen? Wir nehmen uns gerne Zeit für Ihre individuellen Anliegen und klären alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre vollste Zufriedenheit ist unser höchstes Ziel, weshalb unsere Spezialisten detailliert auf Ihre Bedürfnisse und Wünsche eingehen. Vereinbaren Sie noch heute einen Termin in unserer Praxis - wir freuen uns darauf, Sie kennenzulernen."
         button={{
           text: 'BERATUNGS-FORMULAR',
-          href: '/de/kontakt',
+          href: `/${lang}/kontakt`,
         }}
       />
     </>
