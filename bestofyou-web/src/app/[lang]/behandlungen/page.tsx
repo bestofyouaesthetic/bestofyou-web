@@ -56,7 +56,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
         description="Interessiert an einer unserer Behandlungen? Wir nehmen uns gerne Zeit für Ihre individuellen Anliegen und klären alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre vollste Zufriedenheit ist unser höchstes Ziel, weshalb unsere Spezialisten detailliert auf Ihre Bedürfnisse und Wünsche eingehen. Vereinbaren Sie noch heute einen Termin in unserer Praxis - wir freuen uns darauf, Sie kennenzulernen."
         button={{
           text: 'BERATUNGS-FORMULAR',
-          href: `/${lang}/kontakt`,
+          href: `/${lang}/kontakt?source=behandlungen`,
         }}
       />
     </>

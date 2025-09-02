@@ -14,7 +14,7 @@ export default function DesktopTopNavigation({ lang }: DesktopTopNavigationProps
         Preise
       </NavItem>
 
-      <NavItem href={`/${lang}/kontakt`}>Kontakt</NavItem>
+      <NavItem href={`/${lang}/kontakt?source=navigation`}>Kontakt</NavItem>
 
       <BookAppointmentButton lang={lang} />
     </div>
