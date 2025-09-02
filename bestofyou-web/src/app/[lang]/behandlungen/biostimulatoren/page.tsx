@@ -22,8 +22,8 @@ export default async function BiostimulatorenPage({ params }: BiostimulatorenPag
       <InteractiveTeaserSection
         lang={lang}
         type="vip"
-        title="🎉 Exklusiv: Eröffnungsangebot Ende September"
-        description="Seien Sie einer der Ersten und profitieren Sie von unserem besonderen Eröffnungsrabatt! Tragen Sie sich jetzt in unsere VIP-Liste ein und sichern Sie sich exklusive Vorteile bei der Eröffnung unserer Praxis."
+        title="🎉 Exklusiv: Eröffnungsangebot voraussichtlich Ende September"
+        description="Seien Sie einer der Ersten und profitieren Sie von unserem besonderen Eröffnungsrabatt! Tragen Sie sich jetzt in unsere VIP-Liste ein und sichern Sie sich exklusive Vorteile bei der voraussichtlichen Eröffnung unserer Praxis."
         buttonText="VIP-LISTE BEITRETEN"
         hideButtonText="FORMULAR AUSBLENDEN"
         buttonVariant="primary"
