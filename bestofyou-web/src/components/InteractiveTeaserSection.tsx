@@ -15,6 +15,7 @@ interface InteractiveTeaserSectionProps {
   buttonVariant?: 'primary' | 'secondary';
   gradient?: boolean;
   className?: string;
+  sourcePath?: string;
 }
 
 export default function InteractiveTeaserSection({
@@ -27,6 +28,7 @@ export default function InteractiveTeaserSection({
   buttonVariant = 'primary',
   gradient = false,
   className = '',
+  sourcePath,
 }: InteractiveTeaserSectionProps) {
   const [showForm, setShowForm] = useState(false);
 
@@ -60,7 +62,11 @@ export default function InteractiveTeaserSection({
                 showForm ? 'translate-y-0' : '-translate-y-4'
               }`}
             >
-              {type === 'vip' ? <VipSubscribeForm lang={lang} /> : <ContactForm lang={lang} />}
+              {type === 'vip' ? (
+                <VipSubscribeForm lang={lang} sourcePath={sourcePath} />
+              ) : (
+                <ContactForm lang={lang} />
+              )}
             </div>
           </div>
         </div>

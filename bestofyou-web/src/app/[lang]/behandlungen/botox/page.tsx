@@ -28,6 +28,7 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
         hideButtonText="FORMULAR AUSBLENDEN"
         buttonVariant="primary"
         gradient={true}
+        sourcePath="/behandlungen/botox"
       />
 
       <InteractiveTeaserSection
