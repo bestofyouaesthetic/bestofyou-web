@@ -1,9 +1,17 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function ScrollToTop() {
+  const pathname = usePathname();
 
   useEffect(() => {
+    // Only apply scroll fix to specific pages that have this issue
+    const pagesWithScrollIssue = ['/kontakt', '/de/kontakt', '/en/kontakt', '/ar/kontakt'];
+    const shouldFixScroll = pagesWithScrollIssue.some(page => pathname.includes(page));
+
+    if (!shouldFixScroll) return;
+
     // Disable Next.js scroll restoration temporarily
     if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
       const originalScrollRestoration = window.history.scrollRestoration;
@@ -37,7 +45,7 @@ export default function ScrollToTop() {
         window.history.scrollRestoration = originalScrollRestoration;
       };
     }
-  }, []);
+  }, [pathname]);
 
   return null;
 }

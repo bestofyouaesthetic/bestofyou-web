@@ -3,6 +3,7 @@ import { getAvailableLanguages, Lang } from '@/types/translations';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { CookieBanner } from '@/components/CookieConsent';
+import ScrollToTop from '@/components/ScrollToTop';
 
 import GAScript from '@/components/GAScript';
 import '../globals.css';
@@ -184,6 +185,7 @@ export default async function LocaleLayout({
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`}>
+        <ScrollToTop />
         <Header lang={lang} />
         <main>{children}</main>
         <Footer />
