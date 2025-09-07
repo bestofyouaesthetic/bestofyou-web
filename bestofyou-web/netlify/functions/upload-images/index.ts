@@ -49,10 +49,10 @@ const handler: Handler = async event => {
     // Generate filename based on treatment and image number
     const fileExtension = fileName.split('.').pop() || 'webp';
     const targetFileName = `${treatmentKey}_${imageNumber}.${fileExtension}`;
-    
+
     // Create folder path for Cloudinary
     const folderPath = `behandlungen/${category}/${treatmentKey}`;
-    
+
     // Upload to Cloudinary
     const uploadResult = await cloudinary.uploader.upload(
       `data:image/${fileExtension};base64,${imageData}`,

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { menuConfig, menuLabels, type MenuKey } from '@/config/menu';
 
 // Get all Level 3 treatments from menu config
@@ -31,14 +31,49 @@ function getAllLevel3Treatments(): Array<{
   return treatments;
 }
 
+// Valid UUID for access - replace this with your generated UUID
+const VALID_UUID = '799429c2-e866-48d0-83aa-945ed3053bce';
+
 export default function ImageManagementPage() {
   const treatments = getAllLevel3Treatments();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [uploading, setUploading] = useState<{ [key: string]: boolean }>({});
   const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
   const [uploadStatus, setUploadStatus] = useState<{ [key: string]: string }>({});
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   const [cloudinaryUrls, setCloudinaryUrls] = useState<{ [key: string]: string[] }>({});
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
+
+  // Check URL for valid UUID on page load
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const uuid = urlParams.get('uuid');
+
+    if (uuid === VALID_UUID) {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  // Show access denied if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-md w-full space-y-8">
+          <div>
+            <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+              Zugriff verweigert
+            </h2>
+            <p className="mt-2 text-center text-sm text-gray-600">
+              Diese Seite ist nur mit gültigem Zugriffsschlüssel verfügbar.
+            </p>
+            <p className="mt-4 text-center text-xs text-gray-500">
+              Verwenden Sie: /images?uuid=YOUR_UUID
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Convert file to base64
   const fileToBase64 = (file: File): Promise<string> => {
@@ -104,7 +139,7 @@ export default function ImageManagementPage() {
         const previewKey = `${treatment.key}_${imageType}`;
         setCloudinaryUrls(prev => ({
           ...prev,
-          [previewKey]: [...(prev[previewKey] || []), result.filePath]
+          [previewKey]: [...(prev[previewKey] || []), result.filePath],
         }));
 
         // Clear the file input
@@ -220,8 +255,10 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {(cloudinaryUrls[`${treatment.key}_input`] && cloudinaryUrls[`${treatment.key}_input`].length > 0) || 
-                             (imagePreviews[`${treatment.key}_input`] && imagePreviews[`${treatment.key}_input`].length > 0) ? (
+                            {(cloudinaryUrls[`${treatment.key}_input`] &&
+                              cloudinaryUrls[`${treatment.key}_input`].length > 0) ||
+                            (imagePreviews[`${treatment.key}_input`] &&
+                              imagePreviews[`${treatment.key}_input`].length > 0) ? (
                               <div className="flex gap-2 flex-wrap justify-center">
                                 {/* Show Cloudinary URLs first (persistent) */}
                                 {cloudinaryUrls[`${treatment.key}_input`]?.map((url, index) => (
@@ -233,15 +270,16 @@ export default function ImageManagementPage() {
                                   />
                                 ))}
                                 {/* Show local previews if no Cloudinary URLs */}
-                                {(!cloudinaryUrls[`${treatment.key}_input`] || cloudinaryUrls[`${treatment.key}_input`].length === 0) && 
-                                 imagePreviews[`${treatment.key}_input`]?.map((preview, index) => (
-                                  <img
-                                    key={`local-${index}`}
-                                    src={preview}
-                                    alt={`Eingabebild ${index + 1} (Local)`}
-                                    className="w-72 h-72 object-cover rounded border-2 border-gray-300"
-                                  />
-                                ))}
+                                {(!cloudinaryUrls[`${treatment.key}_input`] ||
+                                  cloudinaryUrls[`${treatment.key}_input`].length === 0) &&
+                                  imagePreviews[`${treatment.key}_input`]?.map((preview, index) => (
+                                    <img
+                                      key={`local-${index}`}
+                                      src={preview}
+                                      alt={`Eingabebild ${index + 1} (Local)`}
+                                      className="w-72 h-72 object-cover rounded border-2 border-gray-300"
+                                    />
+                                  ))}
                               </div>
                             ) : (
                               <div className="text-center text-gray-500">
@@ -330,8 +368,10 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {(cloudinaryUrls[`${treatment.key}_result`] && cloudinaryUrls[`${treatment.key}_result`].length > 0) || 
-                             (imagePreviews[`${treatment.key}_result`] && imagePreviews[`${treatment.key}_result`].length > 0) ? (
+                            {(cloudinaryUrls[`${treatment.key}_result`] &&
+                              cloudinaryUrls[`${treatment.key}_result`].length > 0) ||
+                            (imagePreviews[`${treatment.key}_result`] &&
+                              imagePreviews[`${treatment.key}_result`].length > 0) ? (
                               <div className="flex gap-2 flex-wrap justify-center">
                                 {/* Show Cloudinary URLs first (persistent) */}
                                 {cloudinaryUrls[`${treatment.key}_result`]?.map((url, index) => (
@@ -343,15 +383,18 @@ export default function ImageManagementPage() {
                                   />
                                 ))}
                                 {/* Show local previews if no Cloudinary URLs */}
-                                {(!cloudinaryUrls[`${treatment.key}_result`] || cloudinaryUrls[`${treatment.key}_result`].length === 0) && 
-                                 imagePreviews[`${treatment.key}_result`]?.map((preview, index) => (
-                                  <img
-                                    key={`local-${index}`}
-                                    src={preview}
-                                    alt={`Ergebnisbild ${index + 1} (Local)`}
-                                    className="w-72 h-72 object-cover rounded border-2 border-gray-300"
-                                  />
-                                ))}
+                                {(!cloudinaryUrls[`${treatment.key}_result`] ||
+                                  cloudinaryUrls[`${treatment.key}_result`].length === 0) &&
+                                  imagePreviews[`${treatment.key}_result`]?.map(
+                                    (preview, index) => (
+                                      <img
+                                        key={`local-${index}`}
+                                        src={preview}
+                                        alt={`Ergebnisbild ${index + 1} (Local)`}
+                                        className="w-72 h-72 object-cover rounded border-2 border-gray-300"
+                                      />
+                                    )
+                                  )}
                               </div>
                             ) : (
                               <div className="text-center text-gray-500">
@@ -435,8 +478,7 @@ export default function ImageManagementPage() {
               • Automatische WebP-Konvertierung
               <br />
               • CDN-optimierte Lieferung
-              <br />
-              • Bilder bleiben nach dem Neuladen erhalten
+              <br />• Bilder bleiben nach dem Neuladen erhalten
             </p>
           </div>
 
