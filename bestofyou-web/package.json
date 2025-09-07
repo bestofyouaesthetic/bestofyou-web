@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate-sitemap": "node scripts/generate-sitemap.js",
-    "copy-public": "node scripts/copy-public.js"
+    "copy-public": "node scripts/copy-public.js",
+    "convert-image": "tsx scripts/remove-background.ts",
+    "convert-images": "tsx scripts/batch-remove-background.ts"
   },
   "dependencies": {
     "@netlify/functions": "^4.1.8",
@@ -21,7 +23,8 @@
     "node-fetch": "^3.3.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "resend": "^4.6.0"
+    "resend": "^4.6.0",
+    "sharp": "^0.34.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -34,7 +37,6 @@
     "netlify-cli": "^22.2.1",
     "postcss": "^8.4.35",
     "prettier": "^3.5.3",
-    "sharp": "^0.34.2",
     "tailwindcss": "^3.4.1",
     "tsx": "^4.19.2",
     "typescript": "^5"
