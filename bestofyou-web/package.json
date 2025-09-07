@@ -12,8 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate-sitemap": "node scripts/generate-sitemap.js",
-    "copy-public": "node scripts/copy-public.js",
-    "generate-treatment-pages": "tsx scripts/generate-treatment-pages.ts && yarn format"
+    "copy-public": "node scripts/copy-public.js"
   },
   "dependencies": {
     "@netlify/functions": "^4.1.8",

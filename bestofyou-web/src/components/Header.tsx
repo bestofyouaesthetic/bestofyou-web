@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Lang } from '@/types/translations';
+import { type MenuKey } from '@/config/menu';
 import ContactBar from './ContactBar';
 import DesktopTopNavigation from './DesktopTopNavigation';
 import MobileMenu from './menu/MobileMenu';
@@ -15,7 +16,7 @@ interface HeaderProps {
 
 export default function Header({ lang }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -32,7 +33,7 @@ export default function Header({ lang }: HeaderProps) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [activeMenu]);
 
-  const handleMenuHover = (menuKey: string) => {
+  const handleMenuHover = (menuKey: MenuKey) => {
     setActiveMenu(menuKey);
   };
 

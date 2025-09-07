@@ -2,8 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import CookieSettingsButton from './CookieSettingsButton';
 import BookAppointmentButton from './BookAppointmentButton';
-import { menuConfig } from '@/config/menu';
-import { menuTranslations } from '@/translations/menu';
+import { menuConfig, menuLabels, type MenuKey, type MenuItem } from '@/config/menu';
 import { Lang } from '@/types/translations';
 
 export default function Footer() {
@@ -97,22 +96,18 @@ export default function Footer() {
 
             {/* Treatments List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {menuConfig.behandlungen.map(category => (
+              {menuConfig.map((category: MenuItem) => (
                 <div key={category.titleKey} className="space-y-3">
                   <div className="text-[#C7B78B] font-medium text-sm mb-2">
-                    {menuTranslations[category.titleKey as keyof typeof menuTranslations]?.[
-                      lang as keyof (typeof menuTranslations)[keyof typeof menuTranslations]
-                    ] || category.titleKey}
+                    {menuLabels[category.titleKey]}
                   </div>
-                  {category.itemKeys.slice(0, 4).map(itemKey => (
+                  {category.itemKeys.slice(0, 4).map((itemKey: MenuKey) => (
                     <Link
                       key={itemKey}
                       href={`/${lang}/behandlungen/${category.titleKey}/${itemKey}`}
                       className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
                     >
-                      {menuTranslations[itemKey as keyof typeof menuTranslations]?.[
-                        lang as keyof (typeof menuTranslations)[keyof typeof menuTranslations]
-                      ] || itemKey}
+                      {menuLabels[itemKey]}
                     </Link>
                   ))}
                 </div>

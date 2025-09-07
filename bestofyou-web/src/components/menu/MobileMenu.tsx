@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { menuConfig } from '@/config/menu';
-import { t, Lang } from '@/types/translations';
-import { menuTranslations } from '@/translations/menu';
+import { Lang } from '@/types/translations';
+import { menuLabels, type MenuKey, menuConfig, type MenuItem } from '@/config/menu';
 import NavItem from '../NavItem';
 import BookAppointmentButton from '../BookAppointmentButton';
 import Link from 'next/link';
@@ -12,33 +11,11 @@ interface MobileMenuProps {
   lang: Lang;
 }
 
-// Helper function to create URL-friendly slug
-function createSlug(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
-    .replace(/\s+/g, '-') // Replace spaces with hyphens
-    .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
-    .trim();
-}
-
-// Helper function to create category slug
-function createCategorySlug(titleKey: string) {
-  const categorySlugs: Record<string, string> = {
-    botox: 'botox',
-    hyaluron: 'hyaluron',
-    biostimulatoren: 'biostimulatoren',
-    antiAging: 'anti-aging',
-    bodyshaping: 'bodyshaping',
-  };
-  return categorySlugs[titleKey] || titleKey;
-}
-
 export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<MenuKey | null>(null);
 
-  const handleCategoryClick = (categoryKey: string) => {
+  const handleCategoryClick = (categoryKey: MenuKey) => {
     setSelectedCategory(categoryKey);
     setCurrentView('category');
   };
@@ -49,7 +26,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   };
 
   const selectedCategoryData = selectedCategory
-    ? menuConfig.behandlungen.find(cat => cat.titleKey === selectedCategory)
+    ? menuConfig.find((cat: MenuItem) => cat.titleKey === selectedCategory)
     : null;
 
   return (
@@ -95,7 +72,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                 </svg>
               </button>
               <h2 className="text-lg font-semibold text-gray-700">
-                {selectedCategory && t(selectedCategory, lang, menuTranslations)}
+                {selectedCategory && menuLabels[selectedCategory]}
               </h2>
               <button
                 onClick={onToggle}
@@ -155,7 +132,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
               }`}
             >
               <div className="space-y-2 pb-4">
-                {menuConfig.behandlungen.map((category, categoryIndex) => (
+                {menuConfig.map((category: MenuItem, categoryIndex: number) => (
                   <div
                     key={categoryIndex}
                     className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
@@ -163,7 +140,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   >
                     {/* Main clickable area for landing page */}
                     <Link
-                      href={`/${lang}/behandlungen/${createCategorySlug(category.titleKey)}`}
+                      href={`/${lang}/behandlungen/${category.titleKey}`}
                       className="flex-1 flex items-center justify-between"
                       onClick={onToggle}
                     >
@@ -181,7 +158,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                             d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                           />
                         </svg>
-                        <span>{t(category.titleKey, lang, menuTranslations)}</span>
+                        <span>{menuLabels[category.titleKey]}</span>
                       </div>
                     </Link>
 
@@ -189,7 +166,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                     <button
                       onClick={() => handleCategoryClick(category.titleKey)}
                       className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors ml-6"
-                      aria-label={`Open ${t(category.titleKey, lang, menuTranslations)} submenu`}
+                      aria-label={`Open ${menuLabels[category.titleKey]} submenu`}
                     >
                       <svg
                         className="w-5 h-5 text-gray-600"
@@ -231,18 +208,16 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
               <div className="space-y-2 pb-24 h-full overflow-y-auto">
                 {selectedCategoryData &&
                   selectedCategoryData.itemKeys
-                    .sort((a, b) =>
-                      t(a, lang, menuTranslations).localeCompare(t(b, lang, menuTranslations), lang)
-                    )
-                    .map((itemKey, itemIndex) => (
+                    .sort((a: MenuKey, b: MenuKey) => menuLabels[a].localeCompare(menuLabels[b]))
+                    .map((itemKey: MenuKey, itemIndex: number) => (
                       <Link
                         key={itemIndex}
-                        href={`/${lang}/behandlungen/${createCategorySlug(selectedCategoryData.titleKey)}/${createSlug(itemKey)}`}
+                        href={`/${lang}/behandlungen/${selectedCategoryData.titleKey}/${itemKey}`}
                         className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
                         onClick={onToggle}
                         style={{ animationDelay: `${itemIndex * 50}ms` }}
                       >
-                        <span>{t(itemKey, lang, menuTranslations)}</span>
+                        <span>{menuLabels[itemKey]}</span>
                         <svg
                           className={`w-5 h-5 transition-transform duration-200 ${lang === 'ar' ? 'rotate-180' : ''}`}
                           fill="none"
