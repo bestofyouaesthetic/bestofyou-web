@@ -57,13 +57,13 @@ const handler: Handler = async event => {
     // Convert image to WebP using Sharp
     const imageBuffer = Buffer.from(imageData, 'base64');
     const webpBuffer = await sharp(imageBuffer)
-      .resize(600, 600, { 
-        fit: 'cover', 
-        position: 'center' 
+      .resize(600, 600, {
+        fit: 'cover',
+        position: 'center',
       })
-      .webp({ 
+      .webp({
         quality: 85,
-        effort: 6 
+        effort: 6,
       })
       .toBuffer();
 
@@ -71,17 +71,14 @@ const handler: Handler = async event => {
     const webpBase64 = webpBuffer.toString('base64');
 
     // Upload to Cloudinary
-    const uploadResult = await cloudinary.uploader.upload(
-      `data:image/webp;base64,${webpBase64}`,
-      {
-        folder: folderPath,
-        public_id: `${treatmentKey}_${imageNumber}`,
-        resource_type: 'image',
-        format: 'webp',
-        quality: 'auto',
-        fetch_format: 'auto',
-      }
-    );
+    const uploadResult = await cloudinary.uploader.upload(`data:image/webp;base64,${webpBase64}`, {
+      folder: folderPath,
+      public_id: `${treatmentKey}_${imageNumber}`,
+      resource_type: 'image',
+      format: 'webp',
+      quality: 'auto',
+      fetch_format: 'auto',
+    });
 
     // Return success response
     return {
