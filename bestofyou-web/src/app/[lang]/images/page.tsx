@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { menuConfig, menuLabels, type MenuKey } from '@/config/menu';
+import { menuConfig, menuLabels, type MenuKey, getPrompt, promptsConfig } from '@/config/menu';
 
 // Get all Level 3 treatments from menu config
 function getAllLevel3Treatments(): Array<{
@@ -42,7 +42,12 @@ export default function ImageManagementPage() {
   const [uploadStatus, setUploadStatus] = useState<{ [key: string]: string }>({});
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   const [imageExists, setImageExists] = useState<{ [key: string]: boolean }>({});
-  const [previewModal, setPreviewModal] = useState<{ isOpen: boolean; treatment: { key: MenuKey; categoryKey: MenuKey } | null }>({
+  const [expandedPrompts, setExpandedPrompts] = useState<{ [key: string]: boolean }>({});
+  const [expandedRequirements, setExpandedRequirements] = useState(false);
+  const [previewModal, setPreviewModal] = useState<{
+    isOpen: boolean;
+    treatment: { key: MenuKey; categoryKey: MenuKey } | null;
+  }>({
     isOpen: false,
     treatment: null,
   });
@@ -160,11 +165,41 @@ export default function ImageManagementPage() {
     setPreviewModal({ isOpen: false, treatment: null });
   };
 
+  // Toggle prompt accordion
+  const togglePromptAccordion = (treatmentKey: MenuKey) => {
+    setExpandedPrompts(prev => ({
+      ...prev,
+      [treatmentKey]: !prev[treatmentKey],
+    }));
+  };
+
+  // Toggle requirements accordion
+  const toggleRequirementsAccordion = () => {
+    setExpandedRequirements(prev => !prev);
+  };
+
+  // Copy prompt to clipboard
+  const copyPromptToClipboard = async (treatmentKey: MenuKey, categoryKey: MenuKey) => {
+    const prompt = getPrompt(categoryKey as keyof typeof promptsConfig, treatmentKey);
+    if (prompt) {
+      try {
+        await navigator.clipboard.writeText(prompt);
+        alert('Prompt copied to clipboard!');
+      } catch (err) {
+        console.error('Failed to copy prompt:', err);
+        alert('Failed to copy prompt. Please try again.');
+      }
+    }
+  };
+
   // Check if image exists before showing it
-  const checkImageExists = async (treatmentKey: MenuKey, imageType: 'input' | 'result'): Promise<boolean> => {
+  const checkImageExists = async (
+    treatmentKey: MenuKey,
+    imageType: 'input' | 'result'
+  ): Promise<boolean> => {
     const url = getCloudinaryUrl(treatmentKey, imageType);
     const retryKey = `${treatmentKey}_${imageType}`;
-    
+
     try {
       const response = await fetch(url, { method: 'HEAD' });
       const exists = response.ok;
@@ -376,34 +411,55 @@ export default function ImageManagementPage() {
             </p>
           </div>
 
-          {/* Image Requirements */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
-            <h2 className="text-xl font-semibold text-blue-900 mb-3">📋 Bildanforderungen</h2>
-            <div className="text-blue-800 space-y-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <div className="font-medium mb-2">Eingabebild:</div>
-                  <ul className="text-sm space-y-1 ml-4">
-                    <li>• 600x600 Pixel (PNG/JPG)</li>
-                    <li>• Aus Midjourney oder bereits vorhanden</li>
-                    <li>• Weißer Hintergrund (wird später entfernt)</li>
-                    <li>• Gesicht und Oberkörper sichtbar</li>
-                    <li>• Professionelle Qualität</li>
-                  </ul>
-                </div>
-                <div>
-                  <div className="font-medium mb-2">Ergebnisbild:</div>
-                  <ul className="text-sm space-y-1 ml-4">
-                    <li>• 600x600 Pixel (WebP)</li>
-                    <li>• Hintergrund entfernt</li>
-                    <li>• In WebP konvertiert</li>
-                    <li>• Markierungen (via ProCreate App)</li>
-                    <li>• Gesicht und Oberkörper sichtbar</li>
-                    <li>• Professionelle Qualität</li>
-                  </ul>
+          {/* Image Requirements Accordion */}
+          <div className="bg-blue-50 border border-blue-200 rounded-lg mb-8">
+            <button
+              onClick={toggleRequirementsAccordion}
+              className="flex items-center justify-between w-full text-left p-6 hover:bg-blue-100 transition-colors"
+            >
+              <h2 className="text-xl font-semibold text-blue-900">📋 Bildanforderungen</h2>
+              <svg
+                className={`w-6 h-6 transition-transform ${expandedRequirements ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+
+            {expandedRequirements && (
+              <div className="px-6 pb-6 text-blue-800 space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <div className="font-medium mb-2">Eingabebild:</div>
+                    <ul className="text-sm space-y-1 ml-4">
+                      <li>• 600x600 Pixel (PNG/JPG)</li>
+                      <li>• Aus Midjourney oder bereits vorhanden</li>
+                      <li>• Weißer Hintergrund (wird später entfernt)</li>
+                      <li>• Gesicht und Oberkörper sichtbar</li>
+                      <li>• Professionelle Qualität</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div className="font-medium mb-2">Ergebnisbild:</div>
+                    <ul className="text-sm space-y-1 ml-4">
+                      <li>• 600x600 Pixel (WebP)</li>
+                      <li>• Hintergrund entfernt</li>
+                      <li>• In WebP konvertiert</li>
+                      <li>• Markierungen (via ProCreate App)</li>
+                      <li>• Gesicht und Oberkörper sichtbar</li>
+                      <li>• Professionelle Qualität</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Treatments Table */}
@@ -462,15 +518,30 @@ export default function ImageManagementPage() {
                                 />
                               )}
                             </div>
-                            
+
                             {/* Download Button for Input Image */}
                             <button
-                              onClick={() => downloadImage(getCloudinaryUrl(treatment.key, 'input'), `${treatment.key}_1.webp`)}
+                              onClick={() =>
+                                downloadImage(
+                                  getCloudinaryUrl(treatment.key, 'input'),
+                                  `${treatment.key}_1.webp`
+                                )
+                              }
                               className="absolute top-2 right-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
                               title="Download Input Image"
                             >
-                              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                              <svg
+                                className="w-3 h-3"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                />
                               </svg>
                               Download
                             </button>
@@ -540,19 +611,92 @@ export default function ImageManagementPage() {
                         <div className="text-sm font-medium text-gray-900">{treatment.name}</div>
                         <div className="text-xs text-gray-500 mt-1">{treatment.category}</div>
                         <div className="text-xs text-gray-400 font-mono mt-1">{treatment.key}</div>
-                        
+
                         {/* Preview Button */}
                         <button
                           onClick={() => openPreviewModal(treatment)}
                           className="mt-3 bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1"
                           title="Preview Both Images"
                         >
-                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          <svg
+                            className="w-3 h-3"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
                           </svg>
                           Preview
                         </button>
+
+                        {/* Midjourney Prompt Accordion */}
+                        <div className="mt-3">
+                          <button
+                            onClick={() => togglePromptAccordion(treatment.key)}
+                            className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded text-xs font-medium text-gray-700"
+                          >
+                            <span>Midjourney Prompt</span>
+                            <svg
+                              className={`w-4 h-4 transition-transform ${expandedPrompts[treatment.key] ? 'rotate-180' : ''}`}
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M19 9l-7 7-7-7"
+                              />
+                            </svg>
+                          </button>
+
+                          {expandedPrompts[treatment.key] && (
+                            <div className="mt-2 p-3 bg-gray-50 rounded border">
+                              <div className="text-xs text-gray-600 mb-2">
+                                Copy this prompt to Midjourney for generating input images:
+                              </div>
+                              <div className="bg-white p-2 rounded border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
+                                {getPrompt(
+                                  treatment.categoryKey as keyof typeof promptsConfig,
+                                  treatment.key
+                                ) || 'No prompt available for this treatment.'}
+                              </div>
+                              <button
+                                onClick={() =>
+                                  copyPromptToClipboard(treatment.key, treatment.categoryKey)
+                                }
+                                className="mt-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
+                              >
+                                <svg
+                                  className="w-3 h-3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                                  />
+                                </svg>
+                                Copy Prompt
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       </td>
 
                       {/* Arrow between input and treatment */}
@@ -595,15 +739,30 @@ export default function ImageManagementPage() {
                                 />
                               )}
                             </div>
-                            
+
                             {/* Download Button for Result Image */}
                             <button
-                              onClick={() => downloadImage(getCloudinaryUrl(treatment.key, 'result'), `${treatment.key}_2.webp`)}
+                              onClick={() =>
+                                downloadImage(
+                                  getCloudinaryUrl(treatment.key, 'result'),
+                                  `${treatment.key}_2.webp`
+                                )
+                              }
                               className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
                               title="Download Result Image"
                             >
-                              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                              <svg
+                                className="w-3 h-3"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                />
                               </svg>
                               Download
                             </button>
@@ -691,7 +850,12 @@ export default function ImageManagementPage() {
                 className="text-gray-400 hover:text-gray-600 transition-colors"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -703,7 +867,12 @@ export default function ImageManagementPage() {
                 <div className="space-y-3">
                   <h4 className="text-md font-medium text-blue-600 flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                      />
                     </svg>
                     Input Image (Original)
                   </h4>
@@ -718,18 +887,39 @@ export default function ImageManagementPage() {
                       }}
                     />
                     <div className="hidden text-gray-500 text-center">
-                      <svg className="w-16 h-16 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      <svg
+                        className="w-16 h-16 mx-auto mb-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
                       </svg>
                       <p>Image not available</p>
                     </div>
                   </div>
                   <button
-                    onClick={() => previewModal.treatment && downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'input'), `${previewModal.treatment.key}_1.webp`)}
+                    onClick={() =>
+                      previewModal.treatment &&
+                      downloadImage(
+                        getCloudinaryUrl(previewModal.treatment.key, 'input'),
+                        `${previewModal.treatment.key}_1.webp`
+                      )
+                    }
                     className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
                     </svg>
                     Download Input Image
                   </button>
@@ -739,7 +929,12 @@ export default function ImageManagementPage() {
                 <div className="space-y-3">
                   <h4 className="text-md font-medium text-green-600 flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
                     </svg>
                     Result Image (Processed)
                   </h4>
@@ -754,18 +949,39 @@ export default function ImageManagementPage() {
                       }}
                     />
                     <div className="hidden text-gray-500 text-center">
-                      <svg className="w-16 h-16 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      <svg
+                        className="w-16 h-16 mx-auto mb-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
                       </svg>
                       <p>Image not available</p>
                     </div>
                   </div>
                   <button
-                    onClick={() => previewModal.treatment && downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'result'), `${previewModal.treatment.key}_2.webp`)}
+                    onClick={() =>
+                      previewModal.treatment &&
+                      downloadImage(
+                        getCloudinaryUrl(previewModal.treatment.key, 'result'),
+                        `${previewModal.treatment.key}_2.webp`
+                      )
+                    }
                     className="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
                     </svg>
                     Download Result Image
                   </button>
