@@ -1,5 +1,6 @@
 import { Handler } from '@netlify/functions';
 import { v2 as cloudinary } from 'cloudinary';
+import sharp from 'sharp';
 
 interface UploadRequest {
   treatmentKey: string;
@@ -47,21 +48,36 @@ const handler: Handler = async event => {
     }
 
     // Generate filename based on treatment and image type
-    const fileExtension = fileName.split('.').pop() || 'webp';
     const imageNumber = imageType === 'input' ? '1' : '2';
-    const targetFileName = `${treatmentKey}_${imageNumber}.${fileExtension}`;
+    const targetFileName = `${treatmentKey}_${imageNumber}.webp`;
 
     // Create folder path for Cloudinary
     const folderPath = `behandlungen/${category}/${treatmentKey}`;
 
+    // Convert image to WebP using Sharp
+    const imageBuffer = Buffer.from(imageData, 'base64');
+    const webpBuffer = await sharp(imageBuffer)
+      .resize(600, 600, { 
+        fit: 'cover', 
+        position: 'center' 
+      })
+      .webp({ 
+        quality: 85,
+        effort: 6 
+      })
+      .toBuffer();
+
+    // Convert WebP buffer back to base64 for Cloudinary
+    const webpBase64 = webpBuffer.toString('base64');
+
     // Upload to Cloudinary
     const uploadResult = await cloudinary.uploader.upload(
-      `data:image/${fileExtension};base64,${imageData}`,
+      `data:image/webp;base64,${webpBase64}`,
       {
         folder: folderPath,
         public_id: `${treatmentKey}_${imageNumber}`,
-        resource_type: 'auto',
-        format: 'webp', // Convert to WebP for optimization
+        resource_type: 'image',
+        format: 'webp',
         quality: 'auto',
         fetch_format: 'auto',
       }
