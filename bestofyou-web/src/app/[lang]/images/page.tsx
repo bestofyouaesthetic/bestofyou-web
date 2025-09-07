@@ -117,10 +117,9 @@ export default function ImageManagementPage() {
   const uploadImage = async (
     treatment: { key: MenuKey; categoryKey: MenuKey },
     file: File,
-    imageType: 'input' | 'result',
-    imageNumber: number
+    imageType: 'input' | 'result'
   ) => {
-    const uploadKey = `${treatment.key}_${imageType}_${imageNumber}`;
+    const uploadKey = `${treatment.key}_${imageType}`;
 
     try {
       setUploading(prev => ({ ...prev, [uploadKey]: true }));
@@ -143,7 +142,6 @@ export default function ImageManagementPage() {
           treatmentKey: treatment.key,
           category: treatment.categoryKey,
           imageType,
-          imageNumber,
           imageData,
           fileName: file.name,
         }),
@@ -198,7 +196,7 @@ export default function ImageManagementPage() {
 
     for (let i = 0; i < fileArray.length; i++) {
       const file = fileArray[i];
-      await uploadImage(treatment, file, imageType, i + 1);
+      await uploadImage(treatment, file, imageType);
     }
   };
 

@@ -5,7 +5,6 @@ interface UploadRequest {
   treatmentKey: string;
   category: string;
   imageType: 'input' | 'result';
-  imageNumber: number;
   imageData: string; // base64 encoded image
   fileName: string;
 }
@@ -27,8 +26,9 @@ const handler: Handler = async event => {
   }
 
   try {
-    const { treatmentKey, category, imageType, imageNumber, imageData, fileName }: UploadRequest =
-      JSON.parse(event.body || '{}');
+    const { treatmentKey, category, imageType, imageData, fileName }: UploadRequest = JSON.parse(
+      event.body || '{}'
+    );
 
     // Validate required fields
     if (!treatmentKey || !category || !imageType || !imageData || !fileName) {
@@ -46,8 +46,9 @@ const handler: Handler = async event => {
       };
     }
 
-    // Generate filename based on treatment and image number
+    // Generate filename based on treatment and image type
     const fileExtension = fileName.split('.').pop() || 'webp';
+    const imageNumber = imageType === 'input' ? '1' : '2';
     const targetFileName = `${treatmentKey}_${imageNumber}.${fileExtension}`;
 
     // Create folder path for Cloudinary
