@@ -13,8 +13,8 @@
     "format:check": "prettier --check .",
     "generate-sitemap": "node scripts/generate-sitemap.js",
     "copy-public": "node scripts/copy-public.js",
-    "convert-image": "tsx scripts/remove-background.ts",
-    "convert-images": "tsx scripts/batch-remove-background.ts"
+    "convert-image": "tsx scripts/image-converter.ts",
+    "convert-images": "tsx scripts/batch-convert-images.ts"
   },
   "dependencies": {
     "@netlify/functions": "^4.1.8",
