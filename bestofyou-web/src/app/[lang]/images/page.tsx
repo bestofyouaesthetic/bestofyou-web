@@ -41,6 +41,7 @@ export default function ImageManagementPage() {
   const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
   const [uploadStatus, setUploadStatus] = useState<{ [key: string]: string }>({});
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
+  const [imageExists, setImageExists] = useState<{ [key: string]: boolean }>({});
   const [previewModal, setPreviewModal] = useState<{ isOpen: boolean; treatment: { key: MenuKey; categoryKey: MenuKey } | null }>({
     isOpen: false,
     treatment: null,
@@ -157,6 +158,22 @@ export default function ImageManagementPage() {
   // Close preview modal
   const closePreviewModal = () => {
     setPreviewModal({ isOpen: false, treatment: null });
+  };
+
+  // Check if image exists before showing it
+  const checkImageExists = async (treatmentKey: MenuKey, imageType: 'input' | 'result'): Promise<boolean> => {
+    const url = getCloudinaryUrl(treatmentKey, imageType);
+    const retryKey = `${treatmentKey}_${imageType}`;
+    
+    try {
+      const response = await fetch(url, { method: 'HEAD' });
+      const exists = response.ok;
+      setImageExists(prev => ({ ...prev, [retryKey]: exists }));
+      return exists;
+    } catch {
+      setImageExists(prev => ({ ...prev, [retryKey]: false }));
+      return false;
+    }
   };
 
   // Check URL for valid UUID on page load
@@ -419,15 +436,23 @@ export default function ImageManagementPage() {
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
                             <div className="flex gap-2 flex-wrap justify-center">
                               {/* Show predefined Cloudinary URL for input image (_1.webp) */}
-                              <img
-                                src={getCloudinaryUrl(treatment.key, 'input')}
-                                alt={`Eingabebild (${treatment.key}_1.webp)`}
-                                className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                onError={e => {
-                                  // Hide image if it doesn't exist
-                                  e.currentTarget.style.display = 'none';
-                                }}
-                              />
+                              {imageExists[`${treatment.key}_input`] && (
+                                <img
+                                  src={getCloudinaryUrl(treatment.key, 'input')}
+                                  alt={`Eingabebild (${treatment.key}_1.webp)`}
+                                  className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                />
+                              )}
+                              {!imageExists[`${treatment.key}_input`] && (
+                                <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                  <button
+                                    onClick={() => checkImageExists(treatment.key, 'input')}
+                                    className="text-blue-500 text-sm hover:text-blue-700"
+                                  >
+                                    Check for Input Image
+                                  </button>
+                                </div>
+                              )}
                               {/* Show local preview if uploaded */}
                               {imagePreviews[`${treatment.key}_input`]?.[0] && (
                                 <img
@@ -544,15 +569,23 @@ export default function ImageManagementPage() {
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
                             <div className="flex gap-2 flex-wrap justify-center">
                               {/* Show predefined Cloudinary URL for result image (_2.webp) */}
-                              <img
-                                src={getCloudinaryUrl(treatment.key, 'result')}
-                                alt={`Ergebnisbild (${treatment.key}_2.webp)`}
-                                className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                onError={e => {
-                                  // Hide image if it doesn't exist
-                                  e.currentTarget.style.display = 'none';
-                                }}
-                              />
+                              {imageExists[`${treatment.key}_result`] && (
+                                <img
+                                  src={getCloudinaryUrl(treatment.key, 'result')}
+                                  alt={`Ergebnisbild (${treatment.key}_2.webp)`}
+                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                />
+                              )}
+                              {!imageExists[`${treatment.key}_result`] && (
+                                <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                  <button
+                                    onClick={() => checkImageExists(treatment.key, 'result')}
+                                    className="text-green-500 text-sm hover:text-green-700"
+                                  >
+                                    Check for Result Image
+                                  </button>
+                                </div>
+                              )}
                               {/* Show local preview if uploaded */}
                               {imagePreviews[`${treatment.key}_result`]?.[0] && (
                                 <img
