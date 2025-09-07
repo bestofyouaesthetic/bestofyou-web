@@ -5,6 +5,63 @@ import NavItem from '../NavItem';
 import BookAppointmentButton from '../BookAppointmentButton';
 import Link from 'next/link';
 
+// Function to convert menu key to URL path
+const getMenuUrlPath = (menuKey: MenuKey): string => {
+  const urlMapping: Record<MenuKey, string> = {
+    antiAging: 'anti-aging',
+    bodyshaping: 'bodyshaping',
+    botox: 'botox',
+    hyaluron: 'hyaluron',
+    biostimulatoren: 'biostimulatoren',
+    // Add other mappings as needed
+    behandlungen: 'behandlungen',
+    augenbrauenlifting: 'augenbrauenlifting',
+    migraeneBehandlung: 'migraenebehandlung',
+    schwitzenBehandlung: 'schwitzenbehandlung',
+    zaehneknirschenBehandlung: 'zaehneknirschenbehandlung',
+    bunnyLines: 'bunnylines',
+    gesichtsverschmaelerung: 'gesichtsverschmaelerung',
+    gummySmile: 'gummysmile',
+    kraehenfuesse: 'kraehenfuesse',
+    lipFlip: 'lipflip',
+    stirnfalten: 'stirnfalten',
+    microBotox: 'microbotox',
+    mundwinkelAnheben: 'mundwinkelanheben',
+    nasenspitzeAnheben: 'nasenspitzeanheben',
+    zornesfalte: 'zornesfalte',
+    hyaluronidase: 'hyaluronidase',
+    jawlineContouring: 'jawlinecontouring',
+    kinnaufbau: 'kinnaufbau',
+    lippenAufspritzen: 'lippenaufspritzen',
+    marionettenfalten: 'marionettenfalten',
+    mundfalten: 'mundfalten',
+    nasenkorrektur: 'nasenkorrektur',
+    russianLipps: 'russianlipps',
+    nasolabialfalte: 'nasolabialfalte',
+    traenenrinne: 'traenenrinne',
+    vLift: 'vlift',
+    wangenaufbau: 'wangenaufbau',
+    polynukleotide: 'polynukleotide',
+    prpBehandlung: 'prpbehandlung',
+    profhilo: 'profhilo',
+    radiesse: 'radiesse',
+    sculptra: 'sculptra',
+    skinbooster: 'skinbooster',
+    prpBehandlungAntiAging: 'prpbehandlungantiaging',
+    mesotherapie: 'mesotherapie',
+    halsstraffung: 'halsstraffung',
+    dekolleteVerjuengung: 'dekolleteverjuengung',
+    handverjuengung: 'handverjuengung',
+    fadenlifting: 'fadenlifting',
+    sonnengeschaedigteHaut: 'sonnengeschaedigtehaut',
+    abnehmespritze: 'abnehmespritze',
+    lipolyse: 'lipolyse',
+    sculptraBody: 'sculptrabody',
+  };
+
+  return urlMapping[menuKey] || menuKey.toLowerCase();
+};
+
 interface MobileMenuProps {
   open: boolean;
   onToggle: () => void;
@@ -140,7 +197,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   >
                     {/* Main clickable area for landing page */}
                     <Link
-                      href={`/${lang}/behandlungen/${category.titleKey}`}
+                      href={`/${lang}/behandlungen/${getMenuUrlPath(category.titleKey)}`}
                       className="flex-1 flex items-center justify-between"
                       onClick={onToggle}
                     >
@@ -212,7 +269,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                     .map((itemKey: MenuKey, itemIndex: number) => (
                       <Link
                         key={itemIndex}
-                        href={`/${lang}/behandlungen/${selectedCategoryData.titleKey}/${itemKey}`}
+                        href={`/${lang}/behandlungen/${getMenuUrlPath(selectedCategoryData.titleKey)}/${getMenuUrlPath(itemKey)}`}
                         className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
                         onClick={onToggle}
                         style={{ animationDelay: `${itemIndex * 50}ms` }}
