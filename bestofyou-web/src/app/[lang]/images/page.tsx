@@ -41,38 +41,39 @@ export default function ImageManagementPage() {
   const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
   const [uploadStatus, setUploadStatus] = useState<{ [key: string]: string }>({});
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
-  const [cloudinaryUrls, setCloudinaryUrls] = useState<{ [key: string]: string[] }>({});
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
 
-  // Check URL for valid UUID on page load and load saved Cloudinary URLs
+  // Generate Cloudinary URLs based on treatment key
+  const getCloudinaryUrl = (treatmentKey: MenuKey, imageType: 'input' | 'result'): string => {
+    const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen';
+
+    // Map category keys to URL paths
+    const categoryMap: Record<string, string> = {
+      botox: 'botox',
+      hyaluron: 'hyaluron',
+      biostimulatoren: 'biostimulatoren',
+      antiAging: 'anti-aging',
+      bodyshaping: 'bodyshaping',
+    };
+
+    // Find the category for this treatment
+    const category = menuConfig.find(cat => cat.itemKeys.includes(treatmentKey));
+
+    if (!category) return '';
+
+    const categoryPath = categoryMap[category.titleKey] || category.titleKey.toLowerCase();
+    const imageNumber = imageType === 'input' ? '1' : '2';
+
+    return `${baseUrl}/${categoryPath}/${treatmentKey}/${treatmentKey}_${imageNumber}.webp`;
+  };
+
+  // Check URL for valid UUID on page load
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const uuid = urlParams.get('uuid');
 
     if (uuid === VALID_UUID) {
       setIsAuthenticated(true);
-
-      // Load saved Cloudinary URLs from localStorage
-      const savedUrls = localStorage.getItem('cloudinaryUrls');
-      if (savedUrls) {
-        try {
-          const parsedUrls = JSON.parse(savedUrls);
-          setCloudinaryUrls(parsedUrls);
-        } catch (error) {
-          console.error('Error loading saved URLs:', error);
-        }
-      }
-
-      // Add hardcoded Cloudinary URLs for testing
-      setCloudinaryUrls(prev => ({
-        ...prev,
-        augenbrauenlifting_input: [
-          'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_1.webp',
-        ],
-        augenbrauenlifting_result: [
-          'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_2.webp',
-        ],
-      }));
     }
   }, []);
 
@@ -157,18 +158,8 @@ export default function ImageManagementPage() {
           [uploadKey]: 'Uploaded to Cloudinary! ✅',
         }));
 
-        // Store Cloudinary URL for persistence
-        const previewKey = `${treatment.key}_${imageType}`;
-
-        setCloudinaryUrls(prev => {
-          const newUrls = [...(prev[previewKey] || []), result.filePath];
-          const updatedState = { ...prev, [previewKey]: newUrls };
-
-          // Save to localStorage for persistence
-          localStorage.setItem('cloudinaryUrls', JSON.stringify(updatedState));
-
-          return updatedState;
-        });
+        // Note: Cloudinary URLs are now generated dynamically using getCloudinaryUrl()
+        // No need to store them in state or localStorage
 
         // Clear the file input
         if (fileInputRefs.current[uploadKey]) {
@@ -283,52 +274,27 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {(() => {
-                              const cloudinaryKey = `${treatment.key}_input`;
-                              const hasCloudinary =
-                                cloudinaryUrls[cloudinaryKey] &&
-                                cloudinaryUrls[cloudinaryKey].length > 0;
-                              const hasLocal =
-                                imagePreviews[cloudinaryKey] &&
-                                imagePreviews[cloudinaryKey].length > 0;
-                              console.log(`🔍 Render debug for ${treatment.key}_input:`, {
-                                cloudinaryKey,
-                                hasCloudinary,
-                                hasLocal,
-                                cloudinaryUrls: cloudinaryUrls[cloudinaryKey],
-                                imagePreviews: imagePreviews[cloudinaryKey],
-                                fullCloudinaryUrls: cloudinaryUrls,
-                              });
-                              return hasCloudinary || hasLocal;
-                            })() ? (
-                              <div className="flex gap-2 flex-wrap justify-center">
-                                {/* Show Cloudinary URLs first (persistent) */}
-                                {cloudinaryUrls[`${treatment.key}_input`]?.map((url, index) => (
-                                  <img
-                                    key={`cloudinary-${index}`}
-                                    src={url}
-                                    alt={`Eingabebild ${index + 1} (Cloudinary)`}
-                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                  />
-                                ))}
-                                {/* Show local previews if no Cloudinary URLs */}
-                                {(!cloudinaryUrls[`${treatment.key}_input`] ||
-                                  cloudinaryUrls[`${treatment.key}_input`].length === 0) &&
-                                  imagePreviews[`${treatment.key}_input`]?.map((preview, index) => (
-                                    <img
-                                      key={`local-${index}`}
-                                      src={preview}
-                                      alt={`Eingabebild ${index + 1} (Local)`}
-                                      className="w-72 h-72 object-cover rounded border-2 border-gray-300"
-                                    />
-                                  ))}
-                              </div>
-                            ) : (
-                              <div className="text-center text-gray-500">
-                                <div className="text-2xl mb-2">📷</div>
-                                <div className="text-xs">Eingabebild</div>
-                              </div>
-                            )}
+                            <div className="flex gap-2 flex-wrap justify-center">
+                              {/* Show predefined Cloudinary URL for input image (_1.webp) */}
+                              <img
+                                src={getCloudinaryUrl(treatment.key, 'input')}
+                                alt={`Eingabebild (${treatment.key}_1.webp)`}
+                                className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                onError={e => {
+                                  // Hide image if it doesn't exist
+                                  e.currentTarget.style.display = 'none';
+                                }}
+                              />
+                              {/* Show local previews if uploaded */}
+                              {imagePreviews[`${treatment.key}_input`]?.map((preview, index) => (
+                                <img
+                                  key={`local-${index}`}
+                                  src={preview}
+                                  alt={`Eingabebild ${index + 1} (Local)`}
+                                  className="w-72 h-72 object-cover rounded border-2 border-gray-300"
+                                />
+                              ))}
+                            </div>
                           </div>
 
                           {/* Upload Button */}
@@ -410,53 +376,27 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {(() => {
-                              const cloudinaryKey = `${treatment.key}_result`;
-                              const hasCloudinary =
-                                cloudinaryUrls[cloudinaryKey] &&
-                                cloudinaryUrls[cloudinaryKey].length > 0;
-                              const hasLocal =
-                                imagePreviews[cloudinaryKey] &&
-                                imagePreviews[cloudinaryKey].length > 0;
-                              console.log(`Debug for ${treatment.key}_result:`, {
-                                cloudinaryKey,
-                                hasCloudinary,
-                                hasLocal,
-                                cloudinaryUrls: cloudinaryUrls[cloudinaryKey],
-                                imagePreviews: imagePreviews[cloudinaryKey],
-                              });
-                              return hasCloudinary || hasLocal;
-                            })() ? (
-                              <div className="flex gap-2 flex-wrap justify-center">
-                                {/* Show Cloudinary URLs first (persistent) */}
-                                {cloudinaryUrls[`${treatment.key}_result`]?.map((url, index) => (
-                                  <img
-                                    key={`cloudinary-${index}`}
-                                    src={url}
-                                    alt={`Ergebnisbild ${index + 1} (Cloudinary)`}
-                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                  />
-                                ))}
-                                {/* Show local previews if no Cloudinary URLs */}
-                                {(!cloudinaryUrls[`${treatment.key}_result`] ||
-                                  cloudinaryUrls[`${treatment.key}_result`].length === 0) &&
-                                  imagePreviews[`${treatment.key}_result`]?.map(
-                                    (preview, index) => (
-                                      <img
-                                        key={`local-${index}`}
-                                        src={preview}
-                                        alt={`Ergebnisbild ${index + 1} (Local)`}
-                                        className="w-72 h-72 object-cover rounded border-2 border-gray-300"
-                                      />
-                                    )
-                                  )}
-                              </div>
-                            ) : (
-                              <div className="text-center text-gray-500">
-                                <div className="text-2xl mb-2">✨</div>
-                                <div className="text-xs">Ergebnisbild</div>
-                              </div>
-                            )}
+                            <div className="flex gap-2 flex-wrap justify-center">
+                              {/* Show predefined Cloudinary URL for result image (_2.webp) */}
+                              <img
+                                src={getCloudinaryUrl(treatment.key, 'result')}
+                                alt={`Ergebnisbild (${treatment.key}_2.webp)`}
+                                className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                onError={e => {
+                                  // Hide image if it doesn't exist
+                                  e.currentTarget.style.display = 'none';
+                                }}
+                              />
+                              {/* Show local previews if uploaded */}
+                              {imagePreviews[`${treatment.key}_result`]?.map((preview, index) => (
+                                <img
+                                  key={`local-${index}`}
+                                  src={preview}
+                                  alt={`Ergebnisbild ${index + 1} (Local)`}
+                                  className="w-72 h-72 object-cover rounded border-2 border-gray-300"
+                                />
+                              ))}
+                            </div>
                           </div>
 
                           {/* Upload Button */}
