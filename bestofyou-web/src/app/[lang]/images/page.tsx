@@ -94,7 +94,10 @@ export default function ImageManagementPage() {
 
       if (response.ok) {
         setUploadProgress(prev => ({ ...prev, [uploadKey]: 100 }));
-        setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Upload successful! ✅' }));
+        setUploadStatus(prev => ({
+          ...prev,
+          [uploadKey]: 'Processed successfully! ⚠️ (File not saved to server)',
+        }));
 
         // Clear the file input
         if (fileInputRefs.current[uploadKey]) {
@@ -391,6 +394,18 @@ export default function ImageManagementPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+
+          {/* Important Note */}
+          <div className="mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-yellow-900 mb-2">⚠️ Wichtiger Hinweis</h3>
+            <p className="text-yellow-800">
+              <strong>Serverless Funktionen können keine Dateien auf dem Server speichern.</strong>
+              <br />
+              Für die Produktion ist eine Integration mit Cloud Storage (AWS S3, etc.) erforderlich.
+              <br />
+              Aktuell werden Bilder nur lokal verarbeitet und angezeigt.
+            </p>
           </div>
 
           {/* Summary */}

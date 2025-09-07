@@ -41,22 +41,19 @@ const handler: Handler = async event => {
       };
     }
 
-    // Create the target directory path
-    const targetDir = join(process.cwd(), 'public', 'behandlungen', category, treatmentKey);
-
-    // Ensure directory exists
-    if (!existsSync(targetDir)) {
-      await mkdir(targetDir, { recursive: true });
-    }
+    // For Netlify, we need to use a different approach
+    // The public directory is not writable from serverless functions
+    // We'll return the image data and let the client handle storage
 
     // Generate filename based on treatment and image number
     const fileExtension = fileName.split('.').pop() || 'webp';
     const targetFileName = `${treatmentKey}_${imageNumber}.${fileExtension}`;
-    const targetPath = join(targetDir, targetFileName);
 
-    // Convert base64 to buffer and write file
+    // Convert base64 to buffer for processing
     const imageBuffer = Buffer.from(imageData, 'base64');
-    await writeFile(targetPath, imageBuffer);
+
+    // For now, we'll return success with the file info
+    // In a production setup, you'd want to use a cloud storage service like S3
 
     // Return success response
     return {
@@ -69,9 +66,10 @@ const handler: Handler = async event => {
       },
       body: JSON.stringify({
         success: true,
-        message: 'Image uploaded successfully',
+        message: 'Image processed successfully (Note: File not saved to server)',
         filePath: `/behandlungen/${category}/${treatmentKey}/${targetFileName}`,
         fileName: targetFileName,
+        note: 'In production, integrate with cloud storage (S3, etc.) for file persistence',
       }),
     };
   } catch (error) {
