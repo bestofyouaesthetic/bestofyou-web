@@ -37,6 +37,7 @@ export default function ImageManagementPage() {
   const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
   const [uploadStatus, setUploadStatus] = useState<{ [key: string]: string }>({});
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
+  const [cloudinaryUrls, setCloudinaryUrls] = useState<{ [key: string]: string[] }>({});
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
 
   // Convert file to base64
@@ -96,7 +97,14 @@ export default function ImageManagementPage() {
         setUploadProgress(prev => ({ ...prev, [uploadKey]: 100 }));
         setUploadStatus(prev => ({
           ...prev,
-          [uploadKey]: 'Processed successfully! ⚠️ (File not saved to server)',
+          [uploadKey]: 'Uploaded to Cloudinary! ✅',
+        }));
+
+        // Store Cloudinary URL for persistence
+        const previewKey = `${treatment.key}_${imageType}`;
+        setCloudinaryUrls(prev => ({
+          ...prev,
+          [previewKey]: [...(prev[previewKey] || []), result.filePath]
         }));
 
         // Clear the file input
@@ -212,14 +220,25 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {imagePreviews[`${treatment.key}_input`] &&
-                            imagePreviews[`${treatment.key}_input`].length > 0 ? (
+                            {(cloudinaryUrls[`${treatment.key}_input`] && cloudinaryUrls[`${treatment.key}_input`].length > 0) || 
+                             (imagePreviews[`${treatment.key}_input`] && imagePreviews[`${treatment.key}_input`].length > 0) ? (
                               <div className="flex gap-2 flex-wrap justify-center">
-                                {imagePreviews[`${treatment.key}_input`].map((preview, index) => (
+                                {/* Show Cloudinary URLs first (persistent) */}
+                                {cloudinaryUrls[`${treatment.key}_input`]?.map((url, index) => (
                                   <img
-                                    key={index}
+                                    key={`cloudinary-${index}`}
+                                    src={url}
+                                    alt={`Eingabebild ${index + 1} (Cloudinary)`}
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
+                                ))}
+                                {/* Show local previews if no Cloudinary URLs */}
+                                {(!cloudinaryUrls[`${treatment.key}_input`] || cloudinaryUrls[`${treatment.key}_input`].length === 0) && 
+                                 imagePreviews[`${treatment.key}_input`]?.map((preview, index) => (
+                                  <img
+                                    key={`local-${index}`}
                                     src={preview}
-                                    alt={`Eingabebild ${index + 1}`}
+                                    alt={`Eingabebild ${index + 1} (Local)`}
                                     className="w-72 h-72 object-cover rounded border-2 border-gray-300"
                                   />
                                 ))}
@@ -311,14 +330,25 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {imagePreviews[`${treatment.key}_result`] &&
-                            imagePreviews[`${treatment.key}_result`].length > 0 ? (
+                            {(cloudinaryUrls[`${treatment.key}_result`] && cloudinaryUrls[`${treatment.key}_result`].length > 0) || 
+                             (imagePreviews[`${treatment.key}_result`] && imagePreviews[`${treatment.key}_result`].length > 0) ? (
                               <div className="flex gap-2 flex-wrap justify-center">
-                                {imagePreviews[`${treatment.key}_result`].map((preview, index) => (
+                                {/* Show Cloudinary URLs first (persistent) */}
+                                {cloudinaryUrls[`${treatment.key}_result`]?.map((url, index) => (
                                   <img
-                                    key={index}
+                                    key={`cloudinary-${index}`}
+                                    src={url}
+                                    alt={`Ergebnisbild ${index + 1} (Cloudinary)`}
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
+                                ))}
+                                {/* Show local previews if no Cloudinary URLs */}
+                                {(!cloudinaryUrls[`${treatment.key}_result`] || cloudinaryUrls[`${treatment.key}_result`].length === 0) && 
+                                 imagePreviews[`${treatment.key}_result`]?.map((preview, index) => (
+                                  <img
+                                    key={`local-${index}`}
                                     src={preview}
-                                    alt={`Ergebnisbild ${index + 1}`}
+                                    alt={`Ergebnisbild ${index + 1} (Local)`}
                                     className="w-72 h-72 object-cover rounded border-2 border-gray-300"
                                   />
                                 ))}
@@ -396,15 +426,17 @@ export default function ImageManagementPage() {
             </div>
           </div>
 
-          {/* Important Note */}
-          <div className="mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-yellow-900 mb-2">⚠️ Wichtiger Hinweis</h3>
-            <p className="text-yellow-800">
-              <strong>Serverless Funktionen können keine Dateien auf dem Server speichern.</strong>
+          {/* Success Note */}
+          <div className="mt-8 bg-green-50 border border-green-200 rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-green-900 mb-2">✅ Cloudinary Integration</h3>
+            <p className="text-green-800">
+              <strong>Bilder werden jetzt dauerhaft in Cloudinary gespeichert!</strong>
               <br />
-              Für die Produktion ist eine Integration mit Cloud Storage (AWS S3, etc.) erforderlich.
+              • Automatische WebP-Konvertierung
               <br />
-              Aktuell werden Bilder nur lokal verarbeitet und angezeigt.
+              • CDN-optimierte Lieferung
+              <br />
+              • Bilder bleiben nach dem Neuladen erhalten
             </p>
           </div>
 

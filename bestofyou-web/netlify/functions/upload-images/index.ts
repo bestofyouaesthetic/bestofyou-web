@@ -1,7 +1,5 @@
 import { Handler } from '@netlify/functions';
-import { writeFile, mkdir } from 'fs/promises';
-import { join } from 'path';
-import { existsSync } from 'fs';
+import { v2 as cloudinary } from 'cloudinary';
 
 interface UploadRequest {
   treatmentKey: string;
@@ -11,6 +9,13 @@ interface UploadRequest {
   imageData: string; // base64 encoded image
   fileName: string;
 }
+
+// Configure Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 const handler: Handler = async event => {
   // Only allow POST requests
@@ -41,19 +46,25 @@ const handler: Handler = async event => {
       };
     }
 
-    // For Netlify, we need to use a different approach
-    // The public directory is not writable from serverless functions
-    // We'll return the image data and let the client handle storage
-
     // Generate filename based on treatment and image number
     const fileExtension = fileName.split('.').pop() || 'webp';
     const targetFileName = `${treatmentKey}_${imageNumber}.${fileExtension}`;
-
-    // Convert base64 to buffer for processing
-    const imageBuffer = Buffer.from(imageData, 'base64');
-
-    // For now, we'll return success with the file info
-    // In a production setup, you'd want to use a cloud storage service like S3
+    
+    // Create folder path for Cloudinary
+    const folderPath = `behandlungen/${category}/${treatmentKey}`;
+    
+    // Upload to Cloudinary
+    const uploadResult = await cloudinary.uploader.upload(
+      `data:image/${fileExtension};base64,${imageData}`,
+      {
+        folder: folderPath,
+        public_id: `${treatmentKey}_${imageNumber}`,
+        resource_type: 'auto',
+        format: 'webp', // Convert to WebP for optimization
+        quality: 'auto',
+        fetch_format: 'auto',
+      }
+    );
 
     // Return success response
     return {
@@ -66,10 +77,11 @@ const handler: Handler = async event => {
       },
       body: JSON.stringify({
         success: true,
-        message: 'Image processed successfully (Note: File not saved to server)',
-        filePath: `/behandlungen/${category}/${treatmentKey}/${targetFileName}`,
+        message: 'Image uploaded successfully to Cloudinary! ✅',
+        filePath: uploadResult.secure_url,
         fileName: targetFileName,
-        note: 'In production, integrate with cloud storage (S3, etc.) for file persistence',
+        cloudinaryId: uploadResult.public_id,
+        folder: folderPath,
       }),
     };
   } catch (error) {
