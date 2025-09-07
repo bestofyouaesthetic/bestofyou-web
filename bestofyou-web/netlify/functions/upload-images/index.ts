@@ -10,6 +10,65 @@ interface UploadRequest {
   fileName: string;
 }
 
+// Map MenuKey to exact route folder names (same as frontend)
+const getRouteFolderName = (treatmentKey: string): string => {
+  const routeMap: Record<string, string> = {
+    // Botox treatments
+    augenbrauenlifting: 'augenbrauenlifting',
+    migraeneBehandlung: 'migraenebehandlung',
+    schwitzenBehandlung: 'schwitzenbehandlung',
+    zaehneknirschenBehandlung: 'zaehneknirschenbehandlung',
+    bunnyLines: 'bunnylines',
+    gesichtsverschmaelerung: 'gesichtsverschmaelerung',
+    gummySmile: 'gummysmile',
+    kraehenfuesse: 'kraehenfuesse',
+    lipFlip: 'lipflip',
+    stirnfalten: 'stirnfalten',
+    microBotox: 'microbotox',
+    mundwinkelAnheben: 'mundwinkelanheben',
+    nasenspitzeAnheben: 'nasenspitzeanheben',
+    zornesfalte: 'zornesfalte',
+
+    // Hyaluron treatments
+    hyaluronidase: 'hyaluronidase',
+    jawlineContouring: 'jawlinecontouring',
+    kinnaufbau: 'kinnaufbau',
+    lippenAufspritzen: 'lippenaufspritzen',
+    marionettenfalten: 'marionettenfalten',
+    mundfalten: 'mundfalten',
+    nasenkorrektur: 'nasenkorrektur',
+    russianLipps: 'russianlipps',
+    nasolabialfalte: 'nasolabialfalte',
+    traenenrinne: 'traenenrinne',
+    vLift: 'vlift',
+    wangenaufbau: 'wangenaufbau',
+
+    // Biostimulatoren treatments
+    polynukleotide: 'polynukleotide',
+    prpBehandlung: 'prpbehandlung',
+    profhilo: 'profhilo',
+    radiesse: 'radiesse',
+    sculptra: 'sculptra',
+    skinbooster: 'skinbooster',
+
+    // Anti Aging treatments
+    prpBehandlungAntiAging: 'prpbehandlungantiaging',
+    mesotherapie: 'mesotherapie',
+    halsstraffung: 'halsstraffung',
+    dekolleteVerjuengung: 'dekolleteverjuengung',
+    handverjuengung: 'handverjuengung',
+    fadenlifting: 'fadenlifting',
+    sonnengeschaedigteHaut: 'sonnengeschaedigtehaut',
+
+    // Bodyshaping treatments
+    abnehmespritze: 'abnehmespritze',
+    lipolyse: 'lipolyse',
+    sculptraBody: 'sculptrabody',
+  };
+
+  return routeMap[treatmentKey] || treatmentKey.toLowerCase();
+};
+
 // Configure Cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -49,10 +108,11 @@ const handler: Handler = async event => {
 
     // Generate filename based on treatment and image type
     const imageNumber = imageType === 'input' ? '1' : '2';
-    const targetFileName = `${treatmentKey}_${imageNumber}.webp`;
+    const routeFolderName = getRouteFolderName(treatmentKey);
+    const targetFileName = `${routeFolderName}_${imageNumber}.webp`;
 
-    // Create folder path for Cloudinary
-    const folderPath = `behandlungen/${category}/${treatmentKey}`;
+    // Create folder path for Cloudinary (matching Next.js route structure)
+    const folderPath = `behandlungen/${category}/${routeFolderName}`;
 
     // Convert image to WebP using Sharp
     const imageBuffer = Buffer.from(imageData, 'base64');
@@ -73,7 +133,7 @@ const handler: Handler = async event => {
     // Upload to Cloudinary
     const uploadResult = await cloudinary.uploader.upload(`data:image/webp;base64,${webpBase64}`, {
       folder: folderPath,
-      public_id: `${treatmentKey}_${imageNumber}`,
+      public_id: `${routeFolderName}_${imageNumber}`,
       resource_type: 'image',
       format: 'webp',
       quality: 'auto',

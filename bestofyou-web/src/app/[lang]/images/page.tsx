@@ -43,6 +43,73 @@ export default function ImageManagementPage() {
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
 
+  // Map MenuKey to exact route folder names
+  const getRouteFolderName = (treatmentKey: MenuKey): string => {
+    const routeMap: Record<MenuKey, string> = {
+      // Botox treatments
+      augenbrauenlifting: 'augenbrauenlifting',
+      migraeneBehandlung: 'migraenebehandlung',
+      schwitzenBehandlung: 'schwitzenbehandlung',
+      zaehneknirschenBehandlung: 'zaehneknirschenbehandlung',
+      bunnyLines: 'bunnylines',
+      gesichtsverschmaelerung: 'gesichtsverschmaelerung',
+      gummySmile: 'gummysmile',
+      kraehenfuesse: 'kraehenfuesse',
+      lipFlip: 'lipflip',
+      stirnfalten: 'stirnfalten',
+      microBotox: 'microbotox',
+      mundwinkelAnheben: 'mundwinkelanheben',
+      nasenspitzeAnheben: 'nasenspitzeanheben',
+      zornesfalte: 'zornesfalte',
+
+      // Hyaluron treatments
+      hyaluronidase: 'hyaluronidase',
+      jawlineContouring: 'jawlinecontouring',
+      kinnaufbau: 'kinnaufbau',
+      lippenAufspritzen: 'lippenaufspritzen',
+      marionettenfalten: 'marionettenfalten',
+      mundfalten: 'mundfalten',
+      nasenkorrektur: 'nasenkorrektur',
+      russianLipps: 'russianlipps',
+      nasolabialfalte: 'nasolabialfalte',
+      traenenrinne: 'traenenrinne',
+      vLift: 'vlift',
+      wangenaufbau: 'wangenaufbau',
+
+      // Biostimulatoren treatments
+      polynukleotide: 'polynukleotide',
+      prpBehandlung: 'prpbehandlung',
+      profhilo: 'profhilo',
+      radiesse: 'radiesse',
+      sculptra: 'sculptra',
+      skinbooster: 'skinbooster',
+
+      // Anti Aging treatments
+      prpBehandlungAntiAging: 'prpbehandlungantiaging',
+      mesotherapie: 'mesotherapie',
+      halsstraffung: 'halsstraffung',
+      dekolleteVerjuengung: 'dekolleteverjuengung',
+      handverjuengung: 'handverjuengung',
+      fadenlifting: 'fadenlifting',
+      sonnengeschaedigteHaut: 'sonnengeschaedigtehaut',
+
+      // Bodyshaping treatments
+      abnehmespritze: 'abnehmespritze',
+      lipolyse: 'lipolyse',
+      sculptraBody: 'sculptrabody',
+
+      // Category keys (not used for individual treatments)
+      behandlungen: '',
+      botox: '',
+      hyaluron: '',
+      biostimulatoren: '',
+      antiAging: '',
+      bodyshaping: '',
+    };
+
+    return routeMap[treatmentKey] || treatmentKey.toLowerCase();
+  };
+
   // Generate Cloudinary URLs based on treatment key
   const getCloudinaryUrl = (treatmentKey: MenuKey, imageType: 'input' | 'result'): string => {
     const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen';
@@ -63,8 +130,9 @@ export default function ImageManagementPage() {
 
     const categoryPath = categoryMap[category.titleKey] || category.titleKey.toLowerCase();
     const imageNumber = imageType === 'input' ? '1' : '2';
+    const folderName = getRouteFolderName(treatmentKey);
 
-    return `${baseUrl}/${categoryPath}/${treatmentKey}/${treatmentKey}_${imageNumber}.webp`;
+    return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_${imageNumber}.webp`;
   };
 
   // Check URL for valid UUID on page load
@@ -177,27 +245,80 @@ export default function ImageManagementPage() {
     }
   };
 
+  // Validate image dimensions and format
+  const validateImage = (
+    file: File,
+    imageType: 'input' | 'result'
+  ): Promise<{ valid: boolean; message: string }> => {
+    return new Promise(resolve => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+
+        // Check dimensions
+        if (img.width !== 600 || img.height !== 600) {
+          resolve({
+            valid: false,
+            message: `Image must be exactly 600x600 pixels. Current size: ${img.width}x${img.height}px`,
+          });
+          return;
+        }
+
+        // Check format for result images
+        if (imageType === 'result') {
+          const isWebP = file.type === 'image/webp' || file.name.toLowerCase().endsWith('.webp');
+          if (!isWebP) {
+            resolve({
+              valid: false,
+              message: `Result images must be in WebP format. Current format: ${file.type || 'unknown'}`,
+            });
+            return;
+          }
+        }
+
+        resolve({ valid: true, message: 'Image is valid' });
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve({
+          valid: false,
+          message: 'Invalid image file',
+        });
+      };
+
+      img.src = url;
+    });
+  };
+
   // Handle file upload
   const handleFileUpload = async (
     treatment: { key: MenuKey; categoryKey: MenuKey },
-    files: FileList,
+    file: File,
     imageType: 'input' | 'result'
   ) => {
-    const fileArray = Array.from(files);
     const previewKey = `${treatment.key}_${imageType}`;
 
-    // Create previews for all selected files
-    const previews: string[] = [];
-    for (const file of fileArray) {
-      const preview = await fileToBase64(file);
-      previews.push(`data:image/${file.type.split('/')[1]};base64,${preview}`);
+    // Validate file first
+    const validation = await validateImage(file, imageType);
+    if (!validation.valid) {
+      alert(
+        `❌ Image Validation Failed:\n\n${validation.message}\n\nPlease fix these issues and try again.`
+      );
+      return;
     }
-    setImagePreviews(prev => ({ ...prev, [previewKey]: previews }));
 
-    for (let i = 0; i < fileArray.length; i++) {
-      const file = fileArray[i];
-      await uploadImage(treatment, file, imageType);
-    }
+    // Create preview
+    const preview = await fileToBase64(file);
+    setImagePreviews(prev => ({
+      ...prev,
+      [previewKey]: [`data:image/${file.type.split('/')[1]};base64,${preview}`],
+    }));
+
+    // Upload the file
+    await uploadImage(treatment, file, imageType);
   };
 
   return (
@@ -283,15 +404,14 @@ export default function ImageManagementPage() {
                                   e.currentTarget.style.display = 'none';
                                 }}
                               />
-                              {/* Show local previews if uploaded */}
-                              {imagePreviews[`${treatment.key}_input`]?.map((preview, index) => (
+                              {/* Show local preview if uploaded */}
+                              {imagePreviews[`${treatment.key}_input`]?.[0] && (
                                 <img
-                                  key={`local-${index}`}
-                                  src={preview}
-                                  alt={`Eingabebild ${index + 1} (Local)`}
+                                  src={imagePreviews[`${treatment.key}_input`][0]}
+                                  alt="Eingabebild (Local)"
                                   className="w-72 h-72 object-cover rounded border-2 border-gray-300"
                                 />
-                              ))}
+                              )}
                             </div>
                           </div>
 
@@ -302,18 +422,17 @@ export default function ImageManagementPage() {
                             }}
                             type="file"
                             accept="image/png,image/jpeg,image/webp"
-                            multiple
                             disabled={uploading[`${treatment.key}_input`]}
                             className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
                             onChange={e => {
-                              const files = e.target.files;
-                              if (files && files.length > 0) {
-                                handleFileUpload(treatment, files, 'input');
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                handleFileUpload(treatment, file, 'input');
                               }
                             }}
                           />
                           <div className="text-xs text-gray-400">
-                            Originalbilder (PNG/JPG) - Mehrere Dateien möglich
+                            Originalbild (PNG/JPG/WebP) - 600x600px
                           </div>
 
                           {/* Upload Progress */}
@@ -385,15 +504,14 @@ export default function ImageManagementPage() {
                                   e.currentTarget.style.display = 'none';
                                 }}
                               />
-                              {/* Show local previews if uploaded */}
-                              {imagePreviews[`${treatment.key}_result`]?.map((preview, index) => (
+                              {/* Show local preview if uploaded */}
+                              {imagePreviews[`${treatment.key}_result`]?.[0] && (
                                 <img
-                                  key={`local-${index}`}
-                                  src={preview}
-                                  alt={`Ergebnisbild ${index + 1} (Local)`}
+                                  src={imagePreviews[`${treatment.key}_result`][0]}
+                                  alt="Ergebnisbild (Local)"
                                   className="w-72 h-72 object-cover rounded border-2 border-gray-300"
                                 />
-                              ))}
+                              )}
                             </div>
                           </div>
 
@@ -403,14 +521,13 @@ export default function ImageManagementPage() {
                               fileInputRefs.current[`${treatment.key}_result`] = el;
                             }}
                             type="file"
-                            accept="image/png,image/jpeg,image/webp"
-                            multiple
+                            accept="image/webp"
                             disabled={uploading[`${treatment.key}_result`]}
                             className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-green-50 file:text-green-700 hover:file:bg-green-100 disabled:opacity-50"
                             onChange={e => {
-                              const files = e.target.files;
-                              if (files && files.length > 0) {
-                                handleFileUpload(treatment, files, 'result');
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                handleFileUpload(treatment, file, 'result');
                               }
                             }}
                           />
@@ -452,7 +569,9 @@ export default function ImageManagementPage() {
                               </div>
                             )}
 
-                          {/* Expected Filename */}
+                          <div className="text-xs text-gray-400">
+                            Ergebnisbild (WebP) - 600x600px
+                          </div>
                         </div>
                       </td>
                     </tr>
