@@ -31,8 +31,8 @@ function getAllLevel3Treatments(): Array<{
   return treatments;
 }
 
-// Valid UUID for access - replace this with your generated UUID
-const VALID_UUID = '799429c2-e866-48d0-83aa-945ed3053bce';
+// Valid UUID for access - read from environment variables
+const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
 
 export default function ImageManagementPage() {
   const treatments = getAllLevel3Treatments();
@@ -126,9 +126,14 @@ export default function ImageManagementPage() {
         }),
       });
 
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+
       const result = await response.json();
+      console.log('Full response result:', result);
 
       if (response.ok) {
+        console.log('✅ Upload successful, processing response...');
         setUploadProgress(prev => ({ ...prev, [uploadKey]: 100 }));
         setUploadStatus(prev => ({
           ...prev,
@@ -137,20 +142,34 @@ export default function ImageManagementPage() {
 
         // Store Cloudinary URL for persistence
         const previewKey = `${treatment.key}_${imageType}`;
-        setCloudinaryUrls(prev => ({
-          ...prev,
-          [previewKey]: [...(prev[previewKey] || []), result.filePath],
-        }));
+        console.log('Cloudinary response:', result);
+        console.log('Storing URL:', result.filePath);
+        console.log('Preview key:', previewKey);
+
+        setCloudinaryUrls(prev => {
+          const newUrls = [...(prev[previewKey] || []), result.filePath];
+          const updatedState = { ...prev, [previewKey]: newUrls };
+          console.log('🔄 State update details:');
+          console.log('  - previewKey:', previewKey);
+          console.log('  - result.filePath:', result.filePath);
+          console.log('  - previous state:', prev);
+          console.log('  - newUrls array:', newUrls);
+          console.log('  - updated state:', updatedState);
+          return updatedState;
+        });
 
         // Clear the file input
         if (fileInputRefs.current[uploadKey]) {
           fileInputRefs.current[uploadKey]!.value = '';
         }
       } else {
+        console.log('❌ Upload failed:', result);
         throw new Error(result.error || 'Upload failed');
       }
     } catch (error) {
-      console.error('Upload error:', error);
+      console.error('❌ Upload error caught:', error);
+      console.error('Error type:', typeof error);
+      console.error('Error message:', error instanceof Error ? error.message : 'Unknown error');
       setUploadStatus(prev => ({
         ...prev,
         [uploadKey]: `Upload failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -255,10 +274,24 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {(cloudinaryUrls[`${treatment.key}_input`] &&
-                              cloudinaryUrls[`${treatment.key}_input`].length > 0) ||
-                            (imagePreviews[`${treatment.key}_input`] &&
-                              imagePreviews[`${treatment.key}_input`].length > 0) ? (
+                            {(() => {
+                              const cloudinaryKey = `${treatment.key}_input`;
+                              const hasCloudinary =
+                                cloudinaryUrls[cloudinaryKey] &&
+                                cloudinaryUrls[cloudinaryKey].length > 0;
+                              const hasLocal =
+                                imagePreviews[cloudinaryKey] &&
+                                imagePreviews[cloudinaryKey].length > 0;
+                              console.log(`🔍 Render debug for ${treatment.key}_input:`, {
+                                cloudinaryKey,
+                                hasCloudinary,
+                                hasLocal,
+                                cloudinaryUrls: cloudinaryUrls[cloudinaryKey],
+                                imagePreviews: imagePreviews[cloudinaryKey],
+                                fullCloudinaryUrls: cloudinaryUrls,
+                              });
+                              return hasCloudinary || hasLocal;
+                            })() ? (
                               <div className="flex gap-2 flex-wrap justify-center">
                                 {/* Show Cloudinary URLs first (persistent) */}
                                 {cloudinaryUrls[`${treatment.key}_input`]?.map((url, index) => (
@@ -368,10 +401,23 @@ export default function ImageManagementPage() {
                         <div className="space-y-3">
                           {/* Image Preview Area */}
                           <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
-                            {(cloudinaryUrls[`${treatment.key}_result`] &&
-                              cloudinaryUrls[`${treatment.key}_result`].length > 0) ||
-                            (imagePreviews[`${treatment.key}_result`] &&
-                              imagePreviews[`${treatment.key}_result`].length > 0) ? (
+                            {(() => {
+                              const cloudinaryKey = `${treatment.key}_result`;
+                              const hasCloudinary =
+                                cloudinaryUrls[cloudinaryKey] &&
+                                cloudinaryUrls[cloudinaryKey].length > 0;
+                              const hasLocal =
+                                imagePreviews[cloudinaryKey] &&
+                                imagePreviews[cloudinaryKey].length > 0;
+                              console.log(`Debug for ${treatment.key}_result:`, {
+                                cloudinaryKey,
+                                hasCloudinary,
+                                hasLocal,
+                                cloudinaryUrls: cloudinaryUrls[cloudinaryKey],
+                                imagePreviews: imagePreviews[cloudinaryKey],
+                              });
+                              return hasCloudinary || hasLocal;
+                            })() ? (
                               <div className="flex gap-2 flex-wrap justify-center">
                                 {/* Show Cloudinary URLs first (persistent) */}
                                 {cloudinaryUrls[`${treatment.key}_result`]?.map((url, index) => (
