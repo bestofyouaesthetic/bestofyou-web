@@ -13,13 +13,13 @@ interface MenuDropdownProps {
 export default function MenuDropdown({ isOpen, lang, onItemClick, category }: MenuDropdownProps) {
   return (
     <div
-      className={`absolute shadow-lg z-40 transition-all duration-150 ease-in-out ${
+      className={`menu-dropdown absolute shadow-lg z-40 transition-all duration-150 ease-in-out ${
         isOpen
           ? 'opacity-100 transform translate-y-0'
           : 'opacity-0 transform -translate-y-1 pointer-events-none'
       }`}
       style={{
-        top: 'calc(100%)',
+        top: 'calc(100% - 1px)',
         [lang === 'ar' ? 'right' : 'left']: lang === 'ar' ? '0' : '0',
         background: 'white',
         borderRadius: '0 0 8px 8px',

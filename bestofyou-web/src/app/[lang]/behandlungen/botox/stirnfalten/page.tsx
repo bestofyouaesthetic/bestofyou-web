@@ -16,7 +16,7 @@ export default async function StirnfaltenPage({ params }: TreatmentPageProps) {
   return (
     <>
       <HeroSection
-        image={{ src: '/stirnfalten.png', alt: 'Stirnfalten Behandlung mit Botox®' }}
+        image={{ src: '/stirnfalten_lp.png', alt: 'Stirnfalten Behandlung mit Botox®' }}
         category="Faltenbehandlung"
         title={<>Stirnfalten unterspritzen mit Botox®</>}
         description="Stirnfalten entfernen in Bonn bei Best of You Aesthetics"

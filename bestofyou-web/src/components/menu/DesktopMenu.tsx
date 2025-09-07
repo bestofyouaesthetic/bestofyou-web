@@ -35,7 +35,6 @@ export default function DesktopMenu({
               lang === 'ar' ? 'py-4 text-base md:text-lg' : 'py-4 text-sm md:text-base'
             } ${activeMenu === category.titleKey ? 'text-[#C7B78B]' : ''}`}
             style={{ fontFamily: '"Nunito Sans", sans-serif' }}
-            onClick={onMenuClose}
           >
             {menuLabels[category.titleKey]}
           </Link>
