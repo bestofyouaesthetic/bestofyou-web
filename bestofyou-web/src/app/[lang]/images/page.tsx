@@ -44,13 +44,24 @@ export default function ImageManagementPage() {
   const [cloudinaryUrls, setCloudinaryUrls] = useState<{ [key: string]: string[] }>({});
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
 
-  // Check URL for valid UUID on page load
+  // Check URL for valid UUID on page load and load saved Cloudinary URLs
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const uuid = urlParams.get('uuid');
 
     if (uuid === VALID_UUID) {
       setIsAuthenticated(true);
+
+      // Load saved Cloudinary URLs from localStorage
+      const savedUrls = localStorage.getItem('cloudinaryUrls');
+      if (savedUrls) {
+        try {
+          const parsedUrls = JSON.parse(savedUrls);
+          setCloudinaryUrls(parsedUrls);
+        } catch (error) {
+          console.error('Error loading saved URLs:', error);
+        }
+      }
     }
   }, []);
 
@@ -126,14 +137,9 @@ export default function ImageManagementPage() {
         }),
       });
 
-      console.log('Response status:', response.status);
-      console.log('Response ok:', response.ok);
-
       const result = await response.json();
-      console.log('Full response result:', result);
 
       if (response.ok) {
-        console.log('✅ Upload successful, processing response...');
         setUploadProgress(prev => ({ ...prev, [uploadKey]: 100 }));
         setUploadStatus(prev => ({
           ...prev,
@@ -142,19 +148,14 @@ export default function ImageManagementPage() {
 
         // Store Cloudinary URL for persistence
         const previewKey = `${treatment.key}_${imageType}`;
-        console.log('Cloudinary response:', result);
-        console.log('Storing URL:', result.filePath);
-        console.log('Preview key:', previewKey);
 
         setCloudinaryUrls(prev => {
           const newUrls = [...(prev[previewKey] || []), result.filePath];
           const updatedState = { ...prev, [previewKey]: newUrls };
-          console.log('🔄 State update details:');
-          console.log('  - previewKey:', previewKey);
-          console.log('  - result.filePath:', result.filePath);
-          console.log('  - previous state:', prev);
-          console.log('  - newUrls array:', newUrls);
-          console.log('  - updated state:', updatedState);
+
+          // Save to localStorage for persistence
+          localStorage.setItem('cloudinaryUrls', JSON.stringify(updatedState));
+
           return updatedState;
         });
 
@@ -163,13 +164,10 @@ export default function ImageManagementPage() {
           fileInputRefs.current[uploadKey]!.value = '';
         }
       } else {
-        console.log('❌ Upload failed:', result);
         throw new Error(result.error || 'Upload failed');
       }
     } catch (error) {
-      console.error('❌ Upload error caught:', error);
-      console.error('Error type:', typeof error);
-      console.error('Error message:', error instanceof Error ? error.message : 'Unknown error');
+      console.error('Upload error:', error);
       setUploadStatus(prev => ({
         ...prev,
         [uploadKey]: `Upload failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
