@@ -1,7 +1,6 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
 import HeroSection from '@/components/HeroSection';
-import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
 import { IconType } from '@/util/icons';
 
 interface TreatmentPageProps {
@@ -25,20 +24,6 @@ export default async function StirnfaltenPage({ params }: TreatmentPageProps) {
           href: `/${lang}/kontakt?treatment=stirnfalten`,
           text: 'Termin vereinbaren',
           icon: 'CALENDAR' as IconType,
-        }}
-      />
-
-      <GenericTwoColumnSection
-        image={{
-          src: '/faltenbehandlung.webp',
-          alt: 'Stirnfalten Behandlung',
-        }}
-        imagePosition="right"
-        title="Stirnfalten effektiv behandeln"
-        description="Mit der Botox® Behandlung können wir Stirnfalten gezielt und effektiv reduzieren. Die Behandlung ist schnell, sicher und führt zu natürlich aussehenden Ergebnissen."
-        button={{
-          text: 'Jetzt beraten lassen',
-          href: `/${lang}/kontakt?treatment=stirnfalten`,
         }}
       />
     </>
