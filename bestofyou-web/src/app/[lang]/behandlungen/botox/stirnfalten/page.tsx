@@ -15,7 +15,7 @@ export default async function StirnfaltenPage({ params }: TreatmentPageProps) {
 
   return (
     <>
-<HeroSection
+      <HeroSection
         image={{ src: '/sf4.webp', alt: 'Stirnfalten Behandlung mit Botox®' }}
         category="Faltenbehandlung"
         title={<>Stirnfalten unterspritzen mit Botox®</>}

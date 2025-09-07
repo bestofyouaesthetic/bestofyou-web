@@ -85,7 +85,8 @@ export default function HeroSection({
               <img
                 src={image.src}
                 alt={image.alt}
-                className="w-full h-full object-cover object-bottom border-0 outline-none lg:absolute lg:bottom-0 lg:-right-12 2xl:-right-64 lg:h-full lg:w-auto lg:max-w-none lg:object-contain lg:object-right-bottom"
+                className="w-full h-full object-cover object-left lg:absolute lg:inset-0 lg:right-0 lg:w-auto lg:h-full lg:object-cover lg:object-left"
+                style={{ overflow: 'visible' }}
               />
             </picture>
           </section>
