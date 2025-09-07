@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { renderIcon, IconType } from '@/util/icons';
+import ClientImageWithFallback from './ClientImageWithFallback';
 
 interface CTAConfig {
   href: string;
@@ -82,15 +83,15 @@ export default function HeroSection({
 
           {/* Image - Right Column */}
           <section className="relative w-full h-full lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none overflow-visible">
-            <picture className="block w-full h-full">
-              <source srcSet={image.src} type="image/webp" />
-              <img
-                src={image.fallbackSrc || image.src}
+            <div className="block w-full h-full">
+              <ClientImageWithFallback
+                src={image.src}
+                fallbackSrc={image.fallbackSrc}
                 alt={image.alt}
                 className="w-full h-full object-cover object-left lg:absolute lg:inset-0 lg:right-0 lg:w-auto lg:h-full lg:object-cover lg:object-left"
                 style={{ overflow: 'visible' }}
               />
-            </picture>
+            </div>
           </section>
         </div>
       </div>
