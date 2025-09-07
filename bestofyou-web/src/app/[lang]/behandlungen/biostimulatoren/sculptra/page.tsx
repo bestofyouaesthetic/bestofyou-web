@@ -1,6 +1,7 @@
 import React from 'react';
-import ComingSoonTreatmentPage from '@/components/ComingSoonTreatmentPage';
 import { Lang } from '@/types/translations';
+import HeroSection from '@/components/HeroSection';
+import { IconType } from '@/util/icons';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,7 +12,27 @@ interface TreatmentPageProps {
 export default async function sculptraPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="sculptra" />;
+  return (
+    <>
+      <HeroSection
+        image={{
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/sculptra/sculptra_2.webp',
+          fallbackSrc:
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/sculptra/sculptra_1.webp',
+          alt: 'Sculptra Behandlung',
+        }}
+        category="Biostimulatoren"
+        title={<>Sculptra Behandlung</>}
+        description="Sculptra in Bonn bei Best of You Aesthetics"
+        bgColor="bg-gray-50"
+        cta={{
+          href: `/${lang}/kontakt?treatment=sculptra`,
+          text: 'Termin vereinbaren',
+          icon: 'CALENDAR' as IconType,
+        }}
+      />
+    </>
+  );
 }
 
 export async function generateStaticParams() {

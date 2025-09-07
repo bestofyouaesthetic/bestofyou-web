@@ -62,6 +62,17 @@ export default function ImageManagementPage() {
           console.error('Error loading saved URLs:', error);
         }
       }
+
+      // Add hardcoded Cloudinary URLs for testing
+      setCloudinaryUrls(prev => ({
+        ...prev,
+        augenbrauenlifting_input: [
+          'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_1.webp',
+        ],
+        augenbrauenlifting_result: [
+          'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_2.webp',
+        ],
+      }));
     }
   }, []);
 

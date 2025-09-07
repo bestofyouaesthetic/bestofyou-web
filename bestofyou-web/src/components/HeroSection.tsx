@@ -12,6 +12,7 @@ interface HeroSectionProps {
   image: {
     src: string;
     alt: string;
+    fallbackSrc?: string; // Fallback image if main image fails to load
   };
   category: string;
   title: React.ReactNode;
@@ -82,8 +83,9 @@ export default function HeroSection({
           {/* Image - Right Column */}
           <section className="relative w-full h-full lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none overflow-visible">
             <picture className="block w-full h-full">
+              <source srcSet={image.src} type="image/webp" />
               <img
-                src={image.src}
+                src={image.fallbackSrc || image.src}
                 alt={image.alt}
                 className="w-full h-full object-cover object-left lg:absolute lg:inset-0 lg:right-0 lg:w-auto lg:h-full lg:object-cover lg:object-left"
                 style={{ overflow: 'visible' }}

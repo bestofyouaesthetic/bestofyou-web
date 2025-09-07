@@ -1,6 +1,7 @@
 import React from 'react';
-import ComingSoonTreatmentPage from '@/components/ComingSoonTreatmentPage';
 import { Lang } from '@/types/translations';
+import HeroSection from '@/components/HeroSection';
+import { IconType } from '@/util/icons';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -8,10 +9,30 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function jawlineContouringPage({ params }: TreatmentPageProps) {
+export default async function jawlinecontouringPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
 
-  return <ComingSoonTreatmentPage lang={lang} treatmentSlug="jawlinecontouring" />;
+  return (
+    <>
+      <HeroSection
+        image={{
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/jawlinecontouring/jawlinecontouring_2.webp',
+          fallbackSrc:
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/jawlinecontouring/jawlinecontouring_1.webp',
+          alt: 'Jawline Contouring mit Hyaluron',
+        }}
+        category="Hyaluronbehandlung"
+        title={<>Jawline Contouring mit Hyaluron</>}
+        description="Jawline Contouring in Bonn bei Best of You Aesthetics"
+        bgColor="bg-gray-50"
+        cta={{
+          href: `/${lang}/kontakt?treatment=jawlinecontouring`,
+          text: 'Termin vereinbaren',
+          icon: 'CALENDAR' as IconType,
+        }}
+      />
+    </>
+  );
 }
 
 export async function generateStaticParams() {
