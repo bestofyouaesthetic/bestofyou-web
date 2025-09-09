@@ -371,11 +371,14 @@ export default function ImageManagementPage() {
 
         // Check format for result images
         if (imageType === 'result') {
-          const isWebP = file.type === 'image/webp' || file.name.toLowerCase().endsWith('.webp');
-          if (!isWebP) {
+          const isValidFormat = 
+            file.type === 'image/webp' || file.name.toLowerCase().endsWith('.webp') ||
+            file.type === 'image/png' || file.name.toLowerCase().endsWith('.png') ||
+            file.type === 'image/jpeg' || file.name.toLowerCase().endsWith('.jpg') || file.name.toLowerCase().endsWith('.jpeg');
+          if (!isValidFormat) {
             resolve({
               valid: false,
-              message: `Result images must be in WebP format. Current format: ${file.type || 'unknown'}`,
+              message: `Result images must be in PNG, JPG, or WebP format. Current format: ${file.type || 'unknown'}`,
             });
             return;
           }
@@ -811,7 +814,7 @@ export default function ImageManagementPage() {
                               fileInputRefs.current[`${treatment.key}_result`] = el;
                             }}
                             type="file"
-                            accept="image/webp"
+                            accept="image/png,image/jpeg,image/webp"
                             disabled={uploading[`${treatment.key}_result`]}
                             className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-green-50 file:text-green-700 hover:file:bg-green-100 disabled:opacity-50"
                             onChange={e => {
@@ -860,7 +863,7 @@ export default function ImageManagementPage() {
                             )}
 
                           <div className="text-xs text-gray-400">
-                            Ergebnisbild (WebP) - 600x600px<br />
+                            Ergebnisbild (PNG/JPG/WebP) - 600x600px<br />
                             <span className="text-green-400 font-medium">
                               Dateiname: {treatment.key}_2.webp
                             </span>
