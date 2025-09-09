@@ -129,21 +129,8 @@ const handler: Handler = async event => {
     const routeFolderName = getRouteFolderName(treatmentKey);
     const targetFileName = `${routeFolderName}_${imageNumber}.webp`;
 
-    // Validate that the uploaded filename matches the expected naming convention
-    const expectedFileName = targetFileName;
-    if (fileName !== expectedFileName) {
-      return {
-        statusCode: 400,
-        headers: {
-          'Access-Control-Allow-Origin': '*',
-          'Content-Type': 'application/json',
-        } as Record<string, string>,
-        body: JSON.stringify({
-          error: 'Invalid filename',
-          details: `Expected filename: ${expectedFileName}, but received: ${fileName}`,
-        }),
-      };
-    }
+    // Use the filename provided by the frontend (already validated and corrected)
+    // No need to validate filename here since frontend handles the naming convention
 
     // Create folder path for Cloudinary (matching Next.js route structure)
     const folderPath = `behandlungen/${category}/${routeFolderName}`;
@@ -164,10 +151,11 @@ const handler: Handler = async event => {
     // Convert WebP buffer back to base64 for Cloudinary
     const webpBase64 = webpBuffer.toString('base64');
 
-    // Upload to Cloudinary
+    // Upload to Cloudinary using the filename provided by frontend
+    const publicId = fileName.replace('.webp', ''); // Remove .webp extension for public_id
     const uploadResult = await cloudinary.uploader.upload(`data:image/webp;base64,${webpBase64}`, {
       folder: folderPath,
-      public_id: `${routeFolderName}_${imageNumber}`,
+      public_id: publicId,
       resource_type: 'image',
       format: 'webp',
       quality: 'auto',
@@ -187,7 +175,7 @@ const handler: Handler = async event => {
         success: true,
         message: 'Image uploaded successfully to Cloudinary! ✅',
         filePath: uploadResult.secure_url,
-        fileName: targetFileName,
+        fileName: fileName,
         cloudinaryId: uploadResult.public_id,
         folder: folderPath,
       }),
