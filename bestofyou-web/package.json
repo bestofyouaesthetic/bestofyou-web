@@ -17,29 +17,29 @@
     "convert-images": "tsx scripts/batch-convert-images.ts"
   },
   "dependencies": {
-    "@netlify/functions": "^4.1.8",
-    "cloudinary": "^2.7.0",
-    "lucide-react": "^0.525.0",
+    "@netlify/functions": "4.1.8",
+    "cloudinary": "2.7.0",
+    "lucide-react": "0.525.0",
     "next": "15.3.3",
-    "node-fetch": "^3.3.2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "resend": "^4.6.0",
-    "sharp": "^0.34.3"
+    "node-fetch": "3.3.2",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "resend": "4.6.0",
+    "sharp": "0.34.3"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^24.0.10",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.17",
-    "eslint": "^9",
+    "@eslint/eslintrc": "3",
+    "@types/node": "24.0.10",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "autoprefixer": "10.4.17",
+    "eslint": "9",
     "eslint-config-next": "15.3.3",
-    "netlify-cli": "^22.2.1",
-    "postcss": "^8.4.35",
-    "prettier": "^3.5.3",
-    "tailwindcss": "^3.4.1",
-    "tsx": "^4.19.2",
-    "typescript": "^5"
+    "netlify-cli": "22.2.1",
+    "postcss": "8.4.35",
+    "prettier": "3.5.3",
+    "tailwindcss": "3.4.1",
+    "tsx": "4.19.2",
+    "typescript": "5"
   }
 }
