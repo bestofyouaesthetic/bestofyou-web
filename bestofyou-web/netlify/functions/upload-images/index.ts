@@ -77,10 +77,28 @@ cloudinary.config({
 });
 
 const handler: Handler = async event => {
+  // Handle CORS preflight requests
+  if (event.httpMethod === 'OPTIONS') {
+    return {
+      statusCode: 200,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Content-Type': 'application/json',
+      } as Record<string, string>,
+      body: '',
+    };
+  }
+
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+      } as Record<string, string>,
       body: JSON.stringify({ error: 'Method not allowed' }),
     };
   }
@@ -148,7 +166,7 @@ const handler: Handler = async event => {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Headers': 'Content-Type',
         'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      },
+      } as Record<string, string>,
       body: JSON.stringify({
         success: true,
         message: 'Image uploaded successfully to Cloudinary! ✅',
@@ -162,6 +180,10 @@ const handler: Handler = async event => {
     console.error('Upload error:', error);
     return {
       statusCode: 500,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+      } as Record<string, string>,
       body: JSON.stringify({
         error: 'Internal server error',
         details: error instanceof Error ? error.message : 'Unknown error',

@@ -277,19 +277,22 @@ export default function ImageManagementPage() {
       setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Uploading to server...' }));
 
       // Upload to serverless function
-      const response = await fetch('/.netlify/functions/upload-images', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          treatmentKey: treatment.key,
-          category: treatment.categoryKey,
-          imageType,
-          imageData,
-          fileName: file.name,
-        }),
-      });
+      const response = await fetch(
+        'https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            treatmentKey: treatment.key,
+            category: treatment.categoryKey,
+            imageType,
+            imageData,
+            fileName: file.name,
+          }),
+        }
+      );
 
       const result = await response.json();
 
@@ -330,8 +333,24 @@ export default function ImageManagementPage() {
       const img = new Image();
       const url = URL.createObjectURL(file);
 
+      // Add debugging
+      console.log('Validating image:', {
+        fileName: file.name,
+        fileType: file.type,
+        fileSize: file.size,
+        imageType,
+        url: url.substring(0, 50) + '...',
+      });
+
       img.onload = () => {
         URL.revokeObjectURL(url);
+
+        console.log('Image loaded successfully:', {
+          width: img.width,
+          height: img.height,
+          naturalWidth: img.naturalWidth,
+          naturalHeight: img.naturalHeight,
+        });
 
         // Check dimensions
         if (img.width !== 600 || img.height !== 600) {
@@ -357,11 +376,18 @@ export default function ImageManagementPage() {
         resolve({ valid: true, message: 'Image is valid' });
       };
 
-      img.onerror = () => {
+      img.onerror = error => {
+        console.error('Image failed to load:', error);
+        console.log('File details:', {
+          name: file.name,
+          type: file.type,
+          size: file.size,
+          lastModified: file.lastModified,
+        });
         URL.revokeObjectURL(url);
         resolve({
           valid: false,
-          message: 'Invalid image file',
+          message: 'Invalid image file - failed to load in browser',
         });
       };
 
