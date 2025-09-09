@@ -381,14 +381,17 @@ export default function ImageManagementPage() {
           naturalHeight: img.naturalHeight,
         });
 
-        // Check dimensions
-        if (img.width !== 600 || img.height !== 600) {
+        // Check dimensions - allow any size, backend will resize to 600x600
+        if (img.width < 100 || img.height < 100) {
           resolve({
             valid: false,
-            message: `Image must be exactly 600x600 pixels. Current size: ${img.width}x${img.height}px`,
+            message: `Image is too small. Minimum size: 100x100 pixels. Current size: ${img.width}x${img.height}px`,
           });
           return;
         }
+        
+        // Log dimension info for user feedback
+        console.log(`Image will be resized from ${img.width}x${img.height}px to 600x600px`);
 
         // Check format for result images
         if (imageType === 'result') {
@@ -502,7 +505,7 @@ export default function ImageManagementPage() {
                   <div>
                     <div className="font-medium mb-2">Eingabebild:</div>
                     <ul className="text-sm space-y-1 ml-4">
-                      <li>• 600x600 Pixel (PNG/JPG)</li>
+                      <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG)</li>
                       <li>• Aus Midjourney oder bereits vorhanden</li>
                       <li>• Weißer Hintergrund (wird später entfernt)</li>
                       <li>• Gesicht und Oberkörper sichtbar</li>
@@ -512,7 +515,7 @@ export default function ImageManagementPage() {
                   <div>
                     <div className="font-medium mb-2">Ergebnisbild:</div>
                     <ul className="text-sm space-y-1 ml-4">
-                      <li>• 600x600 Pixel (WebP)</li>
+                      <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG/WebP)</li>
                       <li>• Hintergrund entfernt</li>
                       <li>• In WebP konvertiert</li>
                       <li>• Markierungen (via ProCreate App)</li>
@@ -621,7 +624,7 @@ export default function ImageManagementPage() {
                             }}
                           />
                           <div className="text-xs text-gray-400">
-                            Originalbild (PNG/JPG/WebP) - 600x600px
+                            Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
                             {imagePreviews[`${treatment.key}_input`]?.[0] && (
                               <>
                                 <br />
@@ -882,7 +885,7 @@ export default function ImageManagementPage() {
                             )}
 
                           <div className="text-xs text-gray-400">
-                            Ergebnisbild (PNG/JPG/WebP) - 600x600px
+                            Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
                             {imagePreviews[`${treatment.key}_result`]?.[0] && (
                               <>
                                 <br />
