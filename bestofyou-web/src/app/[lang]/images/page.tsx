@@ -142,18 +142,15 @@ export default function ImageManagementPage() {
     const imageNumber = imageType === 'input' ? '1' : '2';
     const folderName = getRouteFolderName(treatmentKey);
 
-    return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_${imageNumber}.webp`;
+    // Return URL without extension - Cloudinary will serve the correct format
+    return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_${imageNumber}`;
   };
 
-  // Download image function
-  const downloadImage = (url: string, filename: string) => {
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  // Download image function - opens in new tab
+  const downloadImage = (url: string) => {
+    window.open(url, '_blank');
   };
+
 
   // Open preview modal
   const openPreviewModal = (treatment: { key: MenuKey; categoryKey: MenuKey }) => {
@@ -278,7 +275,9 @@ export default function ImageManagementPage() {
 
       // Generate expected filename based on treatment and image type
       const imageNumber = imageType === 'input' ? '1' : '2';
-      const expectedFileName = `${treatment.key}_${imageNumber}.webp`;
+      // Preserve original file extension for both input and result images
+      const originalExtension = file.name.split('.').pop()?.toLowerCase() || 'webp';
+      const expectedFileName = `${treatment.key}_${imageNumber}.${originalExtension}`;
 
       // Get the base URL for the upload function
       const getUploadUrl = () => {
@@ -456,6 +455,7 @@ export default function ImageManagementPage() {
       [previewKey]: [`data:image/${file.type.split('/')[1]};base64,${preview}`],
     }));
 
+
     // Upload the file
     await uploadImage(treatment, file, imageType);
   };
@@ -582,13 +582,10 @@ export default function ImageManagementPage() {
                             {/* Download Button for Input Image */}
                             <button
                               onClick={() =>
-                                downloadImage(
-                                  getCloudinaryUrl(treatment.key, 'input'),
-                                  `${treatment.key}_1.webp`
-                                )
+                                downloadImage(getCloudinaryUrl(treatment.key, 'input'))
                               }
                               className="absolute top-2 right-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                              title="Download Input Image"
+                              title="Open Input Image in New Tab"
                             >
                               <svg
                                 className="w-3 h-3"
@@ -603,7 +600,7 @@ export default function ImageManagementPage() {
                                   d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                                 />
                               </svg>
-                              Download
+                              Open
                             </button>
                           </div>
 
@@ -808,13 +805,10 @@ export default function ImageManagementPage() {
                             {/* Download Button for Result Image */}
                             <button
                               onClick={() =>
-                                downloadImage(
-                                  getCloudinaryUrl(treatment.key, 'result'),
-                                  `${treatment.key}_2.webp`
-                                )
+                                downloadImage(getCloudinaryUrl(treatment.key, 'result'))
                               }
                               className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                              title="Download Result Image"
+                              title="Open Result Image in New Tab"
                             >
                               <svg
                                 className="w-3 h-3"
@@ -829,7 +823,7 @@ export default function ImageManagementPage() {
                                   d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                                 />
                               </svg>
-                              Download
+                              Open
                             </button>
                           </div>
 
@@ -979,10 +973,7 @@ export default function ImageManagementPage() {
                   <button
                     onClick={() =>
                       previewModal.treatment &&
-                      downloadImage(
-                        getCloudinaryUrl(previewModal.treatment.key, 'input'),
-                        `${previewModal.treatment.key}_1.webp`
-                      )
+                      downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'input'))
                     }
                     className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
                   >
@@ -994,7 +985,7 @@ export default function ImageManagementPage() {
                         d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                       />
                     </svg>
-                    Download Input Image
+                    Open Input Image
                   </button>
                 </div>
 
@@ -1041,10 +1032,7 @@ export default function ImageManagementPage() {
                   <button
                     onClick={() =>
                       previewModal.treatment &&
-                      downloadImage(
-                        getCloudinaryUrl(previewModal.treatment.key, 'result'),
-                        `${previewModal.treatment.key}_2.webp`
-                      )
+                      downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'result'))
                     }
                     className="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
                   >
@@ -1056,7 +1044,7 @@ export default function ImageManagementPage() {
                         d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                       />
                     </svg>
-                    Download Result Image
+                    Open Result Image
                   </button>
                 </div>
               </div>
