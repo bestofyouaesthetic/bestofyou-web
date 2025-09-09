@@ -521,22 +521,27 @@ export default function ImageManagementPage() {
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
                   {treatments.map(treatment => (
-                    <tr key={treatment.key} className="hover:bg-gray-50">
+                    <tr key={treatment.key} className="hover:bg-gray-50 border-b border-gray-100">
                       {/* Input Image */}
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-6">
                         <div className="space-y-3">
                           {/* Image Preview Area */}
-                          <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                            <div className="flex gap-2 flex-wrap justify-center">
-                              {/* Show predefined Cloudinary URL for input image (_1.webp) */}
-                              {imageExists[`${treatment.key}_input`] && (
+                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                            <div className="flex flex-col items-center justify-center gap-2">
+                              {/* Show local preview if uploaded (priority over Cloudinary) */}
+                              {imagePreviews[`${treatment.key}_input`]?.[0] ? (
+                                <img
+                                  src={imagePreviews[`${treatment.key}_input`][0]}
+                                  alt="Eingabebild (Local)"
+                                  className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                />
+                              ) : imageExists[`${treatment.key}_input`] ? (
                                 <img
                                   src={getCloudinaryUrl(treatment.key, 'input')}
                                   alt={`Eingabebild (${treatment.key}_1.webp)`}
                                   className="w-72 h-72 object-cover rounded border-2 border-blue-300"
                                 />
-                              )}
-                              {!imageExists[`${treatment.key}_input`] && (
+                              ) : (
                                 <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
                                   <button
                                     onClick={() => checkImageExists(treatment.key, 'input')}
@@ -545,14 +550,6 @@ export default function ImageManagementPage() {
                                     Check for Input Image
                                   </button>
                                 </div>
-                              )}
-                              {/* Show local preview if uploaded */}
-                              {imagePreviews[`${treatment.key}_input`]?.[0] && (
-                                <img
-                                  src={imagePreviews[`${treatment.key}_input`][0]}
-                                  alt="Eingabebild (Local)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-gray-300"
-                                />
                               )}
                             </div>
 
@@ -652,7 +649,7 @@ export default function ImageManagementPage() {
                       </td>
 
                       {/* Treatment Name */}
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-6">
                         <div className="text-sm font-medium text-gray-900">{treatment.name}</div>
                         <div className="text-xs text-gray-500 mt-1">{treatment.category}</div>
                         <div className="text-xs text-gray-400 font-mono mt-1">{treatment.key}</div>
@@ -752,20 +749,25 @@ export default function ImageManagementPage() {
                       </td>
 
                       {/* Result Image */}
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-6">
                         <div className="space-y-3">
                           {/* Image Preview Area */}
-                          <div className="w-full h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                            <div className="flex gap-2 flex-wrap justify-center">
-                              {/* Show predefined Cloudinary URL for result image (_2.webp) */}
-                              {imageExists[`${treatment.key}_result`] && (
+                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                            <div className="flex flex-col items-center justify-center gap-2">
+                              {/* Show local preview if uploaded (priority over Cloudinary) */}
+                              {imagePreviews[`${treatment.key}_result`]?.[0] ? (
+                                <img
+                                  src={imagePreviews[`${treatment.key}_result`][0]}
+                                  alt="Ergebnisbild (Local)"
+                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                />
+                              ) : imageExists[`${treatment.key}_result`] ? (
                                 <img
                                   src={getCloudinaryUrl(treatment.key, 'result')}
                                   alt={`Ergebnisbild (${treatment.key}_2.webp)`}
                                   className="w-72 h-72 object-cover rounded border-2 border-green-300"
                                 />
-                              )}
-                              {!imageExists[`${treatment.key}_result`] && (
+                              ) : (
                                 <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
                                   <button
                                     onClick={() => checkImageExists(treatment.key, 'result')}
@@ -774,14 +776,6 @@ export default function ImageManagementPage() {
                                     Check for Result Image
                                   </button>
                                 </div>
-                              )}
-                              {/* Show local preview if uploaded */}
-                              {imagePreviews[`${treatment.key}_result`]?.[0] && (
-                                <img
-                                  src={imagePreviews[`${treatment.key}_result`][0]}
-                                  alt="Ergebnisbild (Local)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-gray-300"
-                                />
                               )}
                             </div>
 
