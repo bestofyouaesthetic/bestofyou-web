@@ -129,6 +129,22 @@ const handler: Handler = async event => {
     const routeFolderName = getRouteFolderName(treatmentKey);
     const targetFileName = `${routeFolderName}_${imageNumber}.webp`;
 
+    // Validate that the uploaded filename matches the expected naming convention
+    const expectedFileName = targetFileName;
+    if (fileName !== expectedFileName) {
+      return {
+        statusCode: 400,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type': 'application/json',
+        } as Record<string, string>,
+        body: JSON.stringify({
+          error: 'Invalid filename',
+          details: `Expected filename: ${expectedFileName}, but received: ${fileName}`,
+        }),
+      };
+    }
+
     // Create folder path for Cloudinary (matching Next.js route structure)
     const folderPath = `behandlungen/${category}/${routeFolderName}`;
 

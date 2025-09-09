@@ -276,6 +276,10 @@ export default function ImageManagementPage() {
       setUploadProgress(prev => ({ ...prev, [uploadKey]: 50 }));
       setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Uploading to server...' }));
 
+      // Generate expected filename based on treatment and image type
+      const imageNumber = imageType === 'input' ? '1' : '2';
+      const expectedFileName = `${treatment.key}_${imageNumber}.webp`;
+
       // Upload to serverless function
       const response = await fetch(
         'https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images',
@@ -289,7 +293,7 @@ export default function ImageManagementPage() {
             category: treatment.categoryKey,
             imageType,
             imageData,
-            fileName: file.name,
+            fileName: expectedFileName,
           }),
         }
       );
@@ -311,7 +315,11 @@ export default function ImageManagementPage() {
           fileInputRefs.current[uploadKey]!.value = '';
         }
       } else {
-        throw new Error(result.error || 'Upload failed');
+        // Show detailed error message including filename validation
+        const errorMessage = result.details 
+          ? `${result.error}: ${result.details}`
+          : result.error || 'Upload failed';
+        throw new Error(errorMessage);
       }
     } catch (error) {
       console.error('Upload error:', error);
@@ -590,7 +598,10 @@ export default function ImageManagementPage() {
                             }}
                           />
                           <div className="text-xs text-gray-400">
-                            Originalbild (PNG/JPG/WebP) - 600x600px
+                            Originalbild (PNG/JPG/WebP) - 600x600px<br />
+                            <span className="text-blue-400 font-medium">
+                              Dateiname: {treatment.key}_1.webp
+                            </span>
                           </div>
 
                           {/* Upload Progress */}
@@ -849,7 +860,10 @@ export default function ImageManagementPage() {
                             )}
 
                           <div className="text-xs text-gray-400">
-                            Ergebnisbild (WebP) - 600x600px
+                            Ergebnisbild (WebP) - 600x600px<br />
+                            <span className="text-green-400 font-medium">
+                              Dateiname: {treatment.key}_2.webp
+                            </span>
                           </div>
                         </div>
                       </td>
