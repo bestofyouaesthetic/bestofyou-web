@@ -301,6 +301,7 @@ export default function ImageManagementPage() {
         // Default to current origin for production
         const defaultUrl = `${window.location.origin}/.netlify/functions/upload-images`;
         console.log('Using default upload URL:', defaultUrl);
+        console.log('Current origin:', window.location.origin);
         return defaultUrl;
       };
 
