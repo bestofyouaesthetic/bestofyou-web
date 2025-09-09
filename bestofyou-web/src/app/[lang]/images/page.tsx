@@ -280,23 +280,45 @@ export default function ImageManagementPage() {
       const imageNumber = imageType === 'input' ? '1' : '2';
       const expectedFileName = `${treatment.key}_${imageNumber}.webp`;
 
-      // Upload to serverless function
-      const response = await fetch(
-        'https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            treatmentKey: treatment.key,
-            category: treatment.categoryKey,
-            imageType,
-            imageData,
-            fileName: expectedFileName,
-          }),
+      // Get the base URL for the upload function
+      const getUploadUrl = () => {
+        // Check for URL parameter first (for testing different environments)
+        const urlParams = new URLSearchParams(window.location.search);
+        const customUrl = urlParams.get('uploadUrl');
+        if (customUrl) {
+          console.log('Using custom upload URL from query param:', customUrl);
+          return customUrl;
         }
-      );
+
+        // Check for environment variable
+        if (process.env.NEXT_PUBLIC_UPLOAD_URL) {
+          console.log(
+            'Using upload URL from environment variable:',
+            process.env.NEXT_PUBLIC_UPLOAD_URL
+          );
+          return process.env.NEXT_PUBLIC_UPLOAD_URL;
+        }
+
+        // Default to current origin for production
+        const defaultUrl = `${window.location.origin}/.netlify/functions/upload-images`;
+        console.log('Using default upload URL:', defaultUrl);
+        return defaultUrl;
+      };
+
+      // Upload to serverless function
+      const response = await fetch(getUploadUrl(), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          treatmentKey: treatment.key,
+          category: treatment.categoryKey,
+          imageType,
+          imageData,
+          fileName: expectedFileName,
+        }),
+      });
 
       const result = await response.json();
 
@@ -316,7 +338,7 @@ export default function ImageManagementPage() {
         }
       } else {
         // Show detailed error message including filename validation
-        const errorMessage = result.details 
+        const errorMessage = result.details
           ? `${result.error}: ${result.details}`
           : result.error || 'Upload failed';
         throw new Error(errorMessage);
@@ -371,10 +393,14 @@ export default function ImageManagementPage() {
 
         // Check format for result images
         if (imageType === 'result') {
-          const isValidFormat = 
-            file.type === 'image/webp' || file.name.toLowerCase().endsWith('.webp') ||
-            file.type === 'image/png' || file.name.toLowerCase().endsWith('.png') ||
-            file.type === 'image/jpeg' || file.name.toLowerCase().endsWith('.jpg') || file.name.toLowerCase().endsWith('.jpeg');
+          const isValidFormat =
+            file.type === 'image/webp' ||
+            file.name.toLowerCase().endsWith('.webp') ||
+            file.type === 'image/png' ||
+            file.name.toLowerCase().endsWith('.png') ||
+            file.type === 'image/jpeg' ||
+            file.name.toLowerCase().endsWith('.jpg') ||
+            file.name.toLowerCase().endsWith('.jpeg');
           if (!isValidFormat) {
             resolve({
               valid: false,
