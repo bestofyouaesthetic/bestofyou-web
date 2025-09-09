@@ -601,10 +601,15 @@ export default function ImageManagementPage() {
                             }}
                           />
                           <div className="text-xs text-gray-400">
-                            Originalbild (PNG/JPG/WebP) - 600x600px<br />
-                            <span className="text-blue-400 font-medium">
-                              Dateiname: {treatment.key}_1.webp
-                            </span>
+                            Originalbild (PNG/JPG/WebP) - 600x600px
+                            {imagePreviews[`${treatment.key}_input`]?.[0] && (
+                              <>
+                                <br />
+                                <span className="text-blue-400 font-medium">
+                                  Dateiname: {treatment.key}_1.webp
+                                </span>
+                              </>
+                            )}
                           </div>
 
                           {/* Upload Progress */}
@@ -863,10 +868,15 @@ export default function ImageManagementPage() {
                             )}
 
                           <div className="text-xs text-gray-400">
-                            Ergebnisbild (PNG/JPG/WebP) - 600x600px<br />
-                            <span className="text-green-400 font-medium">
-                              Dateiname: {treatment.key}_2.webp
-                            </span>
+                            Ergebnisbild (PNG/JPG/WebP) - 600x600px
+                            {imagePreviews[`${treatment.key}_result`]?.[0] && (
+                              <>
+                                <br />
+                                <span className="text-green-400 font-medium">
+                                  Dateiname: {treatment.key}_2.webp
+                                </span>
+                              </>
+                            )}
                           </div>
                         </div>
                       </td>
