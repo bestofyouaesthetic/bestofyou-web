@@ -628,7 +628,7 @@ export default function ImageManagementPage() {
                               <>
                                 <br />
                                 <span className="text-blue-400 font-medium">
-                                  Dateiname: {treatment.key}_1.webp
+                                  Dateiname: {getRouteFolderName(treatment.key)}_1.webp
                                 </span>
                               </>
                             )}
@@ -889,7 +889,7 @@ export default function ImageManagementPage() {
                               <>
                                 <br />
                                 <span className="text-green-400 font-medium">
-                                  Dateiname: {treatment.key}_2.webp
+                                  Dateiname: {getRouteFolderName(treatment.key)}_2.webp
                                 </span>
                               </>
                             )}
