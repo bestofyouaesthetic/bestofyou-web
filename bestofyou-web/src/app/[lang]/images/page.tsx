@@ -31,11 +31,25 @@ function getAllLevel3Treatments(): Array<{
   return treatments;
 }
 
+// Get all Level 2 categories from menu config
+function getAllLevel2Categories(): Array<{
+  key: MenuKey;
+  name: string;
+  categoryKey: MenuKey;
+}> {
+  return menuConfig.map(category => ({
+    key: category.titleKey,
+    name: menuLabels[category.titleKey],
+    categoryKey: category.titleKey,
+  }));
+}
+
 // Valid UUID for access - read from environment variables
 const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
 
 export default function ImageManagementPage() {
   const treatments = getAllLevel3Treatments();
+  const categories = getAllLevel2Categories();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [uploading, setUploading] = useState<{ [key: string]: boolean }>({});
   const [uploadProgress, setUploadProgress] = useState<{ [key: string]: number }>({});
@@ -133,7 +147,17 @@ export default function ImageManagementPage() {
       bodyshaping: 'bodyshaping',
     };
 
-    // Find the category for this treatment
+    // Check if this is a category key (Level 2)
+    const isCategory = menuConfig.some(cat => cat.titleKey === treatmentKey);
+    
+    if (isCategory) {
+      // For categories, use the category name directly
+      const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
+      const imageNumber = imageType === 'input' ? '1' : '2';
+      return `${baseUrl}/${categoryPath}/${categoryPath}_${imageNumber}`;
+    }
+
+    // For treatments (Level 3), find the category
     const category = menuConfig.find(cat => cat.itemKeys.includes(treatmentKey));
 
     if (!category) return '';
@@ -255,11 +279,11 @@ export default function ImageManagementPage() {
 
   // Upload image function
   const uploadImage = async (
-    treatment: { key: MenuKey; categoryKey: MenuKey },
+    item: { key: MenuKey; categoryKey: MenuKey },
     file: File,
     imageType: 'input' | 'result'
   ) => {
-    const uploadKey = `${treatment.key}_${imageType}`;
+    const uploadKey = `${item.key}_${imageType}`;
 
     try {
       setUploading(prev => ({ ...prev, [uploadKey]: true }));
@@ -272,10 +296,10 @@ export default function ImageManagementPage() {
       setUploadProgress(prev => ({ ...prev, [uploadKey]: 50 }));
       setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Uploading to server...' }));
 
-      // Generate expected filename based on treatment and image type
+      // Generate expected filename based on item and image type
       const imageNumber = imageType === 'input' ? '1' : '2';
       // Always use WebP extension for consistency with backend conversion
-      const routeFolderName = getRouteFolderName(treatment.key);
+      const routeFolderName = getRouteFolderName(item.key);
       const expectedFileName = `${routeFolderName}_${imageNumber}.webp`;
 
       // Get the base URL for the upload function
@@ -311,8 +335,8 @@ export default function ImageManagementPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          treatmentKey: treatment.key,
-          category: treatment.categoryKey,
+          treatmentKey: item.key,
+          category: item.categoryKey,
           imageType,
           imageData,
           fileName: expectedFileName,
@@ -436,11 +460,11 @@ export default function ImageManagementPage() {
 
   // Handle file upload
   const handleFileUpload = async (
-    treatment: { key: MenuKey; categoryKey: MenuKey },
+    item: { key: MenuKey; categoryKey: MenuKey },
     file: File,
     imageType: 'input' | 'result'
   ) => {
-    const previewKey = `${treatment.key}_${imageType}`;
+    const previewKey = `${item.key}_${imageType}`;
 
     // Validate file first
     const validation = await validateImage(file, imageType);
@@ -527,8 +551,215 @@ export default function ImageManagementPage() {
             )}
           </div>
 
+          {/* Categories Table */}
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
+            <div className="px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-800">Kategorie-Bilder (Level 2)</h2>
+              <p className="text-sm text-gray-600 mt-1">
+                Upload Bilder für die Hauptkategorien (z.B. botox_1.webp, botox_2.webp)
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                      Eingabebild (600x600)
+                    </th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                      Kategoriename
+                    </th>
+                    <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
+                      →
+                    </th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                      Ergebnisbild (600x600)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {categories.map(category => (
+                    <tr key={category.key} className="hover:bg-gray-50 border-b border-gray-100">
+                      {/* Input Image */}
+                      <td className="px-4 py-6">
+                        <div className="space-y-3">
+                          {/* Image Preview Area */}
+                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                            <div className="flex flex-col items-center justify-center gap-2">
+                              {/* Show local preview if uploaded (priority over Cloudinary) */}
+                              {imagePreviews[`${category.key}_input`]?.[0] ? (
+                                <img
+                                  src={imagePreviews[`${category.key}_input`][0]}
+                                  alt="Eingabebild (Local)"
+                                  className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                />
+                              ) : imageExists[`${category.key}_input`] ? (
+                                <img
+                                  src={getCloudinaryUrl(category.key, 'input')}
+                                  alt="Eingabebild (Cloudinary)"
+                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                />
+                              ) : (
+                                <div className="text-center text-gray-500">
+                                  <div className="text-4xl mb-2">📷</div>
+                                  <p className="text-sm">Kein Bild hochgeladen</p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Upload Button */}
+                          <input
+                            ref={el => {
+                              fileInputRefs.current[`${category.key}_input`] = el;
+                            }}
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            disabled={uploading[`${category.key}_input`]}
+                            className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
+                            onChange={e => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                handleFileUpload(category, file, 'input');
+                              }
+                            }}
+                          />
+                          <div className="text-xs text-gray-400">
+                            Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
+                            {imagePreviews[`${category.key}_input`]?.[0] && (
+                              <>
+                                <br />
+                                <span className="text-blue-400 font-medium">
+                                  Dateiname: {getRouteFolderName(category.key)}_1.webp
+                                </span>
+                              </>
+                            )}
+                          </div>
+
+                          {/* Upload Progress */}
+                          {uploading[`${category.key}_input`] && (
+                            <div className="mt-2">
+                              <div className="bg-gray-200 rounded-full h-2">
+                                <div
+                                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                  style={{ width: `${uploadProgress[`${category.key}_input`] || 0}%` }}
+                                ></div>
+                              </div>
+                              <p className="text-xs text-gray-600 mt-1">
+                                {uploadStatus[`${category.key}_input`] || 'Uploading...'}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </td>
+
+                      {/* Category Name */}
+                      <td className="px-4 py-6">
+                        <div className="space-y-3">
+                          <div className="text-lg font-medium text-gray-900">
+                            {category.name}
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            Kategorie-Level
+                          </div>
+                          <div className="text-xs text-gray-400">
+                            URL: behandlungen/{getRouteFolderName(category.key)}/
+                          </div>
+                        </div>
+                      </td>
+
+                      {/* Arrow */}
+                      <td className="px-2 py-6 text-center">
+                        <div className="text-2xl text-gray-400">→</div>
+                      </td>
+
+                      {/* Result Image */}
+                      <td className="px-4 py-6">
+                        <div className="space-y-3">
+                          {/* Image Preview Area */}
+                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                            <div className="flex flex-col items-center justify-center gap-2">
+                              {/* Show local preview if uploaded (priority over Cloudinary) */}
+                              {imagePreviews[`${category.key}_result`]?.[0] ? (
+                                <img
+                                  src={imagePreviews[`${category.key}_result`][0]}
+                                  alt="Ergebnisbild (Local)"
+                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                />
+                              ) : imageExists[`${category.key}_result`] ? (
+                                <img
+                                  src={getCloudinaryUrl(category.key, 'result')}
+                                  alt="Ergebnisbild (Cloudinary)"
+                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                />
+                              ) : (
+                                <div className="text-center text-gray-500">
+                                  <div className="text-4xl mb-2">📷</div>
+                                  <p className="text-sm">Kein Bild hochgeladen</p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Upload Button */}
+                          <input
+                            ref={el => {
+                              fileInputRefs.current[`${category.key}_result`] = el;
+                            }}
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            disabled={uploading[`${category.key}_result`]}
+                            className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
+                            onChange={e => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                handleFileUpload(category, file, 'result');
+                              }
+                            }}
+                          />
+                          <div className="text-xs text-gray-400">
+                            Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
+                            {imagePreviews[`${category.key}_result`]?.[0] && (
+                              <>
+                                <br />
+                                <span className="text-green-400 font-medium">
+                                  Dateiname: {getRouteFolderName(category.key)}_2.webp
+                                </span>
+                              </>
+                            )}
+                          </div>
+
+                          {/* Upload Progress */}
+                          {uploading[`${category.key}_result`] && (
+                            <div className="mt-2">
+                              <div className="bg-gray-200 rounded-full h-2">
+                                <div
+                                  className="bg-green-600 h-2 rounded-full transition-all duration-300"
+                                  style={{ width: `${uploadProgress[`${category.key}_result`] || 0}%` }}
+                                ></div>
+                              </div>
+                              <p className="text-xs text-gray-600 mt-1">
+                                {uploadStatus[`${category.key}_result`] || 'Uploading...'}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           {/* Treatments Table */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+            <div className="px-6 py-4 bg-gradient-to-r from-green-50 to-emerald-50 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-800">Behandlungs-Bilder (Level 3)</h2>
+              <p className="text-sm text-gray-600 mt-1">
+                Upload Bilder für einzelne Behandlungen (z.B. gummysmile_1.webp, gummysmile_2.webp)
+              </p>
+            </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50 border-b border-gray-200">
