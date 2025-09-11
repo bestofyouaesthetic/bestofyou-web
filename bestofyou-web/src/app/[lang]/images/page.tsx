@@ -274,11 +274,9 @@ export default function ImageManagementPage() {
 
       // Generate expected filename based on treatment and image type
       const imageNumber = imageType === 'input' ? '1' : '2';
-      // Preserve original file extension for both input and result images
-      const originalExtension = file.name.split('.').pop()?.toLowerCase() || 'webp';
-      // Use route folder name (lowercase) instead of treatment key (camelCase)
+      // Always use WebP extension for consistency with backend conversion
       const routeFolderName = getRouteFolderName(treatment.key);
-      const expectedFileName = `${routeFolderName}_${imageNumber}.${originalExtension}`;
+      const expectedFileName = `${routeFolderName}_${imageNumber}.webp`;
 
       // Get the base URL for the upload function
       const getUploadUrl = () => {

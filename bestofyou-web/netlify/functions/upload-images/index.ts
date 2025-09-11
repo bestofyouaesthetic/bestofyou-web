@@ -133,64 +133,39 @@ const handler: Handler = async event => {
     // Create folder path for Cloudinary (matching Next.js route structure)
     const folderPath = `behandlungen/${category}/${routeFolderName}`;
 
-    // Process image while preserving original format using Sharp
+    // Process image and always convert to WebP for consistency and smaller file sizes
     const imageBuffer = Buffer.from(imageData, 'base64');
-    const originalExtension = fileName.split('.').pop()?.toLowerCase() || 'webp';
-
-    let processedBuffer: Buffer;
-    let mimeType: string;
-
-    if (originalExtension === 'png') {
-      processedBuffer = await sharp(imageBuffer)
-        .resize(600, 600, {
-          fit: 'cover',
-          position: 'center',
-        })
-        .png({
-          quality: 85,
-          compressionLevel: 9,
-        })
-        .toBuffer();
-      mimeType = 'image/png';
-    } else if (originalExtension === 'jpg' || originalExtension === 'jpeg') {
-      processedBuffer = await sharp(imageBuffer)
-        .resize(600, 600, {
-          fit: 'cover',
-          position: 'center',
-        })
-        .jpeg({
-          quality: 85,
-          progressive: true,
-        })
-        .toBuffer();
-      mimeType = 'image/jpeg';
-    } else {
-      // Default to WebP for other formats
-      processedBuffer = await sharp(imageBuffer)
-        .resize(600, 600, {
-          fit: 'cover',
-          position: 'center',
-        })
-        .webp({
-          quality: 85,
-          effort: 6,
-        })
-        .toBuffer();
-      mimeType = 'image/webp';
-    }
+    
+    // Always convert to WebP for consistent naming and better compression
+    const processedBuffer = await sharp(imageBuffer)
+      .resize(600, 600, {
+        fit: 'cover',
+        position: 'center',
+      })
+      .webp({
+        quality: 85,
+        effort: 6,
+      })
+      .toBuffer();
+    
+    const mimeType = 'image/webp';
 
     // Convert processed buffer back to base64 for Cloudinary
     const processedBase64 = processedBuffer.toString('base64');
 
-    // Upload to Cloudinary using the filename provided by frontend
-    const publicId = fileName.replace(`.${originalExtension}`, ''); // Remove extension for public_id
+    // Upload to Cloudinary using WebP format and ensure lowercase naming
+    // Generate WebP filename: treatmentname_1.webp or treatmentname_2.webp
+    const imageNumber = imageType === 'input' ? '1' : '2';
+    const webpFileName = `${routeFolderName}_${imageNumber}.webp`;
+    const publicId = `${routeFolderName}_${imageNumber}`; // Remove extension for public_id
+    
     const uploadResult = await cloudinary.uploader.upload(
       `data:${mimeType};base64,${processedBase64}`,
       {
         folder: folderPath,
         public_id: publicId,
         resource_type: 'image',
-        format: originalExtension,
+        format: 'webp',
         quality: 'auto',
         fetch_format: 'auto',
       }
@@ -209,7 +184,7 @@ const handler: Handler = async event => {
         success: true,
         message: 'Image uploaded successfully to Cloudinary! ✅',
         filePath: uploadResult.secure_url,
-        fileName: fileName,
+        fileName: webpFileName,
         cloudinaryId: uploadResult.public_id,
         folder: folderPath,
       }),
