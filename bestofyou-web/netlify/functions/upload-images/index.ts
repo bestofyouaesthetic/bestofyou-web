@@ -135,7 +135,7 @@ const handler: Handler = async event => {
 
     // Process image and always convert to WebP for consistency and smaller file sizes
     const imageBuffer = Buffer.from(imageData, 'base64');
-    
+
     // Always convert to WebP for consistent naming and better compression
     const processedBuffer = await sharp(imageBuffer)
       .resize(600, 600, {
@@ -147,7 +147,7 @@ const handler: Handler = async event => {
         effort: 6,
       })
       .toBuffer();
-    
+
     const mimeType = 'image/webp';
 
     // Convert processed buffer back to base64 for Cloudinary
@@ -158,7 +158,7 @@ const handler: Handler = async event => {
     const imageNumber = imageType === 'input' ? '1' : '2';
     const webpFileName = `${routeFolderName}_${imageNumber}.webp`;
     const publicId = `${routeFolderName}_${imageNumber}`; // Remove extension for public_id
-    
+
     const uploadResult = await cloudinary.uploader.upload(
       `data:${mimeType};base64,${processedBase64}`,
       {
