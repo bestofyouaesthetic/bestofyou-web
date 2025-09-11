@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import GenericHeader from '@/components/GenericHeader';
+import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 
@@ -15,7 +15,16 @@ export default async function AntiAgingPage({ params }: AntiAgingPageProps) {
 
   return (
     <>
-      <GenericHeader topText="BEHANDLUNGEN" mainTitle="Anti-Aging Behandlungen" />
+      <HeroSection
+        image={{
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/anti-aging/anti-aging_2.webp',
+          fallbackSrc: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/anti-aging/anti-aging_1.webp',
+          alt: 'Anti-Aging Behandlungen',
+        }}
+        category="Anti Aging"
+        title={<>Anti-Aging Behandlungen</>}
+        description="Verlangsamen Sie den Alterungsprozess mit unseren innovativen Anti-Aging-Behandlungen. Für strahlende, jugendliche Haut und ein natürliches, frisches Aussehen."
+      />
 
       <TextSection text="Detaillierte Informationen zu unseren Anti-Aging-Behandlungen folgen in Kürze..." />
 

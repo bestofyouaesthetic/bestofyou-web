@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import GenericHeader from '@/components/GenericHeader';
+import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 
@@ -15,7 +15,16 @@ export default async function HyaluronPage({ params }: HyaluronPageProps) {
 
   return (
     <>
-      <GenericHeader topText="BEHANDLUNGEN" mainTitle="Hyaluron Behandlungen" />
+      <HeroSection
+        image={{
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/hyaluron/hyaluron_2.webp',
+          fallbackSrc: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/hyaluron/hyaluron_1.webp',
+          alt: 'Hyaluron Behandlungen',
+        }}
+        category="Hyaluron"
+        title={<>Hyaluron Behandlungen</>}
+        description="Erleben Sie natürliche Volumenkorrektur und Faltenbehandlung mit hochwertigen Hyaluron-Füllern. Unsere spezialisierten Ärzte sorgen für natürliche und harmonische Ergebnisse."
+      />
 
       <TextSection text="Detaillierte Informationen zu unseren Hyaluron-Behandlungen folgen in Kürze..." />
 

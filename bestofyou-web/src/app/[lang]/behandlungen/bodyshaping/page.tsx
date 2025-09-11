@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import GenericHeader from '@/components/GenericHeader';
+import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 
@@ -15,7 +15,16 @@ export default async function BodyshapingPage({ params }: BodyshapingPageProps) 
 
   return (
     <>
-      <GenericHeader topText="BEHANDLUNGEN" mainTitle="Bodyshaping Behandlungen" />
+      <HeroSection
+        image={{
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/bodyshaping/bodyshaping_2.webp',
+          fallbackSrc: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/bodyshaping/bodyshaping_1.webp',
+          alt: 'Bodyshaping Behandlungen',
+        }}
+        category="Bodyshaping"
+        title={<>Bodyshaping Behandlungen</>}
+        description="Erreichen Sie Ihre Traumfigur mit unseren professionellen Bodyshaping-Behandlungen. Für eine natürliche Konturierung und Straffung des Körpers ohne Operation."
+      />
 
       <TextSection text="Detaillierte Informationen zu unseren Bodyshaping-Behandlungen folgen in Kürze..." />
 

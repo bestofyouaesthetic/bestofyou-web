@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import GenericHeader from '@/components/GenericHeader';
+import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 
@@ -15,7 +15,16 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
 
   return (
     <>
-      <GenericHeader topText="BEHANDLUNGEN" mainTitle="Botox® Behandlungen" />
+      <HeroSection
+        image={{
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/botox/botox_2.webp',
+          fallbackSrc: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/botox/botox_1.webp',
+          alt: 'Botox® Behandlungen',
+        }}
+        category="Botox ®"
+        title={<>Botox® Behandlungen</>}
+        description="Entdecken Sie unsere professionellen Botox®-Behandlungen für eine natürliche Verjüngung. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für Faltenreduktion und Gesichtsverjüngung."
+      />
 
       <TextSection text="Detaillierte Informationen zu unseren Botox®-Behandlungen folgen in Kürze..." />
 
