@@ -18,7 +18,8 @@ export default async function BiostimulatorenPage({ params }: BiostimulatorenPag
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/biostimulatoren/biostimulatoren_2.webp',
-          fallbackSrc: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/biostimulatoren/biostimulatoren_1.webp',
+          fallbackSrc:
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/biostimulatoren/biostimulatoren_1.webp',
           alt: 'Biostimulatoren Behandlungen',
         }}
         category="Biostimulatoren & Skinbooster"
