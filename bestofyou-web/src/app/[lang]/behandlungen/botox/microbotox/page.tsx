@@ -16,12 +16,12 @@ export default async function microbotoxPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/microbotox/microbotox_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/microbotox/microbotox_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/microbotox/microbotox_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/microbotox/microbotox_1.webp',
           alt: 'Microbotox Behandlung',
         }}
-        category="Faltenbehandlung"
+        category="botox"
         title={<>Microbotox Behandlung</>}
         description="Microbotox in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

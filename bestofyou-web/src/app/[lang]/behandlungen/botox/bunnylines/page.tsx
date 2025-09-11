@@ -16,12 +16,12 @@ export default async function bunnylinesPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/bunnylines/bunnylines_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/bunnylines/bunnylines_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/bunnylines/bunnylines_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/bunnylines/bunnylines_1.webp',
           alt: 'Bunny Lines mit Botox®',
         }}
-        category="Faltenbehandlung"
+        category="botox"
         title={<>Bunny Lines mit Botox®</>}
         description="Bunny Lines Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

@@ -16,12 +16,12 @@ export default async function zornesfaltePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/zornesfalte/zornesfalte_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/zornesfalte/zornesfalte_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/zornesfalte/zornesfalte_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/zornesfalte/zornesfalte_1.webp',
           alt: 'Zornesfalte unterspritzen mit Botox®',
         }}
-        category="Faltenbehandlung"
+        category="botox"
         title={<>Zornesfalte unterspritzen mit Botox®</>}
         description="Zornesfalte entfernen in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

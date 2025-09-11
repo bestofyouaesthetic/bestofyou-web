@@ -138,10 +138,10 @@ const handler: Handler = async event => {
     // Process image while preserving original format using Sharp
     const imageBuffer = Buffer.from(imageData, 'base64');
     const originalExtension = fileName.split('.').pop()?.toLowerCase() || 'webp';
-    
+
     let processedBuffer: Buffer;
     let mimeType: string;
-    
+
     if (originalExtension === 'png') {
       processedBuffer = await sharp(imageBuffer)
         .resize(600, 600, {
@@ -186,14 +186,17 @@ const handler: Handler = async event => {
 
     // Upload to Cloudinary using the filename provided by frontend
     const publicId = fileName.replace(`.${originalExtension}`, ''); // Remove extension for public_id
-    const uploadResult = await cloudinary.uploader.upload(`data:${mimeType};base64,${processedBase64}`, {
-      folder: folderPath,
-      public_id: publicId,
-      resource_type: 'image',
-      format: originalExtension,
-      quality: 'auto',
-      fetch_format: 'auto',
-    });
+    const uploadResult = await cloudinary.uploader.upload(
+      `data:${mimeType};base64,${processedBase64}`,
+      {
+        folder: folderPath,
+        public_id: publicId,
+        resource_type: 'image',
+        format: originalExtension,
+        quality: 'auto',
+        fetch_format: 'auto',
+      }
+    );
 
     // Return success response
     return {

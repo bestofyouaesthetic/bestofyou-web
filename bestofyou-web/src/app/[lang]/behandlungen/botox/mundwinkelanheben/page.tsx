@@ -16,12 +16,12 @@ export default async function mundwinkelanhebenPage({ params }: TreatmentPagePro
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/mundwinkelanheben/mundwinkelanheben_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/mundwinkelanheben/mundwinkelanheben_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/mundwinkelanheben/mundwinkelanheben_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/mundwinkelanheben/mundwinkelanheben_1.webp',
           alt: 'Mundwinkel anheben mit Botox®',
         }}
-        category="Faltenbehandlung"
+        category="botox"
         title={<>Mundwinkel anheben mit Botox®</>}
         description="Mundwinkel anheben in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

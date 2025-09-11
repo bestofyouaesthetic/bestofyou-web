@@ -151,7 +151,6 @@ export default function ImageManagementPage() {
     window.open(url, '_blank');
   };
 
-
   // Open preview modal
   const openPreviewModal = (treatment: { key: MenuKey; categoryKey: MenuKey }) => {
     setPreviewModal({ isOpen: true, treatment });
@@ -390,7 +389,7 @@ export default function ImageManagementPage() {
           });
           return;
         }
-        
+
         // Log dimension info for user feedback
         console.log(`Image will be resized from ${img.width}x${img.height}px to 600x600px`);
 
@@ -458,7 +457,6 @@ export default function ImageManagementPage() {
       ...prev,
       [previewKey]: [`data:image/${file.type.split('/')[1]};base64,${preview}`],
     }));
-
 
     // Upload the file
     await uploadImage(treatment, file, imageType);

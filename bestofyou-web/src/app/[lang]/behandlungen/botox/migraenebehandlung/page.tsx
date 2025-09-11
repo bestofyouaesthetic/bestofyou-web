@@ -16,12 +16,12 @@ export default async function migraenebehandlungPage({ params }: TreatmentPagePr
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/migraenebehandlung/migraenebehandlung_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/migraenebehandlung/migraenebehandlung_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/migraenebehandlung/migraenebehandlung_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/migraenebehandlung/migraenebehandlung_1.webp',
           alt: 'Migränebehandlung mit Botox®',
         }}
-        category="Faltenbehandlung"
+        category="botox"
         title={<>Migränebehandlung mit Botox®</>}
         description="Migränebehandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

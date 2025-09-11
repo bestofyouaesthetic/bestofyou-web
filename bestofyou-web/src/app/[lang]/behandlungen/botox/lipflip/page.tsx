@@ -16,12 +16,12 @@ export default async function lipflipPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/lipflip/lipflip_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/lipflip/lipflip_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Faltenbehandlung/lipflip/lipflip_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/lipflip/lipflip_1.webp',
           alt: 'Lip Flip mit Botox®',
         }}
-        category="Faltenbehandlung"
+        category="botox"
         title={<>Lip Flip mit Botox®</>}
         description="Lip Flip in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"
