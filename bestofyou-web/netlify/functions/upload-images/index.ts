@@ -124,13 +124,11 @@ const handler: Handler = async event => {
       };
     }
 
-    // Generate filename based on treatment and image type
-    const imageNumber = imageType === 'input' ? '1' : '2';
+    // Get route folder name for path generation
     const routeFolderName = getRouteFolderName(treatmentKey);
-    const targetFileName = `${routeFolderName}_${imageNumber}.webp`;
 
     // Use the filename provided by the frontend (already validated and corrected)
-    // No need to validate filename here since frontend handles the naming convention
+    // Frontend handles the naming convention and ensures proper lowercase formatting
 
     // Create folder path for Cloudinary (matching Next.js route structure)
     const folderPath = `behandlungen/${category}/${routeFolderName}`;

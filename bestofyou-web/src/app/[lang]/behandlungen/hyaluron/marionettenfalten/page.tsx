@@ -16,12 +16,12 @@ export default async function marionettenfaltenPage({ params }: TreatmentPagePro
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/marionettenfalten/marionettenfalten_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/marionettenfalten/marionettenfalten_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/marionettenfalten/marionettenfalten_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/marionettenfalten/marionettenfalten_1.webp',
           alt: 'Marionettenfalten mit Hyaluron',
         }}
-        category="Hyaluronbehandlung"
+        category="hyaluron"
         title={<>Marionettenfalten mit Hyaluron</>}
         description="Marionettenfalten Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

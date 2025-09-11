@@ -16,12 +16,12 @@ export default async function russianlippsPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/russianlipps/russianlipps_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/russianlipps/russianlipps_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/russianlipps/russianlipps_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/russianlipps/russianlipps_1.webp',
           alt: 'Russian Lips mit Hyaluron',
         }}
-        category="Hyaluronbehandlung"
+        category="hyaluron"
         title={<>Russian Lips mit Hyaluron</>}
         description="Russian Lips in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

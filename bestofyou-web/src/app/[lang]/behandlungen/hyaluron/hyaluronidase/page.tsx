@@ -16,12 +16,12 @@ export default async function hyaluronidasePage({ params }: TreatmentPageProps) 
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/hyaluronidase/hyaluronidase_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/hyaluronidase/hyaluronidase_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/hyaluronidase/hyaluronidase_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/hyaluronidase/hyaluronidase_1.webp',
           alt: 'Hyaluronidase Behandlung',
         }}
-        category="Hyaluronbehandlung"
+        category="hyaluron"
         title={<>Hyaluronidase Behandlung</>}
         description="Hyaluronidase in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

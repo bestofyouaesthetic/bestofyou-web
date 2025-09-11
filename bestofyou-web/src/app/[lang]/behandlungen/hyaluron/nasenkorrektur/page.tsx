@@ -16,12 +16,12 @@ export default async function nasenkorrekturPage({ params }: TreatmentPageProps)
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/nasenkorrektur/nasenkorrektur_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/nasenkorrektur/nasenkorrektur_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/nasenkorrektur/nasenkorrektur_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/nasenkorrektur/nasenkorrektur_1.webp',
           alt: 'Nasenkorrektur mit Hyaluron',
         }}
-        category="Hyaluronbehandlung"
+        category="hyaluron"
         title={<>Nasenkorrektur mit Hyaluron</>}
         description="Nasenkorrektur in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

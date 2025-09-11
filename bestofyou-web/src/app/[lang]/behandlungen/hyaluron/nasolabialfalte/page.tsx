@@ -16,12 +16,12 @@ export default async function nasolabialfaltePage({ params }: TreatmentPageProps
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/nasolabialfalte/nasolabialfalte_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/nasolabialfalte/nasolabialfalte_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Hyaluronbehandlung/nasolabialfalte/nasolabialfalte_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/nasolabialfalte/nasolabialfalte_1.webp',
           alt: 'Nasolabialfalte mit Hyaluron',
         }}
-        category="Hyaluronbehandlung"
+        category="hyaluron"
         title={<>Nasolabialfalte mit Hyaluron</>}
         description="Nasolabialfalte Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

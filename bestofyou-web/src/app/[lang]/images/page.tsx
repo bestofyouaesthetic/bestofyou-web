@@ -276,7 +276,9 @@ export default function ImageManagementPage() {
       const imageNumber = imageType === 'input' ? '1' : '2';
       // Preserve original file extension for both input and result images
       const originalExtension = file.name.split('.').pop()?.toLowerCase() || 'webp';
-      const expectedFileName = `${treatment.key}_${imageNumber}.${originalExtension}`;
+      // Use route folder name (lowercase) instead of treatment key (camelCase)
+      const routeFolderName = getRouteFolderName(treatment.key);
+      const expectedFileName = `${routeFolderName}_${imageNumber}.${originalExtension}`;
 
       // Get the base URL for the upload function
       const getUploadUrl = () => {
