@@ -149,7 +149,7 @@ export default function ImageManagementPage() {
 
     // Check if this is a category key (Level 2)
     const isCategory = menuConfig.some(cat => cat.titleKey === treatmentKey);
-    
+
     if (isCategory) {
       // For categories, use the category name directly
       const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
@@ -483,7 +483,7 @@ export default function ImageManagementPage() {
     }));
 
     // Upload the file
-    await uploadImage(treatment, file, imageType);
+    await uploadImage(item, file, imageType);
   };
 
   return (
@@ -642,7 +642,9 @@ export default function ImageManagementPage() {
                               <div className="bg-gray-200 rounded-full h-2">
                                 <div
                                   className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                                  style={{ width: `${uploadProgress[`${category.key}_input`] || 0}%` }}
+                                  style={{
+                                    width: `${uploadProgress[`${category.key}_input`] || 0}%`,
+                                  }}
                                 ></div>
                               </div>
                               <p className="text-xs text-gray-600 mt-1">
@@ -656,12 +658,8 @@ export default function ImageManagementPage() {
                       {/* Category Name */}
                       <td className="px-4 py-6">
                         <div className="space-y-3">
-                          <div className="text-lg font-medium text-gray-900">
-                            {category.name}
-                          </div>
-                          <div className="text-sm text-gray-500">
-                            Kategorie-Level
-                          </div>
+                          <div className="text-lg font-medium text-gray-900">{category.name}</div>
+                          <div className="text-sm text-gray-500">Kategorie-Level</div>
                           <div className="text-xs text-gray-400">
                             URL: behandlungen/{getRouteFolderName(category.key)}/
                           </div>
@@ -735,7 +733,9 @@ export default function ImageManagementPage() {
                               <div className="bg-gray-200 rounded-full h-2">
                                 <div
                                   className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                                  style={{ width: `${uploadProgress[`${category.key}_result`] || 0}%` }}
+                                  style={{
+                                    width: `${uploadProgress[`${category.key}_result`] || 0}%`,
+                                  }}
                                 ></div>
                               </div>
                               <p className="text-xs text-gray-600 mt-1">
