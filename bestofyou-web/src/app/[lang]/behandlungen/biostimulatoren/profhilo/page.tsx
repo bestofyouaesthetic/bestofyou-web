@@ -16,12 +16,12 @@ export default async function profhiloPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/profhilo/profhilo_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/profhilo/profhilo_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/profhilo/profhilo_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/profhilo/profhilo_1.webp',
           alt: 'Profhilo Behandlung',
         }}
-        category="Biostimulatoren"
+        category="biostimulatoren"
         title={<>Profhilo Behandlung</>}
         description="Profhilo in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

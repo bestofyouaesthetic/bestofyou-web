@@ -16,12 +16,12 @@ export default async function fadenliftingPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Anti-Aging/fadenlifting/fadenlifting_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/fadenlifting/fadenlifting_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Anti-Aging/fadenlifting/fadenlifting_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/fadenlifting/fadenlifting_1.webp',
           alt: 'Fadenlifting Behandlung',
         }}
-        category="Anti-Aging"
+        category="anti-aging"
         title={<>Fadenlifting Behandlung</>}
         description="Fadenlifting in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

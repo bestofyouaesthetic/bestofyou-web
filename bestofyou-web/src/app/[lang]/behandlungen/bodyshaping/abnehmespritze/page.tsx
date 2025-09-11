@@ -16,12 +16,12 @@ export default async function abnehmespritzePage({ params }: TreatmentPageProps)
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Bodyshaping/abnehmespritze/abnehmespritze_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/abnehmespritze/abnehmespritze_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Bodyshaping/abnehmespritze/abnehmespritze_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/abnehmespritze/abnehmespritze_1.webp',
           alt: 'Abnehmespritze',
         }}
-        category="Bodyshaping"
+        category="bodyshaping"
         title={<>Abnehmespritze</>}
         description="Abnehmespritze in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

@@ -16,12 +16,12 @@ export default async function sculptrabodyPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Bodyshaping/sculptrabody/sculptrabody_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/sculptrabody/sculptrabody_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Bodyshaping/sculptrabody/sculptrabody_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/sculptrabody/sculptrabody_1.webp',
           alt: 'Sculptra Body',
         }}
-        category="Bodyshaping"
+        category="bodyshaping"
         title={<>Sculptra Body</>}
         description="Sculptra Body in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

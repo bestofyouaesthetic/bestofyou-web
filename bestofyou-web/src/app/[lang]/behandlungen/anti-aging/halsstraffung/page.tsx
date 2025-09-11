@@ -16,12 +16,12 @@ export default async function halsstraffungPage({ params }: TreatmentPageProps) 
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Anti-Aging/halsstraffung/halsstraffung_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/halsstraffung/halsstraffung_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Anti-Aging/halsstraffung/halsstraffung_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/halsstraffung/halsstraffung_1.webp',
           alt: 'Halsstraffung',
         }}
-        category="Anti-Aging"
+        category="anti-aging"
         title={<>Halsstraffung</>}
         description="Halsstraffung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

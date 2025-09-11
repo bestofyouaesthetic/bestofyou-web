@@ -16,12 +16,12 @@ export default async function dekolleteverjuengungPage({ params }: TreatmentPage
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Anti-Aging/dekolleteverjuengung/dekolleteverjuengung_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/dekolleteverjuengung/dekolleteverjuengung_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Anti-Aging/dekolleteverjuengung/dekolleteverjuengung_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/dekolleteverjuengung/dekolleteverjuengung_1.webp',
           alt: 'Dekolleté Verjüngung',
         }}
-        category="Anti-Aging"
+        category="anti-aging"
         title={<>Dekolleté Verjüngung</>}
         description="Dekolleté Verjüngung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

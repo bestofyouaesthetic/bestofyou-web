@@ -16,12 +16,12 @@ export default async function radiessePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/radiesse/radiesse_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/radiesse/radiesse_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/radiesse/radiesse_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/radiesse/radiesse_1.webp',
           alt: 'Radiesse Behandlung',
         }}
-        category="Biostimulatoren"
+        category="biostimulatoren"
         title={<>Radiesse Behandlung</>}
         description="Radiesse in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

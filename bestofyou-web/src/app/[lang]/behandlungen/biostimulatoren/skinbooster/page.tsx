@@ -16,12 +16,12 @@ export default async function skinboosterPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/skinbooster/skinbooster_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/skinbooster/skinbooster_2.webp',
           fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/Biostimulatoren/skinbooster/skinbooster_1.webp',
+            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/skinbooster/skinbooster_1.webp',
           alt: 'Skinbooster Behandlung',
         }}
-        category="Biostimulatoren"
+        category="biostimulatoren"
         title={<>Skinbooster Behandlung</>}
         description="Skinbooster in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"
