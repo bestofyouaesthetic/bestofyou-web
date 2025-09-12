@@ -13,9 +13,7 @@ export default function CMSLayout({ children }: CMSLayoutProps) {
         <title>CMS - Best of You Aesthetic</title>
         <meta name="description" content="Content Management System for Best of You Aesthetic" />
       </head>
-      <body>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

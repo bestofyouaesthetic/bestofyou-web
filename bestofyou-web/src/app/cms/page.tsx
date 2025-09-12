@@ -492,21 +492,22 @@ export default function CMSPage() {
       <header className="bg-white border-b border-gray-200 px-4 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <img 
-              src="/logo.webp" 
-              alt="Best of You Aesthetic" 
-              className="h-8 w-auto"
-            />
+            <img src="/logo.webp" alt="Best of You Aesthetic" className="h-8 w-auto" />
             <span className="text-lg font-semibold text-gray-900">CMS</span>
           </div>
-          <a 
-            href="/" 
-            target="_blank" 
+          <a
+            href="/"
+            target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              />
             </svg>
             Zur Website
           </a>
@@ -518,490 +519,337 @@ export default function CMSPage() {
           <div className="max-w-6xl mx-auto">
             {/* Header */}
             <div className="text-center mb-8">
-              <h1 className="text-4xl font-serif text-gray-800 mb-4">
-                Content Management System
-              </h1>
+              <h1 className="text-4xl font-serif text-gray-800 mb-4">Content Management System</h1>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                 Verwalten Sie Bilder und Inhalte für alle Level 2 und Level 3 Behandlungsseiten.
               </p>
             </div>
 
-          {/* Image Requirements Accordion */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg mb-8">
-            <button
-              onClick={toggleRequirementsAccordion}
-              className="flex items-center justify-between w-full text-left p-6 hover:bg-blue-100 transition-colors"
-            >
-              <h2 className="text-xl font-semibold text-blue-900">📋 Bildanforderungen</h2>
-              <svg
-                className={`w-6 h-6 transition-transform ${expandedRequirements ? 'rotate-180' : ''}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            {/* Image Requirements Accordion */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg mb-8">
+              <button
+                onClick={toggleRequirementsAccordion}
+                className="flex items-center justify-between w-full text-left p-6 hover:bg-blue-100 transition-colors"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
+                <h2 className="text-xl font-semibold text-blue-900">📋 Bildanforderungen</h2>
+                <svg
+                  className={`w-6 h-6 transition-transform ${expandedRequirements ? 'rotate-180' : ''}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
 
-            {expandedRequirements && (
-              <div className="px-6 pb-6 text-blue-800 space-y-2">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <div className="font-medium mb-2">Eingabebild:</div>
-                    <ul className="text-sm space-y-1 ml-4">
-                      <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG)</li>
-                      <li>• Aus Midjourney oder bereits vorhanden</li>
-                      <li>• Weißer Hintergrund (wird später entfernt)</li>
-                      <li>• Gesicht und Oberkörper sichtbar</li>
-                      <li>• Professionelle Qualität</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="font-medium mb-2">Ergebnisbild:</div>
-                    <ul className="text-sm space-y-1 ml-4">
-                      <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG/WebP)</li>
-                      <li>• Hintergrund entfernt</li>
-                      <li>• In WebP konvertiert</li>
-                      <li>• Markierungen (via ProCreate App)</li>
-                      <li>• Gesicht und Oberkörper sichtbar</li>
-                      <li>• Professionelle Qualität</li>
-                    </ul>
+              {expandedRequirements && (
+                <div className="px-6 pb-6 text-blue-800 space-y-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <div className="font-medium mb-2">Eingabebild:</div>
+                      <ul className="text-sm space-y-1 ml-4">
+                        <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG)</li>
+                        <li>• Aus Midjourney oder bereits vorhanden</li>
+                        <li>• Weißer Hintergrund (wird später entfernt)</li>
+                        <li>• Gesicht und Oberkörper sichtbar</li>
+                        <li>• Professionelle Qualität</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div className="font-medium mb-2">Ergebnisbild:</div>
+                      <ul className="text-sm space-y-1 ml-4">
+                        <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG/WebP)</li>
+                        <li>• Hintergrund entfernt</li>
+                        <li>• In WebP konvertiert</li>
+                        <li>• Markierungen (via ProCreate App)</li>
+                        <li>• Gesicht und Oberkörper sichtbar</li>
+                        <li>• Professionelle Qualität</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
+              )}
+            </div>
+
+            {/* Categories Table */}
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
+              <div className="px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
+                <h2 className="text-lg font-semibold text-gray-800">
+                  Kategorie-Management (Level 2)
+                </h2>
+                <p className="text-sm text-gray-600 mt-1">
+                  Verwalten Sie Bilder und Inhalte für die Hauptkategorien (z.B. botox_1.webp,
+                  botox_2.webp)
+                </p>
               </div>
-            )}
-          </div>
-
-          {/* Categories Table */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
-            <div className="px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
-              <h2 className="text-lg font-semibold text-gray-800">Kategorie-Management (Level 2)</h2>
-              <p className="text-sm text-gray-600 mt-1">
-                Verwalten Sie Bilder und Inhalte für die Hauptkategorien (z.B. botox_1.webp, botox_2.webp)
-              </p>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50 border-b border-gray-200">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                      Eingabebild (600x600)
-                    </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                      Kategoriename
-                    </th>
-                    <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
-                      →
-                    </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                      Ergebnisbild (600x600)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {categories.map(category => (
-                    <tr key={category.key} className="hover:bg-gray-50 border-b border-gray-100">
-                      {/* Input Image */}
-                      <td className="px-4 py-6">
-                        <div className="space-y-3">
-                          {/* Image Preview Area */}
-                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                            <div className="flex flex-col items-center justify-center gap-2">
-                              {/* Show local preview if uploaded (priority over Cloudinary) */}
-                              {imagePreviews[`${category.key}_input`]?.[0] ? (
-                                <img
-                                  src={imagePreviews[`${category.key}_input`][0]}
-                                  alt="Eingabebild (Local)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                />
-                              ) : imageExists[`${category.key}_input`] ? (
-                                <img
-                                  src={getCloudinaryUrl(category.key, 'input')}
-                                  alt="Eingabebild (Cloudinary)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                />
-                              ) : (
-                                <div className="text-center text-gray-500">
-                                  <div className="text-4xl mb-2">📷</div>
-                                  <p className="text-sm">Kein Bild hochgeladen</p>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Upload Button */}
-                          <input
-                            ref={el => {
-                              fileInputRefs.current[`${category.key}_input`] = el;
-                            }}
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp"
-                            disabled={uploading[`${category.key}_input`]}
-                            className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                            onChange={e => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                handleFileUpload(category, file, 'input');
-                              }
-                            }}
-                          />
-                          <div className="text-xs text-gray-400">
-                            Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
-                            {imagePreviews[`${category.key}_input`]?.[0] && (
-                              <>
-                                <br />
-                                <span className="text-blue-400 font-medium">
-                                  Dateiname: {getRouteFolderName(category.key)}_1.webp
-                                </span>
-                              </>
-                            )}
-                          </div>
-
-                          {/* Upload Progress */}
-                          {uploading[`${category.key}_input`] && (
-                            <div className="mt-2">
-                              <div className="bg-gray-200 rounded-full h-2">
-                                <div
-                                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                                  style={{
-                                    width: `${uploadProgress[`${category.key}_input`] || 0}%`,
-                                  }}
-                                ></div>
-                              </div>
-                              <p className="text-xs text-gray-600 mt-1">
-                                {uploadStatus[`${category.key}_input`] || 'Uploading...'}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </td>
-
-                      {/* Category Name */}
-                      <td className="px-4 py-6">
-                        <div className="space-y-3">
-                          <div className="text-lg font-medium text-gray-900">{category.name}</div>
-                          <div className="text-sm text-gray-500">Kategorie-Level</div>
-                          <div className="text-xs text-gray-400">
-                            URL: behandlungen/{getRouteFolderName(category.key)}/
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Arrow */}
-                      <td className="px-2 py-6 text-center">
-                        <div className="text-2xl text-gray-400">→</div>
-                      </td>
-
-                      {/* Result Image */}
-                      <td className="px-4 py-6">
-                        <div className="space-y-3">
-                          {/* Image Preview Area */}
-                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                            <div className="flex flex-col items-center justify-center gap-2">
-                              {/* Show local preview if uploaded (priority over Cloudinary) */}
-                              {imagePreviews[`${category.key}_result`]?.[0] ? (
-                                <img
-                                  src={imagePreviews[`${category.key}_result`][0]}
-                                  alt="Ergebnisbild (Local)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                />
-                              ) : imageExists[`${category.key}_result`] ? (
-                                <img
-                                  src={getCloudinaryUrl(category.key, 'result')}
-                                  alt="Ergebnisbild (Cloudinary)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                />
-                              ) : (
-                                <div className="text-center text-gray-500">
-                                  <div className="text-4xl mb-2">📷</div>
-                                  <p className="text-sm">Kein Bild hochgeladen</p>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Upload Button */}
-                          <input
-                            ref={el => {
-                              fileInputRefs.current[`${category.key}_result`] = el;
-                            }}
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp"
-                            disabled={uploading[`${category.key}_result`]}
-                            className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                            onChange={e => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                handleFileUpload(category, file, 'result');
-                              }
-                            }}
-                          />
-                          <div className="text-xs text-gray-400">
-                            Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
-                            {imagePreviews[`${category.key}_result`]?.[0] && (
-                              <>
-                                <br />
-                                <span className="text-green-400 font-medium">
-                                  Dateiname: {getRouteFolderName(category.key)}_2.webp
-                                </span>
-                              </>
-                            )}
-                          </div>
-
-                          {/* Upload Progress */}
-                          {uploading[`${category.key}_result`] && (
-                            <div className="mt-2">
-                              <div className="bg-gray-200 rounded-full h-2">
-                                <div
-                                  className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                                  style={{
-                                    width: `${uploadProgress[`${category.key}_result`] || 0}%`,
-                                  }}
-                                ></div>
-                              </div>
-                              <p className="text-xs text-gray-600 mt-1">
-                                {uploadStatus[`${category.key}_result`] || 'Uploading...'}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </td>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                        Eingabebild (600x600)
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                        Kategoriename
+                      </th>
+                      <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
+                        →
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                        Ergebnisbild (600x600)
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Treatments Table */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-            <div className="px-6 py-4 bg-gradient-to-r from-green-50 to-emerald-50 border-b border-gray-200">
-              <h2 className="text-lg font-semibold text-gray-800">Behandlungs-Management (Level 3)</h2>
-              <p className="text-sm text-gray-600 mt-1">
-                Verwalten Sie Bilder und Inhalte für einzelne Behandlungen (z.B. gummysmile_1.webp, gummysmile_2.webp)
-              </p>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50 border-b border-gray-200">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                      Eingabebild (300x300)
-                    </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                      Behandlungsname
-                    </th>
-                    <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
-                      →
-                    </th>
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                      Ergebnisbild (300x300)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {treatments.map(treatment => (
-                    <tr key={treatment.key} className="hover:bg-gray-50 border-b border-gray-100">
-                      {/* Input Image */}
-                      <td className="px-4 py-6">
-                        <div className="space-y-3">
-                          {/* Image Preview Area */}
-                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                            <div className="flex flex-col items-center justify-center gap-2">
-                              {/* Show local preview if uploaded (priority over Cloudinary) */}
-                              {imagePreviews[`${treatment.key}_input`]?.[0] ? (
-                                <img
-                                  src={imagePreviews[`${treatment.key}_input`][0]}
-                                  alt="Eingabebild (Local)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                />
-                              ) : imageExists[`${treatment.key}_input`] ? (
-                                <img
-                                  src={getCloudinaryUrl(treatment.key, 'input')}
-                                  alt={`Eingabebild (${treatment.key}_1.webp)`}
-                                  className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                />
-                              ) : (
-                                <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
-                                  <button
-                                    onClick={() => checkImageExists(treatment.key, 'input')}
-                                    className="text-blue-500 text-sm hover:text-blue-700"
-                                  >
-                                    Check for Input Image
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Download Button for Input Image */}
-                            <button
-                              onClick={() =>
-                                downloadImage(getCloudinaryUrl(treatment.key, 'input'))
-                              }
-                              className="absolute top-2 right-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                              title="Open Input Image in New Tab"
-                            >
-                              <svg
-                                className="w-3 h-3"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                />
-                              </svg>
-                              Open
-                            </button>
-                          </div>
-
-                          {/* Upload Button */}
-                          <input
-                            ref={el => {
-                              fileInputRefs.current[`${treatment.key}_input`] = el;
-                            }}
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp"
-                            disabled={uploading[`${treatment.key}_input`]}
-                            className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                            onChange={e => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                handleFileUpload(treatment, file, 'input');
-                              }
-                            }}
-                          />
-                          <div className="text-xs text-gray-400">
-                            Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
-                            {imagePreviews[`${treatment.key}_input`]?.[0] && (
-                              <>
-                                <br />
-                                <span className="text-blue-400 font-medium">
-                                  Dateiname: {getRouteFolderName(treatment.key)}_1.webp
-                                </span>
-                              </>
-                            )}
-                          </div>
-
-                          {/* Upload Progress */}
-                          {uploading[`${treatment.key}_input`] && (
-                            <div className="mt-2">
-                              <div className="w-full bg-gray-200 rounded-full h-2">
-                                <div
-                                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                                  style={{
-                                    width: `${uploadProgress[`${treatment.key}_input`] || 0}%`,
-                                  }}
-                                ></div>
-                              </div>
-                              <div className="text-xs text-blue-600 mt-1">
-                                {uploadStatus[`${treatment.key}_input`] || 'Uploading...'}
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Upload Status */}
-                          {uploadStatus[`${treatment.key}_input`] &&
-                            !uploading[`${treatment.key}_input`] && (
-                              <div className="mt-2 text-xs">
-                                {uploadStatus[`${treatment.key}_input`].includes('✅') ? (
-                                  <div className="text-green-600">
-                                    {uploadStatus[`${treatment.key}_input`]}
-                                  </div>
-                                ) : uploadStatus[`${treatment.key}_input`].includes('failed') ? (
-                                  <div className="text-red-600">
-                                    {uploadStatus[`${treatment.key}_input`]}
-                                  </div>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {categories.map(category => (
+                      <tr key={category.key} className="hover:bg-gray-50 border-b border-gray-100">
+                        {/* Input Image */}
+                        <td className="px-4 py-6">
+                          <div className="space-y-3">
+                            {/* Image Preview Area */}
+                            <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                              <div className="flex flex-col items-center justify-center gap-2">
+                                {/* Show local preview if uploaded (priority over Cloudinary) */}
+                                {imagePreviews[`${category.key}_input`]?.[0] ? (
+                                  <img
+                                    src={imagePreviews[`${category.key}_input`][0]}
+                                    alt="Eingabebild (Local)"
+                                    className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                  />
+                                ) : imageExists[`${category.key}_input`] ? (
+                                  <img
+                                    src={getCloudinaryUrl(category.key, 'input')}
+                                    alt="Eingabebild (Cloudinary)"
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
                                 ) : (
-                                  <div className="text-blue-600">
-                                    {uploadStatus[`${treatment.key}_input`]}
+                                  <div className="text-center text-gray-500">
+                                    <div className="text-4xl mb-2">📷</div>
+                                    <p className="text-sm">Kein Bild hochgeladen</p>
                                   </div>
                                 )}
                               </div>
+                            </div>
+
+                            {/* Upload Button */}
+                            <input
+                              ref={el => {
+                                fileInputRefs.current[`${category.key}_input`] = el;
+                              }}
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp"
+                              disabled={uploading[`${category.key}_input`]}
+                              className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
+                              onChange={e => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  handleFileUpload(category, file, 'input');
+                                }
+                              }}
+                            />
+                            <div className="text-xs text-gray-400">
+                              Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
+                              {imagePreviews[`${category.key}_input`]?.[0] && (
+                                <>
+                                  <br />
+                                  <span className="text-blue-400 font-medium">
+                                    Dateiname: {getRouteFolderName(category.key)}_1.webp
+                                  </span>
+                                </>
+                              )}
+                            </div>
+
+                            {/* Upload Progress */}
+                            {uploading[`${category.key}_input`] && (
+                              <div className="mt-2">
+                                <div className="bg-gray-200 rounded-full h-2">
+                                  <div
+                                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${uploadProgress[`${category.key}_input`] || 0}%`,
+                                    }}
+                                  ></div>
+                                </div>
+                                <p className="text-xs text-gray-600 mt-1">
+                                  {uploadStatus[`${category.key}_input`] || 'Uploading...'}
+                                </p>
+                              </div>
                             )}
-                        </div>
-                      </td>
+                          </div>
+                        </td>
 
-                      {/* Treatment Name */}
-                      <td className="px-4 py-6">
-                        <div className="text-sm font-medium text-gray-900">{treatment.name}</div>
-                        <div className="text-xs text-gray-500 mt-1">{treatment.category}</div>
-                        <div className="text-xs text-gray-400 font-mono mt-1">{treatment.key}</div>
+                        {/* Category Name */}
+                        <td className="px-4 py-6">
+                          <div className="space-y-3">
+                            <div className="text-lg font-medium text-gray-900">{category.name}</div>
+                            <div className="text-sm text-gray-500">Kategorie-Level</div>
+                            <div className="text-xs text-gray-400">
+                              URL: behandlungen/{getRouteFolderName(category.key)}/
+                            </div>
+                          </div>
+                        </td>
 
-                        {/* Preview Button */}
-                        <button
-                          onClick={() => openPreviewModal(treatment)}
-                          className="mt-3 bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1"
-                          title="Preview Both Images"
-                        >
-                          <svg
-                            className="w-3 h-3"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                            />
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                            />
-                          </svg>
-                          Preview
-                        </button>
+                        {/* Arrow */}
+                        <td className="px-2 py-6 text-center">
+                          <div className="text-2xl text-gray-400">→</div>
+                        </td>
 
-                        {/* Midjourney Prompt Accordion */}
-                        <div className="mt-3">
-                          <button
-                            onClick={() => togglePromptAccordion(treatment.key)}
-                            className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded text-xs font-medium text-gray-700"
-                          >
-                            <span>Midjourney Prompt</span>
-                            <svg
-                              className={`w-4 h-4 transition-transform ${expandedPrompts[treatment.key] ? 'rotate-180' : ''}`}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M19 9l-7 7-7-7"
-                              />
-                            </svg>
-                          </button>
-
-                          {expandedPrompts[treatment.key] && (
-                            <div className="mt-2 p-3 bg-gray-50 rounded border">
-                              <div className="text-xs text-gray-600 mb-2">
-                                Copy this prompt to Midjourney for generating input images:
+                        {/* Result Image */}
+                        <td className="px-4 py-6">
+                          <div className="space-y-3">
+                            {/* Image Preview Area */}
+                            <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                              <div className="flex flex-col items-center justify-center gap-2">
+                                {/* Show local preview if uploaded (priority over Cloudinary) */}
+                                {imagePreviews[`${category.key}_result`]?.[0] ? (
+                                  <img
+                                    src={imagePreviews[`${category.key}_result`][0]}
+                                    alt="Ergebnisbild (Local)"
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
+                                ) : imageExists[`${category.key}_result`] ? (
+                                  <img
+                                    src={getCloudinaryUrl(category.key, 'result')}
+                                    alt="Ergebnisbild (Cloudinary)"
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
+                                ) : (
+                                  <div className="text-center text-gray-500">
+                                    <div className="text-4xl mb-2">📷</div>
+                                    <p className="text-sm">Kein Bild hochgeladen</p>
+                                  </div>
+                                )}
                               </div>
-                              <div className="bg-white p-2 rounded border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
-                                {getPrompt(
-                                  treatment.categoryKey as keyof typeof promptsConfig,
-                                  treatment.key
-                                ) || 'No prompt available for this treatment.'}
+                            </div>
+
+                            {/* Upload Button */}
+                            <input
+                              ref={el => {
+                                fileInputRefs.current[`${category.key}_result`] = el;
+                              }}
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp"
+                              disabled={uploading[`${category.key}_result`]}
+                              className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
+                              onChange={e => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  handleFileUpload(category, file, 'result');
+                                }
+                              }}
+                            />
+                            <div className="text-xs text-gray-400">
+                              Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
+                              {imagePreviews[`${category.key}_result`]?.[0] && (
+                                <>
+                                  <br />
+                                  <span className="text-green-400 font-medium">
+                                    Dateiname: {getRouteFolderName(category.key)}_2.webp
+                                  </span>
+                                </>
+                              )}
+                            </div>
+
+                            {/* Upload Progress */}
+                            {uploading[`${category.key}_result`] && (
+                              <div className="mt-2">
+                                <div className="bg-gray-200 rounded-full h-2">
+                                  <div
+                                    className="bg-green-600 h-2 rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${uploadProgress[`${category.key}_result`] || 0}%`,
+                                    }}
+                                  ></div>
+                                </div>
+                                <p className="text-xs text-gray-600 mt-1">
+                                  {uploadStatus[`${category.key}_result`] || 'Uploading...'}
+                                </p>
                               </div>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Treatments Table */}
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+              <div className="px-6 py-4 bg-gradient-to-r from-green-50 to-emerald-50 border-b border-gray-200">
+                <h2 className="text-lg font-semibold text-gray-800">
+                  Behandlungs-Management (Level 3)
+                </h2>
+                <p className="text-sm text-gray-600 mt-1">
+                  Verwalten Sie Bilder und Inhalte für einzelne Behandlungen (z.B.
+                  gummysmile_1.webp, gummysmile_2.webp)
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                        Eingabebild (300x300)
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                        Behandlungsname
+                      </th>
+                      <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
+                        →
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                        Ergebnisbild (300x300)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {treatments.map(treatment => (
+                      <tr key={treatment.key} className="hover:bg-gray-50 border-b border-gray-100">
+                        {/* Input Image */}
+                        <td className="px-4 py-6">
+                          <div className="space-y-3">
+                            {/* Image Preview Area */}
+                            <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                              <div className="flex flex-col items-center justify-center gap-2">
+                                {/* Show local preview if uploaded (priority over Cloudinary) */}
+                                {imagePreviews[`${treatment.key}_input`]?.[0] ? (
+                                  <img
+                                    src={imagePreviews[`${treatment.key}_input`][0]}
+                                    alt="Eingabebild (Local)"
+                                    className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                  />
+                                ) : imageExists[`${treatment.key}_input`] ? (
+                                  <img
+                                    src={getCloudinaryUrl(treatment.key, 'input')}
+                                    alt={`Eingabebild (${treatment.key}_1.webp)`}
+                                    className="w-72 h-72 object-cover rounded border-2 border-blue-300"
+                                  />
+                                ) : (
+                                  <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                    <button
+                                      onClick={() => checkImageExists(treatment.key, 'input')}
+                                      className="text-blue-500 text-sm hover:text-blue-700"
+                                    >
+                                      Check for Input Image
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* Download Button for Input Image */}
                               <button
                                 onClick={() =>
-                                  copyPromptToClipboard(treatment.key, treatment.categoryKey)
+                                  downloadImage(getCloudinaryUrl(treatment.key, 'input'))
                                 }
-                                className="mt-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
+                                className="absolute top-2 right-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
+                                title="Open Input Image in New Tab"
                               >
                                 <svg
                                   className="w-3 h-3"
@@ -1013,64 +861,125 @@ export default function CMSPage() {
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
                                     strokeWidth={2}
-                                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                                   />
                                 </svg>
-                                Copy Prompt
+                                Open
                               </button>
                             </div>
-                          )}
-                        </div>
-                      </td>
 
-                      {/* Arrow between input and treatment */}
-                      <td className="px-2 py-4 w-16">
-                        <div className="flex items-center justify-center h-full">
-                          <div className="text-2xl text-blue-500">→</div>
-                        </div>
-                      </td>
-
-                      {/* Result Image */}
-                      <td className="px-4 py-6">
-                        <div className="space-y-3">
-                          {/* Image Preview Area */}
-                          <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                            <div className="flex flex-col items-center justify-center gap-2">
-                              {/* Show local preview if uploaded (priority over Cloudinary) */}
-                              {imagePreviews[`${treatment.key}_result`]?.[0] ? (
-                                <img
-                                  src={imagePreviews[`${treatment.key}_result`][0]}
-                                  alt="Ergebnisbild (Local)"
-                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                />
-                              ) : imageExists[`${treatment.key}_result`] ? (
-                                <img
-                                  src={getCloudinaryUrl(treatment.key, 'result')}
-                                  alt={`Ergebnisbild (${treatment.key}_2.webp)`}
-                                  className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                />
-                              ) : (
-                                <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
-                                  <button
-                                    onClick={() => checkImageExists(treatment.key, 'result')}
-                                    className="text-green-500 text-sm hover:text-green-700"
-                                  >
-                                    Check for Result Image
-                                  </button>
-                                </div>
+                            {/* Upload Button */}
+                            <input
+                              ref={el => {
+                                fileInputRefs.current[`${treatment.key}_input`] = el;
+                              }}
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp"
+                              disabled={uploading[`${treatment.key}_input`]}
+                              className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
+                              onChange={e => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  handleFileUpload(treatment, file, 'input');
+                                }
+                              }}
+                            />
+                            <div className="text-xs text-gray-400">
+                              Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
+                              {imagePreviews[`${treatment.key}_input`]?.[0] && (
+                                <>
+                                  <br />
+                                  <span className="text-blue-400 font-medium">
+                                    Dateiname: {getRouteFolderName(treatment.key)}_1.webp
+                                  </span>
+                                </>
                               )}
                             </div>
 
-                            {/* Download Button for Result Image */}
-                            <button
-                              onClick={() =>
-                                downloadImage(getCloudinaryUrl(treatment.key, 'result'))
-                              }
-                              className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                              title="Open Result Image in New Tab"
+                            {/* Upload Progress */}
+                            {uploading[`${treatment.key}_input`] && (
+                              <div className="mt-2">
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div
+                                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${uploadProgress[`${treatment.key}_input`] || 0}%`,
+                                    }}
+                                  ></div>
+                                </div>
+                                <div className="text-xs text-blue-600 mt-1">
+                                  {uploadStatus[`${treatment.key}_input`] || 'Uploading...'}
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Upload Status */}
+                            {uploadStatus[`${treatment.key}_input`] &&
+                              !uploading[`${treatment.key}_input`] && (
+                                <div className="mt-2 text-xs">
+                                  {uploadStatus[`${treatment.key}_input`].includes('✅') ? (
+                                    <div className="text-green-600">
+                                      {uploadStatus[`${treatment.key}_input`]}
+                                    </div>
+                                  ) : uploadStatus[`${treatment.key}_input`].includes('failed') ? (
+                                    <div className="text-red-600">
+                                      {uploadStatus[`${treatment.key}_input`]}
+                                    </div>
+                                  ) : (
+                                    <div className="text-blue-600">
+                                      {uploadStatus[`${treatment.key}_input`]}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                          </div>
+                        </td>
+
+                        {/* Treatment Name */}
+                        <td className="px-4 py-6">
+                          <div className="text-sm font-medium text-gray-900">{treatment.name}</div>
+                          <div className="text-xs text-gray-500 mt-1">{treatment.category}</div>
+                          <div className="text-xs text-gray-400 font-mono mt-1">
+                            {treatment.key}
+                          </div>
+
+                          {/* Preview Button */}
+                          <button
+                            onClick={() => openPreviewModal(treatment)}
+                            className="mt-3 bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1"
+                            title="Preview Both Images"
+                          >
+                            <svg
+                              className="w-3 h-3"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
                             >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                              />
+                            </svg>
+                            Preview
+                          </button>
+
+                          {/* Midjourney Prompt Accordion */}
+                          <div className="mt-3">
+                            <button
+                              onClick={() => togglePromptAccordion(treatment.key)}
+                              className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded text-xs font-medium text-gray-700"
+                            >
+                              <span>Midjourney Prompt</span>
                               <svg
-                                className="w-3 h-3"
+                                className={`w-4 h-4 transition-transform ${expandedPrompts[treatment.key] ? 'rotate-180' : ''}`}
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -1079,238 +988,356 @@ export default function CMSPage() {
                                   strokeLinecap="round"
                                   strokeLinejoin="round"
                                   strokeWidth={2}
-                                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                  d="M19 9l-7 7-7-7"
                                 />
                               </svg>
-                              Open
                             </button>
+
+                            {expandedPrompts[treatment.key] && (
+                              <div className="mt-2 p-3 bg-gray-50 rounded border">
+                                <div className="text-xs text-gray-600 mb-2">
+                                  Copy this prompt to Midjourney for generating input images:
+                                </div>
+                                <div className="bg-white p-2 rounded border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
+                                  {getPrompt(
+                                    treatment.categoryKey as keyof typeof promptsConfig,
+                                    treatment.key
+                                  ) || 'No prompt available for this treatment.'}
+                                </div>
+                                <button
+                                  onClick={() =>
+                                    copyPromptToClipboard(treatment.key, treatment.categoryKey)
+                                  }
+                                  className="mt-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
+                                >
+                                  <svg
+                                    className="w-3 h-3"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                                    />
+                                  </svg>
+                                  Copy Prompt
+                                </button>
+                              </div>
+                            )}
                           </div>
+                        </td>
 
-                          {/* Upload Button */}
-                          <input
-                            ref={el => {
-                              fileInputRefs.current[`${treatment.key}_result`] = el;
-                            }}
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp"
-                            disabled={uploading[`${treatment.key}_result`]}
-                            className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-green-50 file:text-green-700 hover:file:bg-green-100 disabled:opacity-50"
-                            onChange={e => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                handleFileUpload(treatment, file, 'result');
-                              }
-                            }}
-                          />
+                        {/* Arrow between input and treatment */}
+                        <td className="px-2 py-4 w-16">
+                          <div className="flex items-center justify-center h-full">
+                            <div className="text-2xl text-blue-500">→</div>
+                          </div>
+                        </td>
 
-                          {/* Upload Progress */}
-                          {uploading[`${treatment.key}_result`] && (
-                            <div className="mt-2">
-                              <div className="w-full bg-gray-200 rounded-full h-2">
-                                <div
-                                  className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                                  style={{
-                                    width: `${uploadProgress[`${treatment.key}_result`] || 0}%`,
-                                  }}
-                                ></div>
-                              </div>
-                              <div className="text-xs text-green-600 mt-1">
-                                {uploadStatus[`${treatment.key}_result`] || 'Uploading...'}
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Upload Status */}
-                          {uploadStatus[`${treatment.key}_result`] &&
-                            !uploading[`${treatment.key}_result`] && (
-                              <div className="mt-2 text-xs">
-                                {uploadStatus[`${treatment.key}_result`].includes('✅') ? (
-                                  <div className="text-green-600">
-                                    {uploadStatus[`${treatment.key}_result`]}
-                                  </div>
-                                ) : uploadStatus[`${treatment.key}_result`].includes('failed') ? (
-                                  <div className="text-red-600">
-                                    {uploadStatus[`${treatment.key}_result`]}
-                                  </div>
+                        {/* Result Image */}
+                        <td className="px-4 py-6">
+                          <div className="space-y-3">
+                            {/* Image Preview Area */}
+                            <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
+                              <div className="flex flex-col items-center justify-center gap-2">
+                                {/* Show local preview if uploaded (priority over Cloudinary) */}
+                                {imagePreviews[`${treatment.key}_result`]?.[0] ? (
+                                  <img
+                                    src={imagePreviews[`${treatment.key}_result`][0]}
+                                    alt="Ergebnisbild (Local)"
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
+                                ) : imageExists[`${treatment.key}_result`] ? (
+                                  <img
+                                    src={getCloudinaryUrl(treatment.key, 'result')}
+                                    alt={`Ergebnisbild (${treatment.key}_2.webp)`}
+                                    className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                  />
                                 ) : (
-                                  <div className="text-green-600">
-                                    {uploadStatus[`${treatment.key}_result`]}
+                                  <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                    <button
+                                      onClick={() => checkImageExists(treatment.key, 'result')}
+                                      className="text-green-500 text-sm hover:text-green-700"
+                                    >
+                                      Check for Result Image
+                                    </button>
                                   </div>
                                 )}
                               </div>
+
+                              {/* Download Button for Result Image */}
+                              <button
+                                onClick={() =>
+                                  downloadImage(getCloudinaryUrl(treatment.key, 'result'))
+                                }
+                                className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
+                                title="Open Result Image in New Tab"
+                              >
+                                <svg
+                                  className="w-3 h-3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                  />
+                                </svg>
+                                Open
+                              </button>
+                            </div>
+
+                            {/* Upload Button */}
+                            <input
+                              ref={el => {
+                                fileInputRefs.current[`${treatment.key}_result`] = el;
+                              }}
+                              type="file"
+                              accept="image/png,image/jpeg,image/webp"
+                              disabled={uploading[`${treatment.key}_result`]}
+                              className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-green-50 file:text-green-700 hover:file:bg-green-100 disabled:opacity-50"
+                              onChange={e => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  handleFileUpload(treatment, file, 'result');
+                                }
+                              }}
+                            />
+
+                            {/* Upload Progress */}
+                            {uploading[`${treatment.key}_result`] && (
+                              <div className="mt-2">
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div
+                                    className="bg-green-600 h-2 rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${uploadProgress[`${treatment.key}_result`] || 0}%`,
+                                    }}
+                                  ></div>
+                                </div>
+                                <div className="text-xs text-green-600 mt-1">
+                                  {uploadStatus[`${treatment.key}_result`] || 'Uploading...'}
+                                </div>
+                              </div>
                             )}
 
-                          <div className="text-xs text-gray-400">
-                            Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
-                            {imagePreviews[`${treatment.key}_result`]?.[0] && (
-                              <>
-                                <br />
-                                <span className="text-green-400 font-medium">
-                                  Dateiname: {getRouteFolderName(treatment.key)}_2.webp
-                                </span>
-                              </>
-                            )}
+                            {/* Upload Status */}
+                            {uploadStatus[`${treatment.key}_result`] &&
+                              !uploading[`${treatment.key}_result`] && (
+                                <div className="mt-2 text-xs">
+                                  {uploadStatus[`${treatment.key}_result`].includes('✅') ? (
+                                    <div className="text-green-600">
+                                      {uploadStatus[`${treatment.key}_result`]}
+                                    </div>
+                                  ) : uploadStatus[`${treatment.key}_result`].includes('failed') ? (
+                                    <div className="text-red-600">
+                                      {uploadStatus[`${treatment.key}_result`]}
+                                    </div>
+                                  ) : (
+                                    <div className="text-green-600">
+                                      {uploadStatus[`${treatment.key}_result`]}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+
+                            <div className="text-xs text-gray-400">
+                              Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
+                              {imagePreviews[`${treatment.key}_result`]?.[0] && (
+                                <>
+                                  <br />
+                                  <span className="text-green-400 font-medium">
+                                    Dateiname: {getRouteFolderName(treatment.key)}_2.webp
+                                  </span>
+                                </>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Preview Modal */}
-      {previewModal.isOpen && previewModal.treatment && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-hidden">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 border-b">
-              <h3 className="text-lg font-semibold text-gray-900">
-                Preview: {previewModal.treatment.key}
-              </h3>
-              <button
-                onClick={closePreviewModal}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Input Image */}
-                <div className="space-y-3">
-                  <h4 className="text-md font-medium text-blue-600 flex items-center gap-2">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      />
-                    </svg>
-                    Input Image (Original)
-                  </h4>
-                  <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
-                    <img
-                      src={getCloudinaryUrl(previewModal.treatment.key, 'input')}
-                      alt={`Input: ${previewModal.treatment.key}_1.webp`}
-                      className="max-w-full max-h-96 object-contain rounded"
-                      onError={e => {
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                      }}
-                    />
-                    <div className="hidden text-gray-500 text-center">
-                      <svg
-                        className="w-16 h-16 mx-auto mb-2"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        />
-                      </svg>
-                      <p>Image not available</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() =>
-                      previewModal.treatment &&
-                      downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'input'))
-                    }
-                    className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                      />
-                    </svg>
-                    Open Input Image
-                  </button>
-                </div>
-
-                {/* Result Image */}
-                <div className="space-y-3">
-                  <h4 className="text-md font-medium text-green-600 flex items-center gap-2">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                    Result Image (Processed)
-                  </h4>
-                  <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
-                    <img
-                      src={getCloudinaryUrl(previewModal.treatment.key, 'result')}
-                      alt={`Result: ${previewModal.treatment.key}_2.webp`}
-                      className="max-w-full max-h-96 object-contain rounded"
-                      onError={e => {
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                      }}
-                    />
-                    <div className="hidden text-gray-500 text-center">
-                      <svg
-                        className="w-16 h-16 mx-auto mb-2"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        />
-                      </svg>
-                      <p>Image not available</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() =>
-                      previewModal.treatment &&
-                      downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'result'))
-                    }
-                    className="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                      />
-                    </svg>
-                    Open Result Image
-                  </button>
-                </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
         </div>
-      )}
+
+        {/* Preview Modal */}
+        {previewModal.isOpen && previewModal.treatment && (
+          <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-hidden">
+              {/* Modal Header */}
+              <div className="flex items-center justify-between p-4 border-b">
+                <h3 className="text-lg font-semibold text-gray-900">
+                  Preview: {previewModal.treatment.key}
+                </h3>
+                <button
+                  onClick={closePreviewModal}
+                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Modal Content */}
+              <div className="p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Input Image */}
+                  <div className="space-y-3">
+                    <h4 className="text-md font-medium text-blue-600 flex items-center gap-2">
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+                      </svg>
+                      Input Image (Original)
+                    </h4>
+                    <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
+                      <img
+                        src={getCloudinaryUrl(previewModal.treatment.key, 'input')}
+                        alt={`Input: ${previewModal.treatment.key}_1.webp`}
+                        className="max-w-full max-h-96 object-contain rounded"
+                        onError={e => {
+                          e.currentTarget.style.display = 'none';
+                          e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                        }}
+                      />
+                      <div className="hidden text-gray-500 text-center">
+                        <svg
+                          className="w-16 h-16 mx-auto mb-2"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                          />
+                        </svg>
+                        <p>Image not available</p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() =>
+                        previewModal.treatment &&
+                        downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'input'))
+                      }
+                      className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                      </svg>
+                      Open Input Image
+                    </button>
+                  </div>
+
+                  {/* Result Image */}
+                  <div className="space-y-3">
+                    <h4 className="text-md font-medium text-green-600 flex items-center gap-2">
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                      Result Image (Processed)
+                    </h4>
+                    <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
+                      <img
+                        src={getCloudinaryUrl(previewModal.treatment.key, 'result')}
+                        alt={`Result: ${previewModal.treatment.key}_2.webp`}
+                        className="max-w-full max-h-96 object-contain rounded"
+                        onError={e => {
+                          e.currentTarget.style.display = 'none';
+                          e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                        }}
+                      />
+                      <div className="hidden text-gray-500 text-center">
+                        <svg
+                          className="w-16 h-16 mx-auto mb-2"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                          />
+                        </svg>
+                        <p>Image not available</p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() =>
+                        previewModal.treatment &&
+                        downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'result'))
+                      }
+                      className="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                      </svg>
+                      Open Result Image
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
