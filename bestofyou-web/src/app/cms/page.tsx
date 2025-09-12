@@ -163,6 +163,11 @@ export default function CMSPage() {
   const [selectedPath, setSelectedPath] = useState<string>('/behandlungen/botox');
   const [selectedItems, setSelectedItems] = useState<CMSItem[]>([]);
 
+  // Force re-render when refresh counter changes
+  useEffect(() => {
+    console.log('🔄 Image refresh counter changed:', imageRefreshCounter);
+  }, [imageRefreshCounter]);
+
   // Helper functions now use model data
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
@@ -601,7 +606,7 @@ export default function CMSPage() {
                     ) : (
                       <img
                         key={`${item.key}-${imageRefreshCounter}`}
-                        src={`${item.imageUrl}.webp`}
+                        src={`${item.imageUrl}.webp?t=${Date.now()}&v=${imageRefreshCounter}`}
                         alt={`Bild (${item.expectedFileName})`}
                         className="w-[300px] h-[300px] object-cover"
                         onError={e => {
