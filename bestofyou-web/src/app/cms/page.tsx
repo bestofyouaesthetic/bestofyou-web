@@ -149,6 +149,7 @@ export default function CMSPage() {
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   // const [imageExists, setImageExists] = useState<{ [key: string]: boolean }>({});
   const [expandedPrompts, setExpandedPrompts] = useState<{ [key: string]: boolean }>({});
+  const [imageRefreshCounter, setImageRefreshCounter] = useState(0);
   const [previewModal, setPreviewModal] = useState<{
     isOpen: boolean;
     treatment: { key: MenuKey; categoryKey: MenuKey } | null;
@@ -405,6 +406,9 @@ export default function CMSPage() {
           [uploadKey]: 'Uploaded to Cloudinary! ✅',
         }));
 
+        // Force image refresh by incrementing counter
+        setImageRefreshCounter(prev => prev + 1);
+
         // Note: Cloudinary URLs are now generated dynamically using getCloudinaryUrl()
         // No need to store them in state or localStorage
 
@@ -596,7 +600,8 @@ export default function CMSPage() {
                       />
                     ) : (
                       <img
-                        src={`${item.imageUrl}?t=${Date.now()}`}
+                        key={`${item.key}-${imageRefreshCounter}`}
+                        src={`${item.imageUrl}.webp`}
                         alt={`Bild (${item.expectedFileName})`}
                         className="w-[300px] h-[300px] object-cover"
                         onError={e => {
