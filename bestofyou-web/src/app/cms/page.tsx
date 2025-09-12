@@ -623,7 +623,7 @@ export default function CMSPage() {
                       />
                     ) : (
                       <img
-                        src={`${item.imageUrl}?t=${Date.now()}`}
+                        src={`${getCloudinaryUrl(item.key)}?t=${Date.now()}`}
                         alt={`Bild (${item.expectedFileName})`}
                         className="w-[300px] h-[300px] object-cover"
                         onError={e => {
