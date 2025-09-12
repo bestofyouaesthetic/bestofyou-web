@@ -117,7 +117,7 @@ const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
   const categoryPath = categoryMap[category.titleKey] || category.titleKey.toLowerCase();
   const folderName = getRouteFolderName(treatmentKey);
 
-  // Return URL without extension - Cloudinary will serve the correct format
+  // Return URL without extension - Cloudinary will serve the latest version with correct format
   return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_2`;
 };
 
