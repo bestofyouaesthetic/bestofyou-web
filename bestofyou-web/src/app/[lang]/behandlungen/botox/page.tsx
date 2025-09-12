@@ -17,7 +17,7 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757509122/behandlungen/botox/botox_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox_2.webp',
           alt: 'Botox® Behandlungen',
         }}
         category="Botox ®"
