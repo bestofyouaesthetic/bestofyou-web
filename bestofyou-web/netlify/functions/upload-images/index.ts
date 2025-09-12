@@ -171,6 +171,7 @@ const handler: Handler = async event => {
         format: 'webp',
         quality: 'auto',
         fetch_format: 'auto',
+        overwrite: true, // Force overwrite existing image with same public_id
       }
     );
 

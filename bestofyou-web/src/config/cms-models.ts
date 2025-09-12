@@ -89,7 +89,7 @@ const getRouteFolderName = (treatmentKey: MenuKey): string => {
 
 // Helper function to generate Cloudinary URLs
 const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
-  const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen';
+  const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen';
 
   // Map category keys to URL paths
   const categoryMap: Record<string, string> = {
