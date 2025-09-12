@@ -163,10 +163,6 @@ export default function CMSPage() {
   const [selectedItems, setSelectedItems] = useState<CMSItem[]>([]);
 
   // Helper functions now use model data
-  const getRouteFolderName = (treatmentKey: MenuKey): string => {
-    const item = [...cmsCategories, ...cmsTreatments].find(item => item.key === treatmentKey);
-    return item?.expectedFileName.replace('_2.webp', '') || treatmentKey.toLowerCase();
-  };
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
     const item = [...cmsCategories, ...cmsTreatments].find(item => item.key === treatmentKey);
@@ -305,6 +301,8 @@ export default function CMSPage() {
   const uploadImage = async (item: { key: MenuKey; categoryKey: MenuKey }, file: File) => {
     const uploadKey = `${item.key}_result`; // Always use result
 
+    console.log('🚀 Starting upload for:', { key: item.key, categoryKey: item.categoryKey, fileName: file.name });
+
     try {
       setUploading(prev => ({ ...prev, [uploadKey]: true }));
       setUploadProgress(prev => ({ ...prev, [uploadKey]: 0 }));
@@ -320,8 +318,7 @@ export default function CMSPage() {
       const cmsItem = [...cmsCategories, ...cmsTreatments].find(
         cmsItem => cmsItem.key === item.key
       );
-      const expectedFileName =
-        cmsItem?.expectedFileName || `${getRouteFolderName(item.key)}_2.webp`;
+      const expectedFileName = cmsItem?.expectedFileName || `${item.key.toLowerCase()}_2.webp`;
 
       // Get the base URL for the upload function
       const getUploadUrl = () => {
@@ -350,21 +347,30 @@ export default function CMSPage() {
       };
 
       // Upload to serverless function
-      const response = await fetch(getUploadUrl(), {
+      const uploadUrl = getUploadUrl();
+      const requestBody = {
+        treatmentKey: item.key,
+        category: item.categoryKey,
+        imageData,
+        fileName: expectedFileName,
+      };
+      
+      console.log('📤 Uploading to:', uploadUrl);
+      console.log('📦 Request body keys:', Object.keys(requestBody));
+      console.log('📝 Expected filename:', expectedFileName);
+
+      const response = await fetch(uploadUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          treatmentKey: item.key,
-          category: item.categoryKey,
-          imageType: 'result', // Always use result
-          imageData,
-          fileName: expectedFileName,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       const result = await response.json();
+      
+      console.log('📥 Response status:', response.status);
+      console.log('📥 Response result:', result);
 
       if (response.ok) {
         setUploadProgress(prev => ({ ...prev, [uploadKey]: 100 }));
