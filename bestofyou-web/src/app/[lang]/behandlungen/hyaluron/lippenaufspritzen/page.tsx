@@ -17,8 +17,6 @@ export default async function lippenaufspritzenPage({ params }: TreatmentPagePro
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/lippenaufspritzen/lippenaufspritzen_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/lippenaufspritzen/lippenaufspritzen_1.webp',
           alt: 'Lippen aufspritzen mit Hyaluron',
         }}
         category="hyaluron"

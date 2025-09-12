@@ -17,8 +17,6 @@ export default async function mundwinkelanhebenPage({ params }: TreatmentPagePro
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/mundwinkelanheben/mundwinkelanheben_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/mundwinkelanheben/mundwinkelanheben_1.webp',
           alt: 'Mundwinkel anheben mit Botox®',
         }}
         category="botox"

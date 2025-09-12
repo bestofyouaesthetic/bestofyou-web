@@ -17,8 +17,6 @@ export default async function nasenspitzeanhebenPage({ params }: TreatmentPagePr
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/nasenspitzeanheben/nasenspitzeanheben_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/nasenspitzeanheben/nasenspitzeanheben_1.webp',
           alt: 'Nasenspitze anheben mit Botox®',
         }}
         category="botox"

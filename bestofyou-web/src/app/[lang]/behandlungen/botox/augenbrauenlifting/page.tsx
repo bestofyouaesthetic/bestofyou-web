@@ -17,8 +17,6 @@ export default async function augenbrauenliftingPage({ params }: TreatmentPagePr
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_1.webp',
           alt: 'Augenbrauenlifting Behandlung mit Botox®',
         }}
         category="botox"

@@ -17,8 +17,6 @@ export default async function prpbehandlungantiagingPage({ params }: TreatmentPa
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/prpbehandlungantiaging/prpbehandlungantiaging_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/prpbehandlungantiaging/prpbehandlungantiaging_1.webp',
           alt: 'PRP Anti-Aging Behandlung',
         }}
         category="anti-aging"

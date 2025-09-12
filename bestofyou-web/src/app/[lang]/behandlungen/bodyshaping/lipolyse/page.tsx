@@ -17,8 +17,6 @@ export default async function lipolysePage({ params }: TreatmentPageProps) {
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/lipolyse/lipolyse_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/lipolyse/lipolyse_1.webp',
           alt: 'Lipolyse Behandlung',
         }}
         category="bodyshaping"

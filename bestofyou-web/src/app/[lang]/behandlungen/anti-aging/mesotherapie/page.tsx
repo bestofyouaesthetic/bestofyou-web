@@ -17,8 +17,6 @@ export default async function mesotherapiePage({ params }: TreatmentPageProps) {
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/mesotherapie/mesotherapie_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/mesotherapie/mesotherapie_1.webp',
           alt: 'Mesotherapie',
         }}
         category="anti-aging"

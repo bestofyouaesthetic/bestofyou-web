@@ -17,8 +17,6 @@ export default async function prpbehandlungPage({ params }: TreatmentPageProps) 
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/prpbehandlung/prpbehandlung_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/prpbehandlung/prpbehandlung_1.webp',
           alt: 'PRP Behandlung',
         }}
         category="biostimulatoren"

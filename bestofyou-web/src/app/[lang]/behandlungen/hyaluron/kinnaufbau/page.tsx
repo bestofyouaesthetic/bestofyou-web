@@ -17,8 +17,6 @@ export default async function kinnaufbauPage({ params }: TreatmentPageProps) {
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/kinnaufbau/kinnaufbau_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/kinnaufbau/kinnaufbau_1.webp',
           alt: 'Kinnaufbau mit Hyaluron',
         }}
         category="hyaluron"

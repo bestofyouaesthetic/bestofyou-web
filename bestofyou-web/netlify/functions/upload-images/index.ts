@@ -5,7 +5,6 @@ import sharp from 'sharp';
 interface UploadRequest {
   treatmentKey: string;
   category: string;
-  imageType: 'input' | 'result';
   imageData: string; // base64 encoded image
   fileName: string;
 }
@@ -104,23 +103,15 @@ const handler: Handler = async event => {
   }
 
   try {
-    const { treatmentKey, category, imageType, imageData, fileName }: UploadRequest = JSON.parse(
+    const { treatmentKey, category, imageData, fileName }: UploadRequest = JSON.parse(
       event.body || '{}'
     );
 
     // Validate required fields
-    if (!treatmentKey || !category || !imageType || !imageData || !fileName) {
+    if (!treatmentKey || !category || !imageData || !fileName) {
       return {
         statusCode: 400,
         body: JSON.stringify({ error: 'Missing required fields' }),
-      };
-    }
-
-    // Validate image type
-    if (!['input', 'result'].includes(imageType)) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: 'Invalid image type' }),
       };
     }
 
@@ -154,10 +145,9 @@ const handler: Handler = async event => {
     const processedBase64 = processedBuffer.toString('base64');
 
     // Upload to Cloudinary using WebP format and ensure lowercase naming
-    // Generate WebP filename: treatmentname_1.webp or treatmentname_2.webp
-    const imageNumber = imageType === 'input' ? '1' : '2';
-    const webpFileName = `${routeFolderName}_${imageNumber}.webp`;
-    const publicId = `${routeFolderName}_${imageNumber}`; // Remove extension for public_id
+    // Generate WebP filename: treatmentname_2.webp (only _2.webp is used now)
+    const webpFileName = `${routeFolderName}_2.webp`;
+    const publicId = `${routeFolderName}_2`; // Remove extension for public_id
 
     const uploadResult = await cloudinary.uploader.upload(
       `data:${mimeType};base64,${processedBase64}`,

@@ -17,8 +17,6 @@ export default async function lipflipPage({ params }: TreatmentPageProps) {
       <HeroSection
         image={{
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/lipflip/lipflip_2.webp',
-          fallbackSrc:
-            'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/lipflip/lipflip_1.webp',
           alt: 'Lip Flip mit Botox®',
         }}
         category="botox"

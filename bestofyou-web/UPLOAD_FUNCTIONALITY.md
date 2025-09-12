@@ -43,13 +43,12 @@ Your image management page now has full upload functionality powered by Netlify 
 public/behandlungen/
 ├── botox/
 │   ├── stirnfalten/
-│   │   ├── stirnfalten_1.webp
 │   │   └── stirnfalten_2.webp
 │   └── kraehenfuesse/
-│       └── kraehenfuesse_1.webp
+│       └── kraehenfuesse_2.webp
 └── hyaluron/
     └── lippenaufspritzen/
-        └── lippenaufspritzen_1.webp
+        └── lippenaufspritzen_2.webp
 ```
 
 ### **✅ Ready for Production:**
