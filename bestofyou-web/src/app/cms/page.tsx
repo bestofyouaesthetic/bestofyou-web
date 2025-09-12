@@ -764,14 +764,14 @@ export default function CMSPage() {
             {renderCMSCard(
               categories,
               'Kategorie-Management',
-              'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp, hyaluron_2.webp)'
+              'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp)'
             )}
 
             {/* Behandlungs-Management */}
             {renderCMSCard(
               treatments,
               'Behandlungs-Management',
-              'Verwalten Sie Bilder für alle Behandlungen (z.B. gummysmile_2.webp, russianlipps_2.webp)'
+              'Verwalten Sie Bilder für alle Behandlungen (z.B. gummysmile_2.webp)'
             )}
           </div>
         </div>
