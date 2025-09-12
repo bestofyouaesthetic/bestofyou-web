@@ -118,6 +118,13 @@ const handler: Handler = async event => {
     // Get route folder name for path generation
     const routeFolderName = getRouteFolderName(treatmentKey);
 
+    console.log('🔍 Upload debug:', {
+      treatmentKey,
+      category,
+      routeFolderName,
+      isCategory: category === routeFolderName
+    });
+
     // Use the filename provided by the frontend (already validated and corrected)
     // Frontend handles the naming convention and ensures proper lowercase formatting
 
@@ -127,6 +134,8 @@ const handler: Handler = async event => {
     const folderPath = isCategory
       ? `behandlungen/${category}`
       : `behandlungen/${category}/${routeFolderName}`;
+    
+    console.log('📁 Folder path:', folderPath);
 
     // Process image and always convert to WebP for consistency and smaller file sizes
     const imageBuffer = Buffer.from(imageData, 'base64');
