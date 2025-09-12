@@ -286,33 +286,52 @@ export default function CMSPage() {
 
   // Convert file to base64
   const fileToBase64 = (file: File): Promise<string> => {
+    console.log('🔄 fileToBase64 called with file:', file.name, file.size, file.type);
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
+      console.log('📖 FileReader created, starting read...');
+      
       reader.onload = () => {
+        console.log('✅ FileReader onload triggered');
         const result = reader.result as string;
+        console.log('📄 Result length:', result.length);
         const base64 = result.split(',')[1];
+        console.log('🔢 Base64 length:', base64.length);
         resolve(base64);
       };
-      reader.onerror = () => reject(new Error(`Failed to read file: ${file.name}`));
+      
+      reader.onerror = (error) => {
+        console.error('❌ FileReader error:', error);
+        reject(new Error(`Failed to read file: ${file.name}`));
+      };
+      
+      console.log('🚀 Starting readAsDataURL...');
+      reader.readAsDataURL(file);
     });
   };
 
   // Upload image function
   const uploadImage = async (item: { key: MenuKey; categoryKey: MenuKey }, file: File) => {
+    console.log('🎯 uploadImage function called!');
     const uploadKey = `${item.key}_result`; // Always use result
 
     console.log('🚀 Starting upload for:', { key: item.key, categoryKey: item.categoryKey, fileName: file.name });
 
     try {
+      console.log('📊 Setting upload state...');
       setUploading(prev => ({ ...prev, [uploadKey]: true }));
       setUploadProgress(prev => ({ ...prev, [uploadKey]: 0 }));
       setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Converting image...' }));
+      console.log('✅ Upload state set');
 
       // Convert file to base64
+      console.log('🔄 Converting file to base64...');
       const imageData = await fileToBase64(file);
+      console.log('✅ Base64 conversion complete, length:', imageData.length);
 
       setUploadProgress(prev => ({ ...prev, [uploadKey]: 50 }));
       setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Uploading to server...' }));
+      console.log('📊 Progress updated to 50%');
 
       // Get expected filename from model data
       const cmsItem = [...cmsCategories, ...cmsTreatments].find(
@@ -325,6 +344,9 @@ export default function CMSPage() {
         // Check for URL parameter first (for testing different environments)
         const urlParams = new URLSearchParams(window.location.search);
         const customUrl = urlParams.get('uploadUrl');
+        console.log('🔍 URL params:', window.location.search);
+        console.log('🔍 Custom URL from params:', customUrl);
+        
         if (customUrl) {
           console.log('Using custom upload URL from query param:', customUrl);
           return customUrl;
@@ -475,11 +497,17 @@ export default function CMSPage() {
 
   // Handle file upload
   const handleFileUpload = async (item: { key: MenuKey; categoryKey: MenuKey }, file: File) => {
+    console.log('🎯 handleFileUpload called with:', { key: item.key, categoryKey: item.categoryKey, fileName: file.name, fileSize: file.size });
+    
     const previewKey = `${item.key}_result`; // Always use result for preview
 
     // Validate file first
+    console.log('🔍 Starting file validation...');
     const validation = await validateImage(file);
+    console.log('✅ Validation result:', validation);
+    
     if (!validation.valid) {
+      console.log('❌ Validation failed:', validation.message);
       alert(
         `❌ Image Validation Failed:\n\n${validation.message}\n\nPlease fix these issues and try again.`
       );
@@ -487,14 +515,26 @@ export default function CMSPage() {
     }
 
     // Create preview
+    console.log('🖼️ Creating preview...');
     const preview = await fileToBase64(file);
+    console.log('✅ Preview created, length:', preview.length);
+    
+    console.log('📝 Setting image previews state...');
     setImagePreviews(prev => ({
       ...prev,
       [previewKey]: [`data:image/${file.type.split('/')[1]};base64,${preview}`],
     }));
+    console.log('✅ Preview set in state');
 
     // Upload the file (always as result)
-    await uploadImage(item, file);
+    console.log('🚀 Starting upload process...');
+    try {
+      await uploadImage(item, file);
+      console.log('✅ Upload process completed successfully');
+    } catch (error) {
+      console.error('❌ Upload process failed:', error);
+      throw error;
+    }
   };
 
   // Show authentication screen if not authenticated
@@ -588,9 +628,13 @@ export default function CMSPage() {
                     disabled={uploading[`${item.key}_result`]}
                     className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
                     onChange={e => {
+                      console.log('📁 File input changed, files:', e.target.files);
                       const file = e.target.files?.[0];
                       if (file) {
+                        console.log('📄 File selected:', file.name, file.type, file.size);
                         handleFileUpload(item, file);
+                      } else {
+                        console.log('❌ No file selected');
                       }
                     }}
                   />
