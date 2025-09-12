@@ -47,7 +47,7 @@ function getAllLevel2Categories(): Array<{
 // Valid UUID for access - read from environment variables
 const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
 
-export default function ImageManagementPage() {
+export default function CMSPage() {
   const treatments = getAllLevel3Treatments();
   const categories = getAllLevel2Categories();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -254,7 +254,7 @@ export default function ImageManagementPage() {
               Diese Seite ist nur mit gültigem Zugriffsschlüssel verfügbar.
             </p>
             <p className="mt-4 text-center text-xs text-gray-500">
-              Verwenden Sie: /images?uuid=YOUR_UUID
+              Verwenden Sie: /cms?uuid=YOUR_UUID
             </p>
           </div>
         </div>
@@ -493,10 +493,10 @@ export default function ImageManagementPage() {
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-4xl font-serif text-gray-800 mb-4">
-              Bildverwaltung für Landing Pages
+              Content Management System
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Verwalten Sie Hero-Bilder für alle Level 2 und Level 3 Behandlungsseiten.
+              Verwalten Sie Bilder und Inhalte für alle Level 2 und Level 3 Behandlungsseiten.
             </p>
           </div>
 
@@ -554,9 +554,9 @@ export default function ImageManagementPage() {
           {/* Categories Table */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
             <div className="px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
-              <h2 className="text-lg font-semibold text-gray-800">Kategorie-Bilder (Level 2)</h2>
+              <h2 className="text-lg font-semibold text-gray-800">Kategorie-Management (Level 2)</h2>
               <p className="text-sm text-gray-600 mt-1">
-                Upload Bilder für die Hauptkategorien (z.B. botox_1.webp, botox_2.webp)
+                Verwalten Sie Bilder und Inhalte für die Hauptkategorien (z.B. botox_1.webp, botox_2.webp)
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -755,9 +755,9 @@ export default function ImageManagementPage() {
           {/* Treatments Table */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
             <div className="px-6 py-4 bg-gradient-to-r from-green-50 to-emerald-50 border-b border-gray-200">
-              <h2 className="text-lg font-semibold text-gray-800">Behandlungs-Bilder (Level 3)</h2>
+              <h2 className="text-lg font-semibold text-gray-800">Behandlungs-Management (Level 3)</h2>
               <p className="text-sm text-gray-600 mt-1">
-                Upload Bilder für einzelne Behandlungen (z.B. gummysmile_1.webp, gummysmile_2.webp)
+                Verwalten Sie Bilder und Inhalte für einzelne Behandlungen (z.B. gummysmile_1.webp, gummysmile_2.webp)
               </p>
             </div>
             <div className="overflow-x-auto">
