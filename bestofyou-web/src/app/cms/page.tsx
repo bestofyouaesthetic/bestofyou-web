@@ -65,10 +65,10 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
     return (
       <div key={node.key}>
         <div
-          className={`flex items-center py-0.5 px-1 hover:bg-gray-100 cursor-pointer rounded text-xs ${
+          className={`flex items-center py-1 px-2 hover:bg-gray-100 cursor-pointer rounded text-sm ${
             node.isCategory ? 'font-medium text-blue-700' : 'text-gray-600'
           }`}
-          style={{ paddingLeft: `${indent + 4}px` }}
+          style={{ paddingLeft: `${indent + 8}px` }}
           onClick={() => {
             if (hasChildren) {
               toggleNode(node.key);
@@ -79,7 +79,7 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
         >
           {hasChildren && (
             <svg
-              className={`w-3 h-3 mr-1 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+              className={`w-4 h-4 mr-2 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -87,7 +87,7 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           )}
-          {!hasChildren && <div className="w-3 mr-1" />}
+          {!hasChildren && <div className="w-4 mr-2" />}
           <span className="flex-1 truncate">{node.label}</span>
           {node.isCategory && (
             <span className="text-xs bg-blue-100 text-blue-600 px-1 py-0.5 rounded text-xs">
@@ -105,8 +105,8 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
   const tree = buildPathTree();
 
   return (
-    <div className="bg-white border border-gray-200 p-3 h-full">
-      <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center">
+    <div className="bg-white border border-gray-200 p-3 h-full flex flex-col">
+      <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center flex-shrink-0">
         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
@@ -123,7 +123,7 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
         </svg>
         Structure
       </h3>
-      <div className="space-y-0.5 max-h-80 overflow-y-auto text-xs">
+      <div className="space-y-1 flex-1 overflow-y-auto text-sm pr-2">
         {tree.map(node => renderNode(node))}
       </div>
     </div>
