@@ -122,7 +122,7 @@ const handler: Handler = async event => {
       treatmentKey,
       category,
       routeFolderName,
-      isCategory: category === routeFolderName
+      isCategory: category === routeFolderName,
     });
 
     // Use the filename provided by the frontend (already validated and corrected)
@@ -134,7 +134,7 @@ const handler: Handler = async event => {
     const folderPath = isCategory
       ? `behandlungen/${category}`
       : `behandlungen/${category}/${routeFolderName}`;
-    
+
     console.log('📁 Folder path:', folderPath);
 
     // Process image and always convert to WebP for consistency and smaller file sizes

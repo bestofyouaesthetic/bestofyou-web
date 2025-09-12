@@ -242,6 +242,11 @@ export default function CMSPage() {
     }
   }, [selectedPath, categories, treatments]);
 
+  // Debug imagePreviews state changes
+  useEffect(() => {
+    console.log('🖼️ imagePreviews state updated:', Object.keys(imagePreviews));
+  }, [imagePreviews]);
+
   // Handle path selection
   const handlePathSelect = (path: string) => {
     setSelectedPath(path);
@@ -529,10 +534,17 @@ export default function CMSPage() {
     console.log('✅ Preview created, length:', preview.length);
 
     console.log('📝 Setting image previews state...');
-    setImagePreviews(prev => ({
-      ...prev,
-      [previewKey]: [`data:image/${file.type.split('/')[1]};base64,${preview}`],
-    }));
+    const previewDataUrl = `data:image/${file.type.split('/')[1]};base64,${preview}`;
+    console.log('🖼️ Preview data URL length:', previewDataUrl.length);
+
+    setImagePreviews(prev => {
+      const newState = {
+        ...prev,
+        [previewKey]: [previewDataUrl],
+      };
+      console.log('📊 New imagePreviews state:', Object.keys(newState));
+      return newState;
+    });
     console.log('✅ Preview set in state');
 
     // Upload the file (always as result)
@@ -582,20 +594,20 @@ export default function CMSPage() {
                   {item.path}
                 </div>
 
-                {/* Image Preview Area */}
-                <div className="w-80 h-80 bg-gray-100 border border-gray-300 flex items-center justify-center relative">
-                  <div className="flex flex-col items-center justify-center gap-2">
+                {/* Image Preview Area - Fixed 300x300 */}
+                <div className="w-[300px] h-[300px] bg-gray-100 border border-gray-300 flex items-center justify-center relative overflow-hidden">
+                  <div className="flex flex-col items-center justify-center gap-2 w-full h-full">
                     {imagePreviews[`${item.key}_result`]?.[0] ? (
                       <img
                         src={imagePreviews[`${item.key}_result`][0]}
                         alt="Bild (Local)"
-                        className="w-80 h-80 object-cover"
+                        className="w-[300px] h-[300px] object-cover"
                       />
                     ) : (
                       <img
                         src={item.imageUrl}
                         alt={`Bild (${item.expectedFileName})`}
-                        className="w-80 h-80 object-cover"
+                        className="w-[300px] h-[300px] object-cover"
                         onError={e => {
                           e.currentTarget.style.display = 'none';
                           e.currentTarget.nextElementSibling?.classList.remove('hidden');
