@@ -123,7 +123,8 @@ const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
 
 // Category descriptions
 const categoryDescriptions: Partial<Record<MenuKey, string>> = {
-  botox: 'Professionelle Botox®-Behandlungen für natürliche Faltenreduktion und Gesichtsverjüngung',
+  botox:
+    'Professionelle Botox®-Behandlungen für natürliche Faltenreduktion und Gesichtsverjüngung',
   hyaluron: 'Hyaluron-Filler für Volumenaufbau und natürliche Gesichtsverschönerung',
   biostimulatoren: 'Biostimulatoren und Skinbooster für nachhaltige Hautverjüngung',
   antiAging: 'Anti-Aging-Behandlungen für straffe, jugendliche Haut',
@@ -132,7 +133,8 @@ const categoryDescriptions: Partial<Record<MenuKey, string>> = {
 
 // Treatment descriptions
 const treatmentDescriptions: Partial<Record<MenuKey, string>> = {
-  augenbrauenlifting: 'Natürliches Augenbrauenlifting mit Botox® für einen wachen, jugendlichen Blick',
+  augenbrauenlifting:
+    'Natürliches Augenbrauenlifting mit Botox® für einen wachen, jugendlichen Blick',
   migraeneBehandlung: 'Botox®-Behandlung zur Linderung von chronischen Migräne-Beschwerden',
   schwitzenBehandlung: 'Botox®-Behandlung gegen übermäßiges Schwitzen in den Achselhöhlen',
   zaehneknirschenBehandlung: 'Botox®-Behandlung gegen Zähneknirschen und Kieferverspannungen',
@@ -180,8 +182,10 @@ const treatmentDescriptions: Partial<Record<MenuKey, string>> = {
 export const generateCMSCategories = (): CMSCategory[] => {
   return menuConfig.map(category => {
     const routeFolderName = getRouteFolderName(category.titleKey);
-    const treatments = category.itemKeys.map(itemKey => generateCMSTreatment(itemKey, category.titleKey));
-    
+    const treatments = category.itemKeys.map(itemKey =>
+      generateCMSTreatment(itemKey, category.titleKey)
+    );
+
     return {
       key: category.titleKey,
       name: menuLabels[category.titleKey],
@@ -189,7 +193,9 @@ export const generateCMSCategories = (): CMSCategory[] => {
       path: `/behandlungen/${routeFolderName}/`,
       isCategory: true,
       children: treatments,
-      description: categoryDescriptions[category.titleKey] || `Professionelle ${menuLabels[category.titleKey]}-Behandlungen`,
+      description:
+        categoryDescriptions[category.titleKey] ||
+        `Professionelle ${menuLabels[category.titleKey]}-Behandlungen`,
       imageUrl: getCloudinaryUrl(category.titleKey),
       expectedFileName: `${routeFolderName}_2.webp`,
     };
@@ -199,7 +205,7 @@ export const generateCMSCategories = (): CMSCategory[] => {
 // Generate CMS treatment from menu key
 export const generateCMSTreatment = (treatmentKey: MenuKey, categoryKey: MenuKey): CMSTreatment => {
   const routeFolderName = getRouteFolderName(treatmentKey);
-  
+
   return {
     key: treatmentKey,
     name: menuLabels[treatmentKey],
@@ -207,7 +213,9 @@ export const generateCMSTreatment = (treatmentKey: MenuKey, categoryKey: MenuKey
     path: `/behandlungen/${getRouteFolderName(categoryKey)}/${routeFolderName}/`,
     isCategory: false,
     category: menuLabels[categoryKey],
-    description: treatmentDescriptions[treatmentKey] || `Professionelle ${menuLabels[treatmentKey]}-Behandlung`,
+    description:
+      treatmentDescriptions[treatmentKey] ||
+      `Professionelle ${menuLabels[treatmentKey]}-Behandlung`,
     imageUrl: getCloudinaryUrl(treatmentKey),
     expectedFileName: `${routeFolderName}_2.webp`,
     midjourneyPrompt: getPrompt(categoryKey as keyof typeof promptsConfig, treatmentKey),
