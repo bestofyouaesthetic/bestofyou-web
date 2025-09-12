@@ -290,7 +290,7 @@ export default function CMSPage() {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       console.log('📖 FileReader created, starting read...');
-      
+
       reader.onload = () => {
         console.log('✅ FileReader onload triggered');
         const result = reader.result as string;
@@ -299,12 +299,12 @@ export default function CMSPage() {
         console.log('🔢 Base64 length:', base64.length);
         resolve(base64);
       };
-      
-      reader.onerror = (error) => {
+
+      reader.onerror = error => {
         console.error('❌ FileReader error:', error);
         reject(new Error(`Failed to read file: ${file.name}`));
       };
-      
+
       console.log('🚀 Starting readAsDataURL...');
       reader.readAsDataURL(file);
     });
@@ -315,7 +315,11 @@ export default function CMSPage() {
     console.log('🎯 uploadImage function called!');
     const uploadKey = `${item.key}_result`; // Always use result
 
-    console.log('🚀 Starting upload for:', { key: item.key, categoryKey: item.categoryKey, fileName: file.name });
+    console.log('🚀 Starting upload for:', {
+      key: item.key,
+      categoryKey: item.categoryKey,
+      fileName: file.name,
+    });
 
     try {
       console.log('📊 Setting upload state...');
@@ -346,7 +350,7 @@ export default function CMSPage() {
         const customUrl = urlParams.get('uploadUrl');
         console.log('🔍 URL params:', window.location.search);
         console.log('🔍 Custom URL from params:', customUrl);
-        
+
         if (customUrl) {
           console.log('Using custom upload URL from query param:', customUrl);
           return customUrl;
@@ -376,7 +380,7 @@ export default function CMSPage() {
         imageData,
         fileName: expectedFileName,
       };
-      
+
       console.log('📤 Uploading to:', uploadUrl);
       console.log('📦 Request body keys:', Object.keys(requestBody));
       console.log('📝 Expected filename:', expectedFileName);
@@ -390,7 +394,7 @@ export default function CMSPage() {
       });
 
       const result = await response.json();
-      
+
       console.log('📥 Response status:', response.status);
       console.log('📥 Response result:', result);
 
@@ -497,15 +501,20 @@ export default function CMSPage() {
 
   // Handle file upload
   const handleFileUpload = async (item: { key: MenuKey; categoryKey: MenuKey }, file: File) => {
-    console.log('🎯 handleFileUpload called with:', { key: item.key, categoryKey: item.categoryKey, fileName: file.name, fileSize: file.size });
-    
+    console.log('🎯 handleFileUpload called with:', {
+      key: item.key,
+      categoryKey: item.categoryKey,
+      fileName: file.name,
+      fileSize: file.size,
+    });
+
     const previewKey = `${item.key}_result`; // Always use result for preview
 
     // Validate file first
     console.log('🔍 Starting file validation...');
     const validation = await validateImage(file);
     console.log('✅ Validation result:', validation);
-    
+
     if (!validation.valid) {
       console.log('❌ Validation failed:', validation.message);
       alert(
@@ -518,7 +527,7 @@ export default function CMSPage() {
     console.log('🖼️ Creating preview...');
     const preview = await fileToBase64(file);
     console.log('✅ Preview created, length:', preview.length);
-    
+
     console.log('📝 Setting image previews state...');
     setImagePreviews(prev => ({
       ...prev,

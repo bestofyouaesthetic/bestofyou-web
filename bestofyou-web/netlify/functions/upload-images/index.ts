@@ -124,8 +124,8 @@ const handler: Handler = async event => {
     // Create folder path for Cloudinary (matching Next.js route structure)
     // For categories, use only the category name. For treatments, use category/treatment
     const isCategory = category === routeFolderName;
-    const folderPath = isCategory 
-      ? `behandlungen/${category}` 
+    const folderPath = isCategory
+      ? `behandlungen/${category}`
       : `behandlungen/${category}/${routeFolderName}`;
 
     // Process image and always convert to WebP for consistency and smaller file sizes
