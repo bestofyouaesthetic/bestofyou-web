@@ -242,10 +242,6 @@ export default function CMSPage() {
     }
   }, [selectedPath, categories, treatments]);
 
-  // Debug imagePreviews state changes
-  useEffect(() => {
-    console.log('🖼️ imagePreviews state updated:', Object.keys(imagePreviews));
-  }, [imagePreviews]);
 
   // Handle path selection
   const handlePathSelect = (path: string) => {
@@ -380,10 +376,10 @@ export default function CMSPage() {
       // Upload to serverless function
       const uploadUrl = getUploadUrl();
       const requestBody = {
-        treatmentKey: item.key,
-        category: item.categoryKey,
-        imageData,
-        fileName: expectedFileName,
+          treatmentKey: item.key,
+          category: item.categoryKey,
+          imageData,
+          fileName: expectedFileName,
       };
 
       console.log('📤 Uploading to:', uploadUrl);
@@ -472,20 +468,20 @@ export default function CMSPage() {
         console.log(`Image will be resized from ${img.width}x${img.height}px to 300x300px`);
 
         // Check format for images (always validate as result)
-        const isValidFormat =
-          file.type === 'image/webp' ||
-          file.name.toLowerCase().endsWith('.webp') ||
-          file.type === 'image/png' ||
-          file.name.toLowerCase().endsWith('.png') ||
-          file.type === 'image/jpeg' ||
-          file.name.toLowerCase().endsWith('.jpg') ||
-          file.name.toLowerCase().endsWith('.jpeg');
-        if (!isValidFormat) {
-          resolve({
-            valid: false,
+          const isValidFormat =
+            file.type === 'image/webp' ||
+            file.name.toLowerCase().endsWith('.webp') ||
+            file.type === 'image/png' ||
+            file.name.toLowerCase().endsWith('.png') ||
+            file.type === 'image/jpeg' ||
+            file.name.toLowerCase().endsWith('.jpg') ||
+            file.name.toLowerCase().endsWith('.jpeg');
+          if (!isValidFormat) {
+            resolve({
+              valid: false,
             message: `Images must be in PNG, JPG, or WebP format. Current format: ${file.type || 'unknown'}`,
-          });
-          return;
+            });
+            return;
         }
 
         resolve({ valid: true, message: 'Image is valid' });
@@ -537,14 +533,10 @@ export default function CMSPage() {
     const previewDataUrl = `data:image/${file.type.split('/')[1]};base64,${preview}`;
     console.log('🖼️ Preview data URL length:', previewDataUrl.length);
 
-    setImagePreviews(prev => {
-      const newState = {
-        ...prev,
-        [previewKey]: [previewDataUrl],
-      };
-      console.log('📊 New imagePreviews state:', Object.keys(newState));
-      return newState;
-    });
+    setImagePreviews(prev => ({
+      ...prev,
+      [previewKey]: [previewDataUrl],
+    }));
     console.log('✅ Preview set in state');
 
     // Upload the file (always as result)
@@ -560,19 +552,19 @@ export default function CMSPage() {
 
   // Show authentication screen if not authenticated
   if (!isAuthenticated) {
-    return (
+  return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full space-y-8">
-          <div>
+                  <div>
             <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
               Zugriff verweigert
             </h2>
             <p className="mt-2 text-center text-sm text-gray-600">
               Bitte geben Sie einen gültigen UUID-Parameter in der URL an.
-            </p>
-          </div>
-        </div>
-      </div>
+              </p>
+            </div>
+                                </div>
+                            </div>
     );
   }
 
@@ -582,7 +574,7 @@ export default function CMSPage() {
       <div className="px-4 py-3 border-b border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
         <p className="text-sm text-gray-600 mt-1">{description}</p>
-      </div>
+                              </div>
       <div className="p-4">
         <div className="space-y-6">
           {items.map(item => (
@@ -592,7 +584,7 @@ export default function CMSPage() {
                 {/* Path above image */}
                 <div className="mb-2 text-xs text-gray-600 font-mono bg-gray-100 px-2 py-1">
                   {item.path}
-                </div>
+                            </div>
 
                 {/* Image Preview Area - Fixed 300x300 */}
                 <div className="w-[300px] h-[300px] bg-gray-100 border border-gray-300 flex items-center justify-center relative overflow-hidden">
@@ -615,10 +607,10 @@ export default function CMSPage() {
                       />
                     )}
                     <div className="hidden text-center text-gray-500">
-                      <div className="text-4xl mb-2">📷</div>
-                      <p className="text-sm">Kein Bild hochgeladen</p>
-                    </div>
-                  </div>
+                                  <div className="text-4xl mb-2">📷</div>
+                                  <p className="text-sm">Kein Bild hochgeladen</p>
+                                </div>
+                            </div>
 
                   {/* Download Button */}
                   <button
@@ -636,57 +628,57 @@ export default function CMSPage() {
                     </svg>
                     Open
                   </button>
-                </div>
+                          </div>
 
-                {/* Upload Button */}
+                          {/* Upload Button */}
                 <div className="mt-3">
-                  <input
-                    ref={el => {
+                          <input
+                            ref={el => {
                       fileInputRefs.current[`${item.key}_result`] = el;
-                    }}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
+                            }}
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
                     disabled={uploading[`${item.key}_result`]}
                     className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                    onChange={e => {
+                            onChange={e => {
                       console.log('📁 File input changed, files:', e.target.files);
-                      const file = e.target.files?.[0];
-                      if (file) {
+                              const file = e.target.files?.[0];
+                              if (file) {
                         console.log('📄 File selected:', file.name, file.type, file.size);
                         handleFileUpload(item, file);
                       } else {
                         console.log('❌ No file selected');
-                      }
-                    }}
-                  />
+                              }
+                            }}
+                          />
                   <div className="text-xs text-gray-400 mt-1">
                     Bild (PNG/JPG/WebP) - wird automatisch auf 300x300px angepasst
                     {imagePreviews[`${item.key}_result`]?.[0] && (
-                      <>
-                        <br />
-                        <span className="text-green-400 font-medium">
+                              <>
+                                <br />
+                                <span className="text-green-400 font-medium">
                           Dateiname: {item.expectedFileName}
-                        </span>
-                      </>
-                    )}
-                  </div>
+                                </span>
+                              </>
+                            )}
+                          </div>
 
-                  {/* Upload Progress */}
+                          {/* Upload Progress */}
                   {uploading[`${item.key}_result`] && (
-                    <div className="mt-2">
+                            <div className="mt-2">
                       <div className="bg-gray-200 h-2">
-                        <div
+                                <div
                           className="bg-green-600 h-2 transition-all duration-300"
-                          style={{
+                                  style={{
                             width: `${uploadProgress[`${item.key}_result`] || 0}%`,
-                          }}
-                        ></div>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">
+                                  }}
+                                ></div>
+                              </div>
+                              <p className="text-xs text-gray-600 mt-1">
                         {uploadStatus[`${item.key}_result`] || 'Uploading...'}
-                      </p>
-                    </div>
-                  )}
+                              </p>
+                            </div>
+                          )}
 
                   {/* Upload Status */}
                   {uploadStatus[`${item.key}_result`] && !uploading[`${item.key}_result`] && (
@@ -698,10 +690,10 @@ export default function CMSPage() {
                       ) : (
                         <div className="text-green-600">{uploadStatus[`${item.key}_result`]}</div>
                       )}
-                    </div>
-                  )}
+                                </div>
+                              )}
                 </div>
-              </div>
+                            </div>
 
               {/* Right: Content Management Area */}
               <div className="flex-1">
@@ -722,24 +714,24 @@ export default function CMSPage() {
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:text-blue-800 text-xs flex items-center gap-1"
                         title="In neuem Tab öffnen"
-                      >
-                        <svg
-                          className="w-3 h-3"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
+                            >
+                              <svg
+                                className="w-3 h-3"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
                             d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                          />
-                        </svg>
+                                />
+                              </svg>
                         Diese Seite anzeigen
                       </a>
-                    </div>
-                  </div>
+                          </div>
+                          </div>
 
                   {/* Content Management Placeholder */}
                   <div className="bg-gray-50 border border-gray-200 p-4">
@@ -765,7 +757,7 @@ export default function CMSPage() {
                             Pricing info
                           </li>
                         </ul>
-                      </div>
+                              </div>
                       <div className="bg-gray-100 p-2 text-center">
                         <div className="text-gray-400 text-xs">
                           <svg
@@ -782,51 +774,22 @@ export default function CMSPage() {
                             />
                           </svg>
                           Coming Soon
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                              </div>
+                            </div>
+                                  </div>
+                                  </div>
 
                   {/* Action Buttons */}
                   {!item.isCategory && (
                     <div className="space-y-2">
-                      {/* Preview Button */}
-                      <button
+                        {/* Preview Button */}
+                        <button
                         onClick={() => openPreviewModal(item)}
                         className="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 text-xs flex items-center gap-1"
                         title="Preview Image"
-                      >
-                        <svg
-                          className="w-3 h-3"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                          />
-                        </svg>
-                        Preview
-                      </button>
-
-                      {/* Midjourney Prompt Accordion */}
-                      <div>
-                        <button
-                          onClick={() => togglePromptAccordion(item.key)}
-                          className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 text-xs font-medium text-gray-700"
-                        >
-                          <span>Midjourney Prompt</span>
                           <svg
-                            className={`w-4 h-4 transition-transform ${expandedPrompts[item.key] ? 'rotate-180' : ''}`}
+                            className="w-3 h-3"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -835,42 +798,71 @@ export default function CMSPage() {
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               strokeWidth={2}
-                              d="M19 9l-7 7-7-7"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                             />
                           </svg>
+                          Preview
                         </button>
+
+                        {/* Midjourney Prompt Accordion */}
+                      <div>
+                          <button
+                          onClick={() => togglePromptAccordion(item.key)}
+                          className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 text-xs font-medium text-gray-700"
+                          >
+                            <span>Midjourney Prompt</span>
+                            <svg
+                            className={`w-4 h-4 transition-transform ${expandedPrompts[item.key] ? 'rotate-180' : ''}`}
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M19 9l-7 7-7-7"
+                              />
+                            </svg>
+                          </button>
 
                         {expandedPrompts[item.key] && (
                           <div className="mt-2 p-3 bg-gray-50 border">
-                            <div className="text-xs text-gray-600 mb-2">
+                              <div className="text-xs text-gray-600 mb-2">
                               Copy this prompt to Midjourney for generating images:
-                            </div>
+                              </div>
                             <div className="bg-white p-2 border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
                               {item.midjourneyPrompt || 'No prompt available for this treatment.'}
-                            </div>
-                            <button
+                              </div>
+                              <button
                               onClick={() => copyPromptToClipboard(item.key, item.categoryKey)}
                               className="mt-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 text-xs flex items-center gap-1"
-                            >
-                              <svg
-                                className="w-3 h-3"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
                               >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                                />
-                              </svg>
-                              Copy Prompt
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                                <svg
+                                  className="w-3 h-3"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                                  />
+                                </svg>
+                                Copy Prompt
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        </div>
                   )}
                 </div>
               </div>
@@ -898,14 +890,14 @@ export default function CMSPage() {
           >
             ← Zur Hauptseite (neuer Tab)
           </a>
-        </div>
+                                </div>
       </header>
 
       <div className="flex h-[calc(100vh-64px)]">
         {/* Left Sidebar - Path Explorer */}
         <div className="w-80 bg-white border-r border-gray-200">
           <PathExplorer onPathSelect={handlePathSelect} selectedPath={selectedPath} />
-        </div>
+                            </div>
 
         {/* Main Content Area */}
         <div className="flex-1 overflow-y-auto">
@@ -935,28 +927,28 @@ export default function CMSPage() {
                 <div className="text-gray-500">
                   <svg
                     className="w-12 h-12 mx-auto mb-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    />
-                  </svg>
+                                />
+                              </svg>
                   <h3 className="text-lg font-medium text-gray-900 mb-2">
                     Keine Inhalte ausgewählt
                   </h3>
                   <p className="text-sm text-gray-600">
                     Wählen Sie einen Pfad im Explorer aus, um Inhalte zu verwalten.
                   </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+                              </div>
+                            </div>
+                          )}
+                                  </div>
+                                  </div>
       </div>
 
       {/* Preview Modal */}
