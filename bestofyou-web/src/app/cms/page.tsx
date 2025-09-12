@@ -165,8 +165,35 @@ export default function CMSPage() {
   // Helper functions now use model data
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
-    const item = [...cmsCategories, ...cmsTreatments].find(item => item.key === treatmentKey);
-    return item?.imageUrl || '';
+    const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen';
+    
+    // Map category keys to URL paths
+    const categoryMap: Record<string, string> = {
+      botox: 'botox',
+      hyaluron: 'hyaluron',
+      biostimulatoren: 'biostimulatoren',
+      antiAging: 'anti-aging',
+      bodyshaping: 'bodyshaping',
+    };
+
+    // Check if this is a category key (Level 2)
+    const isCategory = cmsCategories.some(cat => cat.key === treatmentKey);
+
+    if (isCategory) {
+      // For categories, use the category name directly - always use _2
+      const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
+      return `${baseUrl}/${categoryPath}/${categoryPath}_2.webp`;
+    }
+
+    // For treatments (Level 3), find the category - always use _2
+    const category = cmsCategories.find(cat => cat.children.some(child => child.key === treatmentKey));
+    if (!category) return '';
+
+    const categoryPath = categoryMap[category.key] || category.key.toLowerCase();
+    const routeFolderName = treatmentKey.toLowerCase();
+    
+    // Return URL with .webp extension - Cloudinary will serve the latest version
+    return `${baseUrl}/${categoryPath}/${routeFolderName}/${routeFolderName}_2.webp`;
   };
 
   // Download image function - opens in new tab
