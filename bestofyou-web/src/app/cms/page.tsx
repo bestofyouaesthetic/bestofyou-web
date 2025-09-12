@@ -181,7 +181,6 @@ export default function CMSPage() {
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   const [imageExists, setImageExists] = useState<{ [key: string]: boolean }>({});
   const [expandedPrompts, setExpandedPrompts] = useState<{ [key: string]: boolean }>({});
-  const [expandedRequirements, setExpandedRequirements] = useState(false);
   const [previewModal, setPreviewModal] = useState<{
     isOpen: boolean;
     treatment: { key: MenuKey; categoryKey: MenuKey } | null;
@@ -315,11 +314,6 @@ export default function CMSPage() {
       ...prev,
       [treatmentKey]: !prev[treatmentKey],
     }));
-  };
-
-  // Toggle requirements accordion
-  const toggleRequirementsAccordion = () => {
-    setExpandedRequirements(prev => !prev);
   };
 
   // Copy prompt to clipboard
@@ -660,57 +654,6 @@ export default function CMSPage() {
 
               {/* Right Content Area */}
               <div className="flex-1 min-w-0">
-                {/* Image Requirements Accordion */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg mb-8">
-                  <button
-                    onClick={toggleRequirementsAccordion}
-                    className="flex items-center justify-between w-full text-left p-6 hover:bg-blue-100 transition-colors"
-                  >
-                    <h2 className="text-xl font-semibold text-blue-900">📋 Bildanforderungen</h2>
-                    <svg
-                      className={`w-6 h-6 transition-transform ${expandedRequirements ? 'rotate-180' : ''}`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </button>
-
-                  {expandedRequirements && (
-                    <div className="px-6 pb-6 text-blue-800 space-y-2">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <div className="font-medium mb-2">Eingabebild:</div>
-                          <ul className="text-sm space-y-1 ml-4">
-                            <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG)</li>
-                            <li>• Aus Midjourney oder bereits vorhanden</li>
-                            <li>• Weißer Hintergrund (wird später entfernt)</li>
-                            <li>• Gesicht und Oberkörper sichtbar</li>
-                            <li>• Professionelle Qualität</li>
-                          </ul>
-                        </div>
-                        <div>
-                          <div className="font-medium mb-2">Ergebnisbild:</div>
-                          <ul className="text-sm space-y-1 ml-4">
-                            <li>• Automatisch auf 600x600 Pixel angepasst (PNG/JPG/WebP)</li>
-                            <li>• Hintergrund entfernt</li>
-                            <li>• In WebP konvertiert</li>
-                            <li>• Markierungen (via ProCreate App)</li>
-                            <li>• Gesicht und Oberkörper sichtbar</li>
-                            <li>• Professionelle Qualität</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
                 {/* Categories Table */}
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
                   <div className="px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
