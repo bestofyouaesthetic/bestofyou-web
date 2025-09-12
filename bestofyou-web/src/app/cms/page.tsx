@@ -13,9 +13,10 @@ interface PathNode {
   isCategory?: boolean;
 }
 
-const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean) => void }> = ({
-  onPathSelect,
-}) => {
+const PathExplorer: React.FC<{
+  onPathSelect: (path: string) => void;
+  selectedPath: string;
+}> = ({ onPathSelect, selectedPath }) => {
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set(['/', '/behandlungen']));
 
   const toggleNode = (nodeKey: string) => {
@@ -42,12 +43,12 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
           children: cmsCategories.map(category => ({
             key: `/behandlungen/${category.key}`,
             label: category.name,
-            path: category.path,
+            path: `/behandlungen/${category.key}`,
             isCategory: true,
             children: category.children.map(treatment => ({
               key: `/behandlungen/${category.key}/${treatment.key}`,
               label: treatment.name,
-              path: treatment.path,
+              path: `/behandlungen/${category.key}/${treatment.key}`,
               isCategory: false,
             })),
           })),
@@ -66,15 +67,19 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
       <div key={node.key}>
         <div
           className={`flex items-center py-1 px-2 hover:bg-gray-100 cursor-pointer rounded text-sm ${
-            node.isCategory ? 'font-medium text-blue-700' : 'text-gray-600'
+            node.key === selectedPath
+              ? 'bg-blue-100 text-blue-800 font-medium'
+              : node.isCategory
+                ? 'font-medium text-blue-700'
+                : 'text-gray-600'
           }`}
           style={{ paddingLeft: `${indent + 8}px` }}
           onClick={() => {
             if (hasChildren) {
               toggleNode(node.key);
-            } else {
-              onPathSelect(node.path, node.isCategory || false);
             }
+            // Always allow selection, even for categories
+            onPathSelect(node.path);
           }}
         >
           {hasChildren && (
@@ -153,6 +158,10 @@ export default function CMSPage() {
   });
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
 
+  // Filter state - start with first category
+  const [selectedPath, setSelectedPath] = useState<string>('/behandlungen/botox');
+  const [selectedItems, setSelectedItems] = useState<CMSItem[]>([]);
+
   // Helper functions now use model data
   const getRouteFolderName = (treatmentKey: MenuKey): string => {
     const item = [...cmsCategories, ...cmsTreatments].find(item => item.key === treatmentKey);
@@ -195,6 +204,52 @@ export default function CMSPage() {
       setIsAuthenticated(false);
     }
   }, []);
+
+  // Filter items based on selected path
+  useEffect(() => {
+    if (selectedPath === '/') {
+      // Show all categories and treatments
+      setSelectedItems([...categories, ...treatments]);
+    } else if (selectedPath === '/behandlungen') {
+      // Show only categories
+      setSelectedItems(categories);
+    } else if (selectedPath.startsWith('/behandlungen/')) {
+      const pathParts = selectedPath.split('/');
+
+      if (pathParts.length === 3) {
+        // Show specific category and its treatments
+        const categoryKey = pathParts[2];
+        const category = categories.find(cat => cat.key === categoryKey);
+
+        if (category) {
+          setSelectedItems([category, ...category.children]);
+        } else {
+          setSelectedItems([]);
+        }
+      } else if (pathParts.length === 4) {
+        // Show specific treatment
+        const categoryKey = pathParts[2];
+        const treatmentKey = pathParts[3];
+        const treatment = treatments.find(
+          t => t.key === treatmentKey && t.categoryKey === categoryKey
+        );
+        if (treatment) {
+          setSelectedItems([treatment]);
+        } else {
+          setSelectedItems([]);
+        }
+      } else {
+        setSelectedItems([]);
+      }
+    } else {
+      setSelectedItems([]);
+    }
+  }, [selectedPath, categories, treatments]);
+
+  // Handle path selection
+  const handlePathSelect = (path: string) => {
+    setSelectedPath(path);
+  };
 
   // Copy prompt to clipboard
   const copyPromptToClipboard = async (treatmentKey: MenuKey, categoryKey: MenuKey) => {
@@ -582,11 +637,37 @@ export default function CMSPage() {
                 <div className="space-y-4">
                   {/* Item Info */}
                   <div>
-                    <div className="text-lg font-medium text-gray-900">{item.name}</div>
-                    <div className="text-sm text-gray-500 mt-1">
-                      {item.isCategory ? 'Kategorie-Level' : item.category}
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-lg font-medium text-gray-900">{item.name}</div>
+                        <div className="text-sm text-gray-500 mt-1">
+                          {item.isCategory ? 'Kategorie-Level' : item.category}
+                        </div>
+                        <div className="text-xs text-gray-400 font-mono mt-1">{item.key}</div>
+                      </div>
+                      <a
+                        href={`${window.location.origin.replace('/cms', '')}/de${item.path}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:text-blue-800 text-xs flex items-center gap-1"
+                        title="In neuem Tab öffnen"
+                      >
+                        <svg
+                          className="w-3 h-3"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                          />
+                        </svg>
+                        Diese Seite anzeigen
+                      </a>
                     </div>
-                    <div className="text-xs text-gray-400 font-mono mt-1">{item.key}</div>
                   </div>
 
                   {/* Content Management Placeholder */}
@@ -751,27 +832,57 @@ export default function CMSPage() {
 
       <div className="flex h-[calc(100vh-64px)]">
         {/* Left Sidebar - Path Explorer */}
-        <div className="w-64 bg-white border-r border-gray-200">
-          <PathExplorer
-            onPathSelect={(path, isCategory) => console.log('Selected:', path, isCategory)}
-          />
+        <div className="w-80 bg-white border-r border-gray-200">
+          <PathExplorer onPathSelect={handlePathSelect} selectedPath={selectedPath} />
         </div>
 
         {/* Main Content Area */}
         <div className="flex-1 overflow-y-auto">
           <div className="max-w-7xl mx-auto space-y-6 p-4">
-            {/* Kategorie-Management */}
-            {renderCMSCard(
-              categories,
-              'Kategorie-Management',
-              'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp)'
-            )}
-
-            {/* Behandlungs-Management */}
-            {renderCMSCard(
-              treatments,
-              'Behandlungs-Management',
-              'Verwalten Sie Bilder für alle Behandlungen (z.B. gummysmile_2.webp)'
+            {selectedItems.length > 0 ? (
+              renderCMSCard(
+                selectedItems,
+                selectedPath === '/'
+                  ? 'Alle Inhalte'
+                  : selectedPath === '/behandlungen'
+                    ? 'Kategorie-Management'
+                    : selectedPath.startsWith('/behandlungen/') &&
+                        selectedPath.split('/').length === 3
+                      ? 'Kategorie & Behandlungen'
+                      : 'Behandlungs-Management',
+                selectedPath === '/'
+                  ? 'Verwalten Sie alle Bilder und Inhalte'
+                  : selectedPath === '/behandlungen'
+                    ? 'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp)'
+                    : selectedPath.startsWith('/behandlungen/') &&
+                        selectedPath.split('/').length === 3
+                      ? 'Verwalten Sie Bilder für diese Kategorie und ihre Behandlungen'
+                      : 'Verwalten Sie Bilder für diese Behandlung (z.B. gummysmile_2.webp)'
+              )
+            ) : (
+              <div className="bg-white shadow-sm border border-gray-200 p-8 text-center">
+                <div className="text-gray-500">
+                  <svg
+                    className="w-12 h-12 mx-auto mb-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">
+                    Keine Inhalte ausgewählt
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    Wählen Sie einen Pfad im Explorer aus, um Inhalte zu verwalten.
+                  </p>
+                </div>
+              </div>
             )}
           </div>
         </div>
