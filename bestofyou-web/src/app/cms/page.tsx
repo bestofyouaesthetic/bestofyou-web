@@ -258,7 +258,7 @@ export default function CMSPage() {
   };
 
   // Generate Cloudinary URLs based on treatment key
-  const getCloudinaryUrl = (treatmentKey: MenuKey, imageType: 'input' | 'result'): string => {
+  const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
     const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen';
 
     // Map category keys to URL paths
@@ -274,23 +274,21 @@ export default function CMSPage() {
     const isCategory = menuConfig.some(cat => cat.titleKey === treatmentKey);
 
     if (isCategory) {
-      // For categories, use the category name directly
+      // For categories, use the category name directly - always use _2
       const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
-      const imageNumber = imageType === 'input' ? '1' : '2';
-      return `${baseUrl}/${categoryPath}/${categoryPath}_${imageNumber}`;
+      return `${baseUrl}/${categoryPath}/${categoryPath}_2`;
     }
 
-    // For treatments (Level 3), find the category
+    // For treatments (Level 3), find the category - always use _2
     const category = menuConfig.find(cat => cat.itemKeys.includes(treatmentKey));
 
     if (!category) return '';
 
     const categoryPath = categoryMap[category.titleKey] || category.titleKey.toLowerCase();
-    const imageNumber = imageType === 'input' ? '1' : '2';
     const folderName = getRouteFolderName(treatmentKey);
 
     // Return URL without extension - Cloudinary will serve the correct format
-    return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_${imageNumber}`;
+    return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_2`;
   };
 
   // Download image function - opens in new tab
@@ -331,12 +329,9 @@ export default function CMSPage() {
   };
 
   // Check if image exists before showing it
-  const checkImageExists = async (
-    treatmentKey: MenuKey,
-    imageType: 'input' | 'result'
-  ): Promise<boolean> => {
-    const url = getCloudinaryUrl(treatmentKey, imageType);
-    const retryKey = `${treatmentKey}_${imageType}`;
+  const checkImageExists = async (treatmentKey: MenuKey): Promise<boolean> => {
+    const url = getCloudinaryUrl(treatmentKey); // Always use result
+    const retryKey = `${treatmentKey}_result`; // Always use result
 
     try {
       const response = await fetch(url, { method: 'HEAD' });
@@ -398,10 +393,9 @@ export default function CMSPage() {
   // Upload image function
   const uploadImage = async (
     item: { key: MenuKey; categoryKey: MenuKey },
-    file: File,
-    imageType: 'input' | 'result'
+    file: File
   ) => {
-    const uploadKey = `${item.key}_${imageType}`;
+    const uploadKey = `${item.key}_result`; // Always use result
 
     try {
       setUploading(prev => ({ ...prev, [uploadKey]: true }));
@@ -414,11 +408,9 @@ export default function CMSPage() {
       setUploadProgress(prev => ({ ...prev, [uploadKey]: 50 }));
       setUploadStatus(prev => ({ ...prev, [uploadKey]: 'Uploading to server...' }));
 
-      // Generate expected filename based on item and image type
-      const imageNumber = imageType === 'input' ? '1' : '2';
-      // Always use WebP extension for consistency with backend conversion
+      // Generate expected filename - always use _2.webp for result
       const routeFolderName = getRouteFolderName(item.key);
-      const expectedFileName = `${routeFolderName}_${imageNumber}.webp`;
+      const expectedFileName = `${routeFolderName}_2.webp`;
 
       // Get the base URL for the upload function
       const getUploadUrl = () => {
@@ -455,7 +447,7 @@ export default function CMSPage() {
         body: JSON.stringify({
           treatmentKey: item.key,
           category: item.categoryKey,
-          imageType,
+          imageType: 'result', // Always use result
           imageData,
           fileName: expectedFileName,
         }),
@@ -496,10 +488,7 @@ export default function CMSPage() {
   };
 
   // Validate image dimensions and format
-  const validateImage = (
-    file: File,
-    imageType: 'input' | 'result'
-  ): Promise<{ valid: boolean; message: string }> => {
+  const validateImage = (file: File): Promise<{ valid: boolean; message: string }> => {
     return new Promise(resolve => {
       const img = new Image();
       const url = URL.createObjectURL(file);
@@ -509,7 +498,6 @@ export default function CMSPage() {
         fileName: file.name,
         fileType: file.type,
         fileSize: file.size,
-        imageType,
         url: url.substring(0, 50) + '...',
       });
 
@@ -535,23 +523,21 @@ export default function CMSPage() {
         // Log dimension info for user feedback
         console.log(`Image will be resized from ${img.width}x${img.height}px to 600x600px`);
 
-        // Check format for result images
-        if (imageType === 'result') {
-          const isValidFormat =
-            file.type === 'image/webp' ||
-            file.name.toLowerCase().endsWith('.webp') ||
-            file.type === 'image/png' ||
-            file.name.toLowerCase().endsWith('.png') ||
-            file.type === 'image/jpeg' ||
-            file.name.toLowerCase().endsWith('.jpg') ||
-            file.name.toLowerCase().endsWith('.jpeg');
-          if (!isValidFormat) {
-            resolve({
-              valid: false,
-              message: `Result images must be in PNG, JPG, or WebP format. Current format: ${file.type || 'unknown'}`,
-            });
-            return;
-          }
+        // Check format for images (always validate as result)
+        const isValidFormat =
+          file.type === 'image/webp' ||
+          file.name.toLowerCase().endsWith('.webp') ||
+          file.type === 'image/png' ||
+          file.name.toLowerCase().endsWith('.png') ||
+          file.type === 'image/jpeg' ||
+          file.name.toLowerCase().endsWith('.jpg') ||
+          file.name.toLowerCase().endsWith('.jpeg');
+        if (!isValidFormat) {
+          resolve({
+            valid: false,
+            message: `Images must be in PNG, JPG, or WebP format. Current format: ${file.type || 'unknown'}`,
+          });
+          return;
         }
 
         resolve({ valid: true, message: 'Image is valid' });
@@ -579,13 +565,12 @@ export default function CMSPage() {
   // Handle file upload
   const handleFileUpload = async (
     item: { key: MenuKey; categoryKey: MenuKey },
-    file: File,
-    imageType: 'input' | 'result'
+    file: File
   ) => {
-    const previewKey = `${item.key}_${imageType}`;
+    const previewKey = `${item.key}_result`; // Always use result for preview
 
     // Validate file first
-    const validation = await validateImage(file, imageType);
+    const validation = await validateImage(file);
     if (!validation.valid) {
       alert(
         `❌ Image Validation Failed:\n\n${validation.message}\n\nPlease fix these issues and try again.`
@@ -600,8 +585,8 @@ export default function CMSPage() {
       [previewKey]: [`data:image/${file.type.split('/')[1]};base64,${preview}`],
     }));
 
-    // Upload the file
-    await uploadImage(item, file, imageType);
+    // Upload the file (always as result)
+    await uploadImage(item, file);
   };
 
   return (
@@ -667,17 +652,11 @@ export default function CMSPage() {
                     <table className="w-full">
                       <thead className="bg-gray-50 border-b border-gray-200">
                         <tr>
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                            Eingabebild (600x600)
-                          </th>
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/3">
                             Kategoriename
                           </th>
-                          <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
-                            →
-                          </th>
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                            Ergebnisbild (600x600)
+                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-2/3">
+                            Bild (600x600)
                           </th>
                         </tr>
                       </thead>
@@ -687,82 +666,6 @@ export default function CMSPage() {
                             key={category.key}
                             className="hover:bg-gray-50 border-b border-gray-100"
                           >
-                            {/* Input Image */}
-                            <td className="px-4 py-6">
-                              <div className="space-y-3">
-                                {/* Image Preview Area */}
-                                <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                                  <div className="flex flex-col items-center justify-center gap-2">
-                                    {/* Show local preview if uploaded (priority over Cloudinary) */}
-                                    {imagePreviews[`${category.key}_input`]?.[0] ? (
-                                      <img
-                                        src={imagePreviews[`${category.key}_input`][0]}
-                                        alt="Eingabebild (Local)"
-                                        className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                      />
-                                    ) : imageExists[`${category.key}_input`] ? (
-                                      <img
-                                        src={getCloudinaryUrl(category.key, 'input')}
-                                        alt="Eingabebild (Cloudinary)"
-                                        className="w-72 h-72 object-cover rounded border-2 border-green-300"
-                                      />
-                                    ) : (
-                                      <div className="text-center text-gray-500">
-                                        <div className="text-4xl mb-2">📷</div>
-                                        <p className="text-sm">Kein Bild hochgeladen</p>
-                                      </div>
-                                    )}
-                                  </div>
-                                </div>
-
-                                {/* Upload Button */}
-                                <input
-                                  ref={el => {
-                                    fileInputRefs.current[`${category.key}_input`] = el;
-                                  }}
-                                  type="file"
-                                  accept="image/png,image/jpeg,image/webp"
-                                  disabled={uploading[`${category.key}_input`]}
-                                  className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                                  onChange={e => {
-                                    const file = e.target.files?.[0];
-                                    if (file) {
-                                      handleFileUpload(category, file, 'input');
-                                    }
-                                  }}
-                                />
-                                <div className="text-xs text-gray-400">
-                                  Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px
-                                  angepasst
-                                  {imagePreviews[`${category.key}_input`]?.[0] && (
-                                    <>
-                                      <br />
-                                      <span className="text-blue-400 font-medium">
-                                        Dateiname: {getRouteFolderName(category.key)}_1.webp
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-
-                                {/* Upload Progress */}
-                                {uploading[`${category.key}_input`] && (
-                                  <div className="mt-2">
-                                    <div className="bg-gray-200 rounded-full h-2">
-                                      <div
-                                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                                        style={{
-                                          width: `${uploadProgress[`${category.key}_input`] || 0}%`,
-                                        }}
-                                      ></div>
-                                    </div>
-                                    <p className="text-xs text-gray-600 mt-1">
-                                      {uploadStatus[`${category.key}_input`] || 'Uploading...'}
-                                    </p>
-                                  </div>
-                                )}
-                              </div>
-                            </td>
-
                             {/* Category Name */}
                             <td className="px-4 py-6">
                               <div className="space-y-3">
@@ -776,12 +679,7 @@ export default function CMSPage() {
                               </div>
                             </td>
 
-                            {/* Arrow */}
-                            <td className="px-2 py-6 text-center">
-                              <div className="text-2xl text-gray-400">→</div>
-                            </td>
-
-                            {/* Result Image */}
+                            {/* Image */}
                             <td className="px-4 py-6">
                               <div className="space-y-3">
                                 {/* Image Preview Area */}
@@ -791,14 +689,14 @@ export default function CMSPage() {
                                     {imagePreviews[`${category.key}_result`]?.[0] ? (
                                       <img
                                         src={imagePreviews[`${category.key}_result`][0]}
-                                        alt="Ergebnisbild (Local)"
-                                        className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                        alt="Bild (Local)"
+                                        className="w-80 h-80 object-cover rounded border-2 border-green-300"
                                       />
                                     ) : imageExists[`${category.key}_result`] ? (
                                       <img
-                                        src={getCloudinaryUrl(category.key, 'result')}
-                                        alt="Ergebnisbild (Cloudinary)"
-                                        className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                        src={getCloudinaryUrl(category.key)}
+                                        alt="Bild (Cloudinary)"
+                                        className="w-80 h-80 object-cover rounded border-2 border-green-300"
                                       />
                                     ) : (
                                       <div className="text-center text-gray-500">
@@ -807,6 +705,30 @@ export default function CMSPage() {
                                       </div>
                                     )}
                                   </div>
+
+                                  {/* Download Button */}
+                                  <button
+                                    onClick={() =>
+                                      downloadImage(getCloudinaryUrl(category.key))
+                                    }
+                                    className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
+                                    title="Open Image in New Tab"
+                                  >
+                                    <svg
+                                      className="w-3 h-3"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                      />
+                                    </svg>
+                                    Open
+                                  </button>
                                 </div>
 
                                 {/* Upload Button */}
@@ -821,13 +743,12 @@ export default function CMSPage() {
                                   onChange={e => {
                                     const file = e.target.files?.[0];
                                     if (file) {
-                                      handleFileUpload(category, file, 'result');
+                                      handleFileUpload(category, file);
                                     }
                                   }}
                                 />
                                 <div className="text-xs text-gray-400">
-                                  Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px
-                                  angepasst
+                                  Bild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
                                   {imagePreviews[`${category.key}_result`]?.[0] && (
                                     <>
                                       <br />
@@ -876,17 +797,11 @@ export default function CMSPage() {
                     <table className="w-full">
                       <thead className="bg-gray-50 border-b border-gray-200">
                         <tr>
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                            Eingabebild (300x300)
-                          </th>
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
+                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/3">
                             Behandlungsname
                           </th>
-                          <th className="px-2 py-3 text-center text-sm font-medium text-gray-700 uppercase tracking-wider w-16">
-                            →
-                          </th>
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/4">
-                            Ergebnisbild (300x300)
+                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-2/3">
+                            Bild (600x600)
                           </th>
                         </tr>
                       </thead>
@@ -896,132 +811,6 @@ export default function CMSPage() {
                             key={treatment.key}
                             className="hover:bg-gray-50 border-b border-gray-100"
                           >
-                            {/* Input Image */}
-                            <td className="px-4 py-6">
-                              <div className="space-y-3">
-                                {/* Image Preview Area */}
-                                <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                                  <div className="flex flex-col items-center justify-center gap-2">
-                                    {/* Show local preview if uploaded (priority over Cloudinary) */}
-                                    {imagePreviews[`${treatment.key}_input`]?.[0] ? (
-                                      <img
-                                        src={imagePreviews[`${treatment.key}_input`][0]}
-                                        alt="Eingabebild (Local)"
-                                        className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                      />
-                                    ) : imageExists[`${treatment.key}_input`] ? (
-                                      <img
-                                        src={getCloudinaryUrl(treatment.key, 'input')}
-                                        alt={`Eingabebild (${treatment.key}_1.webp)`}
-                                        className="w-72 h-72 object-cover rounded border-2 border-blue-300"
-                                      />
-                                    ) : (
-                                      <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
-                                        <button
-                                          onClick={() => checkImageExists(treatment.key, 'input')}
-                                          className="text-blue-500 text-sm hover:text-blue-700"
-                                        >
-                                          Check for Input Image
-                                        </button>
-                                      </div>
-                                    )}
-                                  </div>
-
-                                  {/* Download Button for Input Image */}
-                                  <button
-                                    onClick={() =>
-                                      downloadImage(getCloudinaryUrl(treatment.key, 'input'))
-                                    }
-                                    className="absolute top-2 right-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                                    title="Open Input Image in New Tab"
-                                  >
-                                    <svg
-                                      className="w-3 h-3"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                      />
-                                    </svg>
-                                    Open
-                                  </button>
-                                </div>
-
-                                {/* Upload Button */}
-                                <input
-                                  ref={el => {
-                                    fileInputRefs.current[`${treatment.key}_input`] = el;
-                                  }}
-                                  type="file"
-                                  accept="image/png,image/jpeg,image/webp"
-                                  disabled={uploading[`${treatment.key}_input`]}
-                                  className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                                  onChange={e => {
-                                    const file = e.target.files?.[0];
-                                    if (file) {
-                                      handleFileUpload(treatment, file, 'input');
-                                    }
-                                  }}
-                                />
-                                <div className="text-xs text-gray-400">
-                                  Originalbild (PNG/JPG/WebP) - wird automatisch auf 600x600px
-                                  angepasst
-                                  {imagePreviews[`${treatment.key}_input`]?.[0] && (
-                                    <>
-                                      <br />
-                                      <span className="text-blue-400 font-medium">
-                                        Dateiname: {getRouteFolderName(treatment.key)}_1.webp
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-
-                                {/* Upload Progress */}
-                                {uploading[`${treatment.key}_input`] && (
-                                  <div className="mt-2">
-                                    <div className="w-full bg-gray-200 rounded-full h-2">
-                                      <div
-                                        className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                                        style={{
-                                          width: `${uploadProgress[`${treatment.key}_input`] || 0}%`,
-                                        }}
-                                      ></div>
-                                    </div>
-                                    <div className="text-xs text-blue-600 mt-1">
-                                      {uploadStatus[`${treatment.key}_input`] || 'Uploading...'}
-                                    </div>
-                                  </div>
-                                )}
-
-                                {/* Upload Status */}
-                                {uploadStatus[`${treatment.key}_input`] &&
-                                  !uploading[`${treatment.key}_input`] && (
-                                    <div className="mt-2 text-xs">
-                                      {uploadStatus[`${treatment.key}_input`].includes('✅') ? (
-                                        <div className="text-green-600">
-                                          {uploadStatus[`${treatment.key}_input`]}
-                                        </div>
-                                      ) : uploadStatus[`${treatment.key}_input`].includes(
-                                          'failed'
-                                        ) ? (
-                                        <div className="text-red-600">
-                                          {uploadStatus[`${treatment.key}_input`]}
-                                        </div>
-                                      ) : (
-                                        <div className="text-blue-600">
-                                          {uploadStatus[`${treatment.key}_input`]}
-                                        </div>
-                                      )}
-                                    </div>
-                                  )}
-                              </div>
-                            </td>
-
                             {/* Treatment Name */}
                             <td className="px-4 py-6">
                               <div className="text-sm font-medium text-gray-900">
@@ -1036,7 +825,7 @@ export default function CMSPage() {
                               <button
                                 onClick={() => openPreviewModal(treatment)}
                                 className="mt-3 bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1"
-                                title="Preview Both Images"
+                                title="Preview Image"
                               >
                                 <svg
                                   className="w-3 h-3"
@@ -1085,7 +874,7 @@ export default function CMSPage() {
                                 {expandedPrompts[treatment.key] && (
                                   <div className="mt-2 p-3 bg-gray-50 rounded border">
                                     <div className="text-xs text-gray-600 mb-2">
-                                      Copy this prompt to Midjourney for generating input images:
+                                      Copy this prompt to Midjourney for generating images:
                                     </div>
                                     <div className="bg-white p-2 rounded border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
                                       {getPrompt(
@@ -1119,14 +908,7 @@ export default function CMSPage() {
                               </div>
                             </td>
 
-                            {/* Arrow between input and treatment */}
-                            <td className="px-2 py-4 w-16">
-                              <div className="flex items-center justify-center h-full">
-                                <div className="text-2xl text-blue-500">→</div>
-                              </div>
-                            </td>
-
-                            {/* Result Image */}
+                            {/* Image */}
                             <td className="px-4 py-6">
                               <div className="space-y-3">
                                 {/* Image Preview Area */}
@@ -1136,34 +918,34 @@ export default function CMSPage() {
                                     {imagePreviews[`${treatment.key}_result`]?.[0] ? (
                                       <img
                                         src={imagePreviews[`${treatment.key}_result`][0]}
-                                        alt="Ergebnisbild (Local)"
-                                        className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                        alt="Bild (Local)"
+                                        className="w-80 h-80 object-cover rounded border-2 border-green-300"
                                       />
                                     ) : imageExists[`${treatment.key}_result`] ? (
                                       <img
-                                        src={getCloudinaryUrl(treatment.key, 'result')}
-                                        alt={`Ergebnisbild (${treatment.key}_2.webp)`}
-                                        className="w-72 h-72 object-cover rounded border-2 border-green-300"
+                                        src={getCloudinaryUrl(treatment.key)}
+                                        alt={`Bild (${treatment.key}_2.webp)`}
+                                        className="w-80 h-80 object-cover rounded border-2 border-green-300"
                                       />
                                     ) : (
-                                      <div className="w-72 h-72 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                      <div className="w-80 h-80 bg-gray-100 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
                                         <button
-                                          onClick={() => checkImageExists(treatment.key, 'result')}
+                                          onClick={() => checkImageExists(treatment.key)}
                                           className="text-green-500 text-sm hover:text-green-700"
                                         >
-                                          Check for Result Image
+                                          Check for Image
                                         </button>
                                       </div>
                                     )}
                                   </div>
 
-                                  {/* Download Button for Result Image */}
+                                  {/* Download Button */}
                                   <button
                                     onClick={() =>
-                                      downloadImage(getCloudinaryUrl(treatment.key, 'result'))
+                                      downloadImage(getCloudinaryUrl(treatment.key))
                                     }
                                     className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                                    title="Open Result Image in New Tab"
+                                    title="Open Image in New Tab"
                                   >
                                     <svg
                                       className="w-3 h-3"
@@ -1194,7 +976,7 @@ export default function CMSPage() {
                                   onChange={e => {
                                     const file = e.target.files?.[0];
                                     if (file) {
-                                      handleFileUpload(treatment, file, 'result');
+                                      handleFileUpload(treatment, file);
                                     }
                                   }}
                                 />
@@ -1239,8 +1021,7 @@ export default function CMSPage() {
                                   )}
 
                                 <div className="text-xs text-gray-400">
-                                  Ergebnisbild (PNG/JPG/WebP) - wird automatisch auf 600x600px
-                                  angepasst
+                                  Bild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
                                   {imagePreviews[`${treatment.key}_result`]?.[0] && (
                                     <>
                                       <br />
@@ -1292,10 +1073,10 @@ export default function CMSPage() {
 
                   {/* Modal Content */}
                   <div className="p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      {/* Input Image */}
-                      <div className="space-y-3">
-                        <h4 className="text-md font-medium text-blue-600 flex items-center gap-2">
+                    <div className="flex justify-center">
+                      {/* Single Image */}
+                      <div className="space-y-3 max-w-2xl">
+                        <h4 className="text-md font-medium text-green-600 flex items-center gap-2">
                           <svg
                             className="w-4 h-4"
                             fill="none"
@@ -1309,12 +1090,12 @@ export default function CMSPage() {
                               d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                             />
                           </svg>
-                          Input Image (Original)
+                          Image Preview
                         </h4>
                         <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
                           <img
-                            src={getCloudinaryUrl(previewModal.treatment.key, 'input')}
-                            alt={`Input: ${previewModal.treatment.key}_1.webp`}
+                            src={getCloudinaryUrl(previewModal.treatment.key)}
+                            alt={`Image: ${previewModal.treatment.key}_2.webp`}
                             className="max-w-full max-h-96 object-contain rounded"
                             onError={e => {
                               e.currentTarget.style.display = 'none';
@@ -1341,76 +1122,7 @@ export default function CMSPage() {
                         <button
                           onClick={() =>
                             previewModal.treatment &&
-                            downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'input'))
-                          }
-                          className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
-                        >
-                          <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                            />
-                          </svg>
-                          Open Input Image
-                        </button>
-                      </div>
-
-                      {/* Result Image */}
-                      <div className="space-y-3">
-                        <h4 className="text-md font-medium text-green-600 flex items-center gap-2">
-                          <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                            />
-                          </svg>
-                          Result Image (Processed)
-                        </h4>
-                        <div className="bg-gray-100 rounded-lg p-4 flex items-center justify-center">
-                          <img
-                            src={getCloudinaryUrl(previewModal.treatment.key, 'result')}
-                            alt={`Result: ${previewModal.treatment.key}_2.webp`}
-                            className="max-w-full max-h-96 object-contain rounded"
-                            onError={e => {
-                              e.currentTarget.style.display = 'none';
-                              e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                            }}
-                          />
-                          <div className="hidden text-gray-500 text-center">
-                            <svg
-                              className="w-16 h-16 mx-auto mb-2"
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                              />
-                            </svg>
-                            <p>Image not available</p>
-                          </div>
-                        </div>
-                        <button
-                          onClick={() =>
-                            previewModal.treatment &&
-                            downloadImage(getCloudinaryUrl(previewModal.treatment.key, 'result'))
+                            downloadImage(getCloudinaryUrl(previewModal.treatment.key))
                           }
                           className="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm flex items-center justify-center gap-2"
                         >
@@ -1427,7 +1139,7 @@ export default function CMSPage() {
                               d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                             />
                           </svg>
-                          Open Result Image
+                          Open Image
                         </button>
                       </div>
                     </div>
