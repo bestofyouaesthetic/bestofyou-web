@@ -106,7 +106,7 @@ const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
   if (isCategory) {
     // For categories, use the category name directly - always use _2
     const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
-    return `${baseUrl}/${categoryPath}/${categoryPath}_2`;
+    return `${baseUrl}/${categoryPath}/${categoryPath}_2.webp`;
   }
 
   // For treatments (Level 3), find the category - always use _2
@@ -117,8 +117,8 @@ const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
   const categoryPath = categoryMap[category.titleKey] || category.titleKey.toLowerCase();
   const folderName = getRouteFolderName(treatmentKey);
 
-  // Return URL without extension - Cloudinary will serve the latest version with correct format
-  return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_2`;
+  // Return URL with .webp extension - Cloudinary will serve the latest version
+  return `${baseUrl}/${categoryPath}/${folderName}/${folderName}_2.webp`;
 };
 
 // Category descriptions
