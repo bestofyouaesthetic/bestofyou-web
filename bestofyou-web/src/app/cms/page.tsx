@@ -105,7 +105,7 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
   const tree = buildPathTree();
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-3 h-full">
+    <div className="bg-white border border-gray-200 p-3 h-full">
       <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center">
         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -707,13 +707,13 @@ export default function CMSPage() {
 
       <div className="flex h-[calc(100vh-64px)]">
         {/* Left Sidebar - Path Explorer */}
-        <div className="w-64 bg-white border-r border-gray-200 p-3">
+        <div className="w-64 bg-white border-r border-gray-200">
           <PathExplorer onPathSelect={(path, isCategory) => console.log('Selected:', path, isCategory)} />
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto p-4">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <div className="flex-1 overflow-y-auto">
+          <div className="max-w-7xl mx-auto space-y-6 p-4">
             {/* Kategorie-Management */}
             {renderCMSCard(
               categories,
