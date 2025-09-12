@@ -172,6 +172,7 @@ const handler: Handler = async event => {
         quality: 'auto',
         fetch_format: 'auto',
         overwrite: true, // Force overwrite existing image with same public_id
+        invalidate: true, // Force CDN cache invalidation
       }
     );
 

@@ -149,7 +149,6 @@ export default function CMSPage() {
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   // const [imageExists, setImageExists] = useState<{ [key: string]: boolean }>({});
   const [expandedPrompts, setExpandedPrompts] = useState<{ [key: string]: boolean }>({});
-  const [imageRefreshCounter, setImageRefreshCounter] = useState(0);
   const [previewModal, setPreviewModal] = useState<{
     isOpen: boolean;
     treatment: { key: MenuKey; categoryKey: MenuKey } | null;
@@ -162,11 +161,6 @@ export default function CMSPage() {
   // Filter state - start with first category
   const [selectedPath, setSelectedPath] = useState<string>('/behandlungen/botox');
   const [selectedItems, setSelectedItems] = useState<CMSItem[]>([]);
-
-  // Force re-render when refresh counter changes
-  useEffect(() => {
-    console.log('🔄 Image refresh counter changed:', imageRefreshCounter);
-  }, [imageRefreshCounter]);
 
   // Helper functions now use model data
 
@@ -411,8 +405,6 @@ export default function CMSPage() {
           [uploadKey]: 'Uploaded to Cloudinary! ✅',
         }));
 
-        // Force image refresh by incrementing counter
-        setImageRefreshCounter(prev => prev + 1);
 
         // Note: Cloudinary URLs are now generated dynamically using getCloudinaryUrl()
         // No need to store them in state or localStorage
@@ -605,8 +597,7 @@ export default function CMSPage() {
                       />
                     ) : (
                       <img
-                        key={`${item.key}-${imageRefreshCounter}`}
-                        src={`${item.imageUrl}.webp?t=${Date.now()}&v=${imageRefreshCounter}`}
+                        src={`${item.imageUrl}.webp?t=${Date.now()}`}
                         alt={`Bild (${item.expectedFileName})`}
                         className="w-[300px] h-[300px] object-cover"
                         onError={e => {
