@@ -138,7 +138,7 @@ const handler: Handler = async event => {
 
     // Always convert to WebP for consistent naming and better compression
     const processedBuffer = await sharp(imageBuffer)
-      .resize(600, 600, {
+      .resize(300, 300, {
         fit: 'cover',
         position: 'center',
       })

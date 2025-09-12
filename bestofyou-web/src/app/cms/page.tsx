@@ -60,15 +60,15 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
   const renderNode = (node: PathNode, level: number = 0) => {
     const isExpanded = expandedNodes.has(node.key);
     const hasChildren = node.children && node.children.length > 0;
-    const indent = level * 20;
+    const indent = level * 12;
 
     return (
       <div key={node.key}>
         <div
-          className={`flex items-center py-1 px-2 hover:bg-gray-100 cursor-pointer rounded text-sm ${
+          className={`flex items-center py-0.5 px-1 hover:bg-gray-100 cursor-pointer rounded text-xs ${
             node.isCategory ? 'font-medium text-blue-700' : 'text-gray-600'
           }`}
-          style={{ paddingLeft: `${indent + 8}px` }}
+          style={{ paddingLeft: `${indent + 4}px` }}
           onClick={() => {
             if (hasChildren) {
               toggleNode(node.key);
@@ -79,7 +79,7 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
         >
           {hasChildren && (
             <svg
-              className={`w-4 h-4 mr-2 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+              className={`w-3 h-3 mr-1 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -87,10 +87,10 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           )}
-          {!hasChildren && <div className="w-4 mr-2" />}
-          <span className="flex-1">{node.label}</span>
+          {!hasChildren && <div className="w-3 mr-1" />}
+          <span className="flex-1 truncate">{node.label}</span>
           {node.isCategory && (
-            <span className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">
+            <span className="text-xs bg-blue-100 text-blue-600 px-1 py-0.5 rounded text-xs">
               {node.children?.length || 0}
             </span>
           )}
@@ -105,9 +105,9 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
   const tree = buildPathTree();
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4 h-full">
-      <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
-        <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div className="bg-white border border-gray-200 rounded-lg p-3 h-full">
+      <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center">
+        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -121,9 +121,9 @@ const PathExplorer: React.FC<{ onPathSelect: (path: string, isCategory: boolean)
             d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"
           />
         </svg>
-        Website Structure
+        Structure
       </h3>
-      <div className="space-y-1 max-h-96 overflow-y-auto">{tree.map(node => renderNode(node))}</div>
+      <div className="space-y-0.5 max-h-80 overflow-y-auto text-xs">{tree.map(node => renderNode(node))}</div>
     </div>
   );
 };
@@ -375,7 +375,7 @@ export default function CMSPage() {
         }
 
         // Log dimension info for user feedback
-        console.log(`Image will be resized from ${img.width}x${img.height}px to 600x600px`);
+        console.log(`Image will be resized from ${img.width}x${img.height}px to 300x300px`);
 
         // Check format for images (always validate as result)
         const isValidFormat =
@@ -455,199 +455,232 @@ export default function CMSPage() {
     );
   }
 
-  // Generic table component for rendering CMS items
-  const renderCMSTable = (items: CMSItem[], title: string, description: string) => (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-      <div className="px-6 py-4 border-b border-gray-200">
-        <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
+  // Generic card component for rendering CMS items
+  const renderCMSCard = (items: CMSItem[], title: string, description: string) => (
+    <div className="bg-white shadow-sm border border-gray-200">
+      <div className="px-4 py-3 border-b border-gray-200">
+        <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
         <p className="text-sm text-gray-600 mt-1">{description}</p>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead className="bg-gray-50 border-b border-gray-200">
-            <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-1/3">
-                {items[0]?.isCategory ? 'Kategoriename' : 'Behandlungsname'}
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 uppercase tracking-wider w-2/3">
-                Bild (600x600)
-              </th>
-            </tr>
-          </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
-            {items.map(item => (
-              <tr key={item.key} className="hover:bg-gray-50 border-b border-gray-100">
-                {/* Item Name */}
-                <td className="px-4 py-6">
-                  <div className="space-y-3">
-                    <div className="text-lg font-medium text-gray-900">{item.name}</div>
-                    <div className="text-sm text-gray-500">
-                      {item.isCategory ? 'Kategorie-Level' : item.category}
+      <div className="p-4">
+        <div className="space-y-6">
+          {items.map(item => (
+            <div key={item.key} className="flex gap-6 p-4 border border-gray-200 hover:bg-gray-50">
+              {/* Left: Image Container (300x300) */}
+              <div className="flex-shrink-0">
+                {/* Path above image */}
+                <div className="mb-2 text-xs text-gray-600 font-mono bg-gray-100 px-2 py-1">
+                  {item.path}
+                </div>
+                
+                {/* Image Preview Area */}
+                <div className="w-80 h-80 bg-gray-100 border border-gray-300 flex items-center justify-center relative">
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    {imagePreviews[`${item.key}_result`]?.[0] ? (
+                      <img
+                        src={imagePreviews[`${item.key}_result`][0]}
+                        alt="Bild (Local)"
+                        className="w-80 h-80 object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={item.imageUrl}
+                        alt={`Bild (${item.expectedFileName})`}
+                        className="w-80 h-80 object-cover"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                        }}
+                      />
+                    )}
+                    <div className="hidden text-center text-gray-500">
+                      <div className="text-4xl mb-2">📷</div>
+                      <p className="text-sm">Kein Bild hochgeladen</p>
                     </div>
-                    <div className="text-xs text-gray-400 font-mono">{item.key}</div>
-                    <div className="text-xs text-gray-400">URL: {item.path}</div>
-                    {!item.isCategory && (
+                  </div>
+
+                  {/* Download Button */}
+                  <button
+                    onClick={() => downloadImage(item.imageUrl)}
+                    className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 text-xs flex items-center gap-1"
+                    title="Open Image in New Tab"
+                  >
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Open
+                  </button>
+                </div>
+
+                {/* Upload Button */}
+                <div className="mt-3">
+                  <input
+                    ref={el => {
+                      fileInputRefs.current[`${item.key}_result`] = el;
+                    }}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    disabled={uploading[`${item.key}_result`]}
+                    className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
+                    onChange={e => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        handleFileUpload(item, file);
+                      }
+                    }}
+                  />
+                  <div className="text-xs text-gray-400 mt-1">
+                    Bild (PNG/JPG/WebP) - wird automatisch auf 300x300px angepasst
+                    {imagePreviews[`${item.key}_result`]?.[0] && (
                       <>
-                        {/* Preview Button */}
-                        <button
-                          onClick={() => openPreviewModal(item)}
-                          className="mt-3 bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-xs flex items-center gap-1"
-                          title="Preview Image"
-                        >
-                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          Preview
-                        </button>
-
-                        {/* Midjourney Prompt Accordion */}
-                        <div className="mt-3">
-                          <button
-                            onClick={() => togglePromptAccordion(item.key)}
-                            className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded text-xs font-medium text-gray-700"
-                          >
-                            <span>Midjourney Prompt</span>
-                            <svg
-                              className={`w-4 h-4 transition-transform ${expandedPrompts[item.key] ? 'rotate-180' : ''}`}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                            >
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                            </svg>
-                          </button>
-
-                          {expandedPrompts[item.key] && (
-                            <div className="mt-2 p-3 bg-gray-50 rounded border">
-                              <div className="text-xs text-gray-600 mb-2">
-                                Copy this prompt to Midjourney for generating images:
-                              </div>
-                              <div className="bg-white p-2 rounded border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
-                                {item.midjourneyPrompt || 'No prompt available for this treatment.'}
-                              </div>
-                              <button
-                                onClick={() => copyPromptToClipboard(item.key, item.categoryKey)}
-                                className="mt-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                              >
-                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                </svg>
-                                Copy Prompt
-                              </button>
-                            </div>
-                          )}
-                        </div>
+                        <br />
+                        <span className="text-green-400 font-medium">
+                          Dateiname: {item.expectedFileName}
+                        </span>
                       </>
                     )}
                   </div>
-                </td>
 
-                {/* Image */}
-                <td className="px-4 py-6">
-                  <div className="space-y-3">
-                    {/* Image Preview Area */}
-                    <div className="w-full min-h-80 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center relative">
-                      <div className="flex flex-col items-center justify-center gap-2">
-                        {imagePreviews[`${item.key}_result`]?.[0] ? (
-                          <img
-                            src={imagePreviews[`${item.key}_result`][0]}
-                            alt="Bild (Local)"
-                            className="w-80 h-80 object-cover rounded border-2 border-green-300"
-                          />
-                        ) : (
-                          <img
-                            src={item.imageUrl}
-                            alt={`Bild (${item.expectedFileName})`}
-                            className="w-80 h-80 object-cover rounded border-2 border-green-300"
-                            onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                              e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                            }}
-                          />
-                        )}
-                        <div className="hidden text-center text-gray-500">
-                          <div className="text-4xl mb-2">📷</div>
-                          <p className="text-sm">Kein Bild hochgeladen</p>
-                        </div>
+                  {/* Upload Progress */}
+                  {uploading[`${item.key}_result`] && (
+                    <div className="mt-2">
+                      <div className="bg-gray-200 h-2">
+                        <div
+                          className="bg-green-600 h-2 transition-all duration-300"
+                          style={{
+                            width: `${uploadProgress[`${item.key}_result`] || 0}%`,
+                          }}
+                        ></div>
                       </div>
-
-                      {/* Download Button */}
-                      <button
-                        onClick={() => downloadImage(item.imageUrl)}
-                        className="absolute top-2 right-2 bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs flex items-center gap-1"
-                        title="Open Image in New Tab"
-                      >
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        Open
-                      </button>
+                      <p className="text-xs text-gray-600 mt-1">
+                        {uploadStatus[`${item.key}_result`] || 'Uploading...'}
+                      </p>
                     </div>
+                  )}
 
-                    {/* Upload Button */}
-                    <input
-                      ref={el => {
-                        fileInputRefs.current[`${item.key}_result`] = el;
-                      }}
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      disabled={uploading[`${item.key}_result`]}
-                      className="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-gray-50 file:text-gray-700 hover:file:bg-gray-100 disabled:opacity-50"
-                      onChange={e => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          handleFileUpload(item, file);
-                        }
-                      }}
-                    />
-                    <div className="text-xs text-gray-400">
-                      Bild (PNG/JPG/WebP) - wird automatisch auf 600x600px angepasst
-                      {imagePreviews[`${item.key}_result`]?.[0] && (
-                        <>
-                          <br />
-                          <span className="text-green-400 font-medium">
-                            Dateiname: {item.expectedFileName}
-                          </span>
-                        </>
+                  {/* Upload Status */}
+                  {uploadStatus[`${item.key}_result`] && !uploading[`${item.key}_result`] && (
+                    <div className="mt-2 text-xs">
+                      {uploadStatus[`${item.key}_result`].includes('✅') ? (
+                        <div className="text-green-600">{uploadStatus[`${item.key}_result`]}</div>
+                      ) : uploadStatus[`${item.key}_result`].includes('failed') ? (
+                        <div className="text-red-600">{uploadStatus[`${item.key}_result`]}</div>
+                      ) : (
+                        <div className="text-green-600">{uploadStatus[`${item.key}_result`]}</div>
                       )}
                     </div>
+                  )}
+                </div>
+              </div>
 
-                    {/* Upload Progress */}
-                    {uploading[`${item.key}_result`] && (
-                      <div className="mt-2">
-                        <div className="bg-gray-200 rounded-full h-2">
-                          <div
-                            className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                            style={{
-                              width: `${uploadProgress[`${item.key}_result`] || 0}%`,
-                            }}
-                          ></div>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-1">
-                          {uploadStatus[`${item.key}_result`] || 'Uploading...'}
-                        </p>
+              {/* Right: Content Management Area */}
+              <div className="flex-1">
+                <div className="space-y-4">
+                  {/* Item Info */}
+                  <div>
+                    <div className="text-lg font-medium text-gray-900">{item.name}</div>
+                    <div className="text-sm text-gray-500 mt-1">
+                      {item.isCategory ? 'Kategorie-Level' : item.category}
+                    </div>
+                    <div className="text-xs text-gray-400 font-mono mt-1">{item.key}</div>
+                  </div>
+
+                  {/* Content Management Placeholder */}
+                  <div className="bg-gray-50 border border-gray-200 p-4">
+                    <h4 className="text-sm font-medium text-gray-700 mb-3">Content Management</h4>
+                    <div className="space-y-3">
+                      <div className="text-xs text-gray-600">
+                        <p className="mb-2">Manage content for this page:</p>
+                        <ul className="space-y-1">
+                          <li className="flex items-center">
+                            <div className="w-1.5 h-1.5 bg-blue-500 mr-2"></div>
+                            Page title and description
+                          </li>
+                          <li className="flex items-center">
+                            <div className="w-1.5 h-1.5 bg-green-500 mr-2"></div>
+                            SEO metadata
+                          </li>
+                          <li className="flex items-center">
+                            <div className="w-1.5 h-1.5 bg-purple-500 mr-2"></div>
+                            Text content
+                          </li>
+                          <li className="flex items-center">
+                            <div className="w-1.5 h-1.5 bg-orange-500 mr-2"></div>
+                            Pricing info
+                          </li>
+                        </ul>
                       </div>
-                    )}
+                      <div className="bg-gray-100 p-2 text-center">
+                        <div className="text-gray-400 text-xs">
+                          <svg className="w-4 h-4 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                          </svg>
+                          Coming Soon
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                    {/* Upload Status */}
-                    {uploadStatus[`${item.key}_result`] && !uploading[`${item.key}_result`] && (
-                      <div className="mt-2 text-xs">
-                        {uploadStatus[`${item.key}_result`].includes('✅') ? (
-                          <div className="text-green-600">{uploadStatus[`${item.key}_result`]}</div>
-                        ) : uploadStatus[`${item.key}_result`].includes('failed') ? (
-                          <div className="text-red-600">{uploadStatus[`${item.key}_result`]}</div>
-                        ) : (
-                          <div className="text-green-600">{uploadStatus[`${item.key}_result`]}</div>
+                  {/* Action Buttons */}
+                  {!item.isCategory && (
+                    <div className="space-y-2">
+                      {/* Preview Button */}
+                      <button
+                        onClick={() => openPreviewModal(item)}
+                        className="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 text-xs flex items-center gap-1"
+                        title="Preview Image"
+                      >
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        Preview
+                      </button>
+
+                      {/* Midjourney Prompt Accordion */}
+                      <div>
+                        <button
+                          onClick={() => togglePromptAccordion(item.key)}
+                          className="flex items-center justify-between w-full text-left bg-gray-100 hover:bg-gray-200 px-3 py-2 text-xs font-medium text-gray-700"
+                        >
+                          <span>Midjourney Prompt</span>
+                          <svg
+                            className={`w-4 h-4 transition-transform ${expandedPrompts[item.key] ? 'rotate-180' : ''}`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </button>
+
+                        {expandedPrompts[item.key] && (
+                          <div className="mt-2 p-3 bg-gray-50 border">
+                            <div className="text-xs text-gray-600 mb-2">
+                              Copy this prompt to Midjourney for generating images:
+                            </div>
+                            <div className="bg-white p-2 border text-xs font-mono text-gray-800 whitespace-pre-wrap break-words">
+                              {item.midjourneyPrompt || 'No prompt available for this treatment.'}
+                            </div>
+                            <button
+                              onClick={() => copyPromptToClipboard(item.key, item.categoryKey)}
+                              className="mt-2 bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 text-xs flex items-center gap-1"
+                            >
+                              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                              </svg>
+                              Copy Prompt
+                            </button>
+                          </div>
                         )}
                       </div>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -674,22 +707,22 @@ export default function CMSPage() {
 
       <div className="flex h-[calc(100vh-64px)]">
         {/* Left Sidebar - Path Explorer */}
-        <div className="w-80 bg-white border-r border-gray-200 p-4">
+        <div className="w-64 bg-white border-r border-gray-200 p-3">
           <PathExplorer onPathSelect={(path, isCategory) => console.log('Selected:', path, isCategory)} />
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-8">
+        <div className="flex-1 overflow-y-auto p-4">
+          <div className="max-w-7xl mx-auto space-y-6">
             {/* Kategorie-Management */}
-            {renderCMSTable(
+            {renderCMSCard(
               categories,
               'Kategorie-Management',
               'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp, hyaluron_2.webp)'
             )}
 
             {/* Behandlungs-Management */}
-            {renderCMSTable(
+            {renderCMSCard(
               treatments,
               'Behandlungs-Management',
               'Verwalten Sie Bilder für alle Behandlungen (z.B. gummysmile_2.webp, russianlipps_2.webp)'
