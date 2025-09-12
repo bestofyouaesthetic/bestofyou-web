@@ -487,18 +487,44 @@ export default function CMSPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="container-content">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-serif text-gray-800 mb-4">
-              Content Management System
-            </h1>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Verwalten Sie Bilder und Inhalte für alle Level 2 und Level 3 Behandlungsseiten.
-            </p>
+    <div className="min-h-screen bg-gray-50">
+      {/* CMS Header */}
+      <header className="bg-white border-b border-gray-200 px-4 py-3">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <img 
+              src="/logo.webp" 
+              alt="Best of You Aesthetic" 
+              className="h-8 w-auto"
+            />
+            <span className="text-lg font-semibold text-gray-900">CMS</span>
           </div>
+          <a 
+            href="/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+          >
+            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            Zur Website
+          </a>
+        </div>
+      </header>
+
+      <div className="py-8">
+        <div className="container-content">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-8">
+              <h1 className="text-4xl font-serif text-gray-800 mb-4">
+                Content Management System
+              </h1>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Verwalten Sie Bilder und Inhalte für alle Level 2 und Level 3 Behandlungsseiten.
+              </p>
+            </div>
 
           {/* Image Requirements Accordion */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg mb-8">
@@ -1285,6 +1311,7 @@ export default function CMSPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
