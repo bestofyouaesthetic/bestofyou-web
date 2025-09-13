@@ -50,10 +50,11 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
           <div className="text-center mb-12">
             <h2 className="text-3xl font-light text-gray-900 mb-4">Unsere Behandlungsbereiche</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse
+              Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende
+              Ergebnisse
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Botox Section */}
             <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
@@ -67,8 +68,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Botox®</h3>
                 <p className="text-gray-600 mb-4 flex-grow">
-                  Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. 
-                  Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.
+                  Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. Unsere
+                  erfahrenen Ärzte bieten maßgeschneiderte Lösungen.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=botox`}
@@ -91,8 +92,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Hyaluron</h3>
                 <p className="text-gray-600 mb-4 flex-grow">
-                  Volumengebung und Konturierung für natürlich schöne Gesichtszüge. 
-                  Hochwertige Hyaluronsäure für optimale Ergebnisse.
+                  Volumengebung und Konturierung für natürlich schöne Gesichtszüge. Hochwertige
+                  Hyaluronsäure für optimale Ergebnisse.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=hyaluron`}
@@ -115,8 +116,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Anti-Aging</h3>
                 <p className="text-gray-600 mb-4 flex-grow">
-                  Ganzheitliche Verjüngungsbehandlungen für straffe, revitalisierte Haut. 
-                  Innovative Therapien für nachhaltige Ergebnisse.
+                  Ganzheitliche Verjüngungsbehandlungen für straffe, revitalisierte Haut. Innovative
+                  Therapien für nachhaltige Ergebnisse.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=anti-aging`}
@@ -139,8 +140,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Biostimulatoren</h3>
                 <p className="text-gray-600 mb-4 flex-grow">
-                  Natürliche Kollagenstimulation für lang anhaltende Verjüngung. 
-                  Moderne Biostimulatoren für optimale Hautqualität.
+                  Natürliche Kollagenstimulation für lang anhaltende Verjüngung. Moderne
+                  Biostimulatoren für optimale Hautqualität.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=biostimulatoren`}
@@ -163,8 +164,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Bodyshaping</h3>
                 <p className="text-gray-600 mb-4 flex-grow">
-                  Konturierung und Straffung für eine perfekte Silhouette. 
-                  Innovative Behandlungen für Ihr Wohlbefinden.
+                  Konturierung und Straffung für eine perfekte Silhouette. Innovative Behandlungen
+                  für Ihr Wohlbefinden.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=bodyshaping`}
@@ -180,14 +181,24 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
               <div className="p-6 h-full flex flex-col justify-center">
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    <svg
+                      className="w-8 h-8 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                      />
                     </svg>
                   </div>
                   <h3 className="text-xl font-medium text-gray-900 mb-2">Persönliche Beratung</h3>
                   <p className="text-gray-600 mb-4">
-                    Haben Sie Fragen zu unseren Behandlungen? 
-                    Wir beraten Sie gerne persönlich und individuell.
+                    Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und
+                    individuell.
                   </p>
                   <a
                     href={`/${lang}/kontakt?source=home`}
