@@ -10,6 +10,7 @@ import DesktopMenu from './menu/DesktopMenu';
 import MobileMenuToggle from './menu/MobileMenuToggle';
 import Logo from './Logo';
 import BookAppointmentButton from './BookAppointmentButton';
+import JobAnnouncementBanner from './JobAnnouncementBanner';
 
 interface HeaderProps {
   lang: Lang;
@@ -50,6 +51,9 @@ export default function Header({ lang }: HeaderProps) {
     <header className="w-full sticky top-0 left-0 right-0 z-50" dir="ltr">
       {/* Contact Bar or Countdown */}
       <ContactBar />
+
+      {/* Job Announcement Banner */}
+      <JobAnnouncementBanner lang={lang} />
 
       {/* Logo Row */}
       <div className="bg-white">

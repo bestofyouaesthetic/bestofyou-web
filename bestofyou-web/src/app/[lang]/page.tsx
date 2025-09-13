@@ -6,6 +6,7 @@ import HeroSection from '@/components/HeroSection';
 import TwoColumnLayout1 from '@/components/TwoColumnLayout1';
 import AnimatedSection from '@/components/AnimatedSection';
 import HomeTreatmentCards from '@/components/HomeTreatmentCards';
+import JobAnnouncement from '@/components/JobAnnouncement';
 
 // This function tells Next.js which paths to pre-render at build time
 export async function generateStaticParams() {
@@ -57,6 +58,10 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             className="bg-gray-50"
           />
         </div>
+      </AnimatedSection>
+
+      <AnimatedSection animation="bounceDown" delay={0} immediate={false}>
+        <JobAnnouncement lang={lang} />
       </AnimatedSection>
 
       <AnimatedSection animation="bounceDown" delay={0} immediate={false}>
