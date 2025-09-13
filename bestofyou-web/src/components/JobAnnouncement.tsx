@@ -141,7 +141,7 @@ function JobAnnouncement({ lang }: JobAnnouncementProps) {
   const t = translations[lang as keyof typeof translations] || translations.de;
 
   return (
-    <section id="job-announcement" className="bg-gray-50 py-16">
+    <section id="job-announcement" className="bg-gray-50 py-16 scroll-mt-48">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
