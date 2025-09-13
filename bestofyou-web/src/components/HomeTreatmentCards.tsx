@@ -130,6 +130,19 @@ interface HomeTreatmentCardsProps {
 // Individual treatment card component with fallback handling
 const TreatmentCard = ({ card, lang, index }: { card: typeof homeTreatmentCards[0]; lang: Lang; index: number }) => {
   const [imageError, setImageError] = useState(false);
+  const [imageLoading, setImageLoading] = useState(true);
+
+  // Timeout to show fallback if image takes too long to load
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      if (imageLoading) {
+        console.log('Image loading timeout, showing fallback for:', card.imageUrl);
+        setImageError(true);
+      }
+    }, 3000); // 3 second timeout
+
+    return () => clearTimeout(timer);
+  }, [imageLoading, card.imageUrl]);
 
   return (
     <AnimatedSection
@@ -140,14 +153,29 @@ const TreatmentCard = ({ card, lang, index }: { card: typeof homeTreatmentCards[
     >
       <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
         {/* Fixed height image container */}
-        <div className="w-full h-48 overflow-hidden bg-gray-100 flex items-center justify-center">
+        <div className="w-full h-48 overflow-hidden bg-gray-100 flex items-center justify-center relative">
           {!imageError ? (
-            <img
-              src={card.imageUrl}
-              alt={card.name}
-              className="w-full h-full object-cover"
-              onError={() => setImageError(true)}
-            />
+            <>
+              <img
+                src={card.imageUrl}
+                alt={card.name}
+                className="w-full h-full object-cover"
+                onError={() => {
+                  console.log('Image failed to load:', card.imageUrl);
+                  setImageError(true);
+                  setImageLoading(false);
+                }}
+                onLoad={() => {
+                  console.log('Image loaded successfully:', card.imageUrl);
+                  setImageLoading(false);
+                }}
+              />
+              {imageLoading && (
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
+                </div>
+              )}
+            </>
           ) : (
             <div className="flex flex-col items-center justify-center h-full text-gray-400">
               {getCategoryIcon(card.key)}

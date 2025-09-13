@@ -247,7 +247,7 @@ export const homeTreatmentCards: CMSTreatment[] = [
     category: 'Botox',
     description:
       'Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.',
-    imageUrl: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/botox/botox_home_card_2.webp',
+    imageUrl: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/botox/botox_home_card_2_invalid.webp', // Test invalid URL
     expectedFileName: 'botox_home_card_2.webp',
     midjourneyPrompt:
       'Professional aesthetic medicine Botox treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
