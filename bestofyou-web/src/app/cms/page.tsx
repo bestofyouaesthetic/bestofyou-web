@@ -2,7 +2,12 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { type MenuKey, getPrompt, promptsConfig } from '@/config/menu';
-import { cmsCategories, cmsTreatments, type CMSItem } from '@/config/cms-models';
+import {
+  cmsCategories,
+  cmsTreatments,
+  homeTreatmentCards,
+  type CMSItem,
+} from '@/config/cms-models';
 
 // Path Explorer Component
 interface PathNode {
@@ -35,6 +40,18 @@ const PathExplorer: React.FC<{
       label: 'Home',
       path: '/',
       children: [
+        {
+          key: '/home-treatment-cards',
+          label: 'Home Treatment Cards',
+          path: '/home-treatment-cards',
+          isCategory: true,
+          children: homeTreatmentCards.map(card => ({
+            key: `/home-treatment-cards/${card.key}`,
+            label: card.name,
+            path: `/home-treatment-cards/${card.key}`,
+            isCategory: false,
+          })),
+        },
         {
           key: '/behandlungen',
           label: 'Behandlungen',
@@ -149,6 +166,7 @@ export default function CMSPage() {
   const [imagePreviews, setImagePreviews] = useState<{ [key: string]: string[] }>({});
   // const [imageExists, setImageExists] = useState<{ [key: string]: boolean }>({});
   const [expandedPrompts, setExpandedPrompts] = useState<{ [key: string]: boolean }>({});
+  const [refreshKey, setRefreshKey] = useState(0);
   const [previewModal, setPreviewModal] = useState<{
     isOpen: boolean;
     treatment: { key: MenuKey; categoryKey: MenuKey } | null;
@@ -158,13 +176,20 @@ export default function CMSPage() {
   });
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
 
-  // Filter state - start with first category
-  const [selectedPath, setSelectedPath] = useState<string>('/behandlungen/botox');
+  // Filter state - start with home treatment cards
+  const [selectedPath, setSelectedPath] = useState<string>('/home-treatment-cards');
   const [selectedItems, setSelectedItems] = useState<CMSItem[]>([]);
 
   // Helper functions now use model data
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
+    // Check if this is a home treatment card first
+    const homeCard = homeTreatmentCards.find(card => card.key === treatmentKey);
+    if (homeCard) {
+      return homeCard.imageUrl;
+    }
+
+    // For regular behandlungen items
     const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen';
 
     // Map category keys to URL paths
@@ -172,7 +197,7 @@ export default function CMSPage() {
       botox: 'botox',
       hyaluron: 'hyaluron',
       biostimulatoren: 'biostimulatoren',
-      antiAging: 'anti-aging',
+      antiAging: 'antiAging', // Updated to match actual Cloudinary path
       bodyshaping: 'bodyshaping',
     };
 
@@ -193,6 +218,11 @@ export default function CMSPage() {
 
     const categoryPath = categoryMap[category.key] || category.key.toLowerCase();
     const routeFolderName = treatmentKey.toLowerCase();
+
+    // Special handling for antiAging to match actual Cloudinary structure
+    if (treatmentKey === 'antiAging') {
+      return `${baseUrl}/antiAging/antiaging/antiaging_2.webp`;
+    }
 
     // Return URL with .webp extension - Cloudinary will serve the latest version
     return `${baseUrl}/${categoryPath}/${routeFolderName}/${routeFolderName}_2.webp`;
@@ -235,6 +265,19 @@ export default function CMSPage() {
     if (selectedPath === '/') {
       // Show all categories and treatments
       setSelectedItems([...categories, ...treatments]);
+    } else if (selectedPath === '/home-treatment-cards') {
+      // Show home treatment cards
+      setSelectedItems(homeTreatmentCards);
+    } else if (selectedPath.startsWith('/home-treatment-cards/')) {
+      // Show specific home treatment card
+      const pathParts = selectedPath.split('/');
+      const cardKey = pathParts[2];
+      const card = homeTreatmentCards.find(c => c.key === cardKey);
+      if (card) {
+        setSelectedItems([card]);
+      } else {
+        setSelectedItems([]);
+      }
     } else if (selectedPath === '/behandlungen') {
       // Show only categories
       setSelectedItems(categories);
@@ -269,7 +312,7 @@ export default function CMSPage() {
     } else {
       setSelectedItems([]);
     }
-  }, [selectedPath, categories, treatments]);
+  }, [selectedPath, categories, treatments, homeTreatmentCards]);
 
   // Handle path selection
   const handlePathSelect = (path: string) => {
@@ -367,7 +410,7 @@ export default function CMSPage() {
       console.log('📊 Progress updated to 50%');
 
       // Get expected filename from model data
-      const cmsItem = [...cmsCategories, ...cmsTreatments].find(
+      const cmsItem = [...cmsCategories, ...cmsTreatments, ...homeTreatmentCards].find(
         cmsItem => cmsItem.key === item.key
       );
       const expectedFileName = cmsItem?.expectedFileName || `${item.key.toLowerCase()}_2.webp`;
@@ -434,8 +477,15 @@ export default function CMSPage() {
           [uploadKey]: 'Uploaded to Cloudinary! ✅',
         }));
 
-        // Note: Cloudinary URLs are now generated dynamically using getCloudinaryUrl()
-        // No need to store them in state or localStorage
+        // Clear the local preview since we now have the uploaded image
+        setImagePreviews(prev => {
+          const newPreviews = { ...prev };
+          delete newPreviews[uploadKey];
+          return newPreviews;
+        });
+
+        // Force refresh of the preview by updating refresh key
+        setRefreshKey(prev => prev + 1);
 
         // Clear the file input
         if (fileInputRefs.current[uploadKey]) {
@@ -625,7 +675,8 @@ export default function CMSPage() {
                       />
                     ) : (
                       <img
-                        src={`${getCloudinaryUrl(item.key)}?t=${Date.now()}`}
+                        key={`${item.key}-${refreshKey}`}
+                        src={`${getCloudinaryUrl(item.key)}?t=${Date.now()}&v=${Math.random()}&refresh=${refreshKey}`}
                         alt={`Bild (${item.expectedFileName})`}
                         className="w-[300px] h-[300px] object-cover"
                         onError={e => {
@@ -935,20 +986,28 @@ export default function CMSPage() {
                 selectedItems,
                 selectedPath === '/'
                   ? 'Alle Inhalte'
-                  : selectedPath === '/behandlungen'
-                    ? 'Kategorie-Management'
-                    : selectedPath.startsWith('/behandlungen/') &&
-                        selectedPath.split('/').length === 3
-                      ? 'Kategorie & Behandlungen'
-                      : 'Behandlungs-Management',
+                  : selectedPath === '/home-treatment-cards'
+                    ? 'Home Treatment Cards'
+                    : selectedPath.startsWith('/home-treatment-cards/')
+                      ? 'Home Treatment Card'
+                      : selectedPath === '/behandlungen'
+                        ? 'Kategorie-Management'
+                        : selectedPath.startsWith('/behandlungen/') &&
+                            selectedPath.split('/').length === 3
+                          ? 'Kategorie & Behandlungen'
+                          : 'Behandlungs-Management',
                 selectedPath === '/'
                   ? 'Verwalten Sie alle Bilder und Inhalte'
-                  : selectedPath === '/behandlungen'
-                    ? 'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp)'
-                    : selectedPath.startsWith('/behandlungen/') &&
-                        selectedPath.split('/').length === 3
-                      ? 'Verwalten Sie Bilder für diese Kategorie und ihre Behandlungen'
-                      : 'Verwalten Sie Bilder für diese Behandlung (z.B. gummysmile_2.webp)'
+                  : selectedPath === '/home-treatment-cards'
+                    ? 'Verwalten Sie Bilder für die Homepage Treatment Cards ([treatment]/[treatment]_home_card_2.webp - Sibling zu behandlungen)'
+                    : selectedPath.startsWith('/home-treatment-cards/')
+                      ? 'Verwalten Sie Bilder für diese Homepage Treatment Card ([treatment]/[treatment]_home_card_2.webp - Sibling zu behandlungen)'
+                      : selectedPath === '/behandlungen'
+                        ? 'Verwalten Sie Bilder für alle Kategorien (z.B. botox_2.webp)'
+                        : selectedPath.startsWith('/behandlungen/') &&
+                            selectedPath.split('/').length === 3
+                          ? 'Verwalten Sie Bilder für diese Kategorie und ihre Behandlungen'
+                          : 'Verwalten Sie Bilder für diese Behandlung (z.B. gummysmile_2.webp)'
               )
             ) : (
               <div className="bg-white shadow-sm border border-gray-200 p-8 text-center">

@@ -82,6 +82,7 @@ const getRouteFolderName = (treatmentKey: MenuKey): string => {
     abnehmespritze: 'abnehmespritze',
     lipolyse: 'lipolyse',
     sculptraBody: 'sculptrabody',
+    personalBeratung: 'consultation',
   };
 
   return routeMap[treatmentKey] || treatmentKey.toLowerCase();
@@ -234,6 +235,99 @@ export const cmsCategories = generateCMSCategories();
 
 // Generate only treatments for CMS
 export const cmsTreatments = cmsCategories.flatMap(category => category.children);
+
+// Home page treatment cards for CMS
+export const homeTreatmentCards: CMSTreatment[] = [
+  {
+    key: 'botox' as MenuKey,
+    name: 'Botox®',
+    categoryKey: 'botox' as MenuKey,
+    path: '/',
+    isCategory: false,
+    category: 'Botox',
+    description:
+      'Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.',
+    imageUrl: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/botox/botox_home_card_2.webp',
+    expectedFileName: 'botox_home_card_2.webp',
+    midjourneyPrompt:
+      'Professional aesthetic medicine Botox treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
+  },
+  {
+    key: 'hyaluron' as MenuKey,
+    name: 'Hyaluron',
+    categoryKey: 'hyaluron' as MenuKey,
+    path: '/',
+    isCategory: false,
+    category: 'Hyaluron',
+    description:
+      'Volumengebung und Konturierung für natürlich schöne Gesichtszüge. Hochwertige Hyaluronsäure für optimale Ergebnisse.',
+    imageUrl:
+      'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card_2.webp',
+    expectedFileName: 'hyaluron_home_card_2.webp',
+    midjourneyPrompt:
+      'Professional aesthetic medicine Hyaluron filler treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
+  },
+  {
+    key: 'antiAging' as MenuKey,
+    name: 'Anti-Aging',
+    categoryKey: 'antiAging' as MenuKey,
+    path: '/',
+    isCategory: false,
+    category: 'Anti-Aging',
+    description:
+      'Ganzheitliche Verjüngungsbehandlungen für straffe, revitalisierte Haut. Innovative Therapien für nachhaltige Ergebnisse.',
+    imageUrl:
+      'https://res.cloudinary.com/dxf2yr7ql/image/upload/antiAging/antiaging_home_card_2.webp',
+    expectedFileName: 'antiaging_home_card_2.webp',
+    midjourneyPrompt:
+      'Professional aesthetic medicine anti-aging treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
+  },
+  {
+    key: 'biostimulatoren' as MenuKey,
+    name: 'Biostimulatoren',
+    categoryKey: 'biostimulatoren' as MenuKey,
+    path: '/',
+    isCategory: false,
+    category: 'Biostimulatoren',
+    description:
+      'Natürliche Kollagenstimulation für lang anhaltende Verjüngung. Moderne Biostimulatoren für optimale Hautqualität.',
+    imageUrl:
+      'https://res.cloudinary.com/dxf2yr7ql/image/upload/biostimulatoren/biostimulatoren_home_card_2.webp',
+    expectedFileName: 'biostimulatoren_home_card_2.webp',
+    midjourneyPrompt:
+      'Professional aesthetic medicine biostimulator treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
+  },
+  {
+    key: 'bodyshaping' as MenuKey,
+    name: 'Bodyshaping',
+    categoryKey: 'bodyshaping' as MenuKey,
+    path: '/',
+    isCategory: false,
+    category: 'Bodyshaping',
+    description:
+      'Konturierung und Straffung für eine perfekte Silhouette. Innovative Behandlungen für Ihr Wohlbefinden.',
+    imageUrl:
+      'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+    expectedFileName: 'bodyshaping_home_card_2.webp',
+    midjourneyPrompt:
+      'Professional aesthetic medicine body shaping treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
+  },
+  {
+    key: 'personalBeratung' as MenuKey,
+    name: 'Persönliche Beratung',
+    categoryKey: 'botox' as MenuKey, // Use botox as category for consistency
+    path: '/',
+    isCategory: false,
+    category: 'Beratung',
+    description:
+      'Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und individuell.',
+    imageUrl:
+      'https://res.cloudinary.com/dxf2yr7ql/image/upload/consultation/consultation_home_card_2.webp',
+    expectedFileName: 'consultation_home_card_2.webp',
+    midjourneyPrompt:
+      'Professional medical consultation, aesthetic medicine clinic, doctor and patient consultation, modern medical office, professional healthcare setting, high quality medical photography',
+  },
+];
 
 // Export all items
 export const allCMSItems = generateAllCMSItems();

@@ -46,7 +46,8 @@ export type MenuKey =
   | 'sonnengeschaedigteHaut'
   | 'abnehmespritze'
   | 'lipolyse'
-  | 'sculptraBody';
+  | 'sculptraBody'
+  | 'personalBeratung';
 
 export const menuLabels: Record<MenuKey, string> = {
   // Main menu item
@@ -110,6 +111,9 @@ export const menuLabels: Record<MenuKey, string> = {
   abnehmespritze: 'Abnehmespritze',
   lipolyse: 'Lipolyse (Fett-weg-Spritze)',
   sculptraBody: 'Sculptra® Body',
+
+  // Home page special items
+  personalBeratung: 'Persönliche Beratung',
 };
 
 export interface MenuItem {

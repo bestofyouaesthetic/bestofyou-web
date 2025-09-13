@@ -128,12 +128,64 @@ const handler: Handler = async event => {
     // Use the filename provided by the frontend (already validated and corrected)
     // Frontend handles the naming convention and ensures proper lowercase formatting
 
-    // Create folder path for Cloudinary (matching Next.js route structure)
-    // For categories, use only the category name. For treatments, use category/treatment
+    // Define home treatment card keys (exact MenuKey values from menu.ts)
+    const homeTreatmentCardKeys = [
+      'botox',
+      'hyaluron',
+      'antiAging',
+      'biostimulatoren',
+      'bodyshaping',
+      'personalBeratung',
+    ];
+
+    // Check if this is a home treatment card
+    const isHomeTreatmentCard = homeTreatmentCardKeys.includes(treatmentKey);
+
+    console.log('🔍 DETAILED UPLOAD DEBUG:', {
+      treatmentKey: `"${treatmentKey}"`,
+      treatmentKeyType: typeof treatmentKey,
+      treatmentKeyLength: treatmentKey.length,
+      category: `"${category}"`,
+      isHomeTreatmentCard,
+      homeTreatmentCardKeys,
+      includesCheck: homeTreatmentCardKeys.includes(treatmentKey),
+      exactMatchAntiAging: treatmentKey === 'antiAging',
+      exactMatchPersonalBeratung: treatmentKey === 'personalBeratung',
+      charCodes: treatmentKey.split('').map(c => c.charCodeAt(0)),
+    });
+
+    // Create folder path for Cloudinary
     const isCategory = category === routeFolderName;
-    const folderPath = isCategory
-      ? `behandlungen/${category}`
-      : `behandlungen/${category}/${routeFolderName}`;
+
+    let folderPath: string;
+
+    // FORCE check for specific home treatment cards
+    const isForcedHomeCard =
+      treatmentKey === 'antiAging' ||
+      treatmentKey === 'personalBeratung' ||
+      treatmentKey === 'botox' ||
+      treatmentKey === 'hyaluron' ||
+      treatmentKey === 'biostimulatoren' ||
+      treatmentKey === 'bodyshaping';
+
+    console.log('🚀 FORCED CHECK:', {
+      treatmentKey,
+      isForcedHomeCard,
+      isHomeTreatmentCard,
+      willUseHomePath: isHomeTreatmentCard || isForcedHomeCard,
+    });
+
+    if (isHomeTreatmentCard || isForcedHomeCard) {
+      // Home treatment cards go to [treatment]/ folder (sibling to behandlungen)
+      // Convert to lowercase for folder path consistency
+      folderPath = treatmentKey.toLowerCase();
+      console.log('✅ Using home treatment card path:', folderPath);
+    } else {
+      folderPath = isCategory
+        ? `behandlungen/${category}`
+        : `behandlungen/${category}/${routeFolderName}`;
+      console.log('✅ Using regular behandlungen path:', folderPath);
+    }
 
     console.log('📁 Folder path:', folderPath);
 
@@ -159,8 +211,29 @@ const handler: Handler = async event => {
 
     // Upload to Cloudinary using WebP format and ensure lowercase naming
     // Generate WebP filename: treatmentname_2.webp (only _2.webp is used now)
-    const webpFileName = `${routeFolderName}_2.webp`;
-    const publicId = `${routeFolderName}_2`; // Remove extension for public_id
+    let webpFileName: string;
+    let publicId: string;
+
+    if (isHomeTreatmentCard || isForcedHomeCard) {
+      // Home treatment cards use _home_card_2.webp naming
+      if (treatmentKey === 'personalBeratung') {
+        webpFileName = 'consultation_home_card_2.webp';
+        publicId = 'consultation_home_card_2';
+      } else if (treatmentKey === 'antiAging') {
+        webpFileName = 'antiaging_home_card_2.webp';
+        publicId = 'antiaging_home_card_2';
+      } else {
+        // Convert to lowercase for filename
+        const lowerKey = treatmentKey.toLowerCase();
+        webpFileName = `${lowerKey}_home_card_2.webp`;
+        publicId = `${lowerKey}_home_card_2`;
+      }
+      console.log('✅ Using home treatment card filename:', webpFileName);
+    } else {
+      webpFileName = `${routeFolderName}_2.webp`;
+      publicId = `${routeFolderName}_2`;
+      console.log('✅ Using regular behandlungen filename:', webpFileName);
+    }
 
     const uploadResult = await cloudinary.uploader.upload(
       `data:${mimeType};base64,${processedBase64}`,
