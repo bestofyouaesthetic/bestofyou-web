@@ -56,7 +56,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Botox Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox_2.webp"
@@ -64,15 +64,15 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   className="w-full h-48 object-cover"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Botox®</h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 mb-4 flex-grow">
                   Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. 
                   Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=botox`}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors mt-auto w-fit"
                 >
                   Beratung anfragen
                 </a>
@@ -80,7 +80,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             </div>
 
             {/* Hyaluron Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron_2.webp"
@@ -88,15 +88,15 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   className="w-full h-48 object-cover"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Hyaluron</h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 mb-4 flex-grow">
                   Volumengebung und Konturierung für natürlich schöne Gesichtszüge. 
                   Hochwertige Hyaluronsäure für optimale Ergebnisse.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=hyaluron`}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors mt-auto w-fit"
                 >
                   Beratung anfragen
                 </a>
@@ -104,7 +104,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             </div>
 
             {/* Anti-Aging Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging_2.webp"
@@ -112,15 +112,15 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   className="w-full h-48 object-cover"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Anti-Aging</h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 mb-4 flex-grow">
                   Ganzheitliche Verjüngungsbehandlungen für straffe, revitalisierte Haut. 
                   Innovative Therapien für nachhaltige Ergebnisse.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=anti-aging`}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors mt-auto w-fit"
                 >
                   Beratung anfragen
                 </a>
@@ -128,7 +128,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             </div>
 
             {/* Biostimulatoren Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/biostimulatoren/biostimulatoren_2.webp"
@@ -136,15 +136,15 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   className="w-full h-48 object-cover"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Biostimulatoren</h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 mb-4 flex-grow">
                   Natürliche Kollagenstimulation für lang anhaltende Verjüngung. 
                   Moderne Biostimulatoren für optimale Hautqualität.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=biostimulatoren`}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors mt-auto w-fit"
                 >
                   Beratung anfragen
                 </a>
@@ -152,7 +152,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             </div>
 
             {/* Bodyshaping Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping_2.webp"
@@ -160,15 +160,15 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   className="w-full h-48 object-cover"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-medium text-gray-900 mb-2">Bodyshaping</h3>
-                <p className="text-gray-600 mb-4">
+                <p className="text-gray-600 mb-4 flex-grow">
                   Konturierung und Straffung für eine perfekte Silhouette. 
                   Innovative Behandlungen für Ihr Wohlbefinden.
                 </p>
                 <a
                   href={`/${lang}/kontakt?source=home&treatment=bodyshaping`}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors mt-auto w-fit"
                 >
                   Beratung anfragen
                 </a>
