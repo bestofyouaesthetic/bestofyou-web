@@ -176,7 +176,7 @@ const handler: Handler = async event => {
     });
 
     if (isHomeTreatmentCard || isForcedHomeCard) {
-      // Home treatment cards go to [treatment]/ folder (sibling to behandlungen)
+      // Ok. Now we can use the home treatment card path. Home treatment cards go to [treatment]/ folder (sibling to behandlungen)
       // Convert to lowercase for folder path consistency
       folderPath = treatmentKey.toLowerCase();
       console.log('✅ Using home treatment card path:', folderPath);
