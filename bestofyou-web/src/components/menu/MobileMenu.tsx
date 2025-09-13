@@ -14,6 +14,8 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
   const [selectedCategory, setSelectedCategory] = useState<MenuKey | null>(null);
 
+  console.log('MobileMenu rendered, open:', open);
+
   const handleCategoryClick = (categoryKey: MenuKey) => {
     setSelectedCategory(categoryKey);
     setCurrentView('category');
@@ -33,23 +35,25 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
       {/* Mobile Menu Overlay */}
       {open && (
         <div
-          className="md:hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-[9998]"
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[99998]"
           onClick={onToggle}
         />
       )}
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed top-0 left-0 right-0 bottom-0 bg-white z-[9999] transition-all duration-500 ease-out overflow-hidden`}
+        className="fixed top-0 left-0 right-0 bottom-0 bg-white z-[99999] transition-all duration-500 ease-out overflow-hidden"
         style={{
           transform: open ? 'translateX(0)' : 'translateX(-100%)',
           opacity: open ? 1 : 0,
           pointerEvents: open ? 'auto' : 'none',
-          height: '100dvh',
+          height: '100vh',
           width: '100vw',
           maxWidth: '100vw',
           paddingTop: 'env(safe-area-inset-top)',
           paddingBottom: 'env(safe-area-inset-bottom)',
+          visibility: open ? 'visible' : 'hidden',
+          border: '3px solid red', // Debug border
         }}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
@@ -116,9 +120,9 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
         <div
           className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-4"
           style={{
-            height: 'calc(100dvh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
+            height: 'calc(100vh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
             maxHeight:
-              'calc(100dvh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
+              'calc(100vh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
           }}
         >
           <div className="relative w-full max-w-full h-full">
