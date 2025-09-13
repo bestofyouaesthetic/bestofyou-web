@@ -678,7 +678,9 @@ export default function CMSPage() {
                         {/* Show upload status as overlay */}
                         <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-75 text-white text-xs p-2">
                           <div className="truncate">Local Preview</div>
-                          {uploadStatus[`${item.key}_result`]?.includes('Uploaded to Cloudinary') && (
+                          {uploadStatus[`${item.key}_result`]?.includes(
+                            'Uploaded to Cloudinary'
+                          ) && (
                             <div className="truncate text-green-300">✓ Uploaded to Cloudinary</div>
                           )}
                         </div>
