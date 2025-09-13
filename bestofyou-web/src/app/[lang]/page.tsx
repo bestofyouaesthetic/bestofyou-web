@@ -43,7 +43,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             Bonn
           </>
         }
-        description="Entdecken Sie unsere professionellen ästhetischen Behandlungen in Bonn. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
+        description="Eröffnung Ende September/Anfang Oktober 2025! Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
       />
 
       {/* Treatment Cards Section - Now managed via CMS */}
