@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import VipSubscribeForm from '@/components/VipSubscribeForm';
 import MapSection from '@/components/MapSection';
 import HeroSection from '@/components/HeroSection';
-import TwoColumnLayout1 from '@/components/TwoColumnLayout1';
 import SingleColumnLayout from '@/components/SingleColumnLayout';
 import AnimatedSection from '@/components/AnimatedSection';
 import HomeTreatmentCards from '@/components/HomeTreatmentCards';
