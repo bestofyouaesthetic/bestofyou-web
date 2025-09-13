@@ -50,11 +50,13 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
       <HomeTreatmentCards lang={lang} />
 
       <AnimatedSection animation="bounceDown" delay={0} immediate={false}>
-        <TwoColumnLayout1
-          title="Frühbucher-Rabatt sichern"
-          rightComponent={<VipSubscribeForm lang={lang} />}
-          className="bg-gray-50"
-        />
+        <div id="vip-form">
+          <TwoColumnLayout1
+            title="Frühbucher-Rabatt sichern"
+            rightComponent={<VipSubscribeForm lang={lang} />}
+            className="bg-gray-50"
+          />
+        </div>
       </AnimatedSection>
 
       <AnimatedSection animation="bounceDown" delay={0} immediate={false}>

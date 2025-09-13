@@ -74,6 +74,8 @@ export default function BookAppointmentButton({
             onClose={() => setIsModalOpen(false)}
             title={feature.modalTitle}
             message={feature.modalMessage}
+            linkText="Jetzt VIP-Liste anmelden"
+            linkUrl="#vip-form"
           />
         )}
     </>

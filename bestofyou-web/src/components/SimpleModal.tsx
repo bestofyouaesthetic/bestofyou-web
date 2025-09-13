@@ -1,15 +1,46 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
+import { useRouter } from 'next/navigation';
 
 interface SimpleModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   message: string;
+  linkText?: string;
+  linkUrl?: string;
 }
 
-export default function SimpleModal({ isOpen, onClose, title, message }: SimpleModalProps) {
+export default function SimpleModal({
+  isOpen,
+  onClose,
+  title,
+  message,
+  linkText,
+  linkUrl,
+}: SimpleModalProps) {
+  const router = useRouter();
+
   if (!isOpen) return null;
+
+  const handleLinkClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onClose(); // Close the modal first
+    if (linkUrl) {
+      if (linkUrl.startsWith('#')) {
+        // Handle anchor links
+        setTimeout(() => {
+          const element = document.querySelector(linkUrl);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      } else {
+        // Handle regular navigation
+        router.push(linkUrl);
+      }
+    }
+  };
 
   // Use portal to render modal at document body level
   return createPortal(
@@ -36,8 +67,20 @@ export default function SimpleModal({ isOpen, onClose, title, message }: SimpleM
 
         {/* Content */}
         <div className="text-center">
-          <h3 className="text-xl font-semibold text-gray-900 mb-3">{title}</h3>
-          <p className="text-gray-600 mb-6">{message}</p>
+          <h3 className="text-xl font-semibold text-gray-900 mb-4">{title}</h3>
+          <div className="text-gray-600 mb-6 whitespace-pre-line leading-relaxed">{message}</div>
+
+          {/* Optional link */}
+          {linkText && linkUrl && (
+            <div className="mb-6">
+              <button
+                onClick={handleLinkClick}
+                className="inline-flex items-center text-[#c7a97c] hover:text-[#E8DCC0] font-medium transition-colors cursor-pointer"
+              >
+                {linkText}
+              </button>
+            </div>
+          )}
 
           {/* Action button */}
           <button

@@ -32,7 +32,8 @@ export const defaultFeatures: FeaturesState = {
     enabled: false,
     showModal: true,
     modalTitle: 'Termin buchen',
-    modalMessage: 'Terminbuchungen werden bald verfügbar sein.',
+    modalMessage:
+      'Terminbuchungen werden bald verfügbar sein.\n\n💎 Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%! Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung.',
     fallbackUrl: '/fruehbucher',
   },
 };
