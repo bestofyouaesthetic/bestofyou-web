@@ -132,17 +132,8 @@ const TreatmentCard = ({ card, lang, index }: { card: typeof homeTreatmentCards[
   const [imageError, setImageError] = useState(false);
   const [imageLoading, setImageLoading] = useState(true);
 
-  // Timeout to show fallback if image takes too long to load
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      if (imageLoading) {
-        console.log('Image loading timeout, showing fallback for:', card.imageUrl);
-        setImageError(true);
-      }
-    }, 3000); // 3 second timeout
-
-    return () => clearTimeout(timer);
-  }, [imageLoading, card.imageUrl]);
+  // Note: Timeout removed to allow images to load normally
+  // Fallback will only show on actual image load errors
 
   return (
     <AnimatedSection
