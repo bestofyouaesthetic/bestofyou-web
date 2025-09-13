@@ -8,9 +8,10 @@ interface MobileMenuProps {
   open: boolean;
   onToggle: () => void;
   lang: Lang;
+  onMobileMenuClose?: () => void;
 }
 
-export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
+export default function MobileMenu({ open, onToggle, lang, onMobileMenuClose }: MobileMenuProps) {
   const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
   const [selectedCategory, setSelectedCategory] = useState<MenuKey | null>(null);
 
@@ -110,7 +111,11 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
         {/* Termin Buchen Button */}
         <div className="px-6 py-4 border-b border-gray-200">
-          <BookAppointmentButton lang={lang} className="w-full" />
+          <BookAppointmentButton
+            lang={lang}
+            className="w-full"
+            onMobileMenuClose={onMobileMenuClose}
+          />
         </div>
 
         {/* Content */}

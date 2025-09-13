@@ -87,7 +87,12 @@ export default function Header({ lang }: HeaderProps) {
       </div>
 
       {/* Mobile Menu */}
-      <MobileMenu open={isMobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
+      <MobileMenu
+        open={isMobileMenuOpen}
+        onToggle={toggleMobileMenu}
+        lang={lang}
+        onMobileMenuClose={toggleMobileMenu}
+      />
 
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
       {!isMobileMenuOpen && (

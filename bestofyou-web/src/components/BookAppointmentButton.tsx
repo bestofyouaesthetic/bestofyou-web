@@ -10,6 +10,7 @@ interface BookAppointmentButtonProps {
   className?: string;
   variant?: 'primary' | 'secondary' | 'footer';
   fullWidth?: boolean;
+  onMobileMenuClose?: () => void;
 }
 
 export default function BookAppointmentButton({
@@ -17,6 +18,7 @@ export default function BookAppointmentButton({
   className = '',
   variant = 'primary',
   fullWidth = false,
+  onMobileMenuClose,
 }: BookAppointmentButtonProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const { isEnabled, shouldShowModal, getFeature } = useFeatures();
@@ -76,6 +78,7 @@ export default function BookAppointmentButton({
             message={feature.modalMessage}
             linkText="Jetzt VIP-Liste anmelden"
             linkUrl="#vip-form"
+            onMobileMenuClose={onMobileMenuClose}
           />
         )}
     </>

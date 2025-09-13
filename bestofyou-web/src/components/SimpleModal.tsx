@@ -9,6 +9,7 @@ interface SimpleModalProps {
   message: string;
   linkText?: string;
   linkUrl?: string;
+  onMobileMenuClose?: () => void;
 }
 
 export default function SimpleModal({
@@ -18,6 +19,7 @@ export default function SimpleModal({
   message,
   linkText,
   linkUrl,
+  onMobileMenuClose,
 }: SimpleModalProps) {
   const router = useRouter();
 
@@ -26,6 +28,7 @@ export default function SimpleModal({
   const handleLinkClick = (e: React.MouseEvent) => {
     e.preventDefault();
     onClose(); // Close the modal first
+    onMobileMenuClose?.(); // Close the mobile menu if function is provided
     if (linkUrl) {
       if (linkUrl.startsWith('#')) {
         // Handle anchor links
