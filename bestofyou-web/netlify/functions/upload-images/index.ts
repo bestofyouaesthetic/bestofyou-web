@@ -82,8 +82,9 @@ const handler: Handler = async event => {
       statusCode: 200,
       headers: {
         'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS, GET',
+        'Access-Control-Max-Age': '86400',
         'Content-Type': 'application/json',
       } as Record<string, string>,
       body: '',
@@ -193,11 +194,8 @@ const handler: Handler = async event => {
     const imageBuffer = Buffer.from(imageData, 'base64');
 
     // Always convert to WebP for consistent naming and better compression
+    // Keep original dimensions, only convert format
     const processedBuffer = await sharp(imageBuffer)
-      .resize(300, 300, {
-        fit: 'cover',
-        position: 'center',
-      })
       .webp({
         quality: 85,
         effort: 6,
@@ -255,8 +253,9 @@ const handler: Handler = async event => {
       headers: {
         'Content-Type': 'application/json',
         'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS, GET',
+        'Access-Control-Max-Age': '86400',
       } as Record<string, string>,
       body: JSON.stringify({
         success: true,
@@ -273,6 +272,8 @@ const handler: Handler = async event => {
       statusCode: 500,
       headers: {
         'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS, GET',
         'Content-Type': 'application/json',
       } as Record<string, string>,
       body: JSON.stringify({
