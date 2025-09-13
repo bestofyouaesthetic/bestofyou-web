@@ -553,18 +553,18 @@ export default function StorybookPage() {
                   SingleColumnLayout Variants
                 </h2>
                 <p className="text-sm text-gray-600 mb-6">
-                  Single column layout component with title on top and content below. Perfect for forms and centered content.
+                  Single column layout component with title on top and content below. Perfect for
+                  forms and centered content.
                 </p>
 
                 <div className="space-y-8">
                   {/* Basic Single Column Layout */}
                   <div>
-                    <h3 className="text-lg font-medium text-gray-700 mb-4">Basic Single Column Layout</h3>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">
+                      Basic Single Column Layout
+                    </h3>
                     <div className="border border-gray-200 rounded overflow-hidden">
-                      <SingleColumnLayout
-                        title="Frühbucher-Rabatt sichern"
-                        className="bg-gray-50"
-                      >
+                      <SingleColumnLayout title="Frühbucher-Rabatt sichern" className="bg-gray-50">
                         <div className="bg-white p-6 rounded-lg shadow-sm">
                           <p className="text-gray-600 text-center">
                             This is where your content would go - like a form or other components.
