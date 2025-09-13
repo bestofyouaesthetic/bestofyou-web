@@ -128,12 +128,30 @@ interface HomeTreatmentCardsProps {
 }
 
 // Individual treatment card component with fallback handling
-const TreatmentCard = ({ card, lang, index }: { card: typeof homeTreatmentCards[0]; lang: Lang; index: number }) => {
+const TreatmentCard = ({
+  card,
+  lang,
+  index,
+}: {
+  card: (typeof homeTreatmentCards)[0];
+  lang: Lang;
+  index: number;
+}) => {
   const [imageError, setImageError] = useState(false);
   const [imageLoading, setImageLoading] = useState(true);
 
-  // Note: Timeout removed to allow images to load normally
-  // Fallback will only show on actual image load errors
+  // Add timeout to prevent infinite loading
+  React.useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (imageLoading) {
+        console.log('Image loading timeout for:', card.imageUrl);
+        setImageLoading(false);
+        setImageError(true);
+      }
+    }, 10000); // 10 second timeout
+
+    return () => clearTimeout(timeout);
+  }, [imageLoading, card.imageUrl]);
 
   return (
     <AnimatedSection
@@ -159,6 +177,7 @@ const TreatmentCard = ({ card, lang, index }: { card: typeof homeTreatmentCards[
                 onLoad={() => {
                   console.log('Image loaded successfully:', card.imageUrl);
                   setImageLoading(false);
+                  setImageError(false);
                 }}
               />
               {imageLoading && (
