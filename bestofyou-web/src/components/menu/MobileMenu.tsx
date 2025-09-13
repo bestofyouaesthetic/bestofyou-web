@@ -14,7 +14,6 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
   const [selectedCategory, setSelectedCategory] = useState<MenuKey | null>(null);
 
-  console.log('MobileMenu rendered, open:', open);
 
   const handleCategoryClick = (categoryKey: MenuKey) => {
     setSelectedCategory(categoryKey);
@@ -35,14 +34,14 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
       {/* Mobile Menu Overlay */}
       {open && (
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[99998]"
+          className="lg:hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-[99998]"
           onClick={onToggle}
         />
       )}
 
       {/* Mobile Menu Drawer */}
       <div
-        className="fixed top-0 left-0 right-0 bottom-0 bg-white z-[99999] transition-all duration-500 ease-out overflow-hidden"
+        className="lg:hidden fixed top-0 left-0 right-0 bottom-0 bg-white z-[99999] transition-all duration-500 ease-out overflow-hidden"
         style={{
           transform: open ? 'translateX(0)' : 'translateX(-100%)',
           opacity: open ? 1 : 0,
@@ -53,7 +52,6 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
           paddingTop: 'env(safe-area-inset-top)',
           paddingBottom: 'env(safe-area-inset-bottom)',
           visibility: open ? 'visible' : 'hidden',
-          border: '3px solid red', // Debug border
         }}
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
