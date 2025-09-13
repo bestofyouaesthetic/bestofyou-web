@@ -32,7 +32,6 @@ export default function MenuDropdown({ isOpen, lang, onItemClick, category }: Me
           <MenuCategory
             titleKey={category.titleKey}
             itemKeys={category.itemKeys}
-            lang={lang}
             onItemClick={onItemClick}
           />
         </div>

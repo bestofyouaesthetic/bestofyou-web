@@ -166,7 +166,7 @@ export default function CMSPage() {
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
     const baseUrl = 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen';
-    
+
     // Map category keys to URL paths
     const categoryMap: Record<string, string> = {
       botox: 'botox',
@@ -186,12 +186,14 @@ export default function CMSPage() {
     }
 
     // For treatments (Level 3), find the category - always use _2
-    const category = cmsCategories.find(cat => cat.children.some(child => child.key === treatmentKey));
+    const category = cmsCategories.find(cat =>
+      cat.children.some(child => child.key === treatmentKey)
+    );
     if (!category) return '';
 
     const categoryPath = categoryMap[category.key] || category.key.toLowerCase();
     const routeFolderName = treatmentKey.toLowerCase();
-    
+
     // Return URL with .webp extension - Cloudinary will serve the latest version
     return `${baseUrl}/${categoryPath}/${routeFolderName}/${routeFolderName}_2.webp`;
   };

@@ -22,7 +22,7 @@ export const defaultFeatures: FeaturesState = {
     enabled: false,
     showModal: true,
     modalTitle: 'Preise',
-    modalMessage: 'Unsere Preise werden Ende September verfügbar sein.',
+    modalMessage: 'Unsere Preise werden in Kürze verfügbar sein.',
     fallbackUrl: '/preise',
   },
   appointment: {
@@ -32,7 +32,7 @@ export const defaultFeatures: FeaturesState = {
     enabled: false,
     showModal: true,
     modalTitle: 'Termin buchen',
-    modalMessage: 'Terminbuchungen werden Ende September möglich sein.',
+    modalMessage: 'Terminbuchungen werden bald verfügbar sein.',
     fallbackUrl: '/fruehbucher',
   },
 };

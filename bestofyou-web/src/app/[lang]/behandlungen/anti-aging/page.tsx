@@ -30,7 +30,7 @@ export default async function AntiAgingPage({ params }: AntiAgingPageProps) {
       <InteractiveTeaserSection
         lang={lang}
         type="vip"
-        title="🎉 Exklusiv: Eröffnungsangebot voraussichtlich Ende September"
+        title="🎉 Exklusiv: Eröffnungsangebot - Bald verfügbar!"
         description="Seien Sie einer der Ersten und profitieren Sie von unserem besonderen Eröffnungsrabatt! Tragen Sie sich jetzt in unsere VIP-Liste ein und sichern Sie sich exklusive Vorteile bei der voraussichtlichen Eröffnung unserer Praxis."
         buttonText="VIP-LISTE BEITRETEN"
         hideButtonText="FORMULAR AUSBLENDEN"

@@ -97,12 +97,12 @@ export default function Footer() {
             {/* Treatments List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {menuConfig.map((category: MenuItem) => {
-                const sortedItems = [...category.itemKeys].sort((a: MenuKey, b: MenuKey) => 
+                const sortedItems = [...category.itemKeys].sort((a: MenuKey, b: MenuKey) =>
                   menuLabels[a].localeCompare(menuLabels[b])
                 );
                 const visibleItems = sortedItems.slice(0, 3);
                 const remainingCount = sortedItems.length - 3;
-                
+
                 return (
                   <div key={category.titleKey} className="space-y-3">
                     <div className="text-[#C7B78B] font-medium text-sm mb-2">

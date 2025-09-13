@@ -53,7 +53,7 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
     treat: 'Treat',
     with: 'with',
     comingSoon: 'Coming Soon at',
-    openingDate: 'Opening in September/October 2025',
+    openingDate: 'Opening Soon',
 
     // Visual Preview Section
     treatmentPreview: 'Treatment Preview',
@@ -103,7 +103,7 @@ export const treatmentPageTranslations: Record<string, TreatmentPageTranslations
     treat: 'Behandeln',
     with: 'mit',
     comingSoon: 'Bald bei',
-    openingDate: 'Eröffnung im September/Oktober 2025',
+    openingDate: 'Eröffnung in Kürze',
 
     // Visual Preview Section
     treatmentPreview: 'Behandlungsvorschau',
