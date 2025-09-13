@@ -14,7 +14,6 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
   const [selectedCategory, setSelectedCategory] = useState<MenuKey | null>(null);
 
-
   const handleCategoryClick = (categoryKey: MenuKey) => {
     setSelectedCategory(categoryKey);
     setCurrentView('category');

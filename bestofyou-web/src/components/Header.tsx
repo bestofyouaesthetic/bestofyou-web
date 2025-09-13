@@ -21,7 +21,6 @@ export default function Header({ lang }: HeaderProps) {
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
 
   const toggleMobileMenu = () => {
-    console.log('Toggle clicked, current state:', isMobileMenuOpen);
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 

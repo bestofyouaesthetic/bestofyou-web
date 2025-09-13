@@ -8,7 +8,9 @@ export default function MobileMenuToggle({ isOpen, onToggle }: MobileMenuToggleP
     <div className="lg:hidden">
       <button
         onClick={onToggle}
-        className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-700"
+        className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+        aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        type="button"
       >
         {isOpen ? (
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
