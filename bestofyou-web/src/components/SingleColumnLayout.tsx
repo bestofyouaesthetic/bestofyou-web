@@ -14,7 +14,9 @@ const SingleColumnLayout: React.FC<SingleColumnLayoutProps> = ({
   titleClassName = '',
 }) => {
   return (
-    <div className={`w-screen relative left-1/2 right-1/2 -mx-[50vw] py-16 scroll-mt-32 ${className}`}>
+    <div
+      className={`w-screen relative left-1/2 right-1/2 -mx-[50vw] py-16 scroll-mt-32 ${className}`}
+    >
       <div className="container-content">
         {/* Single Column Layout - Title on top, Component below */}
         <div className="max-w-4xl mx-auto">
