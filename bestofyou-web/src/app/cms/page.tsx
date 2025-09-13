@@ -477,12 +477,8 @@ export default function CMSPage() {
           [uploadKey]: 'Uploaded to Cloudinary! ✅',
         }));
 
-        // Clear the local preview since we now have the uploaded image
-        setImagePreviews(prev => {
-          const newPreviews = { ...prev };
-          delete newPreviews[uploadKey];
-          return newPreviews;
-        });
+        // Keep the local preview visible - don't clear it after upload
+        // The user can see both the local preview and the Cloudinary URL
 
         // Force refresh of the preview by updating refresh key
         setRefreshKey(prev => prev + 1);
@@ -661,18 +657,32 @@ export default function CMSPage() {
               <div className="flex-shrink-0">
                 {/* Path above image */}
                 <div className="mb-2 text-xs text-gray-600 font-mono bg-gray-100 px-2 py-1">
-                  {item.path}
+                  <div className="truncate">{item.path}</div>
+                  {uploadStatus[`${item.key}_result`]?.includes('Uploaded to Cloudinary') && (
+                    <div className="text-green-600 text-xs mt-1 truncate">
+                      Cloudinary: {getCloudinaryUrl(item.key)}
+                    </div>
+                  )}
                 </div>
 
                 {/* Image Preview Area - Fixed 300x300 */}
                 <div className="w-[300px] h-[300px] bg-gray-100 border border-gray-300 flex items-center justify-center relative overflow-hidden">
                   <div className="flex flex-col items-center justify-center gap-2 w-full h-full">
                     {imagePreviews[`${item.key}_result`]?.[0] ? (
-                      <img
-                        src={imagePreviews[`${item.key}_result`][0]}
-                        alt="Bild (Local)"
-                        className="w-[300px] h-[300px] object-cover"
-                      />
+                      <div className="relative w-full h-full">
+                        <img
+                          src={imagePreviews[`${item.key}_result`][0]}
+                          alt="Bild (Local Preview)"
+                          className="w-[300px] h-[300px] object-cover"
+                        />
+                        {/* Show upload status as overlay */}
+                        <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-75 text-white text-xs p-2">
+                          <div className="truncate">Local Preview</div>
+                          {uploadStatus[`${item.key}_result`]?.includes('Uploaded to Cloudinary') && (
+                            <div className="truncate text-green-300">✓ Uploaded to Cloudinary</div>
+                          )}
+                        </div>
+                      </div>
                     ) : (
                       <img
                         key={`${item.key}-${refreshKey}`}
