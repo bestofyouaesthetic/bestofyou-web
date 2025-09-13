@@ -42,11 +42,165 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
           </>
         }
         description="Entdecken Sie unsere professionellen ästhetischen Behandlungen in Bonn. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
-        cta={{
-          href: `/${lang}/behandlungen`,
-          text: 'LEISTUNGEN',
-        }}
       />
+
+      {/* Category Sections */}
+      <div className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-light text-gray-900 mb-4">Unsere Behandlungsbereiche</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Botox Section */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="aspect-w-16 aspect-h-12">
+                <img
+                  src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox_2.webp"
+                  alt="Botox Behandlungen"
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Botox®</h3>
+                <p className="text-gray-600 mb-4">
+                  Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. 
+                  Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.
+                </p>
+                <a
+                  href={`/${lang}/kontakt?source=home&treatment=botox`}
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                >
+                  Beratung anfragen
+                </a>
+              </div>
+            </div>
+
+            {/* Hyaluron Section */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="aspect-w-16 aspect-h-12">
+                <img
+                  src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron_2.webp"
+                  alt="Hyaluron Behandlungen"
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Hyaluron</h3>
+                <p className="text-gray-600 mb-4">
+                  Volumengebung und Konturierung für natürlich schöne Gesichtszüge. 
+                  Hochwertige Hyaluronsäure für optimale Ergebnisse.
+                </p>
+                <a
+                  href={`/${lang}/kontakt?source=home&treatment=hyaluron`}
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                >
+                  Beratung anfragen
+                </a>
+              </div>
+            </div>
+
+            {/* Anti-Aging Section */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="aspect-w-16 aspect-h-12">
+                <img
+                  src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging_2.webp"
+                  alt="Anti-Aging Behandlungen"
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Anti-Aging</h3>
+                <p className="text-gray-600 mb-4">
+                  Ganzheitliche Verjüngungsbehandlungen für straffe, revitalisierte Haut. 
+                  Innovative Therapien für nachhaltige Ergebnisse.
+                </p>
+                <a
+                  href={`/${lang}/kontakt?source=home&treatment=anti-aging`}
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                >
+                  Beratung anfragen
+                </a>
+              </div>
+            </div>
+
+            {/* Biostimulatoren Section */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="aspect-w-16 aspect-h-12">
+                <img
+                  src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/biostimulatoren/biostimulatoren_2.webp"
+                  alt="Biostimulatoren Behandlungen"
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Biostimulatoren</h3>
+                <p className="text-gray-600 mb-4">
+                  Natürliche Kollagenstimulation für lang anhaltende Verjüngung. 
+                  Moderne Biostimulatoren für optimale Hautqualität.
+                </p>
+                <a
+                  href={`/${lang}/kontakt?source=home&treatment=biostimulatoren`}
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                >
+                  Beratung anfragen
+                </a>
+              </div>
+            </div>
+
+            {/* Bodyshaping Section */}
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="aspect-w-16 aspect-h-12">
+                <img
+                  src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping_2.webp"
+                  alt="Bodyshaping Behandlungen"
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Bodyshaping</h3>
+                <p className="text-gray-600 mb-4">
+                  Konturierung und Straffung für eine perfekte Silhouette. 
+                  Innovative Behandlungen für Ihr Wohlbefinden.
+                </p>
+                <a
+                  href={`/${lang}/kontakt?source=home&treatment=bodyshaping`}
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                >
+                  Beratung anfragen
+                </a>
+              </div>
+            </div>
+
+            {/* Contact Teaser Section */}
+            <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="p-6 h-full flex flex-col justify-center">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-medium text-gray-900 mb-2">Persönliche Beratung</h3>
+                  <p className="text-gray-600 mb-4">
+                    Haben Sie Fragen zu unseren Behandlungen? 
+                    Wir beraten Sie gerne persönlich und individuell.
+                  </p>
+                  <a
+                    href={`/${lang}/kontakt?source=home`}
+                    className="inline-flex items-center px-6 py-3 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+                  >
+                    Jetzt beraten lassen
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <TwoColumnLayout1
         title="Frühbucher-Rabatt sichern"
