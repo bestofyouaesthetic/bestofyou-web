@@ -4,6 +4,7 @@ import VipSubscribeForm from '@/components/VipSubscribeForm';
 import MapSection from '@/components/MapSection';
 import HeroSection from '@/components/HeroSection';
 import TwoColumnLayout1 from '@/components/TwoColumnLayout1';
+import AnimatedSection from '@/components/AnimatedSection';
 
 // This function tells Next.js which paths to pre-render at build time
 export async function generateStaticParams() {
@@ -45,19 +46,23 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
       />
 
       {/* Category Sections */}
-      <div className="bg-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-light text-gray-900 mb-4">Unsere Behandlungsbereiche</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende
-              Ergebnisse
-            </p>
-          </div>
+      <AnimatedSection animation="fadeInUp" delay={200}>
+        <div className="bg-white py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <AnimatedSection animation="fadeInUp" delay={400}>
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-light text-gray-900 mb-4">Unsere Behandlungsbereiche</h2>
+                <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                  Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende
+                  Ergebnisse
+                </p>
+              </div>
+            </AnimatedSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Botox Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+            <AnimatedSection animation="fadeInUp" delay={600}>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox_2.webp"
@@ -78,10 +83,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   Beratung anfragen
                 </a>
               </div>
-            </div>
+              </div>
+            </AnimatedSection>
 
             {/* Hyaluron Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+            <AnimatedSection animation="fadeInUp" delay={700}>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron_2.webp"
@@ -102,10 +109,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   Beratung anfragen
                 </a>
               </div>
-            </div>
+              </div>
+            </AnimatedSection>
 
             {/* Anti-Aging Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+            <AnimatedSection animation="fadeInUp" delay={800}>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging_2.webp"
@@ -126,10 +135,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   Beratung anfragen
                 </a>
               </div>
-            </div>
+              </div>
+            </AnimatedSection>
 
             {/* Biostimulatoren Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+            <AnimatedSection animation="fadeInUp" delay={900}>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/biostimulatoren/biostimulatoren_2.webp"
@@ -150,10 +161,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   Beratung anfragen
                 </a>
               </div>
-            </div>
+              </div>
+            </AnimatedSection>
 
             {/* Bodyshaping Section */}
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
+            <AnimatedSection animation="fadeInUp" delay={1000}>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="aspect-w-16 aspect-h-12">
                 <img
                   src="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping_2.webp"
@@ -174,10 +187,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   Beratung anfragen
                 </a>
               </div>
-            </div>
+              </div>
+            </AnimatedSection>
 
             {/* Contact Teaser Section */}
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <AnimatedSection animation="fadeInUp" delay={1100}>
+              <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
               <div className="p-6 h-full flex flex-col justify-center">
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -208,18 +223,24 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
                   </a>
                 </div>
               </div>
-            </div>
+              </div>
+            </AnimatedSection>
           </div>
         </div>
       </div>
+      </AnimatedSection>
 
-      <TwoColumnLayout1
-        title="Frühbucher-Rabatt sichern"
-        rightComponent={<VipSubscribeForm lang={lang} />}
-        className="bg-gray-50"
-      />
+      <AnimatedSection animation="fadeInUp" delay={200}>
+        <TwoColumnLayout1
+          title="Frühbucher-Rabatt sichern"
+          rightComponent={<VipSubscribeForm lang={lang} />}
+          className="bg-gray-50"
+        />
+      </AnimatedSection>
 
-      <MapSection lang={lang} className="bg-gray-100" />
+      <AnimatedSection animation="fadeInUp" delay={400}>
+        <MapSection lang={lang} className="bg-gray-100" />
+      </AnimatedSection>
     </div>
   );
 }

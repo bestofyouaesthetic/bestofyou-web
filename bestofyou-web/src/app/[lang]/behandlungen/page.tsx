@@ -2,6 +2,7 @@ import React from 'react';
 import { Lang } from '@/types/translations';
 import GenericHeader from '@/components/GenericHeader';
 import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
+import AnimatedSection from '@/components/AnimatedSection';
 
 interface TreatmentsPageProps {
   params: Promise<{
@@ -14,10 +15,13 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
 
   return (
     <>
-      <GenericHeader topText="BEST OF YOU" mainTitle="Schönheitsbehandlungen in Bonn" />
+      <AnimatedSection animation="fadeInUp" delay={200}>
+        <GenericHeader topText="BEST OF YOU" mainTitle="Schönheitsbehandlungen in Bonn" />
+      </AnimatedSection>
 
       {/* First Section */}
-      <GenericTwoColumnSection
+      <AnimatedSection animation="fadeInUp" delay={400}>
+        <GenericTwoColumnSection
         image={{
           src: '/faltenbehandlung.webp',
           alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
@@ -29,10 +33,12 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           text: 'ALLE FALTENBEHANDLUNGEN',
           href: `/${lang}/behandlungen/anti-aging`,
         }}
-      />
+        />
+      </AnimatedSection>
 
       {/* Second Section */}
-      <GenericTwoColumnSection
+      <AnimatedSection animation="fadeInUp" delay={600}>
+        <GenericTwoColumnSection
         image={{
           src: '/faltenbehandlung.webp',
           alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
@@ -44,9 +50,11 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           text: 'MEHR ERFAHREN',
           href: `/${lang}/behandlungen/anti-aging`,
         }}
-      />
+        />
+      </AnimatedSection>
       {/* Third Section */}
-      <GenericTwoColumnSection
+      <AnimatedSection animation="fadeInUp" delay={800}>
+        <GenericTwoColumnSection
         image={{
           src: '/kontakt_beratung.webp',
           alt: 'Persönliche Beratung für Schönheitsbehandlungen mit unseren Experten',
@@ -58,7 +66,8 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
           text: 'BERATUNGS-FORMULAR',
           href: `/${lang}/kontakt?source=behandlungen`,
         }}
-      />
+        />
+      </AnimatedSection>
     </>
   );
 }
