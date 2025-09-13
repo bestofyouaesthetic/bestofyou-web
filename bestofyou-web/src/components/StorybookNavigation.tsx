@@ -31,6 +31,11 @@ const components: ComponentItem[] = [
     description: 'Two-column layout with image and content',
   },
   {
+    id: 'single-column-layout',
+    name: 'Single Column Layout',
+    description: 'Single column layout with title on top',
+  },
+  {
     id: 'text-section',
     name: 'Text Section',
     description: 'Centered text content component',

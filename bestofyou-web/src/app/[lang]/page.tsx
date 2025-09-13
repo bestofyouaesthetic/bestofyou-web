@@ -4,6 +4,7 @@ import VipSubscribeForm from '@/components/VipSubscribeForm';
 import MapSection from '@/components/MapSection';
 import HeroSection from '@/components/HeroSection';
 import TwoColumnLayout1 from '@/components/TwoColumnLayout1';
+import SingleColumnLayout from '@/components/SingleColumnLayout';
 import AnimatedSection from '@/components/AnimatedSection';
 import HomeTreatmentCards from '@/components/HomeTreatmentCards';
 import JobAnnouncement from '@/components/JobAnnouncement';
@@ -52,11 +53,9 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
 
       <AnimatedSection animation="bounceDown" delay={0} immediate={false}>
         <div id="vip-form">
-          <TwoColumnLayout1
-            title="Frühbucher-Rabatt sichern"
-            rightComponent={<VipSubscribeForm lang={lang} />}
-            className="bg-gray-50"
-          />
+          <SingleColumnLayout title="Frühbucher-Rabatt sichern" className="bg-gray-50">
+            <VipSubscribeForm lang={lang} />
+          </SingleColumnLayout>
         </div>
       </AnimatedSection>
 

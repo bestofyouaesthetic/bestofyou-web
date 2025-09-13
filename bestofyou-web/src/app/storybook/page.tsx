@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Logo from '@/components/Logo';
 import GenericHeader from '@/components/GenericHeader';
 import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
+import SingleColumnLayout from '@/components/SingleColumnLayout';
 import TextSection from '@/components/TextSection';
 import ContactForm from '@/components/ContactForm';
 import CTAButton from '@/components/CTAButton';
@@ -532,6 +533,63 @@ export default function StorybookPage() {
   contained?: boolean; // For Storybook or contained layouts
 }`}
                     </pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'single-column-layout':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">
+                SingleColumnLayout Component
+              </h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                  SingleColumnLayout Variants
+                </h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Single column layout component with title on top and content below. Perfect for forms and centered content.
+                </p>
+
+                <div className="space-y-8">
+                  {/* Basic Single Column Layout */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Basic Single Column Layout</h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <SingleColumnLayout
+                        title="Frühbucher-Rabatt sichern"
+                        className="bg-gray-50"
+                      >
+                        <div className="bg-white p-6 rounded-lg shadow-sm">
+                          <p className="text-gray-600 text-center">
+                            This is where your content would go - like a form or other components.
+                          </p>
+                        </div>
+                      </SingleColumnLayout>
+                    </div>
+                  </div>
+
+                  {/* With Custom Styling */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">With Custom Styling</h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <SingleColumnLayout
+                        title="Custom Styled Title"
+                        className="bg-blue-50"
+                        titleClassName="text-blue-800"
+                      >
+                        <div className="bg-white p-6 rounded-lg shadow-sm border border-blue-200">
+                          <p className="text-blue-600 text-center">
+                            Content with custom styling applied.
+                          </p>
+                        </div>
+                      </SingleColumnLayout>
+                    </div>
                   </div>
                 </div>
               </div>
