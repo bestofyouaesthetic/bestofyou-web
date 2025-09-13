@@ -35,6 +35,7 @@ export default function AnimatedSection({
   const [isVisible, setIsVisible] = useState(immediate); // Start visible if immediate
   const [hasAnimated, setHasAnimated] = useState(immediate);
   const ref = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (immediate) {
@@ -49,21 +50,41 @@ export default function AnimatedSection({
     // Enhanced intersection observer logic for scroll-triggered animations
     const observer = new IntersectionObserver(
       ([entry]) => {
+        // Clear any existing timeout
+        if (timeoutRef.current) {
+          clearTimeout(timeoutRef.current);
+        }
+
         if (entry.isIntersecting) {
           // Trigger animation when entering viewport
-          setTimeout(() => {
+          timeoutRef.current = setTimeout(() => {
             setIsVisible(true);
             setHasAnimated(true);
           }, delay);
         } else {
-          // Reset animation when leaving viewport (for re-triggering)
-          setIsVisible(false);
-          setHasAnimated(false);
+          // For bounceDown animation, be more conservative about resetting
+          // Only reset if element is completely out of view
+          if (animation === 'bounceDown') {
+            if (entry.intersectionRatio < 0.05) {
+              timeoutRef.current = setTimeout(() => {
+                setIsVisible(false);
+                setHasAnimated(false);
+              }, 200); // Longer delay for bounceDown
+            }
+          } else {
+            // For other animations, reset when significantly out of view
+            if (entry.intersectionRatio < 0.1) {
+              timeoutRef.current = setTimeout(() => {
+                setIsVisible(false);
+                setHasAnimated(false);
+              }, 100);
+            }
+          }
         }
       },
       {
-        threshold: 0.33, // Trigger when first third of element is visible
-        rootMargin: '0px 0px 0px 0px', // No margin adjustment
+        threshold: [0.1, 0.33, 0.5], // Multiple thresholds for better control
+        rootMargin: '0px 0px -10% 0px', // Slight bottom margin to prevent edge cases
       }
     );
 
@@ -74,6 +95,9 @@ export default function AnimatedSection({
     return () => {
       if (ref.current) {
         observer.unobserve(ref.current);
+      }
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
       }
     };
   }, [delay, threshold, hasAnimated, immediate]);
