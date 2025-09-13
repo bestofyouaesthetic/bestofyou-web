@@ -39,7 +39,6 @@ export default function NavItem({ href, children, featureId, className = '' }: N
     feature?.modalTitle &&
     feature?.modalMessage
   ) {
-    console.log('Rendering modal for feature:', featureId, 'with message:', feature.modalMessage);
     return (
       <>
         <button onClick={handleClick} className={commonStyles} style={fontStyle}>
