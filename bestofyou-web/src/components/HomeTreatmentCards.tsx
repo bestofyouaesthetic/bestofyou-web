@@ -12,11 +12,9 @@ interface HomeTreatmentCardsProps {
 // Individual treatment card component
 const TreatmentCard = ({
   card,
-  lang,
   index,
 }: {
   card: (typeof homeTreatmentCards)[0];
-  lang: Lang;
   index: number;
 }) => {
   return (
@@ -34,13 +32,7 @@ const TreatmentCard = ({
         {/* Content area with consistent padding and flex-grow */}
         <div className="p-6 flex flex-col flex-grow">
           <h3 className="text-xl font-medium text-gray-900 mb-2">{card.name}</h3>
-          <p className="text-gray-600 mb-4 flex-grow">{card.description}</p>
-          <a
-            href={`/${lang}/kontakt?source=home&treatment=${card.key}`}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors mt-auto w-fit"
-          >
-            Beratung anfragen
-          </a>
+          <p className="text-gray-600 flex-grow">{card.description}</p>
         </div>
       </div>
     </AnimatedSection>
@@ -61,8 +53,18 @@ export default function HomeTreatmentCards({ lang }: HomeTreatmentCardsProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {homeTreatmentCards.map((card, index) => (
-            <TreatmentCard key={card.key} card={card} lang={lang} index={index} />
+            <TreatmentCard key={card.key} card={card} index={index} />
           ))}
+        </div>
+
+        {/* Single CTA button below all cards */}
+        <div className="text-center mt-12">
+          <a
+            href={`/${lang}/kontakt?source=home`}
+            className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
+          >
+            Beratung anfragen
+          </a>
         </div>
       </div>
     </div>
