@@ -277,7 +277,7 @@ export const homeTreatmentCards: CMSTreatment[] = [
     description:
       'Ganzheitliche Verjüngungsbehandlungen für straffe, revitalisierte Haut. Innovative Therapien für nachhaltige Ergebnisse.',
     imageUrl:
-      'https://res.cloudinary.com/dxf2yr7ql/image/upload/antiAging/antiaging_home_card_2.webp',
+      'https://res.cloudinary.com/dxf2yr7ql/image/upload/antiaging/antiaging_home_card_2.webp',
     expectedFileName: 'antiaging_home_card_2.webp',
     midjourneyPrompt:
       'Professional aesthetic medicine anti-aging treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
@@ -311,21 +311,6 @@ export const homeTreatmentCards: CMSTreatment[] = [
     expectedFileName: 'bodyshaping_home_card_2.webp',
     midjourneyPrompt:
       'Professional aesthetic medicine body shaping treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
-  },
-  {
-    key: 'personalBeratung' as MenuKey,
-    name: 'Persönliche Beratung',
-    categoryKey: 'botox' as MenuKey, // Use botox as category for consistency
-    path: '/',
-    isCategory: false,
-    category: 'Beratung',
-    description:
-      'Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und individuell.',
-    imageUrl:
-      'https://res.cloudinary.com/dxf2yr7ql/image/upload/consultation/consultation_home_card_2.webp',
-    expectedFileName: 'consultation_home_card_2.webp',
-    midjourneyPrompt:
-      'Professional medical consultation, aesthetic medicine clinic, doctor and patient consultation, modern medical office, professional healthcare setting, high quality medical photography',
   },
 ];
 

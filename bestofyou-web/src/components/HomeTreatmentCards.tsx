@@ -26,8 +26,12 @@ const TreatmentCard = ({
     >
       <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
         {/* Fixed height image container */}
-        <div className="w-full h-48 overflow-hidden bg-gray-100 flex items-center justify-center">
-          <img src={card.imageUrl} alt={card.name} className="w-full h-full object-cover" />
+        <div className="w-full aspect-square overflow-hidden bg-gray-100 flex items-center justify-center">
+          <img
+            src={card.imageUrl}
+            alt={card.name}
+            className="w-full h-full object-cover object-center scale-95"
+          />
         </div>
         {/* Content area with consistent padding and flex-grow */}
         <div className="p-6 flex flex-col flex-grow">
@@ -57,8 +61,13 @@ export default function HomeTreatmentCards({ lang }: HomeTreatmentCardsProps) {
           ))}
         </div>
 
-        {/* Single CTA button below all cards */}
+        {/* Consultation text and CTA button below all cards */}
         <div className="text-center mt-12">
+          <h3 className="text-xl font-medium text-gray-900 mb-4">Persönliche Beratung</h3>
+          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+            Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und
+            individuell.
+          </p>
           <a
             href={`/${lang}/kontakt?source=home`}
             className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors"
