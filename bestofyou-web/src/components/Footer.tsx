@@ -101,15 +101,16 @@ export default function Footer() {
                   <div className="text-[#C7B78B] font-medium text-sm mb-2">
                     {menuLabels[category.titleKey]}
                   </div>
-                  {category.itemKeys.slice(0, 4).map((itemKey: MenuKey) => (
-                    <Link
-                      key={itemKey}
-                      href={`/${lang}/behandlungen/${category.titleKey}/${itemKey}`}
-                      className="block text-white text-sm hover:text-[#C7B78B] transition-colors"
-                    >
-                      {menuLabels[itemKey]}
-                    </Link>
-                  ))}
+                  {[...category.itemKeys]
+                    .sort((a: MenuKey, b: MenuKey) => menuLabels[a].localeCompare(menuLabels[b]))
+                    .map((itemKey: MenuKey) => (
+                      <span
+                        key={itemKey}
+                        className="block text-white text-sm hover:text-[#C7B78B] transition-colors cursor-pointer"
+                      >
+                        {menuLabels[itemKey]}
+                      </span>
+                    ))}
                 </div>
               ))}
             </div>

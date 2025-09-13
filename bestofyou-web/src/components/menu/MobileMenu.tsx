@@ -195,12 +195,8 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                     className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
                     style={{ animationDelay: `${categoryIndex * 50}ms` }}
                   >
-                    {/* Main clickable area for landing page */}
-                    <Link
-                      href={`/${lang}/behandlungen/${getMenuUrlPath(category.titleKey)}`}
-                      className="flex-1 flex items-center justify-between"
-                      onClick={onToggle}
-                    >
+                    {/* Main clickable area for landing page - disabled */}
+                    <div className="flex-1 flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <svg
                           className="w-4 h-4 text-gray-400 flex-shrink-0"
@@ -217,7 +213,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                         </svg>
                         <span>{menuLabels[category.titleKey]}</span>
                       </div>
-                    </Link>
+                    </div>
 
                     {/* Submenu button */}
                     <button
@@ -267,11 +263,9 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   selectedCategoryData.itemKeys
                     .sort((a: MenuKey, b: MenuKey) => menuLabels[a].localeCompare(menuLabels[b]))
                     .map((itemKey: MenuKey, itemIndex: number) => (
-                      <Link
+                      <div
                         key={itemIndex}
-                        href={`/${lang}/behandlungen/${getMenuUrlPath(selectedCategoryData.titleKey)}/${getMenuUrlPath(itemKey)}`}
-                        className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
-                        onClick={onToggle}
+                        className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200 cursor-pointer"
                         style={{ animationDelay: `${itemIndex * 50}ms` }}
                       >
                         <span>{menuLabels[itemKey]}</span>
@@ -288,7 +282,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                             d="M9 5l7 7-7 7"
                           />
                         </svg>
-                      </Link>
+                      </div>
                     ))}
               </div>
             </div>
