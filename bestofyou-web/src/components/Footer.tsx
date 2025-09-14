@@ -71,10 +71,10 @@ export default function Footer() {
                 <p className="text-white text-sm">53177 Bonn</p>
               </div>
 
-              {/* Working Hours */}
+              {/* Opening Status */}
               <div>
-                <p className="text-white text-sm">Mo. - Sa.</p>
-                <p className="text-white text-sm">11:00 - 19:00 Uhr</p>
+                <p className="text-[#C7B78B] text-sm font-medium">Eröffnung in Kürze</p>
+                <p className="text-white text-sm">Termine ab Oktober 2024</p>
               </div>
 
               {/* Appointment Button */}
