@@ -74,7 +74,7 @@ export default function Footer() {
               {/* Opening Status */}
               <div>
                 <p className="text-[#C7B78B] text-sm font-medium">Eröffnung in Kürze</p>
-                <p className="text-white text-sm">Termine ab Oktober 2024</p>
+                <p className="text-white text-sm">Termine ab Oktober 2025</p>
               </div>
 
               {/* Appointment Button */}
