@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface JobAnnouncementBannerProps {
   lang: string;
@@ -8,6 +8,12 @@ interface JobAnnouncementBannerProps {
 
 export default function JobAnnouncementBanner({ lang }: JobAnnouncementBannerProps) {
   const [isVisible, setIsVisible] = useState(true);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  // Ensure proper hydration
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   const translations = {
     de: {
@@ -29,12 +35,17 @@ export default function JobAnnouncementBanner({ lang }: JobAnnouncementBannerPro
 
   const t = translations[lang as keyof typeof translations] || translations.de;
 
-  if (!isVisible) {
-    return null;
-  }
-
+  // Show banner by default with CSS, hide with JS when needed
   return (
-    <div className="bg-gray-50 border-b border-gray-200 py-2">
+    <div
+      className={`bg-gray-50 border-b border-gray-200 py-2 transition-all duration-300 job-banner-default ${
+        isHydrated && !isVisible ? 'hidden' : 'block'
+      }`}
+      style={{
+        // Ensure banner is visible by default, even before JS loads
+        display: isHydrated ? (isVisible ? 'block' : 'none') : 'block',
+      }}
+    >
       <div className="container-content">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center space-x-2 flex-1 min-w-0">

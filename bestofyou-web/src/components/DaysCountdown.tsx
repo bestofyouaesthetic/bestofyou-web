@@ -9,6 +9,16 @@ export function DaysCountdown() {
   const [isAnimating, setIsAnimating] = useState(false);
   const launchDate = new Date('2025-10-05T00:00:00').getTime();
 
+  // Calculate initial days for SSR/hydration
+  const now = new Date().getTime();
+  const distance = launchDate - now;
+  const initialDays =
+    distance > 0
+      ? Math.floor(distance / (1000 * 60 * 60 * 24))
+          .toString()
+          .padStart(2, '0')
+      : '00';
+
   useEffect(() => {
     setIsMounted(true);
 
@@ -66,12 +76,15 @@ export function DaysCountdown() {
     }
   }, [timeLeft.days, displayDays, isMounted]);
 
-  if (!isMounted) {
-    return null;
-  }
-
+  // Show countdown by default with CSS, let JS take over after hydration
   return (
-    <div className="mb-0">
+    <div
+      className="mb-0 countdown-default"
+      style={{
+        // Ensure countdown is visible by default, even before JS loads
+        display: isMounted ? 'block' : 'block',
+      }}
+    >
       <div className="flex items-center justify-center space-x-2 sm:space-x-3">
         <div className="text-center">
           <div className="text-sm sm:text-lg md:text-xl font-light text-white">Noch</div>
@@ -86,7 +99,7 @@ export function DaysCountdown() {
               transition: isAnimating ? 'transform 1s ease-in-out' : 'none',
             }}
           >
-            {displayDays}
+            {isMounted ? displayDays : initialDays}
           </div>
         </div>
         <div className="text-center">

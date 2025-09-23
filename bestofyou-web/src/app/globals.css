@@ -11,6 +11,16 @@
   display: none; /* Chrome, Safari and Opera */
 }
 
+/* Ensure job banner is visible by default, even before JS loads */
+.job-banner-default {
+  display: block !important;
+}
+
+/* Ensure countdown is visible by default, even before JS loads */
+.countdown-default {
+  display: block !important;
+}
+
 /* Full viewport height support for mobile Safari and all devices */
 html {
   height: 100%;
