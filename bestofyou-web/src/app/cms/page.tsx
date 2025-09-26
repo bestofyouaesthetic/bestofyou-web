@@ -183,10 +183,12 @@ export default function CMSPage() {
   // Helper functions now use model data
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
-    // Check if this is a home treatment card first
-    const homeCard = homeTreatmentCards.find(card => card.key === treatmentKey);
-    if (homeCard) {
-      return homeCard.imageUrl;
+    // Check if we're in the home treatment cards section
+    if (selectedPath === '/home-treatment-cards' || selectedPath.startsWith('/home-treatment-cards/')) {
+      const homeCard = homeTreatmentCards.find(card => card.key === treatmentKey);
+      if (homeCard) {
+        return homeCard.imageUrl;
+      }
     }
 
     // For regular behandlungen items
@@ -205,9 +207,9 @@ export default function CMSPage() {
     const isCategory = cmsCategories.some(cat => cat.key === treatmentKey);
 
     if (isCategory) {
-      // For categories, use the category name directly - always use _2
+      // For categories, use the category name directly - use simple naming without _2
       const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
-      return `${baseUrl}/${categoryPath}/${categoryPath}_2.webp`;
+      return `${baseUrl}/${categoryPath}/${categoryPath}.webp`;
     }
 
     // For treatments (Level 3), find the category - always use _2
