@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
@@ -10,40 +9,6 @@ interface BotoxPageProps {
   params: Promise<{
     lang: Lang;
   }>;
-}
-
-export async function generateMetadata({ params }: BotoxPageProps): Promise<Metadata> {
-  await params; // Acknowledge params but don't use lang for now
-
-  return {
-    title: 'Botox Bonn - Best of You Ästhetik | Professionelle Botox® Behandlungen',
-    description:
-      'Botox® Behandlungen in Bonn bei Best of You Ästhetik. Professionelle Faltenbehandlung durch erfahrene Ärzte. Stirnfalten, Krähenfüße, Zornesfalten. Jetzt Termin vereinbaren!',
-    keywords: [
-      'Botox Bonn',
-      'Botox® Bonn',
-      'Botox Behandlung Bonn',
-      'Faltenbehandlung Bonn',
-      'Botox Stirnfalten Bonn',
-      'Botox Krähenfüße Bonn',
-      'Botox Zornesfalte Bonn',
-      'Botox Arzt Bonn',
-      'Botox Praxis Bonn',
-      'Best of You Bonn',
-      'Ästhetische Medizin Bonn',
-      'Gesichtsverjüngung Bonn',
-      'Anti-Aging Bonn',
-    ],
-    openGraph: {
-      title: 'Botox Bonn - Best of You Ästhetik | Professionelle Botox® Behandlungen',
-      description:
-        'Botox® Behandlungen in Bonn bei Best of You Ästhetik. Professionelle Faltenbehandlung durch erfahrene Ärzte. Jetzt Termin vereinbaren!',
-      url: 'https://bestofyou-aesthetic.de/behandlungen/botox',
-      siteName: 'Best of You Ästhetik',
-      locale: 'de_DE',
-      type: 'website',
-    },
-  };
 }
 
 export default async function BotoxPage({ params }: BotoxPageProps) {
