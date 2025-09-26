@@ -12,73 +12,68 @@ export default function StructuredData({ type }: StructuredDataProps) {
         return {
           '@context': 'https://schema.org',
           '@type': 'MedicalBusiness',
-          name: 'Best of You Ästhetik',
+          name: 'Best of You Ästhetik Bonn',
           description:
-            'Professionelle Botox® Behandlungen in Bonn. Ästhetische Medizin durch erfahrene Ärzte.',
+            'Best of You Ästhetik Bonn - Professionelle ästhetische Medizin Behandlungen in Bonn. Botox®, Hyaluron, Anti-Aging und mehr durch erfahrene Ärzte bei Best of You Ästhetik.',
           url: 'https://bestofyou-aesthetic.de',
-          telephone: '+49-228-1234567', // Replace with actual phone
           address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Musterstraße 123', // Replace with actual address
+            streetAddress: 'Am Michaelshof 4A 3.OG',
             addressLocality: 'Bonn',
-            postalCode: '53111',
+            postalCode: '53177',
             addressCountry: 'DE',
           },
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: '50.7374',
-            longitude: '7.0982',
-          },
-          openingHours: 'Mo-Fr 09:00-18:00',
           medicalSpecialty: 'Aesthetic Medicine',
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'Botox Behandlungen',
+            name: 'Best of You Ästhetische Medizin Bonn Behandlungen',
             itemListElement: [
               {
                 '@type': 'Offer',
                 itemOffered: {
                   '@type': 'MedicalProcedure',
-                  name: 'Botox Stirnfalten',
-                  description: 'Professionelle Botox® Behandlung gegen Stirnfalten',
+                  name: 'Best of You Ästhetische Medizin Botox Stirnfalten Bonn',
+                  description:
+                    'Professionelle Botox® Behandlung gegen Stirnfalten bei Best of You Ästhetische Medizin in Bonn',
                 },
               },
               {
                 '@type': 'Offer',
                 itemOffered: {
                   '@type': 'MedicalProcedure',
-                  name: 'Botox Krähenfüße',
-                  description: 'Botox® Behandlung für Krähenfüße um die Augen',
+                  name: 'Best of You Ästhetische Medizin Botox Krähenfüße Bonn',
+                  description:
+                    'Botox® Behandlung für Krähenfüße um die Augen bei Best of You Ästhetische Medizin in Bonn',
                 },
               },
               {
                 '@type': 'Offer',
                 itemOffered: {
                   '@type': 'MedicalProcedure',
-                  name: 'Botox Zornesfalte',
-                  description: 'Botox® Behandlung der Zornesfalte zwischen den Augenbrauen',
+                  name: 'Best of You Ästhetische Medizin Botox Zornesfalte Bonn',
+                  description:
+                    'Botox® Behandlung der Zornesfalte zwischen den Augenbrauen bei Best of You Ästhetische Medizin in Bonn',
                 },
               },
             ],
           },
-          sameAs: [
-            'https://www.instagram.com/bestofyou_bonn',
-            'https://www.facebook.com/bestofyoubonn',
-          ],
+          sameAs: ['https://www.instagram.com/bestofyou_aesthetic/'],
         };
       case 'Service':
         return {
           '@context': 'https://schema.org',
           '@type': 'Service',
-          name: 'Botox Behandlungen Bonn',
+          name: 'Best of You Ästhetische Medizin Botox Behandlungen Bonn',
           description:
-            'Professionelle Botox® Behandlungen in Bonn für natürliche Gesichtsverjüngung',
+            'Best of You Ästhetische Medizin - Professionelle Botox® Behandlungen in Bonn für natürliche Gesichtsverjüngung',
           provider: {
             '@type': 'MedicalBusiness',
-            name: 'Best of You Ästhetik',
+            name: 'Best of You Ästhetik Bonn',
             address: {
               '@type': 'PostalAddress',
+              streetAddress: 'Am Michaelshof 4A 3.OG',
               addressLocality: 'Bonn',
+              postalCode: '53177',
               addressCountry: 'DE',
             },
           },
@@ -87,11 +82,6 @@ export default function StructuredData({ type }: StructuredDataProps) {
             name: 'Bonn',
           },
           serviceType: 'Aesthetic Medicine',
-          offers: {
-            '@type': 'Offer',
-            availability: 'https://schema.org/InStock',
-            priceCurrency: 'EUR',
-          },
         };
       default:
         return {};
