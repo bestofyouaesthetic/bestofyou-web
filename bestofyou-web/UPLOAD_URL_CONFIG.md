@@ -2,21 +2,30 @@
 
 The image upload functionality now supports dynamic URL configuration for testing different environments from localhost.
 
+## Authentication
+
+The CMS page requires a valid UUID for access. This prevents unauthorized access to the image management system.
+
+**Required Parameters:**
+- `uuid`: Valid UUID for authentication (set via environment variable `NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID`)
+
 ## Configuration Methods
 
-### 1. URL Query Parameter (Highest Priority)
-Add `?uploadUrl=<URL>` to the CMS page URL to test with different environments:
+### 1. URL Query Parameters (Highest Priority)
+Add `?uuid=<UUID>&uploadUrl=<URL>` to the CMS page URL to test with different environments:
+
+**Important:** Use `&` (ampersand) to separate multiple parameters, not `?` (question mark).
 
 **Examples:**
 ```
 # Test with staging environment
-http://localhost:3000/cms?uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+http://localhost:3000/cms?uuid=YOUR_UUID_HERE&uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 
 # Test with production environment
-http://localhost:3000/cms?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+http://localhost:3000/cms?uuid=YOUR_UUID_HERE&uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 
 # Test with oct branch
-http://localhost:3000/cms?uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+http://localhost:3000/cms?uuid=YOUR_UUID_HERE&uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 ```
 
 ### 2. Environment Variable (Medium Priority)
@@ -28,6 +37,9 @@ NEXT_PUBLIC_UPLOAD_URL=https://newlook--bestofyou-aesthetic.netlify.app/.netlify
 
 # For localhost development (if you have local Netlify functions)
 NEXT_PUBLIC_UPLOAD_URL=http://localhost:3000/.netlify/functions/upload-images
+
+# Required UUID for CMS access
+NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID=YOUR_UUID_HERE
 ```
 
 ### 3. Default Behavior (Lowest Priority)
@@ -41,17 +53,17 @@ If no custom URL is provided, the system uses the current origin:
 
 1. **Test with staging:**
    ```
-   http://localhost:3000/cms?uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uuid=YOUR_UUID_HERE&uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 2. **Test with production:**
    ```
-   http://localhost:3000/cms?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uuid=YOUR_UUID_HERE&uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 3. **Test with oct branch:**
    ```
-   http://localhost:3000/cms?uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uuid=YOUR_UUID_HERE&uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 ### Debugging
