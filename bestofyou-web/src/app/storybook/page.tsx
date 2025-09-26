@@ -7,7 +7,6 @@ import SingleColumnLayout from '@/components/SingleColumnLayout';
 import TextSection from '@/components/TextSection';
 import ContactForm from '@/components/ContactForm';
 import CTAButton from '@/components/CTAButton';
-import Shield from '@/components/Shield';
 import HeroSection from '@/components/HeroSection';
 import Accordion from '@/components/Accordion';
 import StorybookNavigation from '@/components/StorybookNavigation';
@@ -329,56 +328,7 @@ export default function StorybookPage() {
         return (
           <div className="p-8">
             <div className="max-w-6xl">
-              <h1 className="text-3xl font-bold text-gray-800 mb-6">Shield Component & Assets</h1>
-
-              {/* Shield Component */}
-              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-                <h2 className="text-xl font-semibold text-gray-800 mb-3">Shield Component</h2>
-                <p className="text-sm text-gray-600 mb-4">
-                  Physical shield designs for clinic elevator and street entry.
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">Shield 1 (Default)</h3>
-                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <Shield variant="schild_1" className="max-h-32" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">Shield 2</h3>
-                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <Shield variant="schild_2" className="max-h-32" />
-                    </div>
-                  </div>
-                </div>
-
-                <Accordion title="Component Usage Examples">
-                  <div className="space-y-3">
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">Default Shield</h3>
-                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                        {`<Shield />`}
-                      </pre>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">Shield 2 Variant</h3>
-                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                        {`<Shield variant="schild_2" />`}
-                      </pre>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">
-                        With Custom Styling
-                      </h3>
-                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                        {`<Shield className="max-h-32" variant="schild_1" />`}
-                      </pre>
-                    </div>
-                  </div>
-                </Accordion>
-              </div>
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">Shield Assets</h1>
 
               {/* Shield Assets */}
               <div className="bg-white rounded-lg shadow-md p-6">
@@ -392,7 +342,7 @@ export default function StorybookPage() {
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Schild 1</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img src="/logos/schild_1.svg" alt="Schild 1" className="max-h-24 w-auto" />
+                      <img src="/logos/schild_1.svg" alt="Schild 1" className="max-h-48 w-auto" />
                     </div>
                     <p className="text-xs text-gray-500 mt-2">/logos/schild_1.svg</p>
                   </div>
@@ -401,7 +351,7 @@ export default function StorybookPage() {
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Schild 2</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img src="/logos/schild_2.svg" alt="Schild 2" className="max-h-24 w-auto" />
+                      <img src="/logos/schild_2.svg" alt="Schild 2" className="max-h-48 w-auto" />
                     </div>
                     <p className="text-xs text-gray-500 mt-2">/logos/schild_2.svg</p>
                   </div>
