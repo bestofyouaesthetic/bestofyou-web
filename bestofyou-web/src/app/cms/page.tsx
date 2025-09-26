@@ -184,7 +184,10 @@ export default function CMSPage() {
 
   const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
     // Check if we're in the home treatment cards section
-    if (selectedPath === '/home-treatment-cards' || selectedPath.startsWith('/home-treatment-cards/')) {
+    if (
+      selectedPath === '/home-treatment-cards' ||
+      selectedPath.startsWith('/home-treatment-cards/')
+    ) {
       const homeCard = homeTreatmentCards.find(card => card.key === treatmentKey);
       if (homeCard) {
         return homeCard.imageUrl;
