@@ -5,18 +5,18 @@ The image upload functionality now supports dynamic URL configuration for testin
 ## Configuration Methods
 
 ### 1. URL Query Parameter (Highest Priority)
-Add `?uploadUrl=<URL>` to the images page URL to test with different environments:
+Add `?uploadUrl=<URL>` to the CMS page URL to test with different environments:
 
 **Examples:**
 ```
 # Test with staging environment
-http://localhost:3000/de/images?uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+http://localhost:3000/cms?uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 
 # Test with production environment
-http://localhost:3000/de/images?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+http://localhost:3000/cms?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 
 # Test with main branch
-http://localhost:3000/de/images?uploadUrl=https://main--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+http://localhost:3000/cms?uploadUrl=https://main--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 ```
 
 ### 2. Environment Variable (Medium Priority)
@@ -41,17 +41,17 @@ If no custom URL is provided, the system uses the current origin:
 
 1. **Test with staging:**
    ```
-   http://localhost:3000/de/images?uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uploadUrl=https://staging--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 2. **Test with production:**
    ```
-   http://localhost:3000/de/images?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 3. **Test with main branch:**
    ```
-   http://localhost:3000/de/images?uploadUrl=https://main--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uploadUrl=https://main--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 ### Debugging
