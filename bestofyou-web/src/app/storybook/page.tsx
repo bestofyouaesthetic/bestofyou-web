@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Logo from '@/components/Logo';
 import GenericHeader from '@/components/GenericHeader';
 import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
 import SingleColumnLayout from '@/components/SingleColumnLayout';
@@ -22,54 +21,93 @@ export default function StorybookPage() {
       case 'logo':
         return (
           <div className="p-8">
-            <div className="max-w-4xl">
-              <h1 className="text-3xl font-bold text-gray-800 mb-6">Logo Component</h1>
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">Logo Assets</h1>
 
+
+              {/* Logo Assets */}
               <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-                <h2 className="text-xl font-semibold text-gray-800 mb-3">Logo Variants</h2>
-                <p className="text-sm text-gray-600 mb-4">
-                  Different logo variants for various use cases.
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Logo Assets</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  All logo and brand SVG assets available in the project.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
-                  {/* Horizontal variant */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {/* Logo 1 - Website Horizontal */}
                   <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">
-                      Horizontal - Titles left, SVG right
-                    </h3>
-                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                      <Logo variant="horizontal" />
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Logo 1 - Website Horizontal</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src="/logos/logo_1_website_horizontal.svg" 
+                        alt="Logo 1 - Website Horizontal" 
+                        className="max-h-32 w-auto"
+                      />
                     </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/logo_1_website_horizontal.svg</p>
                   </div>
 
-                  {/* Vertical variant */}
+                  {/* Logo 2 - Vertical */}
                   <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">
-                      Vertical - SVG top, titles below
-                    </h3>
-                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                      <Logo variant="vertical" />
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Logo 2 - Vertical</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center aspect-square">
+                      <img 
+                        src="/logos/logo_2_vertical.svg" 
+                        alt="Logo 2 - Vertical" 
+                        className="w-full h-full object-contain"
+                      />
                     </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/logo_2_vertical.svg</p>
                   </div>
                 </div>
+              </div>
 
-                <Accordion title="Usage Examples">
-                  <div className="space-y-3">
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">Horizontal Logo</h3>
-                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                        {`<Logo variant="horizontal" />`}
-                      </pre>
-                    </div>
+              {/* Brand Assets */}
+              <div className="bg-white rounded-lg shadow-md p-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Brand Assets</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Brand-related assets (PNG format).
+                </p>
 
-                    <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">Vertical Logo</h3>
-                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                        {`<Logo variant="vertical" />`}
-                      </pre>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {/* Brand Face Color */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Brand Face Color</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src="/logos/brand_faceColor.png" 
+                        alt="Brand Face Color" 
+                        className="max-h-32 w-auto"
+                      />
                     </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/brand_faceColor.png</p>
                   </div>
-                </Accordion>
+
+                  {/* Brand Face Color Darkened */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Brand Face Color Darkened</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src="/logos/brand_faceColorDarkened.png" 
+                        alt="Brand Face Color Darkened" 
+                        className="max-h-32 w-auto"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/brand_faceColorDarkened.png</p>
+                  </div>
+
+                  {/* Brand Website Color */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Brand Website Color</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src="/logos/brand_WebsiteColor.png" 
+                        alt="Brand Website Color" 
+                        className="max-h-32 w-auto"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/brand_WebsiteColor.png</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -287,29 +325,89 @@ export default function StorybookPage() {
       case 'shield':
         return (
           <div className="p-8">
-            <div className="max-w-4xl">
-              <h1 className="text-3xl font-bold text-gray-800 mb-6">Shield Component</h1>
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">Shield Component & Assets</h1>
 
+              {/* Shield Component */}
               <div className="bg-white rounded-lg shadow-md p-6 mb-6">
                 <h2 className="text-xl font-semibold text-gray-800 mb-3">Shield Component</h2>
                 <p className="text-sm text-gray-600 mb-4">
                   Physical shield designs for clinic elevator and street entry.
                 </p>
 
-                <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                   <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">Shield Component</h3>
-                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
-                      <Shield />
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Shield 1 (Default)</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <Shield variant="schild_1" className="max-h-32" />
                     </div>
                   </div>
 
-                  <Accordion title="Usage Examples">
-                    <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
-                      {`<Shield />
-<Shield className="custom-class" />`}
-                    </pre>
-                  </Accordion>
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Shield 2</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <Shield variant="schild_2" className="max-h-32" />
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Component Usage Examples">
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Default Shield</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<Shield />`}
+                      </pre>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Shield 2 Variant</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<Shield variant="schild_2" />`}
+                      </pre>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">With Custom Styling</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<Shield className="max-h-32" variant="schild_1" />`}
+                      </pre>
+                    </div>
+                  </div>
+                </Accordion>
+              </div>
+
+              {/* Shield Assets */}
+              <div className="bg-white rounded-lg shadow-md p-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Shield Assets</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  All shield SVG assets available in the project.
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Schild 1 */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Schild 1</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src="/logos/schild_1.svg" 
+                        alt="Schild 1" 
+                        className="max-h-24 w-auto"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/schild_1.svg</p>
+                  </div>
+
+                  {/* Schild 2 */}
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">Schild 2</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src="/logos/schild_2.svg" 
+                        alt="Schild 2" 
+                        className="max-h-24 w-auto"
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">/logos/schild_2.svg</p>
+                  </div>
                 </div>
               </div>
             </div>
