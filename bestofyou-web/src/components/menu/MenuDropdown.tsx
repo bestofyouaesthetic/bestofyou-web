@@ -29,11 +29,7 @@ export default function MenuDropdown({ isOpen, lang, onItemClick, category }: Me
     >
       <div className="py-4 px-4 min-w-[300px]">
         <div className="w-full">
-          <MenuCategory
-            itemKeys={category.itemKeys}
-            onItemClick={onItemClick}
-            lang={lang}
-          />
+          <MenuCategory itemKeys={category.itemKeys} onItemClick={onItemClick} lang={lang} />
         </div>
       </div>
     </div>
