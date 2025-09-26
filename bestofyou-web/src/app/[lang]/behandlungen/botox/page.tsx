@@ -66,7 +66,7 @@ export default function BotoxPage({ params }: BotoxPageProps) {
         category="Botox ®"
         title={<>Botox® Behandlungen in Bonn</>}
         description="Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung. Jetzt Termin vereinbaren!"
-        showUploadButton={isAuthenticated}
+        editMode={isAuthenticated}
         onUploadClick={handleUploadClick}
       />
 
@@ -101,8 +101,6 @@ export default function BotoxPage({ params }: BotoxPageProps) {
         onClose={() => setShowUploadModal(false)}
         onUploadSuccess={handleUploadSuccess}
         targetUrl="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp"
-        treatmentKey="botox"
-        category="botox"
       />
     </>
   );

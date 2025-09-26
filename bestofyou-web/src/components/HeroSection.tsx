@@ -21,7 +21,7 @@ interface HeroSectionProps {
   cta?: CTAConfig;
   bgColor?: string;
   contained?: boolean; // For Storybook or contained layouts
-  showUploadButton?: boolean;
+  editMode?: boolean;
   onUploadClick?: () => void;
 }
 
@@ -33,7 +33,7 @@ export default function HeroSection({
   cta,
   bgColor = 'bg-gray-100',
   contained = false,
-  showUploadButton = false,
+  editMode = false,
   onUploadClick,
 }: HeroSectionProps) {
   return (
@@ -97,7 +97,7 @@ export default function HeroSection({
               />
 
               {/* Upload Button - Top Right Corner */}
-              {showUploadButton && onUploadClick && (
+              {editMode && onUploadClick && (
                 <div className="absolute top-4 right-4 z-10 group">
                   <button
                     onClick={onUploadClick}

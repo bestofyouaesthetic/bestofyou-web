@@ -21,6 +21,9 @@ const generateFolderPath = (fileName: string): string => {
   return `uploads/${nameWithoutExt}`;
 };
 
+// Valid UUID for access - read from environment variables
+const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
+
 // Configure Cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -57,6 +60,23 @@ const handler: Handler = async event => {
   }
 
   try {
+    // Validate UUID from query parameters
+    const uuid =
+      event.queryStringParameters && typeof event.queryStringParameters === 'object'
+        ? event.queryStringParameters['uuid']
+        : undefined;
+
+    if (!uuid || uuid !== VALID_UUID) {
+      return {
+        statusCode: 403,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type': 'application/json',
+        } as Record<string, string>,
+        body: JSON.stringify({ error: 'Access denied - invalid UUID' }),
+      };
+    }
+
     const {
       imageData,
       fileName,
@@ -69,6 +89,10 @@ const handler: Handler = async event => {
     if (!imageData || !fileName) {
       return {
         statusCode: 400,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type': 'application/json',
+        } as Record<string, string>,
         body: JSON.stringify({ error: 'Missing required fields: imageData and fileName' }),
       };
     }

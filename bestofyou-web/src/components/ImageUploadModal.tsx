@@ -7,8 +7,6 @@ interface ImageUploadModalProps {
   onClose: () => void;
   onUploadSuccess: (imageUrl: string) => void;
   targetUrl: string;
-  treatmentKey: string;
-  category: string;
 }
 
 export default function ImageUploadModal({
@@ -16,8 +14,6 @@ export default function ImageUploadModal({
   onClose,
   onUploadSuccess,
   targetUrl,
-  treatmentKey,
-  category,
 }: ImageUploadModalProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -98,11 +94,13 @@ export default function ImageUploadModal({
     const uuid = urlParams.get('uuid');
     const uploadUrl = urlParams.get('uploadUrl');
 
-    if (!uuid || !uploadUrl) {
-      throw new Error('UUID oder Upload-URL fehlt');
+    if (!uuid) {
+      throw new Error('UUID fehlt');
     }
 
-    return `${uploadUrl}?uuid=${uuid}`;
+    // Use new upload-image function if uploadUrl is provided, otherwise use current domain
+    const functionUrl = uploadUrl || `${window.location.origin}/.netlify/functions/upload-image`;
+    return `${functionUrl}?uuid=${uuid}`;
   };
 
   const handleUpload = async () => {
@@ -119,12 +117,56 @@ export default function ImageUploadModal({
       // Get upload URL
       const uploadUrl = getUploadUrl();
 
-      // Prepare upload data
+      // Extract parameters from targetUrl
+      const extractParamsFromTargetUrl = (url: string) => {
+        try {
+          const urlObj = new URL(url);
+          const pathParts = urlObj.pathname.split('/').filter(part => part);
+
+          // Extract folder path from Cloudinary URL
+          // Example: https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp
+          // Path parts: ['behandlungen', 'botox', 'botox.webp']
+          const folderParts = pathParts.slice(2); // Skip 'image' and 'upload'
+          const fileName = folderParts.pop(); // Remove filename
+          const folderPath = folderParts.join('/'); // Join remaining parts
+
+          // Extract public ID from filename (remove extension)
+          const publicId = fileName?.replace(/\.[^/.]+$/, '') || 'image';
+
+          return {
+            folderPath,
+            publicId,
+            fileName: publicId,
+          };
+        } catch (error) {
+          console.error('Error parsing target URL:', error);
+          // Fallback to simple extraction
+          const fileName =
+            targetUrl
+              .split('/')
+              .pop()
+              ?.replace(/\.[^/.]+$/, '') || 'image';
+          return {
+            folderPath: 'uploads',
+            publicId: fileName,
+            fileName: fileName,
+          };
+        }
+      };
+
+      const {
+        folderPath,
+        publicId,
+        fileName: extractedFileName,
+      } = extractParamsFromTargetUrl(targetUrl);
+
+      // Prepare upload data for new function
       const uploadData = {
-        treatmentKey,
-        category,
         imageData: base64Data,
-        fileName: selectedFile.name,
+        fileName: extractedFileName,
+        folderPath,
+        publicId,
+        quality: 85,
       };
 
       // Simulate progress
