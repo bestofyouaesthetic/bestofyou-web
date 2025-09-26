@@ -2,7 +2,6 @@ import React from 'react';
 import { Lang } from '@/types/translations';
 import GenericHeader from '@/components/GenericHeader';
 import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
-import AnimatedSection from '@/components/AnimatedSection';
 
 interface TreatmentsPageProps {
   params: Promise<{
@@ -15,59 +14,67 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
 
   return (
     <>
-      <AnimatedSection animation="fadeInUp" delay={200}>
-        <GenericHeader topText="BEST OF YOU" mainTitle="Schönheitsbehandlungen in Bonn" />
-      </AnimatedSection>
+      <GenericHeader topText="BEST OF YOU" mainTitle="Schönheitsbehandlungen in Bonn" />
 
-      {/* First Section */}
-      <AnimatedSection animation="fadeInUp" delay={400}>
-        <GenericTwoColumnSection
-          image={{
-            src: '/faltenbehandlung.webp',
-            alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
-          }}
-          imagePosition="right"
-          title="Hautverjüngung und Faltenreduktion"
-          description="Mit der Zeit zeigen sich Spuren der Zeit auf der Haut durch mimische Bewegungen, Feuchtigkeitsverlust und externe Einflüsse. Wir widmen uns gezielt verschiedenen Faltenarten wie Stirnfalten, Zornesfalten und Krähenfüßen sowie dunklen Augenringen. Entdecken Sie unsere vielfältigen Möglichkeiten, Ihre Gesichtshaut und das Dekolleté wieder straff und revitalisiert wirken zu lassen."
-          button={{
-            text: 'ALLE FALTENBEHANDLUNGEN',
-            href: `/${lang}/behandlungen/anti-aging`,
-          }}
-        />
-      </AnimatedSection>
+      {/* Faltenbehandlungen Section */}
+      <GenericTwoColumnSection
+        image={{
+          src: '/faltenbehandlung.webp',
+          alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
+        }}
+        imagePosition="right"
+        title="Faltenbehandlungen"
+        description="Unsere Haut durchläuft im Laufe des Lebens natürliche Veränderungen. Mit zunehmendem Alter entstehen Falten durch Gesichtsmimik, nachlassende Hautfeuchtigkeit oder äußere Umwelteinflüsse. Bei Best of You Ästhetik behandeln wir Zornesfalten, Krähenfüße, Stirnfalten und Augenringe mit modernsten Methoden. Wir bieten Ihnen umfassende Lösungen, um Ihre Gesichtshaut und das Dekolleté wieder straff und jugendlich wirken zu lassen."
+        button={{
+          text: 'FALTENBEHANDLUNGEN',
+          href: `/${lang}/behandlungen/anti-aging`,
+        }}
+      />
 
-      {/* Second Section */}
-      <AnimatedSection animation="fadeInUp" delay={600}>
-        <GenericTwoColumnSection
-          image={{
-            src: '/faltenbehandlung.webp',
-            alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
-          }}
-          imagePosition="left"
-          title="Professionelle Anti-Aging Therapien"
-          description="Innovative Behandlungsansätze für eine natürliche Hauterneuerung und deutliche Verbesserung der Hautqualität. Unsere spezialisierten Fachärzte entwickeln individuelle Konzepte für leuchtende, verjüngte Haut. Lernen Sie unsere ganzheitlichen Anti-Aging-Behandlungskonzepte kennen, die perfekt auf Ihre persönlichen Anforderungen abgestimmt werden."
-          button={{
-            text: 'MEHR ERFAHREN',
-            href: `/${lang}/behandlungen/anti-aging`,
-          }}
-        />
-      </AnimatedSection>
-      {/* Third Section */}
-      <AnimatedSection animation="fadeInUp" delay={800}>
-        <GenericTwoColumnSection
-          image={{
-            src: '/kontakt_beratung.webp',
-            alt: 'Persönliche Beratung für Schönheitsbehandlungen mit unseren Experten',
-          }}
-          imagePosition="left"
-          title="Persönliche Beratung bei unseren Fachärzten"
-          description="Interessiert an einer unserer Behandlungen? Wir nehmen uns gerne Zeit für Ihre individuellen Anliegen und klären alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre vollste Zufriedenheit ist unser höchstes Ziel, weshalb unsere Spezialisten detailliert auf Ihre Bedürfnisse und Wünsche eingehen. Vereinbaren Sie noch heute einen Termin in unserer Praxis - wir freuen uns darauf, Sie kennenzulernen."
-          button={{
-            text: 'BERATUNGS-FORMULAR',
-            href: `/${lang}/kontakt?source=behandlungen`,
-          }}
-        />
-      </AnimatedSection>
+      {/* Gesichtsbehandlungen Section */}
+      <GenericTwoColumnSection
+        image={{
+          src: '/faltenbehandlung.webp',
+          alt: 'Professional aesthetic treatment consultation',
+        }}
+        imagePosition="left"
+        title="Gesichtsbehandlungen"
+        description="Der erste Eindruck ist entscheidend. Unser Gesicht ist oft der erste Blickfang für andere Menschen. Ein harmonisches Gesicht mit definierten Konturen, natürlich geformten Lippen und ausgewogenen Proportionen entspricht dem heutigen Schönheitsideal. Viele Menschen empfinden jedoch bestimmte Gesichtsmerkmale als störend. Bereits kleine, gezielte Behandlungen können zu einem völlig neuen Selbstvertrauen und Wohlbefinden führen."
+        button={{
+          text: 'GESICHTSBEHANDLUNGEN',
+          href: `/${lang}/behandlungen/hyaluron`,
+        }}
+      />
+
+      {/* Körperbehandlungen Section */}
+      <GenericTwoColumnSection
+        image={{
+          src: '/kontakt_beratung.webp',
+          alt: 'Body contouring and aesthetic treatments',
+        }}
+        imagePosition="right"
+        title="Körperbehandlungen"
+        description="Jeder kennt Problemzonen am Körper. Kleine Fettansammlungen und nachlassende Hautspannung können zu einer emotionalen Belastung werden, wenn Betroffene sich nicht mehr wohl in ihrer Haut fühlen und an Selbstvertrauen verlieren. Besonders belastend kann auch übermäßiges Schwitzen sein – unangenehme Gerüche und durchgeschwitzte Kleidung führen oft zu sozialem Rückzug. Bei Best of You Ästhetik eliminieren wir mit der Fett-weg-Spritze Ihre Problemzonen und behandeln überaktive Schweißdrüsen mit Botox® – für ein völlig neues Körpergefühl und mehr Lebensqualität."
+        button={{
+          text: 'KÖRPERBEHANDLUNGEN',
+          href: `/${lang}/behandlungen/bodyshaping`,
+        }}
+      />
+
+      {/* Beratung Section */}
+      <GenericTwoColumnSection
+        image={{
+          src: '/kontakt_beratung.webp',
+          alt: 'Persönliche Beratung für Schönheitsbehandlungen mit unseren Experten',
+        }}
+        imagePosition="left"
+        title="Beratung"
+        description="Sie interessieren sich für eine unserer Behandlungen? Unsere erfahrenen Fachärzte nehmen sich gerne Zeit für Ihre persönlichen Anliegen und beantworten alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre Zufriedenheit steht für uns an oberster Stelle, weshalb unsere Spezialisten individuell auf Ihre Wünsche und Bedürfnisse eingehen. Vereinbaren Sie noch heute einen Beratungstermin in unserer Praxis – wir freuen uns darauf, Sie kennenzulernen und gemeinsam den besten Weg für Sie zu finden."
+        button={{
+          text: 'BERATUNG ANFRAGEN',
+          href: `/${lang}/kontakt?source=behandlungen`,
+        }}
+      />
     </>
   );
 }
