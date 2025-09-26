@@ -125,8 +125,11 @@ export default function ImageUploadModal({
 
           // Extract folder path from Cloudinary URL
           // Example: https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp
-          // Path parts: ['behandlungen', 'botox', 'botox.webp']
-          const folderParts = pathParts.slice(2); // Skip 'image' and 'upload'
+          // Path parts: ['image', 'upload', 'behandlungen', 'botox', 'botox.webp']
+          // Find 'upload' index and take everything after it
+          const uploadIndex = pathParts.findIndex(part => part === 'upload');
+          const folderParts =
+            uploadIndex !== -1 ? pathParts.slice(uploadIndex + 1) : pathParts.slice(2);
           const fileName = folderParts.pop(); // Remove filename
           const folderPath = folderParts.join('/'); // Join remaining parts
 
