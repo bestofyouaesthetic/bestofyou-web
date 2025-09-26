@@ -24,7 +24,6 @@ export default function StorybookPage() {
             <div className="max-w-6xl">
               <h1 className="text-3xl font-bold text-gray-800 mb-6">Logo Assets</h1>
 
-
               {/* Logo Assets */}
               <div className="bg-white rounded-lg shadow-md p-6 mb-6">
                 <h2 className="text-xl font-semibold text-gray-800 mb-3">Logo Assets</h2>
@@ -35,24 +34,28 @@ export default function StorybookPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {/* Logo 1 - Website Horizontal */}
                   <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">Logo 1 - Website Horizontal</h3>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">
+                      Logo 1 - Website Horizontal
+                    </h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img 
-                        src="/logos/logo_1_website_horizontal.svg" 
-                        alt="Logo 1 - Website Horizontal" 
+                      <img
+                        src="/logos/logo_1_website_horizontal.svg"
+                        alt="Logo 1 - Website Horizontal"
                         className="max-h-32 w-auto"
                       />
                     </div>
-                    <p className="text-xs text-gray-500 mt-2">/logos/logo_1_website_horizontal.svg</p>
+                    <p className="text-xs text-gray-500 mt-2">
+                      /logos/logo_1_website_horizontal.svg
+                    </p>
                   </div>
 
                   {/* Logo 2 - Vertical */}
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Logo 2 - Vertical</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center aspect-square">
-                      <img 
-                        src="/logos/logo_2_vertical.svg" 
-                        alt="Logo 2 - Vertical" 
+                      <img
+                        src="/logos/logo_2_vertical.svg"
+                        alt="Logo 2 - Vertical"
                         className="w-full h-full object-contain"
                       />
                     </div>
@@ -64,18 +67,16 @@ export default function StorybookPage() {
               {/* Brand Assets */}
               <div className="bg-white rounded-lg shadow-md p-6">
                 <h2 className="text-xl font-semibold text-gray-800 mb-3">Brand Assets</h2>
-                <p className="text-sm text-gray-600 mb-6">
-                  Brand-related assets (PNG format).
-                </p>
+                <p className="text-sm text-gray-600 mb-6">Brand-related assets (PNG format).</p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {/* Brand Face Color */}
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Brand Face Color</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img 
-                        src="/logos/brand_faceColor.png" 
-                        alt="Brand Face Color" 
+                      <img
+                        src="/logos/brand_faceColor.png"
+                        alt="Brand Face Color"
                         className="max-h-32 w-auto"
                       />
                     </div>
@@ -84,11 +85,13 @@ export default function StorybookPage() {
 
                   {/* Brand Face Color Darkened */}
                   <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">Brand Face Color Darkened</h3>
+                    <h3 className="text-sm font-medium text-gray-700 mb-2">
+                      Brand Face Color Darkened
+                    </h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img 
-                        src="/logos/brand_faceColorDarkened.png" 
-                        alt="Brand Face Color Darkened" 
+                      <img
+                        src="/logos/brand_faceColorDarkened.png"
+                        alt="Brand Face Color Darkened"
                         className="max-h-32 w-auto"
                       />
                     </div>
@@ -99,9 +102,9 @@ export default function StorybookPage() {
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Brand Website Color</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img 
-                        src="/logos/brand_WebsiteColor.png" 
-                        alt="Brand Website Color" 
+                      <img
+                        src="/logos/brand_WebsiteColor.png"
+                        alt="Brand Website Color"
                         className="max-h-32 w-auto"
                       />
                     </div>
@@ -366,7 +369,9 @@ export default function StorybookPage() {
                       </pre>
                     </div>
                     <div>
-                      <h3 className="text-sm font-medium text-gray-700 mb-2">With Custom Styling</h3>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">
+                        With Custom Styling
+                      </h3>
                       <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
                         {`<Shield className="max-h-32" variant="schild_1" />`}
                       </pre>
@@ -387,11 +392,7 @@ export default function StorybookPage() {
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Schild 1</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img 
-                        src="/logos/schild_1.svg" 
-                        alt="Schild 1" 
-                        className="max-h-24 w-auto"
-                      />
+                      <img src="/logos/schild_1.svg" alt="Schild 1" className="max-h-24 w-auto" />
                     </div>
                     <p className="text-xs text-gray-500 mt-2">/logos/schild_1.svg</p>
                   </div>
@@ -400,11 +401,7 @@ export default function StorybookPage() {
                   <div>
                     <h3 className="text-sm font-medium text-gray-700 mb-2">Schild 2</h3>
                     <div className="border border-gray-200 rounded p-4 bg-gray-50 flex items-center justify-center">
-                      <img 
-                        src="/logos/schild_2.svg" 
-                        alt="Schild 2" 
-                        className="max-h-24 w-auto"
-                      />
+                      <img src="/logos/schild_2.svg" alt="Schild 2" className="max-h-24 w-auto" />
                     </div>
                     <p className="text-xs text-gray-500 mt-2">/logos/schild_2.svg</p>
                   </div>

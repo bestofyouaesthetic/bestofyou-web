@@ -7,7 +7,7 @@ interface ShieldProps {
 
 export default function Shield({ className = '', variant = 'schild_1' }: ShieldProps) {
   const shieldSrc = variant === 'schild_1' ? '/logos/schild_1.svg' : '/logos/schild_2.svg';
-  
+
   return (
     <img
       src={shieldSrc}
