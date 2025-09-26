@@ -38,7 +38,7 @@ export default function Shield({ className = '' }: ShieldProps) {
         {/* Left - QR Code */}
         <div className="mr-4">
           <img
-            src="/bestofyou-aesthetic.de.jpeg"
+            src="/bestofyou-aesthetic.de.QR.jpeg"
             alt="QR Code"
             className="w-24 h-24 object-cover rounded"
           />
