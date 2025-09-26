@@ -15,8 +15,8 @@ http://localhost:3000/cms?uploadUrl=https://staging--bestofyou-aesthetic.netlify
 # Test with production environment
 http://localhost:3000/cms?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 
-# Test with main branch
-http://localhost:3000/cms?uploadUrl=https://main--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+# Test with oct branch
+http://localhost:3000/cms?uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
 ```
 
 ### 2. Environment Variable (Medium Priority)
@@ -49,9 +49,9 @@ If no custom URL is provided, the system uses the current origin:
    http://localhost:3000/cms?uploadUrl=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
-3. **Test with main branch:**
+3. **Test with oct branch:**
    ```
-   http://localhost:3000/cms?uploadUrl=https://main--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+   http://localhost:3000/cms?uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
    ```
 
 ### Debugging
