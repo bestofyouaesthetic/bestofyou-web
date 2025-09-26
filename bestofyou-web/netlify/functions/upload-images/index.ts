@@ -159,34 +159,35 @@ const handler: Handler = async event => {
     const isCategory = category === routeFolderName;
 
     let folderPath: string;
+    let isForcedHomeCard = false;
 
-    // FORCE check for specific home treatment cards
-    const isForcedHomeCard =
-      treatmentKey === 'antiAging' ||
-      treatmentKey === 'personalBeratung' ||
-      treatmentKey === 'botox' ||
-      treatmentKey === 'hyaluron' ||
-      treatmentKey === 'biostimulatoren' ||
-      treatmentKey === 'bodyshaping';
-
-    console.log('🚀 FORCED CHECK:', {
-      treatmentKey,
-      isForcedHomeCard,
-      isHomeTreatmentCard,
-      willUseHomePath: isHomeTreatmentCard || isForcedHomeCard,
-    });
-
-    if (isHomeTreatmentCard || isForcedHomeCard) {
-      // Ok. Now we can use the home treatment card path. Home treatment cards go to [treatment]/ folder (sibling to behandlungen)
-      // Convert to lowercase for folder path consistency
+    // Check if this is a category page upload (treatmentKey === category)
+    // This happens when uploading to /behandlungen/botox/ (category page)
+    if (treatmentKey === category) {
+      // This is a category page upload, use behandlungen path
+      folderPath = `behandlungen/${category}`;
+      console.log('✅ Using category page path:', folderPath);
+    } else if (isHomeTreatmentCard) {
+      // This is a home treatment card upload
       folderPath = treatmentKey.toLowerCase();
+      isForcedHomeCard = true;
       console.log('✅ Using home treatment card path:', folderPath);
     } else {
+      // This is a regular treatment page upload
       folderPath = isCategory
         ? `behandlungen/${category}`
         : `behandlungen/${category}/${routeFolderName}`;
       console.log('✅ Using regular behandlungen path:', folderPath);
     }
+
+    console.log('🚀 FINAL PATH DECISION:', {
+      treatmentKey,
+      category,
+      isCategory,
+      isHomeTreatmentCard,
+      isForcedHomeCard,
+      folderPath,
+    });
 
     console.log('📁 Folder path:', folderPath);
 
@@ -208,11 +209,11 @@ const handler: Handler = async event => {
     const processedBase64 = processedBuffer.toString('base64');
 
     // Upload to Cloudinary using WebP format and ensure lowercase naming
-    // Generate WebP filename: treatmentname_2.webp (only _2.webp is used now)
+    // Generate WebP filename based on upload type
     let webpFileName: string;
     let publicId: string;
 
-    if (isHomeTreatmentCard || isForcedHomeCard) {
+    if (isForcedHomeCard) {
       // Home treatment cards use _home_card_2.webp naming
       if (treatmentKey === 'personalBeratung') {
         webpFileName = 'consultation_home_card_2.webp';
@@ -227,7 +228,14 @@ const handler: Handler = async event => {
         publicId = `${lowerKey}_home_card_2`;
       }
       console.log('✅ Using home treatment card filename:', webpFileName);
+    } else if (treatmentKey === category) {
+      // Category page upload (e.g., /behandlungen/botox/) - use simple naming
+      const lowerKey = treatmentKey.toLowerCase();
+      webpFileName = `${lowerKey}.webp`;
+      publicId = lowerKey;
+      console.log('✅ Using category page filename:', webpFileName);
     } else {
+      // Regular treatment page upload
       webpFileName = `${routeFolderName}_2.webp`;
       publicId = `${routeFolderName}_2`;
       console.log('✅ Using regular behandlungen filename:', webpFileName);

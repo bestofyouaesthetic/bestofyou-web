@@ -4,6 +4,66 @@ import { menuLabels, type MenuKey, menuConfig, type MenuItem } from '@/config/me
 import NavItem from '../NavItem';
 import BookAppointmentButton from '../BookAppointmentButton';
 
+// Function to convert menu key to URL path
+const getTreatmentUrl = (menuKey: MenuKey, lang: Lang): string => {
+  const categoryMap: Record<string, string> = {
+    // Botox treatments
+    augenbrauenlifting: 'behandlungen/botox/augenbrauenlifting',
+    migraeneBehandlung: 'behandlungen/botox/migraenebehandlung',
+    schwitzenBehandlung: 'behandlungen/botox/schwitzenbehandlung',
+    zaehneknirschenBehandlung: 'behandlungen/botox/zaehneknirschenbehandlung',
+    bunnyLines: 'behandlungen/botox/bunnylines',
+    gesichtsverschmaelerung: 'behandlungen/botox/gesichtsverschmaelerung',
+    gummySmile: 'behandlungen/botox/gummysmile',
+    kraehenfuesse: 'behandlungen/botox/kraehenfuesse',
+    lipFlip: 'behandlungen/botox/lipflip',
+    microBotox: 'behandlungen/botox/microbotox',
+    mundwinkelAnheben: 'behandlungen/botox/mundwinkelanheben',
+    nasenspitzeAnheben: 'behandlungen/botox/nasenspitzeanheben',
+    stirnfalten: 'behandlungen/botox/stirnfalten',
+    zornesfalte: 'behandlungen/botox/zornesfalte',
+
+    // Hyaluron treatments
+    hyaluronidase: 'behandlungen/hyaluron/hyaluronidase',
+    jawlineContouring: 'behandlungen/hyaluron/jawlinecontouring',
+    kinnaufbau: 'behandlungen/hyaluron/kinnaufbau',
+    lippenAufspritzen: 'behandlungen/hyaluron/lippenaufspritzen',
+    marionettenfalten: 'behandlungen/hyaluron/marionettenfalten',
+    mundfalten: 'behandlungen/hyaluron/mundfalten',
+    nasenkorrektur: 'behandlungen/hyaluron/nasenkorrektur',
+    russianLipps: 'behandlungen/hyaluron/russianlipps',
+    nasolabialfalte: 'behandlungen/hyaluron/nasolabialfalte',
+    traenenrinne: 'behandlungen/hyaluron/traenenrinne',
+    vLift: 'behandlungen/hyaluron/vlift',
+    wangenaufbau: 'behandlungen/hyaluron/wangenaufbau',
+
+    // Biostimulators & Skinboosters
+    polynukleotide: 'behandlungen/biostimulatoren/polynukleotide',
+    prpBehandlung: 'behandlungen/biostimulatoren/prpbehandlung',
+    profhilo: 'behandlungen/biostimulatoren/profhilo',
+    radiesse: 'behandlungen/biostimulatoren/radiesse',
+    sculptra: 'behandlungen/biostimulatoren/sculptra',
+    skinbooster: 'behandlungen/biostimulatoren/skinbooster',
+
+    // Anti Aging treatments
+    prpBehandlungAntiAging: 'behandlungen/anti-aging/prpbehandlungantiaging',
+    mesotherapie: 'behandlungen/anti-aging/mesotherapie',
+    halsstraffung: 'behandlungen/anti-aging/halsstraffung',
+    dekolleteVerjuengung: 'behandlungen/anti-aging/dekolleteverjuengung',
+    handverjuengung: 'behandlungen/anti-aging/handverjuengung',
+    fadenlifting: 'behandlungen/anti-aging/fadenlifting',
+    sonnengeschaedigteHaut: 'behandlungen/anti-aging/sonnengeschaedigtehaut',
+
+    // Body Shaping treatments
+    abnehmespritze: 'behandlungen/bodyshaping/abnehmespritze',
+    lipolyse: 'behandlungen/bodyshaping/lipolyse',
+    sculptraBody: 'behandlungen/bodyshaping/sculptrabody',
+  };
+
+  const path = categoryMap[menuKey];
+  return path ? `/${lang}/${path}` : `/${lang}/behandlungen`;
+};
+
 interface MobileMenuProps {
   open: boolean;
   onToggle: () => void;
@@ -138,8 +198,12 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                     className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200"
                     style={{ animationDelay: `${categoryIndex * 50}ms` }}
                   >
-                    {/* Main clickable area for landing page - disabled */}
-                    <div className="flex-1 flex items-center justify-between">
+                    {/* Main clickable area for landing page */}
+                    <a
+                      href={`/${lang}/behandlungen/${category.titleKey}`}
+                      onClick={onToggle}
+                      className="flex-1 flex items-center justify-between"
+                    >
                       <div className="flex items-center space-x-2">
                         <svg
                           className="w-4 h-4 text-gray-400 flex-shrink-0"
@@ -156,7 +220,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                         </svg>
                         <span>{menuLabels[category.titleKey]}</span>
                       </div>
-                    </div>
+                    </a>
 
                     {/* Submenu button */}
                     <button
@@ -206,8 +270,10 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                   selectedCategoryData.itemKeys
                     .sort((a: MenuKey, b: MenuKey) => menuLabels[a].localeCompare(menuLabels[b]))
                     .map((itemKey: MenuKey, itemIndex: number) => (
-                      <div
+                      <a
                         key={itemIndex}
+                        href={getTreatmentUrl(itemKey, lang)}
+                        onClick={onToggle}
                         className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200 cursor-pointer"
                         style={{ animationDelay: `${itemIndex * 50}ms` }}
                       >
@@ -225,7 +291,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
                             d="M9 5l7 7-7 7"
                           />
                         </svg>
-                      </div>
+                      </a>
                     ))}
               </div>
             </div>

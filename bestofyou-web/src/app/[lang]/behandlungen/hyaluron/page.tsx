@@ -17,7 +17,7 @@ export default async function HyaluronPage({ params }: HyaluronPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron.webp',
           alt: 'Hyaluron Behandlungen',
         }}
         category="Hyaluron"

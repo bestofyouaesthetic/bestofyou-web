@@ -17,7 +17,7 @@ export default async function BodyshapingPage({ params }: BodyshapingPageProps) 
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping.webp',
           alt: 'Bodyshaping Behandlungen',
         }}
         category="Bodyshaping"

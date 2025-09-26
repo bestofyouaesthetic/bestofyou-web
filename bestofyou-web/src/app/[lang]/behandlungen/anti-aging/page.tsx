@@ -17,7 +17,7 @@ export default async function AntiAgingPage({ params }: AntiAgingPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging_2.webp',
+          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging.webp',
           alt: 'Anti-Aging Behandlungen',
         }}
         category="Anti Aging"

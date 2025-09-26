@@ -198,7 +198,7 @@ export const generateCMSCategories = (): CMSCategory[] => {
         categoryDescriptions[category.titleKey] ||
         `Professionelle ${menuLabels[category.titleKey]}-Behandlungen`,
       imageUrl: getCloudinaryUrl(category.titleKey),
-      expectedFileName: `${routeFolderName}_2.webp`,
+      expectedFileName: `${routeFolderName}.webp`,
     };
   });
 };

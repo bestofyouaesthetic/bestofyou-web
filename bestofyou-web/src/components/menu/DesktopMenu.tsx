@@ -28,14 +28,15 @@ export default function DesktopMenu({
           onMouseLeave={onMenuLeave}
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
         >
-          <span
+          <a
+            href={`/${lang}/behandlungen/${category.titleKey}`}
             className={`font-light tracking-wide text-gray-700 hover:text-[#C7B78B] focus:outline-none transition-colors uppercase cursor-pointer ${
               lang === 'ar' ? 'py-4 text-base md:text-lg' : 'py-4 text-sm md:text-base'
             } ${activeMenu === category.titleKey ? 'text-[#C7B78B]' : ''}`}
             style={{ fontFamily: '"Nunito Sans", sans-serif' }}
           >
             {menuLabels[category.titleKey]}
-          </span>
+          </a>
           <MenuDropdown
             isOpen={activeMenu === category.titleKey}
             lang={lang}
