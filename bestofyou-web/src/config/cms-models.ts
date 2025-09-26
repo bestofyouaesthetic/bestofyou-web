@@ -105,9 +105,9 @@ const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
   const isCategory = menuConfig.some(cat => cat.titleKey === treatmentKey);
 
   if (isCategory) {
-    // For categories, use the category name directly - always use _2
+    // For categories, use the category name directly - use simple naming without _2
     const categoryPath = categoryMap[treatmentKey] || treatmentKey.toLowerCase();
-    return `${baseUrl}/${categoryPath}/${categoryPath}_2.webp`;
+    return `${baseUrl}/${categoryPath}/${categoryPath}.webp`;
   }
 
   // For treatments (Level 3), find the category - always use _2
