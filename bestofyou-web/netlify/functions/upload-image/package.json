@@ -1,0 +1,10 @@
+{
+  "name": "upload-image",
+  "version": "1.0.0",
+  "description": "Netlify function for uploading and organizing treatment images",
+  "main": "index.ts",
+  "dependencies": {
+    "@netlify/functions": "^2.0.0",
+    "cloudinary": "^2.7.0"
+  }
+}
