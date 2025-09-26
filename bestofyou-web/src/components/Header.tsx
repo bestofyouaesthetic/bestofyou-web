@@ -87,18 +87,12 @@ export default function Header({ lang }: HeaderProps) {
       </div>
 
       {/* Mobile Menu */}
-      <MobileMenu
-        open={isMobileMenuOpen}
-        onToggle={toggleMobileMenu}
-        lang={lang}
-        onMobileMenuClose={toggleMobileMenu}
-      />
+      <MobileMenu open={isMobileMenuOpen} onToggle={toggleMobileMenu} lang={lang} />
 
       {/* Mobile Termin Buchen Button - Fixed at bottom when menu closed */}
       {!isMobileMenuOpen && (
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40">
           <BookAppointmentButton
-            lang={lang}
             variant="primary"
             fullWidth
             className="shadow-lg !py-5 text-lg !rounded-none"

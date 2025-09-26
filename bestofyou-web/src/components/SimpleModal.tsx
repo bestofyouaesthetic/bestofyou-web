@@ -6,10 +6,9 @@ interface SimpleModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  message: string;
+  message: string | React.ReactNode;
   linkText?: string;
   linkUrl?: string;
-  onMobileMenuClose?: () => void;
 }
 
 export default function SimpleModal({
@@ -19,7 +18,6 @@ export default function SimpleModal({
   message,
   linkText,
   linkUrl,
-  onMobileMenuClose,
 }: SimpleModalProps) {
   const router = useRouter();
 
@@ -28,7 +26,6 @@ export default function SimpleModal({
   const handleLinkClick = (e: React.MouseEvent) => {
     e.preventDefault();
     onClose(); // Close the modal first
-    onMobileMenuClose?.(); // Close the mobile menu if function is provided
     if (linkUrl) {
       if (linkUrl.startsWith('#')) {
         // Handle anchor links
@@ -71,7 +68,15 @@ export default function SimpleModal({
         {/* Content */}
         <div className="text-center">
           <h3 className="text-xl font-semibold text-gray-900 mb-4">{title}</h3>
-          <div className="text-gray-600 mb-6 whitespace-pre-line leading-relaxed">{message}</div>
+          <div className="text-gray-600 mb-6 leading-relaxed">
+            {typeof message === 'string'
+              ? message.split('\n\n').map((paragraph, index) => (
+                  <p key={index} className={index > 0 ? 'mt-4' : ''}>
+                    {paragraph}
+                  </p>
+                ))
+              : message}
+          </div>
 
           {/* Optional link */}
           {linkText && linkUrl && (

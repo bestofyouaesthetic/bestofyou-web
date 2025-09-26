@@ -8,10 +8,9 @@ interface MobileMenuProps {
   open: boolean;
   onToggle: () => void;
   lang: Lang;
-  onMobileMenuClose?: () => void;
 }
 
-export default function MobileMenu({ open, onToggle, lang, onMobileMenuClose }: MobileMenuProps) {
+export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
   const [currentView, setCurrentView] = useState<'main' | 'category'>('main');
   const [selectedCategory, setSelectedCategory] = useState<MenuKey | null>(null);
 
@@ -111,11 +110,7 @@ export default function MobileMenu({ open, onToggle, lang, onMobileMenuClose }: 
 
         {/* Termin Buchen Button */}
         <div className="px-6 py-4 border-b border-gray-200">
-          <BookAppointmentButton
-            lang={lang}
-            className="w-full"
-            onMobileMenuClose={onMobileMenuClose}
-          />
+          <BookAppointmentButton className="w-full" />
         </div>
 
         {/* Content */}
@@ -188,7 +183,7 @@ export default function MobileMenu({ open, onToggle, lang, onMobileMenuClose }: 
 
                 {/* Lower Menu Items */}
                 <div className="flex items-center justify-between w-full p-3 text-black font-light hover:text-[#C7B78B] transition-all duration-200 text-lg border-b border-gray-200">
-                  <NavItem href={`/${lang}/preise`} featureId="prices">
+                  <NavItem href={`/${lang}/preise`} showModal={true}>
                     Preise
                   </NavItem>
                 </div>

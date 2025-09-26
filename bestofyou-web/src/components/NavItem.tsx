@@ -1,44 +1,31 @@
 import React, { useState } from 'react';
 import SimpleModal from './SimpleModal';
-import { useFeatures } from '@/hooks/useFeatures';
 
 interface NavItemProps {
   href: string;
   children: React.ReactNode;
-  featureId?: string;
   className?: string;
+  showModal?: boolean;
 }
 
-export default function NavItem({ href, children, featureId, className = '' }: NavItemProps) {
+export default function NavItem({
+  href,
+  children,
+  className = '',
+  showModal = false,
+}: NavItemProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { isEnabled, shouldShowModal, getFeature } = useFeatures();
-
   const commonStyles = `text-gray-700 hover:text-[#C7B78B] transition-colors font-light ${className}`;
   const fontStyle = { fontFamily: 'Inter, system-ui, sans-serif' };
 
   const handleClick = () => {
-    setIsModalOpen(true);
+    if (showModal) {
+      setIsModalOpen(true);
+    }
   };
 
-  // If no featureId is provided, render as normal link
-  if (!featureId) {
-    return (
-      <a href={href} className={commonStyles} style={fontStyle}>
-        {children}
-      </a>
-    );
-  }
-
-  // Get feature state
-  const feature = getFeature(featureId);
-
-  // If feature is not enabled and has modal info, render as button with modal
-  if (
-    !isEnabled(featureId) &&
-    shouldShowModal(featureId) &&
-    feature?.modalTitle &&
-    feature?.modalMessage
-  ) {
+  // If showModal is true, render as button with modal
+  if (showModal) {
     return (
       <>
         <button onClick={handleClick} className={commonStyles} style={fontStyle}>
@@ -48,16 +35,11 @@ export default function NavItem({ href, children, featureId, className = '' }: N
         <SimpleModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          title={feature.modalTitle}
-          message={feature.modalMessage}
+          title="Preise"
+          message="Unsere Preise werden in Kürze veröffentlicht. Kontaktieren Sie uns gerne für eine individuelle Beratung und ein persönliches Angebot."
         />
       </>
     );
-  }
-
-  // If feature is disabled and doesn't show modal, don't render anything
-  if (!isEnabled(featureId)) {
-    return null;
   }
 
   // Otherwise render as normal link

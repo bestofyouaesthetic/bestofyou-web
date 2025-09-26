@@ -6,12 +6,6 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" 
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://www.bestofyou-aesthetic.de/admin/features</loc>
-    <lastmod>2025-09-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.bestofyou-aesthetic.de/behandlungen/anti-aging/dekolleteverjuengung</loc>
     <lastmod>2025-09-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -354,12 +348,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bestofyou-aesthetic.de/en/admin/features</loc>
-    <lastmod>2025-09-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.bestofyou-aesthetic.de/en/behandlungen/anti-aging/dekolleteverjuengung</loc>
     <lastmod>2025-09-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -697,12 +685,6 @@
   </url>
   <url>
     <loc>https://www.bestofyou-aesthetic.de/en/unsubscribe</loc>
-    <lastmod>2025-09-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bestofyou-aesthetic.de/ar/admin/features</loc>
     <lastmod>2025-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

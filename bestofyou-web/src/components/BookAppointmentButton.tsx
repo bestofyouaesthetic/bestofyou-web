@@ -1,28 +1,20 @@
 'use client';
 
 import React from 'react';
-import { Lang } from '@/types/translations';
 import SimpleModal from './SimpleModal';
-import { useFeatures } from '@/hooks/useFeatures';
 
 interface BookAppointmentButtonProps {
-  lang: Lang;
   className?: string;
   variant?: 'primary' | 'secondary' | 'footer';
   fullWidth?: boolean;
-  onMobileMenuClose?: () => void;
 }
 
 export default function BookAppointmentButton({
-  lang,
   className = '',
   variant = 'primary',
   fullWidth = false,
-  onMobileMenuClose,
 }: BookAppointmentButtonProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
-  const { isEnabled, shouldShowModal, getFeature } = useFeatures();
-  const feature = getFeature('appointment');
 
   // Base styles for all variants
   const baseStyles = `flex items-center justify-center font-medium transition-colors ${fullWidth ? 'w-full' : ''} ${className}`;
@@ -40,24 +32,12 @@ export default function BookAppointmentButton({
   const fontStyle = { fontFamily: '"Nunito Sans", sans-serif' };
 
   const handleClick = () => {
-    if (!isEnabled('appointment') && shouldShowModal('appointment')) {
-      setIsModalOpen(true);
-    }
+    setIsModalOpen(true);
   };
-
-  const Element = !isEnabled('appointment') && shouldShowModal('appointment') ? 'button' : 'a';
-  const elementProps =
-    !isEnabled('appointment') && shouldShowModal('appointment')
-      ? { onClick: handleClick, className: commonStyles, style: fontStyle }
-      : {
-          href: feature?.fallbackUrl || `/${lang}/kontakt?source=appointment-button`,
-          className: commonStyles,
-          style: fontStyle,
-        };
 
   return (
     <>
-      <Element {...elementProps}>
+      <button onClick={handleClick} className={commonStyles} style={fontStyle}>
         <span className="flex items-center justify-center">
           TERMIN BUCHEN
           <svg className="w-5 h-5 ml-2" fill="currentColor" viewBox="0 0 64 64">
@@ -65,22 +45,24 @@ export default function BookAppointmentButton({
             <path d="M28.9,49c-0.6,0-1.2-0.2-1.6-0.7l-9.1-9.1c-0.8-0.9-0.8-2.2,0-3.1c0.4-0.5,1.1-0.8,1.8-0.8c0.6,0,1.1,0.2,1.5,0.6l7.5,7.5l13.6-13.6c0.5-0.4,1-0.6,1.6-0.6s1.1,0.2,1.5,0.6c0.5,0.4,0.7,1,0.8,1.6c0,0.6-0.2,1.2-0.6,1.7L30.5,48.3C30.1,48.8,29.5,49,28.9,49z" />
           </svg>
         </span>
-      </Element>
+      </button>
 
-      {!isEnabled('appointment') &&
-        shouldShowModal('appointment') &&
-        feature?.modalTitle &&
-        feature?.modalMessage && (
-          <SimpleModal
-            isOpen={isModalOpen}
-            onClose={() => setIsModalOpen(false)}
-            title={feature.modalTitle}
-            message={feature.modalMessage}
-            linkText="Jetzt VIP-Liste anmelden"
-            linkUrl="#vip-form"
-            onMobileMenuClose={onMobileMenuClose}
-          />
-        )}
+      <SimpleModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Frühbucher-Rabatt sichern"
+        message={
+          <>
+            <p>Terminbuchungen werden bald verfügbar sein.</p>
+            <p className="mt-4">
+              💎 Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%! Melden Sie sich
+              für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung.
+            </p>
+          </>
+        }
+        linkText="Jetzt VIP-Liste anmelden"
+        linkUrl="#vip-form"
+      />
     </>
   );
 }

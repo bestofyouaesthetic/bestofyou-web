@@ -78,7 +78,7 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <BookAppointmentButton lang={lang} variant="footer" />
+              <BookAppointmentButton variant="footer" />
             </div>
           </div>
 
