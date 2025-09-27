@@ -1,6 +1,7 @@
 // Page data models for treatment pages
 
 export interface HeroSectionData {
+  bgColor?: string; // Background color class
   image: {
     src: string;
     alt: string;
@@ -8,6 +9,11 @@ export interface HeroSectionData {
   categoryBadge: string; // Small golden title above main title with dash
   title: string;
   description?: string; // Optional description
+  cta?: {
+    href: string;
+    text: string;
+    icon: string;
+  };
 }
 
 export interface GenericHeaderData {
@@ -77,6 +83,102 @@ export interface IndividualTreatmentPageData {
   heroSection: HeroSectionData;
   // Future: additional fields specific to individual treatments
 }
+
+// Home page data interfaces
+export interface TreatmentCard {
+  key: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  href: string;
+}
+
+export interface ContactSection {
+  title: string;
+  description: string;
+  ctaText: string;
+  ctaHref: string;
+}
+
+export interface HomePageData {
+  id: string;
+  heroSection: HeroSectionData;
+  treatmentCards: TreatmentCard[];
+  contactSection: ContactSection;
+}
+
+// Home page data object
+export const homePageData: HomePageData = {
+  id: 'home',
+  heroSection: {
+    bgColor: 'bg-gray-200',
+    image: {
+      src: '/homeGirlNew_cropped_more.webp',
+      alt: 'Aesthetic medicine illustration',
+    },
+    categoryBadge: 'BEST OF YOU',
+    title: 'Ihre Experten für\nästhetische\nBehandlungen in\nBonn',
+    description:
+      'Eröffnung Ende September/Anfang Oktober 2025! Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse.',
+    cta: {
+      href: '/behandlungen',
+      text: 'LEISTUNGEN',
+      icon: 'arrow-right',
+    },
+  },
+  treatmentCards: [
+    {
+      key: 'botox',
+      name: 'Botox®',
+      description:
+        'Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.',
+      imageUrl: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/botox/botox_home_card_2.webp',
+      href: '/behandlungen/botox',
+    },
+    {
+      key: 'hyaluron',
+      name: 'Hyaluron',
+      description:
+        'Volumengebung und Konturierung für natürlich schöne Gesichtszüge. Hochwertige Hyaluronsäure für optimale Ergebnisse.',
+      imageUrl:
+        'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card_2.webp',
+      href: '/behandlungen/hyaluron',
+    },
+    {
+      key: 'antiAging',
+      name: 'Anti-Aging',
+      description:
+        'Ganzheitliche Anti-Aging-Behandlungen für jugendliche, strahlende Haut. Moderne Verfahren für nachhaltige Ergebnisse.',
+      imageUrl: '/faltenbehandlung.webp',
+      href: '/behandlungen/anti-aging',
+    },
+    {
+      key: 'biostimulatoren',
+      name: 'Biostimulatoren & Skinbooster',
+      description:
+        'Natürliche Hautverjüngung durch körpereigene Prozesse. Innovative Biostimulatoren für nachhaltige Ergebnisse.',
+      imageUrl:
+        'https://res.cloudinary.com/dxf2yr7ql/image/upload/biostimulatoren/biostimulatoren_home_card_2.webp',
+      href: '/behandlungen/biostimulatoren',
+    },
+    {
+      key: 'bodyshaping',
+      name: 'Bodyshaping',
+      description:
+        'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte, natürliche Silhouette.',
+      imageUrl:
+        'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+      href: '/behandlungen/bodyshaping',
+    },
+  ],
+  contactSection: {
+    title: 'Persönliche Beratung',
+    description:
+      'Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und individuell.',
+    ctaText: 'Beratung anfragen',
+    ctaHref: '/kontakt?source=home',
+  },
+};
 
 // Level 2: Treatment category page data objects
 export const botoxCategoryPageData: TreatmentCategoryPageData = {

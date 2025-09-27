@@ -1,3 +1,4 @@
+import React from 'react';
 import { getAvailableLanguages, isLang } from '@/types/translations';
 import { notFound } from 'next/navigation';
 import VipSubscribeForm from '@/components/VipSubscribeForm';
@@ -5,8 +6,11 @@ import MapSection from '@/components/MapSection';
 import HeroSection from '@/components/HeroSection';
 import SingleColumnLayout from '@/components/SingleColumnLayout';
 import AnimatedSection from '@/components/AnimatedSection';
-import HomeTreatmentCards from '@/components/HomeTreatmentCards';
 import JobAnnouncement from '@/components/JobAnnouncement';
+import TreatmentCardsSection from '@/components/TreatmentCardsSection';
+import ContactSection from '@/components/ContactSection';
+import { homePageData } from '@/types/page-data';
+import { IconType } from '@/util/icons';
 
 // This function tells Next.js which paths to pre-render at build time
 export async function generateStaticParams() {
@@ -25,35 +29,43 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
   }
 
   return (
-    <div>
+    <>
       <HeroSection
-        bgColor="bg-gray-200"
-        image={{
-          src: '/homeGirlNew_cropped_more.webp',
-          alt: 'Aesthetic medicine illustration',
-        }}
-        categoryBadge="BEST OF YOU"
+        bgColor={homePageData.heroSection.bgColor}
+        image={homePageData.heroSection.image}
+        categoryBadge={homePageData.heroSection.categoryBadge}
         title={
           <>
-            Ihre Experten für
-            <br />
-            ästhetische
-            <br />
-            Behandlungen in
-            <br />
-            Bonn
+            {homePageData.heroSection.title.split('\n').map((line, index) => (
+              <React.Fragment key={index}>
+                {line}
+                {index < homePageData.heroSection.title.split('\n').length - 1 && <br />}
+              </React.Fragment>
+            ))}
           </>
         }
-        description="Eröffnung Ende September/Anfang Oktober 2025! Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
-        cta={{
-          href: `/${lang}/behandlungen`,
-          text: 'LEISTUNGEN',
-          icon: 'arrow-right',
-        }}
+        description={homePageData.heroSection.description}
+        cta={
+          homePageData.heroSection.cta
+            ? {
+                href: `/${lang}${homePageData.heroSection.cta.href}`,
+                text: homePageData.heroSection.cta.text,
+                icon: homePageData.heroSection.cta.icon as IconType,
+              }
+            : undefined
+        }
       />
 
-      {/* Treatment Cards Section - Now managed via CMS */}
-      <HomeTreatmentCards lang={lang} />
+      {/* Treatment Cards Section */}
+      <TreatmentCardsSection
+        title="Unsere Behandlungsbereiche"
+        description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
+        cards={homePageData.treatmentCards}
+        lang={lang}
+      />
+
+      {/* Contact Section */}
+      <ContactSection data={homePageData.contactSection} lang={lang} />
 
       <AnimatedSection animation="bounceDown" delay={0} immediate={false}>
         <div id="vip-form">
@@ -70,6 +82,6 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
       <AnimatedSection animation="bounceDown" delay={0} immediate={false}>
         <MapSection lang={lang} className="bg-gray-100" />
       </AnimatedSection>
-    </div>
+    </>
   );
 }
