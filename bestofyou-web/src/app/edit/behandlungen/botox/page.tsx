@@ -1,28 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Lang } from '@/types/translations';
 import { getPageData, PageData } from '@/types/page-data';
-
-interface BotoxEditPageProps {
-  params: Promise<{
-    lang: Lang;
-  }>;
-}
+import ImageUploadModal from '@/components/ImageUploadModal';
 
 // Valid UUID for access - read from environment variables
 const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
 
-export default function BotoxEditPage({ params }: BotoxEditPageProps) {
+export default function BotoxEditPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pageData, setPageData] = useState<PageData | null>(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [showUploadModal, setShowUploadModal] = useState(false);
 
-  // Resolve params, check authentication, and load page data
+  // Check authentication and load page data
   useEffect(() => {
     const initializePage = async () => {
-      await params; // Resolve params but don't use lang
-
       // Load page data
       const data = await getPageData('treatment_page_botox');
       setPageData(data);
@@ -39,18 +32,15 @@ export default function BotoxEditPage({ params }: BotoxEditPageProps) {
     };
 
     initializePage();
-  }, [params]);
+  }, []);
 
   const handlePreview = () => {
     // Open the actual page in a new tab
-    const currentUrl = window.location.href;
-    const previewUrl = currentUrl.replace('/edit', '');
-    window.open(previewUrl, '_blank');
+    window.open('/de/behandlungen/botox/', '_blank');
   };
 
   const getPreviewUrl = () => {
-    const currentUrl = window.location.href;
-    return currentUrl.replace('/edit', '');
+    return '/de/behandlungen/botox/';
   };
 
   const handleInputChange = (field: string, value: string) => {
@@ -91,6 +81,26 @@ export default function BotoxEditPage({ params }: BotoxEditPageProps) {
         },
       });
     }
+  };
+
+  const handleUploadClick = () => {
+    setShowUploadModal(true);
+  };
+
+  const handleUploadSuccess = (newImageUrl: string) => {
+    if (pageData) {
+      setPageData({
+        ...pageData,
+        heroSection: {
+          ...pageData.heroSection,
+          image: {
+            ...pageData.heroSection.image,
+            src: newImageUrl,
+          },
+        },
+      });
+    }
+    setShowUploadModal(false);
   };
 
   // Show loading state while page data is being fetched
@@ -142,59 +152,85 @@ export default function BotoxEditPage({ params }: BotoxEditPageProps) {
       {isAuthenticated && isEditing && (
         <div className="bg-gray-50 p-4 mb-6">
           <div className="max-w-4xl mx-auto">
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Category Badge
-                </label>
-                <input
-                  type="text"
-                  value={pageData.heroSection.categoryBadge}
-                  onChange={e => handleInputChange('categoryBadge', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+            <div className="space-y-6">
+              {/* Hero Section Group */}
+              <div className="bg-white rounded-lg border border-gray-200 p-4">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <h3 className="text-lg font-semibold text-gray-800">Hero Section</h3>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Category Badge
+                    </label>
+                    <input
+                      type="text"
+                      value={pageData.heroSection.categoryBadge}
+                      onChange={e => handleInputChange('categoryBadge', e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Botox ®"
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
-                <input
-                  type="text"
-                  value={pageData.heroSection.title}
-                  onChange={e => handleInputChange('title', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                    <input
+                      type="text"
+                      value={pageData.heroSection.title}
+                      onChange={e => handleInputChange('title', e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Botox® Behandlungen in Bonn"
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                <textarea
-                  value={pageData.heroSection.description}
-                  onChange={e => handleInputChange('description', e.target.value)}
-                  rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      value={pageData.heroSection.description}
+                      onChange={e => handleInputChange('description', e.target.value)}
+                      rows={3}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="Enter the hero section description..."
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Image Alt Text
-                </label>
-                <input
-                  type="text"
-                  value={pageData.heroSection.image.alt}
-                  onChange={e => handleImageAltChange(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Image Alt Text
+                    </label>
+                    <input
+                      type="text"
+                      value={pageData.heroSection.image.alt}
+                      onChange={e => handleImageAltChange(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Botox® Behandlungen in Bonn - Best of You Ästhetik"
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
-                <input
-                  type="text"
-                  value={pageData.heroSection.image.src}
-                  onChange={e => handleInputChange('image', e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Image URL
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={pageData.heroSection.image.src}
+                        onChange={e => handleInputChange('image', e.target.value)}
+                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="https://res.cloudinary.com/..."
+                      />
+                      <button
+                        onClick={handleUploadClick}
+                        className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        Upload
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -240,6 +276,16 @@ export default function BotoxEditPage({ params }: BotoxEditPageProps) {
           />
         </div>
       </div>
+
+      {/* Image Upload Modal */}
+      {showUploadModal && pageData && (
+        <ImageUploadModal
+          isOpen={showUploadModal}
+          onClose={() => setShowUploadModal(false)}
+          onUploadSuccess={handleUploadSuccess}
+          targetUrl={pageData.heroSection.image.src}
+        />
+      )}
     </>
   );
 }
