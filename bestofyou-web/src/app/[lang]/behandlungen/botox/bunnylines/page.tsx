@@ -19,7 +19,7 @@ export default async function bunnylinesPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/bunnylines/bunnylines_2.webp',
           alt: 'Bunny Lines mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Bunny Lines mit Botox®</>}
         description="Bunny Lines Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

@@ -19,7 +19,7 @@ export default async function lipflipPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/lipflip/lipflip_2.webp',
           alt: 'Lip Flip mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Lip Flip mit Botox®</>}
         description="Lip Flip in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

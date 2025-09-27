@@ -19,7 +19,7 @@ export default async function gesichtsverschmaelerungPage({ params }: TreatmentP
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/gesichtsverschmaelerung/gesichtsverschmaelerung_2.webp',
           alt: 'Gesichtsverschmälerung mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Gesichtsverschmälerung mit Botox®</>}
         description="Gesichtsverschmälerung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

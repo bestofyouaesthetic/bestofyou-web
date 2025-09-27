@@ -19,7 +19,7 @@ export default async function mundfaltenPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/mundfalten/mundfalten_2.webp',
           alt: 'Mundfalten mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Mundfalten mit Hyaluron</>}
         description="Mundfalten Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

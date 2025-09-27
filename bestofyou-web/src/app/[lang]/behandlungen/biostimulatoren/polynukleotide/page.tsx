@@ -19,7 +19,7 @@ export default async function polynukleotidePage({ params }: TreatmentPageProps)
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/polynukleotide/polynukleotide_2.webp',
           alt: 'Polynukleotide Behandlung',
         }}
-        category="biostimulatoren"
+        categoryBadge="biostimulatoren"
         title={<>Polynukleotide Behandlung</>}
         description="Polynukleotide in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

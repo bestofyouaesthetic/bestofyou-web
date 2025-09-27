@@ -19,7 +19,7 @@ export default async function nasenspitzeanhebenPage({ params }: TreatmentPagePr
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/nasenspitzeanheben/nasenspitzeanheben_2.webp',
           alt: 'Nasenspitze anheben mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Nasenspitze anheben mit Botox®</>}
         description="Nasenspitze anheben in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

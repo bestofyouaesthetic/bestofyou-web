@@ -449,7 +449,7 @@ export default function StorybookPage() {
                           src: '/home2.png',
                           alt: 'Aesthetic medicine illustration',
                         }}
-                        category="BEST OF YOU"
+                        categoryBadge="BEST OF YOU"
                         title={
                           <>
                             Ihre Experten für
@@ -483,7 +483,7 @@ export default function StorybookPage() {
                           src: '/botox_3_tr_cropped_square.png',
                           alt: 'Botox treatment illustration',
                         }}
-                        category="Botox®"
+                        categoryBadge="Botox®"
                         title={
                           <>
                             Professionelle
@@ -517,7 +517,7 @@ export default function StorybookPage() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
 />`}
@@ -534,7 +534,7 @@ export default function StorybookPage() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
   cta={{
@@ -555,7 +555,7 @@ export default function StorybookPage() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
   bgColor="bg-white"

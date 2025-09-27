@@ -29,7 +29,7 @@ export default function HeroSectionStorybook() {
                     src: '/home2.png',
                     alt: 'Aesthetic medicine illustration',
                   }}
-                  category="BEST OF YOU"
+                  categoryBadge="BEST OF YOU"
                   title={
                     <>
                       Ihre Experten für
@@ -63,7 +63,7 @@ export default function HeroSectionStorybook() {
                     src: '/botox_3_tr_cropped_square.png',
                     alt: 'Botox treatment illustration',
                   }}
-                  category="Botox®"
+                  categoryBadge="Botox®"
                   title={
                     <>
                       Professionelle
@@ -94,7 +94,7 @@ export default function HeroSectionStorybook() {
                     src: '/countdown_girl2-removebg-preview.webp',
                     alt: 'Medical aesthetics',
                   }}
-                  category="INFORMATION"
+                  categoryBadge="INFORMATION"
                   title={
                     <>
                       Über unsere
@@ -118,7 +118,7 @@ export default function HeroSectionStorybook() {
                     src: '/newAestheticsFrau.png',
                     alt: 'Aesthetic treatments',
                   }}
-                  category="HYALURON"
+                  categoryBadge="HYALURON"
                   title="Hyaluron Behandlungen"
                   description="Natürliche Volumengebung und Faltenglättung mit hochwertiger Hyaluronsäure. Für sichtbar jüngere und frischere Ausstrahlung."
                   cta={{
@@ -141,7 +141,7 @@ export default function HeroSectionStorybook() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
 />`}
@@ -156,7 +156,7 @@ export default function HeroSectionStorybook() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
   cta={{
@@ -177,7 +177,7 @@ export default function HeroSectionStorybook() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
   cta={{
@@ -199,7 +199,7 @@ export default function HeroSectionStorybook() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
   bgColor="bg-white"
@@ -217,7 +217,7 @@ export default function HeroSectionStorybook() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title="Your Title"
   description="Your description text..."
   contained
@@ -235,7 +235,7 @@ export default function HeroSectionStorybook() {
     src: '/image.jpg',
     alt: 'Description',
   }}
-  category="CATEGORY"
+  categoryBadge="CATEGORY"
   title={
     <>
       First Line

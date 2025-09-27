@@ -19,7 +19,7 @@ export default async function augenbrauenliftingPage({ params }: TreatmentPagePr
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/augenbrauenlifting/augenbrauenlifting_2.webp',
           alt: 'Augenbrauenlifting Behandlung mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Augenbrauenlifting mit Botox®</>}
         description="Augenbrauenlifting in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

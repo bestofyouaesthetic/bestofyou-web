@@ -19,7 +19,7 @@ export default async function zaehneknirschenbehandlungPage({ params }: Treatmen
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/zaehneknirschenbehandlung/zaehneknirschenbehandlung_2.webp',
           alt: 'Zähneknirschen Behandlung mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Zähneknirschen Behandlung mit Botox®</>}
         description="Zähneknirschen Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

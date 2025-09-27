@@ -19,7 +19,7 @@ export default async function traenenrinnePage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/traenenrinne/traenenrinne_2.webp',
           alt: 'Tränenrinne mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Tränenrinne mit Hyaluron</>}
         description="Tränenrinne Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

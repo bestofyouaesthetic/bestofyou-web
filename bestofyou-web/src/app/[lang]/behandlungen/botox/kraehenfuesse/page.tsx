@@ -19,7 +19,7 @@ export default async function kraehenfuessePage({ params }: TreatmentPageProps) 
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/kraehenfuesse/kraehenfuesse_2.webp',
           alt: 'Krähenfüße unterspritzen mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Krähenfüße unterspritzen mit Botox®</>}
         description="Krähenfüße entfernen in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

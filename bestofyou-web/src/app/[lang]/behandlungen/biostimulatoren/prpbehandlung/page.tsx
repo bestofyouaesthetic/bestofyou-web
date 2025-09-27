@@ -19,7 +19,7 @@ export default async function prpbehandlungPage({ params }: TreatmentPageProps) 
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/prpbehandlung/prpbehandlung_2.webp',
           alt: 'PRP Behandlung',
         }}
-        category="biostimulatoren"
+        categoryBadge="biostimulatoren"
         title={<>PRP Behandlung</>}
         description="PRP in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

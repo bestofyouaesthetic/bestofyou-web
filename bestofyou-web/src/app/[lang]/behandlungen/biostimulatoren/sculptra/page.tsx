@@ -19,7 +19,7 @@ export default async function sculptraPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/sculptra/sculptra_2.webp',
           alt: 'Sculptra Behandlung',
         }}
-        category="biostimulatoren"
+        categoryBadge="biostimulatoren"
         title={<>Sculptra Behandlung</>}
         description="Sculptra in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

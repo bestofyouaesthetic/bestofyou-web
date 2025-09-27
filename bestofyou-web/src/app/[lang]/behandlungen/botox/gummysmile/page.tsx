@@ -19,7 +19,7 @@ export default async function gummysmilePage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/gummysmile/gummysmile_2.webp',
           alt: 'Gummy Smile Behandlung mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Gummy Smile Behandlung mit Botox®</>}
         description="Gummy Smile Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

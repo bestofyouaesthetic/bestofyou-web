@@ -19,7 +19,7 @@ export default async function schwitzenbehandlungPage({ params }: TreatmentPageP
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/schwitzenbehandlung/schwitzenbehandlung_2.webp',
           alt: 'Schwitzenbehandlung mit Botox®',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Schwitzenbehandlung mit Botox®</>}
         description="Schwitzenbehandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

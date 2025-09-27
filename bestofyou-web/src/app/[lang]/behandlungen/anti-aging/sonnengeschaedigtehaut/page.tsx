@@ -19,7 +19,7 @@ export default async function sonnengeschaedigtehautPage({ params }: TreatmentPa
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/sonnengeschaedigtehaut/sonnengeschaedigtehaut_2.webp',
           alt: 'Sonnengeschädigte Haut Behandlung',
         }}
-        category="anti-aging"
+        categoryBadge="anti-aging"
         title={<>Sonnengeschädigte Haut Behandlung</>}
         description="Sonnengeschädigte Haut Behandlung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

@@ -19,7 +19,7 @@ export default async function prpbehandlungantiagingPage({ params }: TreatmentPa
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/prpbehandlungantiaging/prpbehandlungantiaging_2.webp',
           alt: 'PRP Anti-Aging Behandlung',
         }}
-        category="anti-aging"
+        categoryBadge="anti-aging"
         title={<>PRP Anti-Aging Behandlung</>}
         description="PRP Anti-Aging in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

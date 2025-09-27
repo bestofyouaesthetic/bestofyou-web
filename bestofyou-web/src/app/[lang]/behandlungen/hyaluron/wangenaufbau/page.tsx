@@ -19,7 +19,7 @@ export default async function wangenaufbauPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/wangenaufbau/wangenaufbau_2.webp',
           alt: 'Wangenaufbau mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Wangenaufbau mit Hyaluron</>}
         description="Wangenaufbau in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

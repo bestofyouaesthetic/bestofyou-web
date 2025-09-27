@@ -19,7 +19,7 @@ export default async function microbotoxPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/microbotox/microbotox_2.webp',
           alt: 'Microbotox Behandlung',
         }}
-        category="botox"
+        categoryBadge="botox"
         title={<>Microbotox Behandlung</>}
         description="Microbotox in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

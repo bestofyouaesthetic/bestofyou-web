@@ -19,7 +19,7 @@ export default async function vliftPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/vlift/vlift_2.webp',
           alt: 'vlift Behandlung',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>V-Lift mit Hyaluron</>}
         description="vlift in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

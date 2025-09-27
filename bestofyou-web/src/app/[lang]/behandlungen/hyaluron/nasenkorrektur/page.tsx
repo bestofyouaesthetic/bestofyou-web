@@ -19,7 +19,7 @@ export default async function nasenkorrekturPage({ params }: TreatmentPageProps)
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/nasenkorrektur/nasenkorrektur_2.webp',
           alt: 'Nasenkorrektur mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Nasenkorrektur mit Hyaluron</>}
         description="Nasenkorrektur in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

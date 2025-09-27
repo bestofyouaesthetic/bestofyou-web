@@ -15,26 +15,22 @@ interface HeroSectionProps {
     alt: string;
     fallbackSrc?: string; // Fallback image if main image fails to load
   };
-  category: string;
+  categoryBadge: string;
   title: React.ReactNode;
   description: string;
   cta?: CTAConfig;
   bgColor?: string;
   contained?: boolean; // For Storybook or contained layouts
-  editMode?: boolean;
-  onUploadClick?: () => void;
 }
 
 export default function HeroSection({
   image,
-  category,
+  categoryBadge,
   title,
   description,
   cta,
   bgColor = 'bg-gray-100',
   contained = false,
-  editMode = false,
-  onUploadClick,
 }: HeroSectionProps) {
   return (
     <section
@@ -54,7 +50,7 @@ export default function HeroSection({
               <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
                 <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
                 <span className="text-xs md:text-sm font-medium text-[#c7a97c] tracking-wide uppercase">
-                  {category}
+                  {categoryBadge}
                 </span>
               </div>
 
@@ -95,61 +91,6 @@ export default function HeroSection({
                 className="w-full h-full object-cover object-left lg:absolute lg:inset-0 lg:right-0 lg:w-auto lg:h-full lg:object-cover lg:object-left"
                 style={{ overflow: 'visible' }}
               />
-
-              {/* Upload Button - Top Right Corner */}
-              {editMode && onUploadClick && (
-                <div className="absolute top-4 right-4 z-10 group">
-                  <button
-                    onClick={onUploadClick}
-                    className="bg-white/90 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition-all duration-200 hover:shadow-xl relative"
-                  >
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                      />
-                    </svg>
-                    {/* Question mark indicator */}
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center font-bold">
-                      ?
-                    </div>
-                  </button>
-
-                  {/* Tooltip */}
-                  <div className="absolute right-0 top-full mt-2 w-80 bg-gray-900 text-white text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                    <div className="space-y-2">
-                      <p className="font-semibold">URL Parameter:</p>
-                      <div className="bg-gray-800 p-2 rounded text-xs break-all">
-                        <p>
-                          <strong>Localhost (Frontend-Test):</strong>
-                          <br />
-                          ?uuid=abc123&apiBaseUrl=https://oct--bestofyou-aesthetic.netlify.app
-                        </p>
-                      </div>
-                      <div className="bg-gray-800 p-2 rounded text-xs break-all">
-                        <p>
-                          <strong>Netlify/Live (Standard):</strong>
-                          <br />
-                          ?uuid=abc123
-                        </p>
-                      </div>
-                      <p className="text-gray-300 text-xs">
-                        apiBaseUrl nur bei localhost nötig, da Backend-Funktion auf Netlify läuft
-                      </p>
-                    </div>
-                    {/* Arrow */}
-                    <div className="absolute -top-1 right-4 w-2 h-2 bg-gray-900 transform rotate-45"></div>
-                  </div>
-                </div>
-              )}
             </div>
           </section>
         </div>

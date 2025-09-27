@@ -32,7 +32,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
           src: '/homeGirlNew_cropped_more.webp',
           alt: 'Aesthetic medicine illustration',
         }}
-        category="BEST OF YOU"
+        categoryBadge="BEST OF YOU"
         title={
           <>
             Ihre Experten für

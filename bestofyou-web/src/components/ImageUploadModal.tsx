@@ -5,7 +5,7 @@ import React, { useState, useRef } from 'react';
 interface ImageUploadModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onUploadSuccess: (imageUrl: string) => void;
+  onUploadSuccess: (newImageUrl: string) => void;
   targetUrl: string;
 }
 
@@ -16,78 +16,38 @@ export default function ImageUploadModal({
   targetUrl,
 }: ImageUploadModalProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string>('');
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string>('');
+  const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      // Validate file type
-      if (!file.type.startsWith('image/')) {
-        setError('Bitte wählen Sie eine gültige Bilddatei aus.');
-        return;
+  // Extract parameters from target URL
+  const extractParamsFromTargetUrl = (url: string) => {
+    try {
+      const urlObj = new URL(url);
+      const pathParts = urlObj.pathname.split('/').filter(Boolean);
+
+      // Find the index of 'upload' and take everything after it
+      const uploadIndex = pathParts.indexOf('upload');
+      if (uploadIndex === -1) {
+        throw new Error('Invalid Cloudinary URL format');
       }
 
-      // Validate file size (max 10MB)
-      if (file.size > 10 * 1024 * 1024) {
-        setError('Die Datei ist zu groß. Maximale Größe: 10MB');
-        return;
-      }
+      const relevantParts = pathParts.slice(uploadIndex + 1);
+      const folderPath = relevantParts.slice(0, -1).join('/');
+      const fileName = relevantParts[relevantParts.length - 1];
+      const publicId = relevantParts.join('/').replace(/\.[^/.]+$/, '');
 
-      setSelectedFile(file);
-      setError(null);
-
-      // Create preview URL
-      const url = URL.createObjectURL(file);
-      setPreviewUrl(url);
+      return { folderPath, publicId, fileName };
+    } catch (error) {
+      console.error('Error parsing target URL:', error);
+      return { folderPath: '', publicId: '', fileName: '' };
     }
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const file = event.dataTransfer.files[0];
-    if (file) {
-      // Validate file type
-      if (!file.type.startsWith('image/')) {
-        setError('Bitte wählen Sie eine gültige Bilddatei aus.');
-        return;
-      }
-
-      // Validate file size (max 10MB)
-      if (file.size > 10 * 1024 * 1024) {
-        setError('Die Datei ist zu groß. Maximale Größe: 10MB');
-        return;
-      }
-
-      setSelectedFile(file);
-      setError(null);
-
-      // Create preview URL
-      const url = URL.createObjectURL(file);
-      setPreviewUrl(url);
-    }
-  };
-
-  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-  };
-
-  const fileToBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => {
-        const result = reader.result as string;
-        // Remove data:image/...;base64, prefix
-        const base64 = result.split(',')[1];
-        resolve(base64);
-      };
-      reader.onerror = error => reject(error);
-    });
-  };
+  const { folderPath, publicId, fileName } = extractParamsFromTargetUrl(targetUrl);
 
   const getUploadUrl = () => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -108,133 +68,113 @@ export default function ImageUploadModal({
     if (!selectedFile) return;
 
     setUploading(true);
+    setError('');
     setUploadProgress(0);
-    setError(null);
 
     try {
-      // Convert file to base64
-      const base64Data = await fileToBase64(selectedFile);
-
-      // Get upload URL
       const uploadUrl = getUploadUrl();
 
-      // Extract parameters from targetUrl
-      const extractParamsFromTargetUrl = (url: string) => {
-        try {
-          const urlObj = new URL(url);
-          const pathParts = urlObj.pathname.split('/').filter(part => part);
+      // Convert file to base64
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = reader.result as string;
+          resolve(result.split(',')[1]); // Remove data:image/...;base64, prefix
+        };
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(selectedFile);
+      });
 
-          // Extract folder path from Cloudinary URL
-          // Example: https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp
-          // Path parts: ['image', 'upload', 'behandlungen', 'botox', 'botox.webp']
-          // Find 'upload' index and take everything after it
-          const uploadIndex = pathParts.findIndex(part => part === 'upload');
-          const folderParts =
-            uploadIndex !== -1 ? pathParts.slice(uploadIndex + 1) : pathParts.slice(2);
-          const fileName = folderParts.pop(); // Remove filename
-          const folderPath = folderParts.join('/'); // Join remaining parts
-
-          // Extract public ID from filename (remove extension)
-          const publicId = fileName?.replace(/\.[^/.]+$/, '') || 'image';
-
-          return {
-            folderPath,
-            publicId,
-            fileName: publicId,
-          };
-        } catch (error) {
-          console.error('Error parsing target URL:', error);
-          // Fallback to simple extraction
-          const fileName =
-            targetUrl
-              .split('/')
-              .pop()
-              ?.replace(/\.[^/.]+$/, '') || 'image';
-          return {
-            folderPath: 'uploads',
-            publicId: fileName,
-            fileName: fileName,
-          };
-        }
-      };
-
-      const {
-        folderPath,
-        publicId,
-        fileName: extractedFileName,
-      } = extractParamsFromTargetUrl(targetUrl);
-
-      // Prepare upload data for new function
-      const uploadData = {
-        imageData: base64Data,
-        fileName: extractedFileName,
-        folderPath,
-        publicId,
+      const requestBody = {
+        imageData: base64,
+        fileName: selectedFile.name,
+        folderPath: folderPath,
+        publicId: publicId,
         quality: 85,
       };
 
-      // Simulate progress
-      const progressInterval = setInterval(() => {
-        setUploadProgress(prev => {
-          if (prev >= 90) {
-            clearInterval(progressInterval);
-            return 90;
-          }
-          return prev + 10;
-        });
-      }, 200);
-
-      // Upload to Netlify function
       const response = await fetch(uploadUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(uploadData),
+        body: JSON.stringify(requestBody),
       });
-
-      clearInterval(progressInterval);
-      setUploadProgress(100);
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Upload fehlgeschlagen');
+        throw new Error(errorData.error || 'Upload failed');
       }
 
       const result = await response.json();
+      setUploadProgress(100);
 
       // Call success callback with the new image URL
-      onUploadSuccess(result.imageUrl || targetUrl);
-
-      // Close modal after successful upload
-      setTimeout(() => {
-        onClose();
-        resetModal();
-      }, 1000);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload fehlgeschlagen');
-      setUploadProgress(0);
+      onUploadSuccess(result.secure_url);
+      onClose();
+    } catch (error) {
+      console.error('Upload error:', error);
+      setError(error instanceof Error ? error.message : 'Upload failed');
     } finally {
       setUploading(false);
     }
   };
 
+  const handleFileSelect = (file: File) => {
+    if (file && file.type.startsWith('image/')) {
+      setSelectedFile(file);
+      setError('');
+
+      // Create preview URL
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
+    } else {
+      setError('Please select a valid image file');
+    }
+  };
+
+  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(false);
+
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragActive(false);
+  };
+
   const resetModal = () => {
     setSelectedFile(null);
-    setPreviewUrl(null);
+    setPreviewUrl('');
     setUploading(false);
     setUploadProgress(0);
-    setError(null);
+    setError('');
+    setDragActive(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
   };
 
   const handleClose = () => {
-    if (!uploading) {
-      onClose();
-      resetModal();
-    }
+    resetModal();
+    onClose();
   };
 
   if (!isOpen) return null;
@@ -242,94 +182,89 @@ export default function ImageUploadModal({
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b">
-          <h2 className="text-xl font-semibold text-gray-800">Bild hochladen</h2>
-          <button
-            onClick={handleClose}
-            disabled={uploading}
-            className="text-gray-400 hover:text-gray-600 disabled:opacity-50"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
+        <div className="p-6">
+          {/* Header */}
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-xl font-semibold text-gray-800">Image Upload</h2>
+            <button
+              onClick={handleClose}
+              className="text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
 
-        {/* Content */}
-        <div className="p-6 space-y-4">
-          {/* Target URL Info */}
-          <div className="bg-gray-50 p-3 rounded-lg">
-            <p className="text-sm text-gray-600 break-all">
-              <strong>Ziel:</strong>
-              <br />
-              {targetUrl}
+          {/* Target Info */}
+          <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+            <p className="text-sm text-gray-600 mb-1">Ziel:</p>
+            <p className="text-sm font-mono text-gray-800 break-all">
+              {folderPath}/{fileName}
             </p>
           </div>
 
-          {/* File Drop Zone */}
-          <div
-            className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-gray-400 transition-colors cursor-pointer"
-            onDrop={handleDrop}
-            onDragOver={handleDragOver}
-            onClick={() => fileInputRef.current?.click()}
-          >
+          {/* File Input */}
+          <div className="mb-4">
             <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
-              onChange={handleFileSelect}
+              onChange={handleFileInputChange}
               className="hidden"
             />
 
-            {previewUrl ? (
-              <div className="space-y-4">
-                <img
-                  src={previewUrl}
-                  alt="Preview"
-                  className="max-h-48 mx-auto rounded-lg shadow-sm"
+            {/* Drag and Drop Area */}
+            <div
+              className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
+                dragActive ? 'border-blue-400 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
+              }`}
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <svg
+                className="w-12 h-12 mx-auto text-gray-400 mb-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
                 />
-                <p className="text-sm text-gray-600">{selectedFile?.name}</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <svg
-                  className="w-12 h-12 mx-auto text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                  />
-                </svg>
-                <div>
-                  <p className="text-gray-600">Klicken Sie hier oder ziehen Sie ein Bild hinein</p>
-                  <p className="text-sm text-gray-400 mt-1">PNG, JPG, WEBP bis 10MB</p>
-                </div>
-              </div>
-            )}
+              </svg>
+              <p className="text-gray-600 mb-1">
+                {selectedFile ? selectedFile.name : 'Click to select or drag and drop'}
+              </p>
+              <p className="text-sm text-gray-400">PNG, JPG, WEBP up to 10MB</p>
+            </div>
           </div>
 
-          {/* Error Message */}
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-              <p className="text-sm text-red-600">{error}</p>
+          {/* Preview */}
+          {previewUrl && (
+            <div className="mb-4">
+              <p className="text-sm text-gray-600 mb-2">Preview:</p>
+              <img
+                src={previewUrl}
+                alt="Preview"
+                className="max-w-full h-48 object-cover rounded-lg border border-gray-200"
+              />
             </div>
           )}
 
-          {/* Upload Progress */}
+          {/* Progress Bar */}
           {uploading && (
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm text-gray-600">
+            <div className="mb-4">
+              <div className="flex justify-between text-sm text-gray-600 mb-1">
                 <span>Uploading...</span>
                 <span>{uploadProgress}%</span>
               </div>
@@ -337,35 +272,35 @@ export default function ImageUploadModal({
                 <div
                   className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                   style={{ width: `${uploadProgress}%` }}
-                />
+                ></div>
               </div>
             </div>
           )}
 
-          {/* Success Message */}
-          {uploadProgress === 100 && !error && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-              <p className="text-sm text-green-600">✅ Bild erfolgreich hochgeladen!</p>
+          {/* Error Message */}
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-sm text-red-600">{error}</p>
             </div>
           )}
-        </div>
 
-        {/* Footer */}
-        <div className="flex items-center justify-end space-x-3 p-6 border-t bg-gray-50">
-          <button
-            onClick={handleClose}
-            disabled={uploading}
-            className="px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50"
-          >
-            Abbrechen
-          </button>
-          <button
-            onClick={handleUpload}
-            disabled={!selectedFile || uploading}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {uploading ? 'Uploading...' : 'Hochladen'}
-          </button>
+          {/* Actions */}
+          <div className="flex gap-3">
+            <button
+              onClick={handleClose}
+              disabled={uploading}
+              className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleUpload}
+              disabled={!selectedFile || uploading}
+              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {uploading ? 'Uploading...' : 'Upload'}
+            </button>
+          </div>
         </div>
       </div>
     </div>

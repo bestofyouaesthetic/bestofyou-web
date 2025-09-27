@@ -19,7 +19,7 @@ export default async function mesotherapiePage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/mesotherapie/mesotherapie_2.webp',
           alt: 'Mesotherapie',
         }}
-        category="anti-aging"
+        categoryBadge="anti-aging"
         title={<>Mesotherapie</>}
         description="Mesotherapie in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

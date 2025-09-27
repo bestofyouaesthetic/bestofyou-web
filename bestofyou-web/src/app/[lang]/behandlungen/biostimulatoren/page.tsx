@@ -20,7 +20,7 @@ export default async function BiostimulatorenPage({ params }: BiostimulatorenPag
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/biostimulatoren/biostimulatoren.webp',
           alt: 'Biostimulatoren Behandlungen',
         }}
-        category="Biostimulatoren & Skinbooster"
+        categoryBadge="Biostimulatoren & Skinbooster"
         title={<>Biostimulatoren Behandlungen</>}
         description="Stimulieren Sie die natürliche Kollagenproduktion mit modernen Biostimulatoren und Skinboostern. Für strahlende, jugendliche Haut durch innovative Behandlungsmethoden."
       />

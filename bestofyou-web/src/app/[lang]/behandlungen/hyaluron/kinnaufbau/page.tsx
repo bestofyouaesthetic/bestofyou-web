@@ -19,7 +19,7 @@ export default async function kinnaufbauPage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/kinnaufbau/kinnaufbau_2.webp',
           alt: 'Kinnaufbau mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Kinnaufbau mit Hyaluron</>}
         description="Kinnaufbau in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

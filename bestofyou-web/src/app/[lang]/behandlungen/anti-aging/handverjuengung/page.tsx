@@ -19,7 +19,7 @@ export default async function handverjuengungPage({ params }: TreatmentPageProps
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/handverjuengung/handverjuengung_2.webp',
           alt: 'Handverjüngung',
         }}
-        category="anti-aging"
+        categoryBadge="anti-aging"
         title={<>Handverjüngung</>}
         description="Handverjüngung in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

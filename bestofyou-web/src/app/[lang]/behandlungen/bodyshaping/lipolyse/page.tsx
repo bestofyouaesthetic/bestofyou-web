@@ -19,7 +19,7 @@ export default async function lipolysePage({ params }: TreatmentPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/lipolyse/lipolyse_2.webp',
           alt: 'Lipolyse Behandlung',
         }}
-        category="bodyshaping"
+        categoryBadge="bodyshaping"
         title={<>Lipolyse Behandlung</>}
         description="Lipolyse in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

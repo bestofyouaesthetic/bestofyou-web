@@ -20,7 +20,7 @@ export default async function BodyshapingPage({ params }: BodyshapingPageProps) 
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping.webp',
           alt: 'Bodyshaping Behandlungen',
         }}
-        category="Bodyshaping"
+        categoryBadge="Bodyshaping"
         title={<>Bodyshaping Behandlungen</>}
         description="Erreichen Sie Ihre Traumfigur mit unseren professionellen Bodyshaping-Behandlungen. Für eine natürliche Konturierung und Straffung des Körpers ohne Operation."
       />

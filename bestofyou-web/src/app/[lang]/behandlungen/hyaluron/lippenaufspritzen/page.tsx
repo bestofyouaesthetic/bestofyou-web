@@ -19,7 +19,7 @@ export default async function lippenaufspritzenPage({ params }: TreatmentPagePro
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/lippenaufspritzen/lippenaufspritzen_2.webp',
           alt: 'Lippen aufspritzen mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Lippen aufspritzen mit Hyaluron</>}
         description="Lippen aufspritzen in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

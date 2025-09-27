@@ -3,7 +3,7 @@ import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 import StructuredData from '@/components/StructuredData';
-import { getPageData, PageData } from '@/types/page-data';
+import { getPageData } from '@/types/page-data';
 
 interface BotoxPageProps {
   params: Promise<{
@@ -14,49 +14,25 @@ interface BotoxPageProps {
 export async function generateMetadata({ params }: BotoxPageProps) {
   await params; // Resolve params but don't use lang in metadata
 
+  // Get page data for metadata
+  const pageData = getPageData('treatment_page_botox');
+
   return {
-    title: 'Botox® Behandlungen in Bonn - Best of You Ästhetik',
-    description:
-      'Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung.',
+    title: `${pageData.heroSection.title} - Best of You Ästhetik`,
+    description: pageData.heroSection.description,
     openGraph: {
-      title: 'Botox® Behandlungen in Bonn - Best of You Ästhetik',
-      description:
-        'Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung.',
-      images: ['https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp'],
+      title: `${pageData.heroSection.title} - Best of You Ästhetik`,
+      description: pageData.heroSection.description,
+      images: [pageData.heroSection.image.src],
     },
   };
-}
-
-// Function to load page data from Cloudinary with fallback to mock data
-async function loadPageDataFromCloudinary(): Promise<PageData> {
-  try {
-    // Use API base URL from environment variable - fallback to localhost for development
-    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000';
-
-    const response = await fetch(
-      `${apiBaseUrl}/.netlify/functions/load-page-data?uuid=${process.env.NEXT_PUBLIC_EDIT_UUID}&path=behandlungen/botox/page-data.json`,
-      { cache: 'no-store' } // Ensure fresh data
-    );
-
-    if (response.ok) {
-      const data = await response.json();
-      return data;
-    } else {
-      // Fallback to mock data if Cloudinary data doesn't exist
-      return await getPageData('treatment_page_botox');
-    }
-  } catch (error) {
-    console.error('Error loading page data from Cloudinary:', error);
-    // Fallback to mock data on error
-    return await getPageData('treatment_page_botox');
-  }
 }
 
 export default async function BotoxPage({ params }: BotoxPageProps) {
   const { lang } = await params;
 
-  // Fetch page data from Cloudinary with fallback to mock data
-  const pageData = await loadPageDataFromCloudinary();
+  // Get page data from model
+  const pageData = getPageData('treatment_page_botox');
 
   return (
     <>
@@ -65,8 +41,8 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
 
       <HeroSection
         image={pageData.heroSection.image}
-        category={pageData.heroSection.categoryBadge}
-        title={<>Botox® Behandlungen in Bonn</>}
+        categoryBadge={pageData.heroSection.categoryBadge}
+        title={pageData.heroSection.title}
         description={pageData.heroSection.description}
       />
 

@@ -19,7 +19,7 @@ export default async function jawlinecontouringPage({ params }: TreatmentPagePro
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/jawlinecontouring/jawlinecontouring_2.webp',
           alt: 'Jawline Contouring mit Hyaluron',
         }}
-        category="hyaluron"
+        categoryBadge="hyaluron"
         title={<>Jawline Contouring mit Hyaluron</>}
         description="Jawline Contouring in Bonn bei Best of You Aesthetics"
         bgColor="bg-gray-50"

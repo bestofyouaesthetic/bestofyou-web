@@ -20,7 +20,7 @@ export default async function HyaluronPage({ params }: HyaluronPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron.webp',
           alt: 'Hyaluron Behandlungen',
         }}
-        category="Hyaluron"
+        categoryBadge="Hyaluron"
         title={<>Hyaluron Behandlungen</>}
         description="Erleben Sie natürliche Volumenkorrektur und Faltenbehandlung mit hochwertigen Hyaluron-Füllern. Unsere spezialisierten Ärzte sorgen für natürliche und harmonische Ergebnisse."
       />

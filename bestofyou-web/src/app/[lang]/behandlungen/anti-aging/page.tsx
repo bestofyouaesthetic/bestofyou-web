@@ -20,7 +20,7 @@ export default async function AntiAgingPage({ params }: AntiAgingPageProps) {
           src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging.webp',
           alt: 'Anti-Aging Behandlungen',
         }}
-        category="Anti Aging"
+        categoryBadge="Anti Aging"
         title={<>Anti-Aging Behandlungen</>}
         description="Verlangsamen Sie den Alterungsprozess mit unseren innovativen Anti-Aging-Behandlungen. Für strahlende, jugendliche Haut und ein natürliches, frisches Aussehen."
       />
