@@ -12,10 +12,55 @@ interface SectionNavigatorProps {
 
 export default function SectionNavigator({ sections, className = '' }: SectionNavigatorProps) {
   const [activeSection, setActiveSection] = useState<string>('');
+  const [topOffset, setTopOffset] = useState<number>(164); // Increased to 164px to clear header
+
+  useEffect(() => {
+    const calculateTopOffset = () => {
+      // Look for the JobAnnouncementBanner more specifically
+      const jobBanner = document.querySelector('[class*="bg-gray-50"][class*="border-b"]');
+      let offset = 164; // Increased to 164px to clear header
+
+      // If job banner is visible (not hidden), add its height
+      if (jobBanner && (jobBanner as HTMLElement).offsetHeight > 0 && !jobBanner.classList.contains('hidden')) {
+        offset += (jobBanner as HTMLElement).offsetHeight;
+      }
+
+      setTopOffset(offset);
+    };
+
+    // Calculate on mount
+    calculateTopOffset();
+
+    // Use ResizeObserver and MutationObserver to watch for changes
+    const resizeObserver = new ResizeObserver(calculateTopOffset);
+    const mutationObserver = new MutationObserver(() => {
+      setTimeout(calculateTopOffset, 100); // Small delay to ensure DOM is updated
+    });
+
+    // Observe the document body for changes
+    resizeObserver.observe(document.body);
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'style'],
+    });
+
+    return () => {
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100; // Offset for sticky header
+      // Don't set active section until we have a valid scroll position
+      if (window.scrollY < 100) {
+        setActiveSection('');
+        return;
+      }
+
+      const scrollPosition = window.scrollY + topOffset - 50; // Add some buffer
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const element = document.getElementById(sections[i].id);
@@ -27,10 +72,14 @@ export default function SectionNavigator({ sections, className = '' }: SectionNa
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial call
+    // Don't call handleScroll immediately - wait for proper positioning
+    const timeout = setTimeout(handleScroll, 500);
 
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [sections]);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(timeout);
+    };
+  }, [sections, topOffset]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -44,7 +93,8 @@ export default function SectionNavigator({ sections, className = '' }: SectionNa
 
   return (
     <div
-      className={`hidden xl:block sticky top-56 w-full z-40 bg-white/95 backdrop-blur-sm ${className}`}
+      className={`hidden xl:block sticky w-full z-40 bg-white/95 backdrop-blur-sm ${className}`}
+      style={{ top: `${topOffset}px` }}
     >
       <nav className="flex items-center justify-center space-x-2 py-4">
         {sections.map(section => (
