@@ -2,7 +2,7 @@ import React from 'react';
 import { Lang } from '@/types/translations';
 import GenericHeader from '@/components/GenericHeader';
 import GenericTwoColumnSection from '@/components/GenericTwoColumnSection';
-import { getBehandlungenOverviewPageData } from '@/types/page-data';
+import { getBehandlungenPageData } from '@/types/page-data';
 
 interface TreatmentsPageProps {
   params: Promise<{
@@ -14,7 +14,7 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
   const { lang } = await params;
 
   // Get page data from model
-  const pageData = getBehandlungenOverviewPageData();
+  const pageData = getBehandlungenPageData();
 
   return (
     <>

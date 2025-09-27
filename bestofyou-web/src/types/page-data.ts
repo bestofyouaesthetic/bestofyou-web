@@ -29,22 +29,29 @@ export interface GenericTwoColumnSectionData {
   };
 }
 
-// Treatment page data interface
-export interface TreatmentPageData {
-  id: string;
-  heroSection: HeroSectionData;
-}
-
-// Behandlungen overview page data interface
-export interface BehandlungenOverviewPageData {
+// Level 1: Behandlungen overview page data interface
+export interface BehandlungenPageData {
   id: string;
   genericHeader: GenericHeaderData;
   genericTwoColumnSections: GenericTwoColumnSectionData[];
 }
 
-// Botox page data
-export const botoxPageData: TreatmentPageData = {
-  id: 'treatment_page_botox',
+// Level 2: Treatment category page data interface (botox, hyaluron, etc.)
+export interface TreatmentCategoryPageData {
+  id: string;
+  heroSection: HeroSectionData;
+}
+
+// Level 3: Individual treatment page data interface (stirnfalten, augenbraunlifting, etc.)
+export interface IndividualTreatmentPageData {
+  id: string;
+  heroSection: HeroSectionData;
+  // Future: additional fields specific to individual treatments
+}
+
+// Level 2: Treatment category page data objects
+export const botoxCategoryPageData: TreatmentCategoryPageData = {
+  id: 'treatment_category_botox',
   heroSection: {
     image: {
       src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp',
@@ -57,9 +64,8 @@ export const botoxPageData: TreatmentPageData = {
   },
 };
 
-// Hyaluron page data
-export const hyaluronPageData: TreatmentPageData = {
-  id: 'treatment_page_hyaluron',
+export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
+  id: 'treatment_category_hyaluron',
   heroSection: {
     image: {
       src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron.webp',
@@ -72,9 +78,8 @@ export const hyaluronPageData: TreatmentPageData = {
   },
 };
 
-// Anti-Aging page data
-export const antiAgingPageData: TreatmentPageData = {
-  id: 'treatment_page_anti_aging',
+export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
+  id: 'treatment_category_anti_aging',
   heroSection: {
     image: {
       src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging.webp',
@@ -87,9 +92,8 @@ export const antiAgingPageData: TreatmentPageData = {
   },
 };
 
-// Biostimulatoren page data
-export const biostimulatorenPageData: TreatmentPageData = {
-  id: 'treatment_page_biostimulatoren',
+export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
+  id: 'treatment_category_biostimulatoren',
   heroSection: {
     image: {
       src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/biostimulatoren/biostimulatoren.webp',
@@ -102,9 +106,8 @@ export const biostimulatorenPageData: TreatmentPageData = {
   },
 };
 
-// Bodyshaping page data
-export const bodyshapingPageData: TreatmentPageData = {
-  id: 'treatment_page_bodyshaping',
+export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
+  id: 'treatment_category_bodyshaping',
   heroSection: {
     image: {
       src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping.webp',
@@ -117,8 +120,8 @@ export const bodyshapingPageData: TreatmentPageData = {
   },
 };
 
-// Behandlungen overview page data
-export const behandlungenPageData: BehandlungenOverviewPageData = {
+// Level 1: Behandlungen overview page data
+export const behandlungenPageData: BehandlungenPageData = {
   id: 'behandlungen_overview',
   genericHeader: {
     topText: 'BEST OF YOU',
@@ -185,23 +188,28 @@ export const behandlungenPageData: BehandlungenOverviewPageData = {
 };
 
 // Type-safe getter functions for specific page types
-export function getTreatmentPageData(pageId: string): TreatmentPageData {
+export function getBehandlungenPageData(): BehandlungenPageData {
+  return behandlungenPageData;
+}
+
+export function getTreatmentCategoryPageData(pageId: string): TreatmentCategoryPageData {
   switch (pageId) {
-    case 'treatment_page_botox':
-      return botoxPageData;
-    case 'treatment_page_hyaluron':
-      return hyaluronPageData;
-    case 'treatment_page_anti_aging':
-      return antiAgingPageData;
-    case 'treatment_page_biostimulatoren':
-      return biostimulatorenPageData;
-    case 'treatment_page_bodyshaping':
-      return bodyshapingPageData;
+    case 'treatment_category_botox':
+      return botoxCategoryPageData;
+    case 'treatment_category_hyaluron':
+      return hyaluronCategoryPageData;
+    case 'treatment_category_anti_aging':
+      return antiAgingCategoryPageData;
+    case 'treatment_category_biostimulatoren':
+      return biostimulatorenCategoryPageData;
+    case 'treatment_category_bodyshaping':
+      return bodyshapingCategoryPageData;
     default:
-      return botoxPageData; // Default fallback
+      return botoxCategoryPageData; // Default fallback
   }
 }
 
-export function getBehandlungenOverviewPageData(): BehandlungenOverviewPageData {
-  return behandlungenPageData;
-}
+// Future: Level 3 individual treatment getter function
+// export function getIndividualTreatmentPageData(pageId: string): IndividualTreatmentPageData {
+//   // Implementation for individual treatments like stirnfalten, augenbraunlifting, etc.
+// }
