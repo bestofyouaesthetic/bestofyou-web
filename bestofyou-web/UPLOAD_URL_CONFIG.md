@@ -7,7 +7,7 @@ The image upload functionality now supports dynamic URL configuration for testin
 The CMS page requires a valid UUID for access. This prevents unauthorized access to the image management system.
 
 **Required Parameters:**
-- `uuid`: Valid UUID for authentication (set via environment variable `NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID`)
+- `uuid`: Valid UUID for authentication (set via environment variable `NEXT_PUBLIC_EDIT_UUID`)
 
 ## Configuration Methods
 
@@ -34,18 +34,42 @@ http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://oct--bestofyou-
 ```
 
 ### 2. Environment Variable (Medium Priority)
+
+#### Local Development (.env.local)
 Create a `.env.local` file in the project root with:
 
 ```bash
-# For testing with specific deployed environment
+# For client components (edit pages, modals) - legacy support
 NEXT_PUBLIC_UPLOAD_URL=https://newlook--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-image
 
-# For localhost development (if you have local Netlify functions)
-NEXT_PUBLIC_UPLOAD_URL=http://localhost:3000/.netlify/functions/upload-image
+# For server components (public pages) - new approach
+NEXT_PUBLIC_API_BASE_URL=https://newlook--bestofyou-aesthetic.netlify.app
+
+# For localhost development
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3000
 
 # Required UUID for CMS access
-NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID=YOUR_UUID_HERE
+NEXT_PUBLIC_EDIT_UUID=YOUR_UUID_HERE
 ```
+
+#### Netlify Environment Variables
+Set these in your Netlify dashboard (Site settings → Environment variables):
+
+```bash
+# For server components - automatically uses current site URL
+# No need to set - Netlify provides process.env.URL automatically
+
+# For custom API base URL (optional override)
+NEXT_PUBLIC_API_BASE_URL=https://bestofyou-aesthetic.de
+
+# Required UUID for CMS access
+NEXT_PUBLIC_EDIT_UUID=YOUR_UUID_HERE
+```
+
+**Netlify Built-in Variables:**
+- `URL` - Current site URL (e.g., `https://oct--bestofyou-aesthetic.netlify.app`)
+- `DEPLOY_PRIME_URL` - Current deployment URL
+- `SITE_URL` - Site URL
 
 ### 3. Default Behavior (Lowest Priority)
 If no custom URL is provided, the system uses the current origin:

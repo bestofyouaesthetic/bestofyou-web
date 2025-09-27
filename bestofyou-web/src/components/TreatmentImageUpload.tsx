@@ -22,7 +22,7 @@ export default function TreatmentImageUpload({
   const [previewUrl, setPreviewUrl] = useState<string>('');
 
   // Valid UUID for access - read from environment variables
-  const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
+  const VALID_UUID = process.env.NEXT_PUBLIC_EDIT_UUID;
 
   // Check URL for valid UUID on page load
   useEffect(() => {

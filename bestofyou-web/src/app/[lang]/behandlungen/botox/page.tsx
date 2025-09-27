@@ -30,8 +30,11 @@ export async function generateMetadata({ params }: BotoxPageProps) {
 // Function to load page data from Cloudinary with fallback to mock data
 async function loadPageDataFromCloudinary(): Promise<PageData> {
   try {
+    // Use API base URL from environment variable - fallback to localhost for development
+    const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000';
+
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/.netlify/functions/load-page-data?uuid=${process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID}&path=behandlungen/botox/page-data.json`,
+      `${apiBaseUrl}/.netlify/functions/load-page-data?uuid=${process.env.NEXT_PUBLIC_EDIT_UUID}&path=behandlungen/botox/page-data.json`,
       { cache: 'no-store' } // Ensure fresh data
     );
 

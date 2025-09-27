@@ -5,7 +5,7 @@ import { getPageData, PageData } from '@/types/page-data';
 import ImageUploadModal from '@/components/ImageUploadModal';
 
 // Valid UUID for access - read from environment variables
-const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
+const VALID_UUID = process.env.NEXT_PUBLIC_EDIT_UUID;
 
 export default function BotoxEditPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

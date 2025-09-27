@@ -8,7 +8,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
+const VALID_UUID = process.env.NEXT_PUBLIC_EDIT_UUID;
 
 export const handler: Handler = async event => {
   // Handle CORS
