@@ -3,6 +3,7 @@ import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 import StructuredData from '@/components/StructuredData';
+import { getPageData } from '@/types/page-data';
 
 interface BotoxPageProps {
   params: Promise<{
@@ -28,8 +29,9 @@ export async function generateMetadata({ params }: BotoxPageProps) {
 
 export default async function BotoxPage({ params }: BotoxPageProps) {
   const { lang } = await params;
-  const heroImageUrl =
-    'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp';
+
+  // Fetch page data from model (mock for now, later from CMS)
+  const pageData = await getPageData('treatment_page_botox');
 
   return (
     <>
@@ -37,13 +39,10 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
       <StructuredData type="Service" data={{}} />
 
       <HeroSection
-        image={{
-          src: heroImageUrl,
-          alt: 'Botox® Behandlungen in Bonn - Best of You Ästhetik',
-        }}
-        category="Botox ®"
+        image={pageData.heroSection.image}
+        category={pageData.heroSection.categoryBadge}
         title={<>Botox® Behandlungen in Bonn</>}
-        description="Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung. Jetzt Termin vereinbaren!"
+        description={pageData.heroSection.description}
       />
 
       <TextSection text="Botox® ist eine der beliebtesten und sichersten Behandlungen in der ästhetischen Medizin. Bei Best of You Ästhetik in Bonn bieten wir professionelle Botox® Behandlungen für Stirnfalten, Krähenfüße, Zornesfalten und weitere Anwendungen. Unsere erfahrenen Ärzte verwenden nur hochwertige Präparate und sorgen für natürliche, harmonische Ergebnisse. Jede Behandlung wird individuell auf Ihre Bedürfnisse abgestimmt." />
