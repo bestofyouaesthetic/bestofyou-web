@@ -10,13 +10,40 @@ export interface HeroSectionData {
   description: string;
 }
 
-export interface PageData {
+export interface GenericHeaderData {
+  topText: string;
+  mainTitle: string;
+}
+
+export interface GenericTwoColumnSectionData {
+  image: {
+    src: string;
+    alt: string;
+  };
+  imagePosition: 'left' | 'right';
+  title: string;
+  description: string;
+  button: {
+    text: string;
+    href: string;
+  };
+}
+
+// Treatment page data interface
+export interface TreatmentPageData {
   id: string;
   heroSection: HeroSectionData;
 }
 
+// Behandlungen overview page data interface
+export interface BehandlungenOverviewPageData {
+  id: string;
+  genericHeader: GenericHeaderData;
+  genericTwoColumnSections: GenericTwoColumnSectionData[];
+}
+
 // Botox page data
-export const botoxPageData: PageData = {
+export const botoxPageData: TreatmentPageData = {
   id: 'treatment_page_botox',
   heroSection: {
     image: {
@@ -31,7 +58,7 @@ export const botoxPageData: PageData = {
 };
 
 // Hyaluron page data
-export const hyaluronPageData: PageData = {
+export const hyaluronPageData: TreatmentPageData = {
   id: 'treatment_page_hyaluron',
   heroSection: {
     image: {
@@ -46,7 +73,7 @@ export const hyaluronPageData: PageData = {
 };
 
 // Anti-Aging page data
-export const antiAgingPageData: PageData = {
+export const antiAgingPageData: TreatmentPageData = {
   id: 'treatment_page_anti_aging',
   heroSection: {
     image: {
@@ -61,7 +88,7 @@ export const antiAgingPageData: PageData = {
 };
 
 // Biostimulatoren page data
-export const biostimulatorenPageData: PageData = {
+export const biostimulatorenPageData: TreatmentPageData = {
   id: 'treatment_page_biostimulatoren',
   heroSection: {
     image: {
@@ -76,7 +103,7 @@ export const biostimulatorenPageData: PageData = {
 };
 
 // Bodyshaping page data
-export const bodyshapingPageData: PageData = {
+export const bodyshapingPageData: TreatmentPageData = {
   id: 'treatment_page_bodyshaping',
   heroSection: {
     image: {
@@ -90,8 +117,75 @@ export const bodyshapingPageData: PageData = {
   },
 };
 
-// Function to get page data by ID
-export function getPageData(pageId: string): PageData {
+// Behandlungen overview page data
+export const behandlungenPageData: BehandlungenOverviewPageData = {
+  id: 'behandlungen_overview',
+  genericHeader: {
+    topText: 'BEST OF YOU',
+    mainTitle: 'Schönheitsbehandlungen in Bonn',
+  },
+  genericTwoColumnSections: [
+    {
+      image: {
+        src: '/faltenbehandlung.webp',
+        alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
+      },
+      imagePosition: 'right',
+      title: 'Faltenbehandlungen',
+      description:
+        'Unsere Haut durchläuft im Laufe des Lebens natürliche Veränderungen. Mit zunehmendem Alter entstehen Falten durch Gesichtsmimik, nachlassende Hautfeuchtigkeit oder äußere Umwelteinflüsse. Bei Best of You Ästhetik behandeln wir Zornesfalten, Krähenfüße, Stirnfalten und Augenringe mit modernsten Methoden. Wir bieten Ihnen umfassende Lösungen, um Ihre Gesichtshaut und das Dekolleté wieder straff und jugendlich wirken zu lassen.',
+      button: {
+        text: 'FALTENBEHANDLUNGEN',
+        href: '/{lang}/behandlungen/anti-aging',
+      },
+    },
+    {
+      image: {
+        src: '/faltenbehandlung.webp',
+        alt: 'Professional aesthetic treatment consultation',
+      },
+      imagePosition: 'left',
+      title: 'Gesichtsbehandlungen',
+      description:
+        'Der erste Eindruck ist entscheidend. Unser Gesicht ist oft der erste Blickfang für andere Menschen. Ein harmonisches Gesicht mit definierten Konturen, natürlich geformten Lippen und ausgewogenen Proportionen entspricht dem heutigen Schönheitsideal. Viele Menschen empfinden jedoch bestimmte Gesichtsmerkmale als störend. Bereits kleine, gezielte Behandlungen können zu einem völlig neuen Selbstvertrauen und Wohlbefinden führen.',
+      button: {
+        text: 'GESICHTSBEHANDLUNGEN',
+        href: '/{lang}/behandlungen/hyaluron',
+      },
+    },
+    {
+      image: {
+        src: '/kontakt_beratung.webp',
+        alt: 'Body contouring and aesthetic treatments',
+      },
+      imagePosition: 'right',
+      title: 'Körperbehandlungen',
+      description:
+        'Jeder kennt Problemzonen am Körper. Kleine Fettansammlungen und nachlassende Hautspannung können zu einer emotionalen Belastung werden, wenn Betroffene sich nicht mehr wohl in ihrer Haut fühlen und an Selbstvertrauen verlieren. Besonders belastend kann auch übermäßiges Schwitzen sein – unangenehme Gerüche und durchgeschwitzte Kleidung führen oft zu sozialem Rückzug. Bei Best of You Ästhetik eliminieren wir mit der Fett-weg-Spritze Ihre Problemzonen und behandeln überaktive Schweißdrüsen mit Botox® – für ein völlig neues Körpergefühl und mehr Lebensqualität.',
+      button: {
+        text: 'KÖRPERBEHANDLUNGEN',
+        href: '/{lang}/behandlungen/bodyshaping',
+      },
+    },
+    {
+      image: {
+        src: '/kontakt_beratung.webp',
+        alt: 'Persönliche Beratung für Schönheitsbehandlungen mit unseren Experten',
+      },
+      imagePosition: 'left',
+      title: 'Beratung',
+      description:
+        'Sie interessieren sich für eine unserer Behandlungen? Unsere erfahrenen Fachärzte nehmen sich gerne Zeit für Ihre persönlichen Anliegen und beantworten alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre Zufriedenheit steht für uns an oberster Stelle, weshalb unsere Spezialisten individuell auf Ihre Wünsche und Bedürfnisse eingehen. Vereinbaren Sie noch heute einen Beratungstermin in unserer Praxis – wir freuen uns darauf, Sie kennenzulernen und gemeinsam den besten Weg für Sie zu finden.',
+      button: {
+        text: 'BERATUNG ANFRAGEN',
+        href: '/{lang}/kontakt?source=behandlungen',
+      },
+    },
+  ],
+};
+
+// Type-safe getter functions for specific page types
+export function getTreatmentPageData(pageId: string): TreatmentPageData {
   switch (pageId) {
     case 'treatment_page_botox':
       return botoxPageData;
@@ -106,4 +200,8 @@ export function getPageData(pageId: string): PageData {
     default:
       return botoxPageData; // Default fallback
   }
+}
+
+export function getBehandlungenOverviewPageData(): BehandlungenOverviewPageData {
+  return behandlungenPageData;
 }

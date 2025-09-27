@@ -2,7 +2,7 @@ import { Lang } from '@/types/translations';
 import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import StructuredData from '@/components/StructuredData';
-import { getPageData } from '@/types/page-data';
+import { getTreatmentPageData } from '@/types/page-data';
 
 interface BotoxPageProps {
   params: Promise<{
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: BotoxPageProps) {
   await params; // Resolve params but don't use lang in metadata
 
   // Get page data for metadata
-  const pageData = getPageData('treatment_page_botox');
+  const pageData = getTreatmentPageData('treatment_page_botox');
 
   return {
     title: `${pageData.heroSection.title} - Best of You Ästhetik`,
@@ -31,7 +31,7 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
   await params; // Resolve params but don't use lang
 
   // Get page data from model
-  const pageData = getPageData('treatment_page_botox');
+  const pageData = getTreatmentPageData('treatment_page_botox');
 
   return (
     <>
