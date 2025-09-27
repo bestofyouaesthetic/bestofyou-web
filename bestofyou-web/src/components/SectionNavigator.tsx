@@ -51,10 +51,10 @@ export default function SectionNavigator({ sections, className = '' }: SectionNa
           <button
             key={section.id}
             onClick={() => scrollToSection(section.id)}
-            className={`px-4 py-2 text-sm font-medium transition-all duration-200 rounded-full whitespace-nowrap ${
+            className={`px-4 py-2 text-sm font-medium transition-all duration-200 rounded-full whitespace-nowrap border ${
               activeSection === section.id
-                ? 'bg-gray-900 text-white'
-                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                ? 'bg-[#c7a97c] text-white border-[#c7a97c]'
+                : 'text-gray-600 hover:text-[#c7a97c] hover:bg-[#E8DCC0] border-[#c7a97c]/30 hover:border-[#c7a97c]'
             }`}
           >
             {section.title}
