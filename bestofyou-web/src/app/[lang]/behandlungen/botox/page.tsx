@@ -1,12 +1,8 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
 import { Lang } from '@/types/translations';
 import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import InteractiveTeaserSection from '@/components/InteractiveTeaserSection';
 import StructuredData from '@/components/StructuredData';
-import ImageUploadModal from '@/components/ImageUploadModal';
 
 interface BotoxPageProps {
   params: Promise<{
@@ -14,44 +10,26 @@ interface BotoxPageProps {
   }>;
 }
 
-// Valid UUID for access - read from environment variables
-const VALID_UUID = process.env.NEXT_PUBLIC_IMAGE_MANAGEMENT_UUID;
+export async function generateMetadata({ params }: BotoxPageProps) {
+  await params; // Resolve params but don't use lang in metadata
 
-export default function BotoxPage({ params }: BotoxPageProps) {
-  const [lang, setLang] = useState<Lang>('de');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [showUploadModal, setShowUploadModal] = useState(false);
-  const [heroImageUrl, setHeroImageUrl] = useState(
-    'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp'
-  );
-
-  // Resolve params and check authentication
-  useEffect(() => {
-    const resolveParams = async () => {
-      const resolvedParams = await params;
-      setLang(resolvedParams.lang);
-    };
-    resolveParams();
-
-    // Check URL for valid UUID on page load
-    const urlParams = new URLSearchParams(window.location.search);
-    const uuid = urlParams.get('uuid');
-
-    if (uuid === VALID_UUID) {
-      setIsAuthenticated(true);
-    } else {
-      setIsAuthenticated(false);
-    }
-  }, [params]);
-
-  const handleUploadClick = () => {
-    setShowUploadModal(true);
+  return {
+    title: 'Botox® Behandlungen in Bonn - Best of You Ästhetik',
+    description:
+      'Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung.',
+    openGraph: {
+      title: 'Botox® Behandlungen in Bonn - Best of You Ästhetik',
+      description:
+        'Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung.',
+      images: ['https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp'],
+    },
   };
+}
 
-  const handleUploadSuccess = (newImageUrl: string) => {
-    setHeroImageUrl(newImageUrl);
-    setShowUploadModal(false);
-  };
+export default async function BotoxPage({ params }: BotoxPageProps) {
+  const { lang } = await params;
+  const heroImageUrl =
+    'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp';
 
   return (
     <>
@@ -66,8 +44,6 @@ export default function BotoxPage({ params }: BotoxPageProps) {
         category="Botox ®"
         title={<>Botox® Behandlungen in Bonn</>}
         description="Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung. Jetzt Termin vereinbaren!"
-        editMode={isAuthenticated}
-        onUploadClick={handleUploadClick}
       />
 
       <TextSection text="Botox® ist eine der beliebtesten und sichersten Behandlungen in der ästhetischen Medizin. Bei Best of You Ästhetik in Bonn bieten wir professionelle Botox® Behandlungen für Stirnfalten, Krähenfüße, Zornesfalten und weitere Anwendungen. Unsere erfahrenen Ärzte verwenden nur hochwertige Präparate und sorgen für natürliche, harmonische Ergebnisse. Jede Behandlung wird individuell auf Ihre Bedürfnisse abgestimmt." />
@@ -93,14 +69,6 @@ export default function BotoxPage({ params }: BotoxPageProps) {
         hideButtonText="FORMULAR AUSBLENDEN"
         buttonVariant="secondary"
         gradient={false}
-      />
-
-      {/* Image Upload Modal */}
-      <ImageUploadModal
-        isOpen={showUploadModal}
-        onClose={() => setShowUploadModal(false)}
-        onUploadSuccess={handleUploadSuccess}
-        targetUrl="https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp"
       />
     </>
   );
