@@ -24,7 +24,10 @@ export default async function AntiAgingPage({ params }: AntiAgingPageProps) {
         description="Verlangsamen Sie den Alterungsprozess mit unseren innovativen Anti-Aging-Behandlungen. Für strahlende, jugendliche Haut und ein natürliches, frisches Aussehen."
       />
 
-      <TextSection text="Detaillierte Informationen zu unseren Anti-Aging-Behandlungen folgen in Kürze..." />
+      <TextSection
+        text="Detaillierte Informationen zu unseren Anti-Aging-Behandlungen folgen in Kürze..."
+        className="container-content-y-12 bg-white"
+      />
     </>
   );
 }

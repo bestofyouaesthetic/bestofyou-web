@@ -1,6 +1,8 @@
 import { Lang } from '@/types/translations';
 import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
+import TreatmentCategoryShortInfo from '@/components/TreatmentCategoryShortInfo';
+import FlexibleTwoColumnLayout from '@/components/FlexibleTwoColumnLayout';
 import StructuredData from '@/components/StructuredData';
 import { getTreatmentCategoryPageData } from '@/types/page-data';
 
@@ -45,7 +47,30 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
         description={pageData.heroSection.description}
       />
 
-      <TextSection text="Botox® ist eine der beliebtesten und sichersten Behandlungen in der ästhetischen Medizin. Bei Best of You Ästhetik in Bonn bieten wir professionelle Botox® Behandlungen für Stirnfalten, Krähenfüße, Zornesfalten und weitere Anwendungen. Unsere erfahrenen Ärzte verwenden nur hochwertige Präparate und sorgen für natürliche, harmonische Ergebnisse. Jede Behandlung wird individuell auf Ihre Bedürfnisse abgestimmt." />
+      <FlexibleTwoColumnLayout
+        leftContent={
+          <TreatmentCategoryShortInfo
+            data={{
+              betäubung: 'Lokalanästhesie',
+              kosten: 'ab 120 €',
+              behandlungsDauer: 'ca. 20 Minuten',
+              ausfallzeit: 'keine',
+              nachsorge: 'kein ausgiebiges Sonnenbaden direkt nach der Behandlung',
+              arbeitsfähig: 'sofort',
+            }}
+          />
+        }
+        rightContent={
+          <TextSection
+            title="Über Botox® Behandlungen"
+            text="Unsere Gesichtsmimik prägt unseren Alltag – wir lachen, runzeln die Stirn und genießen die Sonne. Diese natürlichen Bewegungen hinterlassen mit der Zeit ihre Spuren auf unserer Haut. Botox® bietet eine bewährte und sichere Methode, um Falten zu reduzieren und der Haut ein frisches, jugendliches Aussehen zu verleihen. Die Behandlung ist minimal-invasiv und zeigt bereits nach wenigen Tagen sichtbare Ergebnisse. Bei Best of You Ästhetik führen unsere erfahrenen Ärzte Botox® Behandlungen mit höchster Präzision durch. Wir verwenden ausschließlich hochwertige Präparate und passen jede Behandlung individuell an Ihre Bedürfnisse an."
+          />
+        }
+        leftOrder="second"
+        rightOrder="first"
+        leftBorder={false}
+        rightBorder={false}
+      />
     </>
   );
 }

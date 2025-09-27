@@ -17,7 +17,7 @@ interface HeroSectionProps {
   };
   categoryBadge: string;
   title: React.ReactNode;
-  description: string;
+  description?: string;
   cta?: CTAConfig;
   bgColor?: string;
   contained?: boolean; // For Storybook or contained layouts
@@ -62,9 +62,11 @@ export default function HeroSection({
               </div>
 
               {/* Description */}
-              <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
-                {description}
-              </p>
+              {description && (
+                <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
+                  {description}
+                </p>
+              )}
 
               {/* CTA Button */}
               {cta && (

@@ -24,7 +24,10 @@ export default async function HyaluronPage({ params }: HyaluronPageProps) {
         description="Erleben Sie natürliche Volumenkorrektur und Faltenbehandlung mit hochwertigen Hyaluron-Füllern. Unsere spezialisierten Ärzte sorgen für natürliche und harmonische Ergebnisse."
       />
 
-      <TextSection text="Detaillierte Informationen zu unseren Hyaluron-Behandlungen folgen in Kürze..." />
+      <TextSection
+        text="Detaillierte Informationen zu unseren Hyaluron-Behandlungen folgen in Kürze..."
+        className="container-content-y-12 bg-white"
+      />
     </>
   );
 }

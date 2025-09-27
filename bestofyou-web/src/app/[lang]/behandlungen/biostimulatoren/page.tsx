@@ -24,7 +24,10 @@ export default async function BiostimulatorenPage({ params }: BiostimulatorenPag
         description="Stimulieren Sie die natürliche Kollagenproduktion mit modernen Biostimulatoren und Skinboostern. Für strahlende, jugendliche Haut durch innovative Behandlungsmethoden."
       />
 
-      <TextSection text="Detaillierte Informationen zu unseren Biostimulatoren-Behandlungen folgen in Kürze..." />
+      <TextSection
+        text="Detaillierte Informationen zu unseren Biostimulatoren-Behandlungen folgen in Kürze..."
+        className="container-content-y-12 bg-white"
+      />
     </>
   );
 }

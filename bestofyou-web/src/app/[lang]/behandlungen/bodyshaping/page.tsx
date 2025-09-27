@@ -24,7 +24,10 @@ export default async function BodyshapingPage({ params }: BodyshapingPageProps) 
         description="Erreichen Sie Ihre Traumfigur mit unseren professionellen Bodyshaping-Behandlungen. Für eine natürliche Konturierung und Straffung des Körpers ohne Operation."
       />
 
-      <TextSection text="Detaillierte Informationen zu unseren Bodyshaping-Behandlungen folgen in Kürze..." />
+      <TextSection
+        text="Detaillierte Informationen zu unseren Bodyshaping-Behandlungen folgen in Kürze..."
+        className="container-content-y-12 bg-white"
+      />
     </>
   );
 }

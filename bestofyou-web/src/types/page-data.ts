@@ -7,7 +7,7 @@ export interface HeroSectionData {
   };
   categoryBadge: string; // Small golden title above main title with dash
   title: string;
-  description: string;
+  description?: string; // Optional description
 }
 
 export interface GenericHeaderData {
@@ -59,8 +59,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     },
     categoryBadge: 'Botox ®',
     title: 'Botox® Behandlungen in Bonn',
-    description:
-      'Professionelle Botox® Behandlungen in Bonn bei Best of You Ästhetik. Erfahrene Ärzte, natürliche Ergebnisse, persönliche Beratung. Jetzt Termin vereinbaren!',
+    description: '',
   },
 };
 
