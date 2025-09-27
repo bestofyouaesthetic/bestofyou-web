@@ -51,11 +51,17 @@ export interface IntroductionData {
   text: string;
 }
 
+export interface InfoSection {
+  title: string;
+  content: string;
+}
+
 export interface TreatmentCategoryPageData {
   id: string;
   heroSection: HeroSectionData;
   shortInfo?: ShortInfoData;
   introduction?: IntroductionData;
+  infoSections?: InfoSection[];
 }
 
 // Level 3: Individual treatment page data interface (stirnfalten, augenbraunlifting, etc.)
@@ -91,6 +97,33 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     title: 'Über Botox® Behandlungen',
     text: 'Sie wünschen sich glatte und frische Haut, die nicht durch mimikbedingte Falten geprägt ist? Wir von Best of You Ästhetik können Ihnen diesen Wunsch mittels einer professionellen Botox® Faltenbehandlung erfüllen! Bei Best of You Ästhetik stehen Ihnen erfahrene Ärzte mit langjähriger Expertise zur Seite und verhelfen Ihnen zu einem jüngeren und frischeren Aussehen.',
   },
+  infoSections: [
+    {
+      title: 'Was ist Botox® und wie wirkt es?',
+      content:
+        'Botox® ist ein bewährtes Präparat, das die Kommunikation zwischen Nerven und Muskeln gezielt beeinflusst. In der ästhetischen Medizin wird es zur Entspannung der Gesichtsmuskulatur eingesetzt, wodurch Falten und Krähenfüße deutlich reduziert werden. Die Wirkung setzt bereits nach wenigen Tagen ein und hält etwa 3-6 Monate an.',
+    },
+    {
+      title: 'Welche Falten können behandelt werden?',
+      content:
+        'Botox® eignet sich hervorragend für die Behandlung von Stirnfalten, Zornesfalten, Krähenfüßen und Augenbrauenfalten. Auch Oberlippenfalten, Mundwinkelfalten und das sogenannte Erdbeerkinn können erfolgreich behandelt werden. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
+    },
+    {
+      title: 'Behandlung von übermäßigem Schwitzen',
+      content:
+        'Botox® wird auch erfolgreich zur Behandlung von Hyperhidrose (übermäßiges Schwitzen) eingesetzt. Besonders in den Achseln kann die Behandlung den Schweißfluss deutlich reduzieren und so für mehr Lebensqualität sorgen.',
+    },
+    {
+      title: 'Sicherheit und Risiken',
+      content:
+        'Bei fachgerechter Anwendung durch erfahrene Ärzte ist Botox® eine sehr sichere Behandlungsmethode. Mögliche Nebenwirkungen wie leichte Rötungen oder Schwellungen sind selten und klingen schnell ab. Wir informieren Sie gerne ausführlich über alle Aspekte der Behandlung.',
+    },
+    {
+      title: 'Kosten und Beratung',
+      content:
+        'Die Kosten für eine Botox®-Behandlung beginnen bei 120 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+    },
+  ],
 };
 
 export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
