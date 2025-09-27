@@ -5,6 +5,7 @@ import TreatmentCategoryShortInfo from '@/components/TreatmentCategoryShortInfo'
 import FlexibleTwoColumnLayout from '@/components/FlexibleTwoColumnLayout';
 import SectionNavigator from '@/components/SectionNavigator';
 import StructuredData from '@/components/StructuredData';
+import BotoxTreatmentsList from '@/components/BotoxTreatmentsList';
 import { getTreatmentCategoryPageData } from '@/types/page-data';
 
 interface BotoxPageProps {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: BotoxPageProps) {
 }
 
 export default async function BotoxPage({ params }: BotoxPageProps) {
-  await params; // Resolve params but don't use lang
+  const { lang } = await params;
 
   // Get page data from model
   const pageData = getTreatmentCategoryPageData('treatment_category_botox');
@@ -96,7 +97,14 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
                     className="bg-white rounded-lg p-8 shadow-sm scroll-mt-80"
                   >
                     <h3 className="text-xl font-semibold text-gray-800 mb-4">{section.title}</h3>
-                    <p className="text-gray-700 leading-relaxed">{section.content}</p>
+                    {section.botoxTreatments ? (
+                      <BotoxTreatmentsList
+                        lang={lang || 'de'}
+                        treatments={section.botoxTreatments}
+                      />
+                    ) : (
+                      <p className="text-gray-700 leading-relaxed">{section.content}</p>
+                    )}
                   </div>
                 ))}
               </div>

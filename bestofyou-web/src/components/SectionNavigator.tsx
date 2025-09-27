@@ -21,7 +21,11 @@ export default function SectionNavigator({ sections, className = '' }: SectionNa
       let offset = 164; // Increased to 164px to clear header
 
       // If job banner is visible (not hidden), add its height
-      if (jobBanner && (jobBanner as HTMLElement).offsetHeight > 0 && !jobBanner.classList.contains('hidden')) {
+      if (
+        jobBanner &&
+        (jobBanner as HTMLElement).offsetHeight > 0 &&
+        !jobBanner.classList.contains('hidden')
+      ) {
         offset += (jobBanner as HTMLElement).offsetHeight;
       }
 

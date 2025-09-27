@@ -51,9 +51,16 @@ export interface IntroductionData {
   text: string;
 }
 
+export interface BotoxTreatment {
+  key: string;
+  name: string;
+  description: string;
+}
+
 export interface InfoSection {
   title: string;
   content: string;
+  botoxTreatments?: BotoxTreatment[];
 }
 
 export interface TreatmentCategoryPageData {
@@ -106,12 +113,97 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Welche Falten können behandelt werden?',
       content:
-        'Botox® eignet sich hervorragend für die Behandlung von Stirnfalten, Zornesfalten, Krähenfüßen und Augenbrauenfalten. Auch Oberlippenfalten, Mundwinkelfalten und das sogenannte Erdbeerkinn können erfolgreich behandelt werden. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
+        'Botox® eignet sich hervorragend für die Behandlung verschiedener Falten und Gesichtsbereiche. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
+      botoxTreatments: [
+        {
+          key: 'stirnfalten',
+          name: 'Stirnfalten',
+          description:
+            'Sanfte Glättung der horizontalen Stirnfalten für einen entspannten, jugendlichen Ausdruck.',
+        },
+        {
+          key: 'zornesfalte',
+          name: 'Zornesfalte',
+          description:
+            'Behandlung der vertikalen Falten zwischen den Augenbrauen für einen freundlicheren Blick.',
+        },
+        {
+          key: 'kraehenfuesse',
+          name: 'Krähenfüße',
+          description:
+            'Reduktion der Lachfalten um die Augen für einen frischen, jugendlichen Ausdruck.',
+        },
+        {
+          key: 'augenbrauenlifting',
+          name: 'Augenbrauenlifting',
+          description:
+            'Anhebung der Augenbrauen für einen wachen, frischen Blick und natürliche Gesichtsverjüngung.',
+        },
+        {
+          key: 'mundwinkelAnheben',
+          name: 'Mundwinkel anheben',
+          description:
+            'Korrektur hängender Mundwinkel für ein freundlicheres, jüngeres Erscheinungsbild.',
+        },
+        {
+          key: 'nasenspitzeAnheben',
+          name: 'Nasenspitze anheben',
+          description:
+            'Subtile Anhebung der Nasenspitze für eine harmonischere Gesichtsproportion.',
+        },
+        {
+          key: 'bunnyLines',
+          name: 'Bunny Lines',
+          description: 'Behandlung der Nasenfalten für ein harmonisches und entspanntes Lächeln.',
+        },
+        {
+          key: 'lipFlip',
+          name: 'Lip Flip',
+          description:
+            'Subtile Lippenkorrektur für ein volleres, definiertes Lächeln ohne Volumen.',
+        },
+        {
+          key: 'microBotox',
+          name: 'Micro-Botox®',
+          description: 'Mikro-Botox® für feine, natürliche Verjüngung und Hautverbesserung.',
+        },
+        {
+          key: 'migraeneBehandlung',
+          name: 'Migräne Behandlung',
+          description: 'Behandlung von chronischer Migräne mit Botox® für Linderung der Symptome.',
+        },
+        {
+          key: 'zaehneknirschenBehandlung',
+          name: 'Zähneknirschen Behandlung',
+          description:
+            'Entspannung der Kaumuskulatur zur Behandlung von Zähneknirschen und Kieferverspannungen.',
+        },
+        {
+          key: 'gesichtsverschmaelerung',
+          name: 'Gesichtsverschmälerung',
+          description:
+            'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform.',
+        },
+        {
+          key: 'gummySmile',
+          name: 'Gummy Smile',
+          description:
+            'Korrektur des Zahnfleischlachens für ein ausgewogenes und selbstbewusstes Lächeln.',
+        },
+      ],
     },
     {
       title: 'Behandlung von übermäßigem Schwitzen',
       content:
         'Botox® wird auch erfolgreich zur Behandlung von Hyperhidrose (übermäßiges Schwitzen) eingesetzt. Besonders in den Achseln kann die Behandlung den Schweißfluss deutlich reduzieren und so für mehr Lebensqualität sorgen.',
+      botoxTreatments: [
+        {
+          key: 'schwitzenBehandlung',
+          name: 'Schwitzen Behandlung',
+          description:
+            'Behandlung von übermäßigem Schwitzen (Hyperhidrose) in verschiedenen Körperbereichen.',
+        },
+      ],
     },
     {
       title: 'Sicherheit und Risiken',
