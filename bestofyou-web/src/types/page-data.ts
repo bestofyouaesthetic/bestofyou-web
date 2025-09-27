@@ -165,7 +165,7 @@ export const homePageData: HomePageData = {
       key: 'bodyshaping',
       name: 'Bodyshaping',
       description:
-        'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte, natürliche Silhouette.',
+        'Gezielte perfekte Körperform ohne Operation. Moderne Behandlungen für eine definierte, natürliche Silhouette.',
       imageUrl:
         'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
       href: '/behandlungen/bodyshaping',
