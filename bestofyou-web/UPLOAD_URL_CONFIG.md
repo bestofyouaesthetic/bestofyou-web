@@ -4,7 +4,7 @@ The image upload functionality now supports dynamic URL configuration for testin
 
 ## Authentication
 
-The CMS page requires a valid UUID for access. This prevents unauthorized access to the image management system.
+The edit pages require a valid UUID for access. This prevents unauthorized access to the image management system.
 
 **Required Parameters:**
 - `uuid`: Valid UUID for authentication (set via environment variable `NEXT_PUBLIC_EDIT_UUID`)
@@ -12,7 +12,7 @@ The CMS page requires a valid UUID for access. This prevents unauthorized access
 ## Configuration Methods
 
 ### 1. URL Query Parameters (Highest Priority)
-Add `?uuid=<UUID>&apiBaseUrl=<BASE_URL>` to the CMS page URL to test with different environments:
+Add `?uuid=<UUID>&apiBaseUrl=<BASE_URL>` to the edit page URL to test with different environments:
 
 **Supported Functions:**
 - `upload-image` - Image uploads (used in ImageUploadModal)
@@ -24,13 +24,13 @@ Add `?uuid=<UUID>&apiBaseUrl=<BASE_URL>` to the CMS page URL to test with differ
 **Examples:**
 ```
 # Test with staging environment
-http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://staging--bestofyou-aesthetic.netlify.app
+http://localhost:3000/edit/behandlungen/botox?uuid=YOUR_UUID_HERE&apiBaseUrl=https://staging--bestofyou-aesthetic.netlify.app
 
 # Test with production environment
-http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://bestofyou-aesthetic.de
+http://localhost:3000/edit/behandlungen/botox?uuid=YOUR_UUID_HERE&apiBaseUrl=https://bestofyou-aesthetic.de
 
 # Test with oct branch
-http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://oct--bestofyou-aesthetic.netlify.app
+http://localhost:3000/edit/behandlungen/botox?uuid=YOUR_UUID_HERE&apiBaseUrl=https://oct--bestofyou-aesthetic.netlify.app
 ```
 
 ### 2. Environment Variable (Medium Priority)
@@ -82,17 +82,17 @@ If no custom URL is provided, the system uses the current origin:
 
 1. **Test with staging:**
    ```
-   http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://staging--bestofyou-aesthetic.netlify.app
+   http://localhost:3000/edit/behandlungen/botox?uuid=YOUR_UUID_HERE&apiBaseUrl=https://staging--bestofyou-aesthetic.netlify.app
    ```
 
 2. **Test with production:**
    ```
-   http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://bestofyou-aesthetic.de
+   http://localhost:3000/edit/behandlungen/botox?uuid=YOUR_UUID_HERE&apiBaseUrl=https://bestofyou-aesthetic.de
    ```
 
 3. **Test with oct branch:**
    ```
-   http://localhost:3000/cms?uuid=YOUR_UUID_HERE&apiBaseUrl=https://oct--bestofyou-aesthetic.netlify.app
+   http://localhost:3000/edit/behandlungen/botox?uuid=YOUR_UUID_HERE&apiBaseUrl=https://oct--bestofyou-aesthetic.netlify.app
    ```
 
 ### Testing Edit Pages
