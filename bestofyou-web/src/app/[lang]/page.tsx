@@ -9,6 +9,7 @@ import AnimatedSection from '@/components/AnimatedSection';
 import JobAnnouncement from '@/components/JobAnnouncement';
 import TreatmentCardsSection from '@/components/TreatmentCardsSection';
 import ContactSection from '@/components/ContactSection';
+import FullWidthSection from '@/components/FullWidthSection';
 import { homePageData } from '@/types/page-data';
 import { IconType } from '@/util/icons';
 
@@ -57,12 +58,14 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
       />
 
       {/* Treatment Cards Section */}
-      <TreatmentCardsSection
-        title="Unsere Behandlungsbereiche"
-        description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
-        cards={homePageData.treatmentCards}
-        lang={lang}
-      />
+      <FullWidthSection>
+        <TreatmentCardsSection
+          title="Unsere Behandlungsbereiche"
+          description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
+          cards={homePageData.treatmentCards}
+          lang={lang}
+        />
+      </FullWidthSection>
 
       {/* Contact Section */}
       <ContactSection data={homePageData.contactSection} lang={lang} />

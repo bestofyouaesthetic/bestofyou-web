@@ -11,6 +11,10 @@ import HeroSection from '@/components/HeroSection';
 import Accordion from '@/components/Accordion';
 import StorybookNavigation from '@/components/StorybookNavigation';
 import { DaysCountdown } from '@/components/DaysCountdown';
+import TreatmentCard from '@/components/TreatmentCard';
+import SectionHeader from '@/components/SectionHeader';
+import TreatmentCardsSection from '@/components/TreatmentCardsSection';
+import FullWidthSection from '@/components/FullWidthSection';
 
 export default function StorybookPage() {
   const [activeComponent, setActiveComponent] = useState('logo');
@@ -870,6 +874,340 @@ export default function StorybookPage() {
                     </pre>
                   </Accordion>
                 </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'treatment-card':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">TreatmentCard Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">TreatmentCard Variants</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Individual treatment card component with hover effects and interactions.
+                </p>
+
+                <div className="space-y-8">
+                  {/* Single Card */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">
+                      Single Treatment Card
+                    </h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                      <div className="max-w-sm">
+                        <TreatmentCard
+                          card={{
+                            key: 'botox',
+                            name: 'Botox®',
+                            description:
+                              'Professionelle Botox® Behandlungen für natürliche Faltenreduktion und jugendliches Aussehen.',
+                            imageUrl: '/botox_lp.webp',
+                            href: '/behandlungen/botox',
+                          }}
+                          lang="de"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Multiple Cards Grid */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Multiple Cards Grid</h3>
+                    <div className="border border-gray-200 rounded p-4 bg-gray-50">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <TreatmentCard
+                          card={{
+                            key: 'anti-aging',
+                            name: 'Anti-Aging',
+                            description:
+                              'Ganzheitliche Anti-Aging-Behandlungen für jugendliche, strahlende Haut.',
+                            imageUrl: '/faltenbehandlung.webp',
+                            href: '/behandlungen/anti-aging',
+                          }}
+                          lang="de"
+                        />
+                        <TreatmentCard
+                          card={{
+                            key: 'bodyshaping',
+                            name: 'Bodyshaping',
+                            description:
+                              'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte Silhouette.',
+                            imageUrl:
+                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+                            href: '/behandlungen/bodyshaping',
+                          }}
+                          lang="de"
+                        />
+                        <TreatmentCard
+                          card={{
+                            key: 'hyaluron',
+                            name: 'Hyaluron',
+                            description:
+                              'Natürliche Volumenaufbauung und Faltenbehandlung mit Hyaluronsäure.',
+                            imageUrl:
+                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card.webp',
+                            href: '/behandlungen/hyaluron',
+                          }}
+                          lang="de"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Usage Examples">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<TreatmentCard
+  card={{
+    key: 'botox',
+    name: 'Botox®',
+    description: 'Professionelle Botox® Behandlungen...',
+    imageUrl: '/botox_lp.webp',
+    href: '/behandlungen/botox'
+  }}
+  lang="de"
+/>`}
+                  </pre>
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'section-header':
+        return (
+          <div className="p-8">
+            <div className="max-w-4xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">SectionHeader Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">SectionHeader Variants</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Reusable section header component for consistent title and description styling.
+                </p>
+
+                <div className="space-y-8">
+                  {/* Default Header */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">
+                      Default Section Header
+                    </h3>
+                    <div className="border border-gray-200 rounded p-6 bg-gray-50">
+                      <SectionHeader
+                        title="Unsere Behandlungsbereiche"
+                        description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Short Description */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Short Description</h3>
+                    <div className="border border-gray-200 rounded p-6 bg-gray-50">
+                      <SectionHeader title="Kontakt" description="Wir sind für Sie da" />
+                    </div>
+                  </div>
+
+                  {/* Long Description */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Long Description</h3>
+                    <div className="border border-gray-200 rounded p-6 bg-gray-50">
+                      <SectionHeader
+                        title="Professionelle Ästhetische Behandlungen"
+                        description="In unserer modernen Praxis in Bonn bieten wir Ihnen eine umfassende Palette an ästhetischen Behandlungen. Unsere erfahrenen Ärzte verwenden neueste Technologien und bewährte Methoden, um Ihnen natürliche, strahlende Ergebnisse zu ermöglichen."
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Usage Examples">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<SectionHeader
+  title="Unsere Behandlungsbereiche"
+  description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
+/>`}
+                  </pre>
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'treatment-cards-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">
+                TreatmentCardsSection Component
+              </h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">TreatmentCardsSection</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Complete treatment cards section with header and grid layout.
+                </p>
+
+                <div className="space-y-8">
+                  {/* Full Section */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">
+                      Complete Treatment Cards Section
+                    </h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <TreatmentCardsSection
+                        title="Unsere Behandlungsbereiche"
+                        description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
+                        cards={[
+                          {
+                            key: 'anti-aging',
+                            name: 'Anti-Aging',
+                            description:
+                              'Ganzheitliche Anti-Aging-Behandlungen für jugendliche, strahlende Haut.',
+                            imageUrl: '/faltenbehandlung.webp',
+                            href: '/behandlungen/anti-aging',
+                          },
+                          {
+                            key: 'bodyshaping',
+                            name: 'Bodyshaping',
+                            description:
+                              'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte Silhouette.',
+                            imageUrl:
+                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+                            href: '/behandlungen/bodyshaping',
+                          },
+                          {
+                            key: 'hyaluron',
+                            name: 'Hyaluron',
+                            description:
+                              'Natürliche Volumenaufbauung und Faltenbehandlung mit Hyaluronsäure.',
+                            imageUrl:
+                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card.webp',
+                            href: '/behandlungen/hyaluron',
+                          },
+                        ]}
+                        lang="de"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Usage Examples">
+                  <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                    {`<TreatmentCardsSection
+  title="Unsere Behandlungsbereiche"
+  description="Entdecken Sie unsere spezialisierten Behandlungsbereiche für natürliche, strahlende Ergebnisse"
+  cards={treatmentCards}
+  lang="de"
+/>`}
+                  </pre>
+                </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'full-width-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">FullWidthSection Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                  FullWidthSection Variants
+                </h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Full-width layout container with configurable max width, padding, and styling.
+                </p>
+
+                <div className="space-y-8">
+                  {/* Default (7xl, white background) */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">
+                      Default (7xl, White Background)
+                    </h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <FullWidthSection>
+                        <div className="text-center py-8">
+                          <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                            Default Full Width Section
+                          </h3>
+                          <p className="text-gray-600">
+                            This is the default configuration with max-w-7xl and white background.
+                          </p>
+                        </div>
+                      </FullWidthSection>
+                    </div>
+                  </div>
+
+                  {/* Custom max width */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">
+                      Custom Max Width (5xl)
+                    </h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <FullWidthSection maxWidth="5xl" className="bg-gray-50">
+                        <div className="text-center py-8">
+                          <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                            Custom Max Width Section
+                          </h3>
+                          <p className="text-gray-600">
+                            This section uses max-w-5xl and gray background.
+                          </p>
+                        </div>
+                      </FullWidthSection>
+                    </div>
+                  </div>
+
+                  {/* Custom padding */}
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-700 mb-4">Custom Padding (xl)</h3>
+                    <div className="border border-gray-200 rounded overflow-hidden">
+                      <FullWidthSection padding="xl" className="bg-blue-50">
+                        <div className="text-center py-8">
+                          <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                            Custom Padding Section
+                          </h3>
+                          <p className="text-gray-600">
+                            This section uses xl padding and blue background.
+                          </p>
+                        </div>
+                      </FullWidthSection>
+                    </div>
+                  </div>
+                </div>
+
+                <Accordion title="Usage Examples">
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">Default Usage</h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<FullWidthSection>
+  <YourContent />
+</FullWidthSection>`}
+                      </pre>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-700 mb-2">
+                        Custom Configuration
+                      </h3>
+                      <pre className="bg-gray-100 p-3 rounded text-xs overflow-x-auto">
+                        {`<FullWidthSection 
+  maxWidth="5xl" 
+  padding="xl" 
+  className="bg-gray-50"
+  scrollMargin="scroll-mt-20"
+>
+  <YourContent />
+</FullWidthSection>`}
+                      </pre>
+                    </div>
+                  </div>
+                </Accordion>
               </div>
             </div>
           </div>

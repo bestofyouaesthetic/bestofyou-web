@@ -65,6 +65,26 @@ const components: ComponentItem[] = [
     name: 'Days Countdown',
     description: 'Countdown to clinic opening',
   },
+  {
+    id: 'treatment-card',
+    name: 'Treatment Card',
+    description: 'Individual treatment card component',
+  },
+  {
+    id: 'section-header',
+    name: 'Section Header',
+    description: 'Reusable section title and description',
+  },
+  {
+    id: 'treatment-cards-section',
+    name: 'Treatment Cards Section',
+    description: 'Complete treatment cards section',
+  },
+  {
+    id: 'full-width-section',
+    name: 'Full Width Section',
+    description: 'Full-width layout container',
+  },
 ];
 
 export default function StorybookNavigation({
