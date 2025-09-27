@@ -131,7 +131,7 @@ export default function HeroSection({
                         <p>
                           <strong>Localhost (Frontend-Test):</strong>
                           <br />
-                          ?uuid=abc123&uploadUrl=https://oct--bestofyou-aesthetic.netlify.app/.netlify/functions/upload-images
+                          ?uuid=abc123&apiBaseUrl=https://oct--bestofyou-aesthetic.netlify.app
                         </p>
                       </div>
                       <div className="bg-gray-800 p-2 rounded text-xs break-all">
@@ -142,7 +142,7 @@ export default function HeroSection({
                         </p>
                       </div>
                       <p className="text-gray-300 text-xs">
-                        uploadUrl nur bei localhost nötig, da Backend-Funktion auf Netlify läuft
+                        apiBaseUrl nur bei localhost nötig, da Backend-Funktion auf Netlify läuft
                       </p>
                     </div>
                     {/* Arrow */}

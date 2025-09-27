@@ -92,14 +92,15 @@ export default function ImageUploadModal({
   const getUploadUrl = () => {
     const urlParams = new URLSearchParams(window.location.search);
     const uuid = urlParams.get('uuid');
-    const uploadUrl = urlParams.get('uploadUrl');
+    const apiBaseUrl = urlParams.get('apiBaseUrl');
 
     if (!uuid) {
       throw new Error('UUID fehlt');
     }
 
-    // Use new upload-image function if uploadUrl is provided, otherwise use current domain
-    const functionUrl = uploadUrl || `${window.location.origin}/.netlify/functions/upload-image`;
+    // Use custom API base URL if provided, otherwise use current domain
+    const baseUrl = apiBaseUrl || window.location.origin;
+    const functionUrl = `${baseUrl}/.netlify/functions/upload-image`;
     return `${functionUrl}?uuid=${uuid}`;
   };
 

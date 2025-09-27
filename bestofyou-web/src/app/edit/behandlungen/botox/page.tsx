@@ -107,11 +107,18 @@ export default function BotoxEditPage() {
     setShowUploadModal(false);
   };
 
+  const getApiBaseUrl = () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const apiBaseUrl = urlParams.get('apiBaseUrl');
+    return apiBaseUrl || window.location.origin;
+  };
+
   const loadPageData = async () => {
     setIsLoading(true);
     try {
+      const baseUrl = getApiBaseUrl();
       const response = await fetch(
-        '/.netlify/functions/load-page-data?uuid=' +
+        `${baseUrl}/.netlify/functions/load-page-data?uuid=` +
           VALID_UUID +
           '&path=behandlungen/botox/page-data.json'
       );
@@ -140,7 +147,8 @@ export default function BotoxEditPage() {
     setSaveMessage('');
 
     try {
-      const response = await fetch('/.netlify/functions/save-page-data', {
+      const baseUrl = getApiBaseUrl();
+      const response = await fetch(`${baseUrl}/.netlify/functions/save-page-data`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
