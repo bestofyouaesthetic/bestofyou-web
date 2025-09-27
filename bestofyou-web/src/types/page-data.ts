@@ -37,9 +37,25 @@ export interface BehandlungenPageData {
 }
 
 // Level 2: Treatment category page data interface (botox, hyaluron, etc.)
+export interface ShortFact {
+  label: string;
+  value: string;
+}
+
+export interface ShortInfoData {
+  shortFacts: ShortFact[];
+}
+
+export interface IntroductionData {
+  title: string;
+  text: string;
+}
+
 export interface TreatmentCategoryPageData {
   id: string;
   heroSection: HeroSectionData;
+  shortInfo?: ShortInfoData;
+  introduction?: IntroductionData;
 }
 
 // Level 3: Individual treatment page data interface (stirnfalten, augenbraunlifting, etc.)
@@ -60,6 +76,20 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     categoryBadge: 'Botox ®',
     title: 'Botox® Behandlungen in Bonn',
     description: '',
+  },
+  shortInfo: {
+    shortFacts: [
+      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Kosten', value: 'ab 120 €' },
+      { label: 'Behandlungs-Dauer', value: 'ca. 20 Minuten' },
+      { label: 'Ausfallzeit', value: 'keine' },
+      { label: 'Nachsorge', value: 'kein ausgiebiges Sonnenbaden direkt nach der Behandlung' },
+      { label: 'Arbeitsfähig', value: 'sofort' },
+    ],
+  },
+  introduction: {
+    title: 'Über Botox® Behandlungen',
+    text: 'Sie wünschen sich glatte und frische Haut, die nicht durch mimikbedingte Falten geprägt ist? Wir von Best of You Ästhetik können Ihnen diesen Wunsch mittels einer professionellen Botox® Faltenbehandlung erfüllen! Bei Best of You Ästhetik stehen Ihnen erfahrene Ärzte mit langjähriger Expertise zur Seite und verhelfen Ihnen zu einem jüngeren und frischeren Aussehen.',
   },
 };
 

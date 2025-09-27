@@ -47,30 +47,35 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
         description={pageData.heroSection.description}
       />
 
-      <FlexibleTwoColumnLayout
-        leftContent={
-          <TreatmentCategoryShortInfo
-            data={{
-              betäubung: 'Lokalanästhesie',
-              kosten: 'ab 120 €',
-              behandlungsDauer: 'ca. 20 Minuten',
-              ausfallzeit: 'keine',
-              nachsorge: 'kein ausgiebiges Sonnenbaden direkt nach der Behandlung',
-              arbeitsfähig: 'sofort',
-            }}
-          />
-        }
-        rightContent={
-          <TextSection
-            title="Über Botox® Behandlungen"
-            text="Unsere Gesichtsmimik prägt unseren Alltag – wir lachen, runzeln die Stirn und genießen die Sonne. Diese natürlichen Bewegungen hinterlassen mit der Zeit ihre Spuren auf unserer Haut. Botox® bietet eine bewährte und sichere Methode, um Falten zu reduzieren und der Haut ein frisches, jugendliches Aussehen zu verleihen. Die Behandlung ist minimal-invasiv und zeigt bereits nach wenigen Tagen sichtbare Ergebnisse. Bei Best of You Ästhetik führen unsere erfahrenen Ärzte Botox® Behandlungen mit höchster Präzision durch. Wir verwenden ausschließlich hochwertige Präparate und passen jede Behandlung individuell an Ihre Bedürfnisse an."
-          />
-        }
-        leftOrder="second"
-        rightOrder="first"
-        leftBorder={false}
-        rightBorder={false}
-      />
+      {pageData.shortInfo && pageData.introduction && (
+        <FlexibleTwoColumnLayout
+          leftContent={
+            <TreatmentCategoryShortInfo
+              data={{
+                betäubung:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Betäubung')?.value || '',
+                kosten: pageData.shortInfo.shortFacts.find(f => f.label === 'Kosten')?.value || '',
+                behandlungsDauer:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Behandlungs-Dauer')?.value ||
+                  '',
+                ausfallzeit:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Ausfallzeit')?.value || '',
+                nachsorge:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Nachsorge')?.value || '',
+                arbeitsfähig:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Arbeitsfähig')?.value || '',
+              }}
+            />
+          }
+          rightContent={
+            <TextSection title={pageData.introduction.title} text={pageData.introduction.text} />
+          }
+          leftOrder="second"
+          rightOrder="first"
+          leftBorder={false}
+          rightBorder={false}
+        />
+      )}
     </>
   );
 }
