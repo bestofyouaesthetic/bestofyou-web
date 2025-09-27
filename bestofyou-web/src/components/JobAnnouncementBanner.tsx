@@ -8,11 +8,11 @@ interface JobAnnouncementBannerProps {
 
 export default function JobAnnouncementBanner({ lang }: JobAnnouncementBannerProps) {
   const [isVisible, setIsVisible] = useState(true);
-  const [isHydrated, setIsHydrated] = useState(false);
 
-  // Ensure proper hydration
+  // Reset banner to show on every page load
   useEffect(() => {
-    setIsHydrated(true);
+    localStorage.setItem('job-banner-closed', 'false');
+    setIsVisible(true);
   }, []);
 
   const translations = {
@@ -35,16 +35,11 @@ export default function JobAnnouncementBanner({ lang }: JobAnnouncementBannerPro
 
   const t = translations[lang as keyof typeof translations] || translations.de;
 
-  // Show banner by default with CSS, hide with JS when needed
   return (
     <div
-      className={`bg-gray-50 border-b border-gray-200 py-2 transition-all duration-300 job-banner-default ${
-        isHydrated && !isVisible ? 'hidden' : 'block'
+      className={`bg-gray-50 border-b border-gray-200 py-2 transition-all duration-300 ${
+        !isVisible ? 'hidden' : 'block'
       }`}
-      style={{
-        // Ensure banner is visible by default, even before JS loads
-        display: isHydrated ? (isVisible ? 'block' : 'none') : 'block',
-      }}
     >
       <div className="container-content">
         <div className="flex items-center justify-between gap-2">
@@ -58,18 +53,18 @@ export default function JobAnnouncementBanner({ lang }: JobAnnouncementBannerPro
           <div className="flex items-center space-x-2 flex-shrink-0 pl-4">
             <button
               onClick={() => {
-                // Scroll to job section
-                const jobSection = document.getElementById('job-announcement');
-                if (jobSection) {
-                  jobSection.scrollIntoView({ behavior: 'smooth' });
-                }
+                // Navigate to homepage with job section
+                window.location.href = `/${lang}#job-announcement`;
               }}
               className="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-xs font-medium hover:bg-gray-300 transition-colors whitespace-nowrap"
             >
               {t.cta}
             </button>
             <button
-              onClick={() => setIsVisible(false)}
+              onClick={() => {
+                setIsVisible(false);
+                localStorage.setItem('job-banner-closed', 'true');
+              }}
               className="text-gray-400 hover:text-gray-600 transition-colors p-1"
               aria-label="Close banner"
             >

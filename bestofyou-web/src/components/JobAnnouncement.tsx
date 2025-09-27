@@ -1,8 +1,37 @@
+'use client';
+
+import { useEffect } from 'react';
+
 interface JobAnnouncementProps {
   lang: string;
 }
 
 function JobAnnouncement({ lang }: JobAnnouncementProps) {
+  // Handle hash navigation on page load
+  useEffect(() => {
+    const handleHashNavigation = () => {
+      if (window.location.hash === '#job-announcement') {
+        const element = document.getElementById('job-announcement');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+
+    // Try immediately
+    handleHashNavigation();
+
+    // Try again after a short delay to ensure component is rendered
+    const timeout = setTimeout(handleHashNavigation, 100);
+
+    // Also listen for hash changes
+    window.addEventListener('hashchange', handleHashNavigation);
+
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('hashchange', handleHashNavigation);
+    };
+  }, []);
   const translations = {
     de: {
       title: 'Karriere bei Best of You',
