@@ -386,7 +386,7 @@ export const behandlungenPageData: BehandlungenPageData = {
   treatmentSections: [
     {
       image: {
-        src: '/faltenbehandlung.webp',
+        src: '/behandlungen/faltenbehandlungen.webp',
         alt: 'Woman with closed eyes and gentle smile, representing beauty and skincare',
       },
       imagePosition: 'right',
@@ -400,7 +400,7 @@ export const behandlungenPageData: BehandlungenPageData = {
     },
     {
       image: {
-        src: '/faltenbehandlung.webp',
+        src: '/behandlungen/gesichtsbehandlungen.webp',
         alt: 'Professional aesthetic treatment consultation',
       },
       imagePosition: 'left',
@@ -414,7 +414,7 @@ export const behandlungenPageData: BehandlungenPageData = {
     },
     {
       image: {
-        src: '/kontakt_beratung.webp',
+        src: '/behandlungen/koerperbehandlungen.webp',
         alt: 'Body contouring and aesthetic treatments',
       },
       imagePosition: 'right',
@@ -428,7 +428,7 @@ export const behandlungenPageData: BehandlungenPageData = {
     },
     {
       image: {
-        src: '/kontakt_beratung.webp',
+        src: '/behandlungen/beratung.webp',
         alt: 'Persönliche Beratung für Schönheitsbehandlungen mit unseren Experten',
       },
       imagePosition: 'left',
