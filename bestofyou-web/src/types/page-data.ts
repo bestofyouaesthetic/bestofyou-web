@@ -38,8 +38,8 @@ export interface GenericTwoColumnSectionData {
 // Level 1: Behandlungen overview page data interface
 export interface BehandlungenPageData {
   id: string;
-  genericHeader: GenericHeaderData;
-  genericTwoColumnSections: GenericTwoColumnSectionData[];
+  pageHeader: GenericHeaderData;
+  treatmentSections: GenericTwoColumnSectionData[];
 }
 
 // Level 2: Treatment category page data interface (botox, hyaluron, etc.)
@@ -379,11 +379,11 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
 // Level 1: Behandlungen overview page data
 export const behandlungenPageData: BehandlungenPageData = {
   id: 'behandlungen_overview',
-  genericHeader: {
+  pageHeader: {
     topText: 'BEST OF YOU',
     mainTitle: 'Schönheitsbehandlungen in Bonn',
   },
-  genericTwoColumnSections: [
+  treatmentSections: [
     {
       image: {
         src: '/faltenbehandlung.webp',

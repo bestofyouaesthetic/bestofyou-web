@@ -19,11 +19,11 @@ export default async function TreatmentsPage({ params }: TreatmentsPageProps) {
   return (
     <>
       <GenericHeader
-        topText={pageData.genericHeader.topText}
-        mainTitle={pageData.genericHeader.mainTitle}
+        topText={pageData.pageHeader.topText}
+        mainTitle={pageData.pageHeader.mainTitle}
       />
 
-      {pageData.genericTwoColumnSections.map((section, index) => (
+      {pageData.treatmentSections.map((section, index) => (
         <GenericTwoColumnSection
           key={index}
           image={section.image}
