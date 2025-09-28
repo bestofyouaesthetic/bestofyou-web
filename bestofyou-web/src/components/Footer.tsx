@@ -172,7 +172,7 @@ export default function Footer() {
                     >
                       {menuLabels[category.titleKey]}
                     </Link>
-                    
+
                     {/* Individual Treatments */}
                     {visibleItems.map((itemKey: MenuKey) => (
                       <Link
