@@ -324,56 +324,367 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_hyaluron',
   heroSection: {
     image: {
-      src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/hyaluron/hyaluron.webp',
+      src: '/behandlungen/hyaluron.webp',
       alt: 'Hyaluron treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Hyaluron',
     title: 'Hyaluron Behandlungen in Bonn',
-    description:
-      'Professionelle Hyaluron Behandlungen in Bonn bei Best of You Ästhetik. Natürliche Volumenaufbau, Lippenvergrößerung und Gesichtsverjüngung durch erfahrene Ärzte.',
+    description: '',
   },
+  shortInfo: {
+    shortFacts: [
+      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Kosten', value: 'ab 180 €' },
+      { label: 'Behandlungs-Dauer', value: 'ca. 30-45 Minuten' },
+      { label: 'Ausfallzeit', value: '1-2 Tage' },
+      { label: 'Nachsorge', value: 'keine Massage, kein Sport für 24h' },
+      { label: 'Arbeitsfähig', value: 'sofort' },
+    ],
+  },
+  introduction: {
+    title: 'Über Hyaluron Behandlungen',
+    text: 'Sie wünschen sich natürlich volle Lippen, definierte Gesichtskonturen oder eine sanfte Verjüngung? Hyaluronsäure ist der Goldstandard für natürliche Volumenaufbau und Gesichtsverjüngung. Bei Best of You Ästhetik verwenden wir ausschließlich hochwertige, zertifizierte Hyaluronsäure-Präparate für optimale und natürliche Ergebnisse.',
+  },
+  infoSections: [
+    {
+      title: 'Was ist Hyaluronsäure und wie wirkt sie?',
+      content:
+        'Hyaluronsäure ist ein natürlicher Bestandteil unseres Körpers und bindet Feuchtigkeit in der Haut. In der ästhetischen Medizin wird sie zur Volumenaufbau, Faltenbehandlung und Gesichtsverjüngung eingesetzt. Die Wirkung ist sofort sichtbar und hält je nach Präparat 6-18 Monate an.',
+    },
+    {
+      title: 'Welche Behandlungen sind möglich?',
+      content:
+        'Hyaluronsäure eignet sich für vielfältige Behandlungen im Gesichtsbereich. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
+      botoxTreatments: [
+        {
+          key: 'lippenvergroesserung',
+          name: 'Lippenvergrößerung',
+          description:
+            'Natürliche Lippenvergrößerung für volle, definierte Lippen mit harmonischen Proportionen.',
+        },
+        {
+          key: 'lippenkontur',
+          name: 'Lippenkontur',
+          description: 'Definierung der Lippenkontur für ein ausgewogenes und attraktives Lächeln.',
+        },
+        {
+          key: 'nasolabialfalten',
+          name: 'Nasolabialfalten',
+          description:
+            'Glättung der Falten zwischen Nase und Mundwinkeln für einen frischen Ausdruck.',
+        },
+        {
+          key: 'marionettenfalten',
+          name: 'Marionettenfalten',
+          description: 'Behandlung der Falten um die Mundwinkel für ein jüngeres Erscheinungsbild.',
+        },
+        {
+          key: 'augenringe',
+          name: 'Augenringe',
+          description: 'Aufpolsterung der Tränenrinne für einen erholten und frischen Blick.',
+        },
+        {
+          key: 'wangenvolumen',
+          name: 'Wangenvolumen',
+          description: 'Natürlicher Volumenaufbau der Wangen für jugendliche Gesichtskonturen.',
+        },
+        {
+          key: 'kielfalten',
+          name: 'Kielfalten',
+          description: 'Glättung der Falten um den Mund für ein harmonisches Lächeln.',
+        },
+        {
+          key: 'lippenlifting',
+          name: 'Lippenlifting',
+          description: 'Anhebung der Lippenwinkel für ein freundlicheres, jüngeres Aussehen.',
+        },
+      ],
+    },
+    {
+      title: 'Sicherheit und Qualität',
+      content:
+        'Bei Best of You Ästhetik verwenden wir ausschließlich zertifizierte, hochwertige Hyaluronsäure-Präparate. Unsere erfahrenen Ärzte führen alle Behandlungen mit höchster Präzision und Sicherheit durch. Mögliche Nebenwirkungen sind minimal und klingen schnell ab.',
+    },
+    {
+      title: 'Kosten und Beratung',
+      content:
+        'Die Kosten für eine Hyaluron-Behandlung beginnen bei 180 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+    },
+  ],
 };
 
 export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_anti_aging',
   heroSection: {
     image: {
-      src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/anti-aging/anti-aging.webp',
+      src: '/behandlungen/anti-aging.webp',
       alt: 'Anti-Aging treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Anti-Aging',
     title: 'Anti-Aging Behandlungen in Bonn',
-    description:
-      'Professionelle Anti-Aging Behandlungen in Bonn bei Best of You Ästhetik. Hautverjüngung, Faltenbehandlung und natürliche Ergebnisse durch moderne Methoden.',
+    description: '',
   },
+  shortInfo: {
+    shortFacts: [
+      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Kosten', value: 'ab 150 €' },
+      { label: 'Behandlungs-Dauer', value: 'ca. 45-60 Minuten' },
+      { label: 'Ausfallzeit', value: '1-3 Tage' },
+      { label: 'Nachsorge', value: 'Sonnencreme, keine direkte Sonne' },
+      { label: 'Arbeitsfähig', value: 'sofort' },
+    ],
+  },
+  introduction: {
+    title: 'Über Anti-Aging Behandlungen',
+    text: 'Zeitlos schön und natürlich verjüngt – das ist Ihr Wunsch? Unsere ganzheitlichen Anti-Aging Behandlungen bei Best of You Ästhetik kombinieren bewährte Methoden mit modernster Technologie. Wir behandeln nicht nur Symptome, sondern arbeiten an der Ursache des Alterungsprozesses für nachhaltige, natürliche Ergebnisse.',
+  },
+  infoSections: [
+    {
+      title: 'Was ist Anti-Aging und wie funktioniert es?',
+      content:
+        'Anti-Aging umfasst alle Maßnahmen zur Verlangsamung und Umkehrung des natürlichen Alterungsprozesses. Durch gezielte Behandlungen stimulieren wir die körpereigene Kollagenproduktion, verbessern die Hautqualität und reduzieren sichtbare Alterserscheinungen für ein frisches, jugendliches Aussehen.',
+    },
+    {
+      title: 'Welche Behandlungen bieten wir an?',
+      content:
+        'Unser umfassendes Anti-Aging Programm bei Best of You Ästhetik umfasst verschiedene Behandlungsansätze, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
+      botoxTreatments: [
+        {
+          key: 'microneedling',
+          name: 'Microneedling',
+          description:
+            'Stimulation der Kollagenproduktion durch feine Nadeln für straffere, glattere Haut.',
+        },
+        {
+          key: 'chemische_peelings',
+          name: 'Chemische Peelings',
+          description: 'Tiefenreinigung und Verjüngung der Haut durch spezielle Säurebehandlungen.',
+        },
+        {
+          key: 'mesotherapie',
+          name: 'Mesotherapie',
+          description: 'Direkte Nährstoffversorgung der Haut durch Mikroinjektionen.',
+        },
+        {
+          key: 'radiofrequenz',
+          name: 'Radiofrequenz',
+          description: 'Hautstraffung durch Wärmeenergie für eine festere Gesichtskontur.',
+        },
+        {
+          key: 'led_lichttherapie',
+          name: 'LED-Lichttherapie',
+          description: 'Stimulation der Zellregeneration durch spezielle Lichtfrequenzen.',
+        },
+        {
+          key: 'hydrafacial',
+          name: 'HydraFacial',
+          description: 'Tiefenreinigung und Hydratation für sofort sichtbare Ergebnisse.',
+        },
+        {
+          key: 'dermapen',
+          name: 'Dermapen',
+          description: 'Präzise Hautverjüngung durch kontrollierte Mikroverletzungen.',
+        },
+        {
+          key: 'plasmabehandlung',
+          name: 'Plasmabehandlung',
+          description: 'Natürliche Hautstraffung durch Plasmaenergie ohne Schnitte.',
+        },
+      ],
+    },
+    {
+      title: 'Ganzheitlicher Ansatz',
+      content:
+        'Bei Best of You Ästhetik verfolgen wir einen ganzheitlichen Anti-Aging Ansatz. Neben ästhetischen Behandlungen beraten wir Sie auch zu Lebensstil, Ernährung und Hautpflege für optimale und nachhaltige Ergebnisse.',
+    },
+    {
+      title: 'Kosten und Beratung',
+      content:
+        'Die Kosten für Anti-Aging Behandlungen beginnen bei 150 € und richten sich nach dem individuellen Behandlungsplan. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+    },
+  ],
 };
 
 export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_biostimulatoren',
   heroSection: {
     image: {
-      src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/biostimulatoren/biostimulatoren.webp',
+      src: '/behandlungen/biostimulatoren.webp',
       alt: 'Biostimulatoren treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Biostimulatoren',
     title: 'Biostimulatoren Behandlungen in Bonn',
-    description:
-      'Professionelle Biostimulatoren Behandlungen in Bonn bei Best of You Ästhetik. Collagenaufbau, Hautstraffung und natürliche Verjüngung durch innovative Präparate.',
+    description: '',
   },
+  shortInfo: {
+    shortFacts: [
+      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Kosten', value: 'ab 200 €' },
+      { label: 'Behandlungs-Dauer', value: 'ca. 30-45 Minuten' },
+      { label: 'Ausfallzeit', value: '1-2 Tage' },
+      { label: 'Nachsorge', value: 'keine Massage, Sonnenschutz' },
+      { label: 'Arbeitsfähig', value: 'sofort' },
+    ],
+  },
+  introduction: {
+    title: 'Über Biostimulatoren Behandlungen',
+    text: 'Natürliche Verjüngung durch körpereigene Prozesse – das ist das Prinzip der Biostimulatoren. Diese innovativen Präparate aktivieren die natürliche Kollagenproduktion und sorgen für nachhaltige, natürliche Ergebnisse. Bei Best of You Ästhetik setzen wir auf bewährte und moderne Biostimulatoren für optimale Hautverjüngung.',
+  },
+  infoSections: [
+    {
+      title: 'Was sind Biostimulatoren und wie wirken sie?',
+      content:
+        'Biostimulatoren sind Präparate, die die körpereigene Kollagenproduktion anregen und so für natürliche Hautverjüngung sorgen. Sie wirken langfristig und nachhaltig, da sie die Haut von innen heraus stärken und verjüngen. Die Ergebnisse entwickeln sich über mehrere Monate und halten bis zu 2 Jahre an.',
+    },
+    {
+      title: 'Welche Biostimulatoren bieten wir an?',
+      content:
+        'Bei Best of You Ästhetik verwenden wir verschiedene bewährte Biostimulatoren, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
+      botoxTreatments: [
+        {
+          key: 'polylactic_acid',
+          name: 'Polylactic Acid (PLA)',
+          description: 'Natürliche Hautverjüngung durch Stimulation der Kollagenproduktion.',
+        },
+        {
+          key: 'calcium_hydroxylapatite',
+          name: 'Calcium Hydroxylapatite',
+          description: 'Volumenaufbau und Hautstraffung durch körpereigene Prozesse.',
+        },
+        {
+          key: 'polycaprolactone',
+          name: 'Polycaprolactone (PCL)',
+          description: 'Langzeitige Hautverjüngung mit sofortiger und nachhaltiger Wirkung.',
+        },
+        {
+          key: 'prp_behandlung',
+          name: 'PRP-Behandlung',
+          description: 'Eigenbluttherapie für natürliche Hautverjüngung und -regeneration.',
+        },
+        {
+          key: 'skinbooster',
+          name: 'Skinbooster',
+          description: 'Intensive Hautfeuchtigkeit und -straffung durch Hyaluronsäure.',
+        },
+        {
+          key: 'mesotherapie',
+          name: 'Mesotherapie',
+          description: 'Direkte Nährstoffversorgung der Haut für optimale Regeneration.',
+        },
+        {
+          key: 'collagen_booster',
+          name: 'Collagen Booster',
+          description: 'Gezielte Stimulation der Kollagenproduktion für straffere Haut.',
+        },
+        {
+          key: 'elastin_booster',
+          name: 'Elastin Booster',
+          description: 'Verbesserung der Hautelastizität für jugendliche Spannkraft.',
+        },
+      ],
+    },
+    {
+      title: 'Vorteile der Biostimulatoren',
+      content:
+        'Biostimulatoren bieten den Vorteil einer natürlichen, nachhaltigen Verjüngung ohne Fremdkörper. Die Ergebnisse entwickeln sich allmählich und wirken natürlich. Bei Best of You Ästhetik beraten wir Sie umfassend über die für Sie geeigneten Biostimulatoren.',
+    },
+    {
+      title: 'Kosten und Beratung',
+      content:
+        'Die Kosten für Biostimulatoren-Behandlungen beginnen bei 200 € und richten sich nach dem gewählten Präparat und Behandlungsbereich. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+    },
+  ],
 };
 
 export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_bodyshaping',
   heroSection: {
     image: {
-      src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/bodyshaping/bodyshaping.webp',
+      src: '/behandlungen/bodyshaping.webp',
       alt: 'Bodyshaping treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Bodyshaping',
     title: 'Bodyshaping Behandlungen in Bonn',
-    description:
-      'Professionelle Bodyshaping Behandlungen in Bonn bei Best of You Ästhetik. Fettreduktion, Körperstraffung und Figurverfeinerung durch moderne Methoden.',
+    description: '',
   },
+  shortInfo: {
+    shortFacts: [
+      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Kosten', value: 'ab 250 €' },
+      { label: 'Behandlungs-Dauer', value: 'ca. 60-90 Minuten' },
+      { label: 'Ausfallzeit', value: '1-3 Tage' },
+      { label: 'Nachsorge', value: 'Kompressionskleidung, kein Sport' },
+      { label: 'Arbeitsfähig', value: 'sofort' },
+    ],
+  },
+  introduction: {
+    title: 'Über Bodyshaping Behandlungen',
+    text: 'Ihr Traumkörper ohne Operation – das ist möglich! Unsere innovativen Bodyshaping Behandlungen bei Best of You Ästhetik helfen Ihnen dabei, Problemzonen zu reduzieren und Ihre natürliche Silhouette zu optimieren. Mit modernsten, schonenden Methoden erreichen Sie nachhaltige Ergebnisse für mehr Selbstvertrauen und Wohlbefinden.',
+  },
+  infoSections: [
+    {
+      title: 'Was ist Bodyshaping und wie funktioniert es?',
+      content:
+        'Bodyshaping umfasst alle nicht-operativen Methoden zur Körperformung und Fettreduktion. Durch gezielte Behandlungen können wir Problemzonen reduzieren, die Haut straffen und Ihre natürliche Silhouette optimieren. Die Ergebnisse sind nachhaltig und natürlich.',
+    },
+    {
+      title: 'Welche Bodyshaping Behandlungen bieten wir an?',
+      content:
+        'Bei Best of You Ästhetik bieten wir verschiedene bewährte Bodyshaping Methoden, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
+      botoxTreatments: [
+        {
+          key: 'fett_weg_spritze',
+          name: 'Fett-weg-Spritze',
+          description: 'Gezielte Fettreduktion durch Injektionen ohne Operation.',
+        },
+        {
+          key: 'cavitation',
+          name: 'Cavitation',
+          description: 'Schonende Fettreduktion durch Ultraschallwellen.',
+        },
+        {
+          key: 'radiofrequenz',
+          name: 'Radiofrequenz',
+          description: 'Hautstraffung und Cellulite-Reduktion durch Wärmeenergie.',
+        },
+        {
+          key: 'kryolipolyse',
+          name: 'Kryolipolyse',
+          description: 'Kältebehandlung zur gezielten Fettreduktion.',
+        },
+        {
+          key: 'endermologie',
+          name: 'Endermologie',
+          description: 'Manuelle Behandlung zur Verbesserung der Hautstruktur.',
+        },
+        {
+          key: 'lymphdrainage',
+          name: 'Lymphdrainage',
+          description: 'Entschlackung und Entwässerung des Gewebes.',
+        },
+        {
+          key: 'pressotherapie',
+          name: 'Pressotherapie',
+          description: 'Kompressionsbehandlung zur Entschlackung und Straffung.',
+        },
+        {
+          key: 'schwitzen_behandlung',
+          name: 'Schwitzen Behandlung',
+          description: 'Behandlung von übermäßigem Schwitzen mit Botox®.',
+        },
+      ],
+    },
+    {
+      title: 'Individuelle Beratung und Behandlung',
+      content:
+        'Jeder Körper ist einzigartig. Bei Best of You Ästhetik erstellen wir für Sie einen individuellen Behandlungsplan, der optimal auf Ihre Bedürfnisse und Ziele abgestimmt ist. Wir beraten Sie umfassend über alle Möglichkeiten und begleiten Sie auf Ihrem Weg zu mehr Wohlbefinden.',
+    },
+    {
+      title: 'Kosten und Beratung',
+      content:
+        'Die Kosten für Bodyshaping Behandlungen beginnen bei 250 € und richten sich nach der gewählten Methode und dem Behandlungsbereich. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+    },
+  ],
 };
 
 // Level 1: Behandlungen overview page data
