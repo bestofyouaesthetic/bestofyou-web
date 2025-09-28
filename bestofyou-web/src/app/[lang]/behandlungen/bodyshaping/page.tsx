@@ -88,8 +88,8 @@ export default async function BodyshapingPage({ params }: BodyshapingPageProps) 
             }))}
           />
           <div className="py-16">
-            <div className="container-content">
-              <div className="max-w-4xl mx-auto space-y-12">
+            <div className="lg:container-content">
+              <div className="space-y-12">
                 {pageData.infoSections.map((section, index) => (
                   <div
                     key={index}
