@@ -165,9 +165,15 @@ export default function Footer() {
 
                 return (
                   <div key={category.titleKey} className="space-y-3">
-                    <div className="text-[#C7B78B] font-medium text-sm mb-2">
+                    {/* Category Title with Link */}
+                    <Link
+                      href={`/${lang}/behandlungen/${category.titleKey}`}
+                      className="block text-[#C7B78B] font-medium text-sm mb-2 hover:text-white transition-colors cursor-pointer"
+                    >
                       {menuLabels[category.titleKey]}
-                    </div>
+                    </Link>
+                    
+                    {/* Individual Treatments */}
                     {visibleItems.map((itemKey: MenuKey) => (
                       <Link
                         key={itemKey}
