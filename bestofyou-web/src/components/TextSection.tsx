@@ -7,7 +7,12 @@ interface TextSectionProps {
   align?: 'left' | 'center';
 }
 
-export default function TextSection({ text, title, align = 'left', className = '' }: TextSectionProps) {
+export default function TextSection({
+  text,
+  title,
+  align = 'left',
+  className = '',
+}: TextSectionProps) {
   const textAlignClass = align === 'center' ? 'text-center' : 'text-left';
   const containerAlignClass = align === 'center' ? 'mx-auto' : 'mr-auto';
 
