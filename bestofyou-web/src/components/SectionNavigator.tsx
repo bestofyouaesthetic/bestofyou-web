@@ -97,7 +97,7 @@ export default function SectionNavigator({ sections, className = '' }: SectionNa
 
   return (
     <div
-      className={`hidden xl:block sticky w-full z-40 bg-white/95 backdrop-blur-sm ${className}`}
+      className={`hidden xl:block sticky w-full z-40 backdrop-blur-sm ${className}`}
       style={{ top: `${topOffset}px` }}
     >
       <nav className="flex items-center justify-center space-x-2 py-4">

@@ -3,9 +3,8 @@ import HeroSection from '@/components/HeroSection';
 import TextSection from '@/components/TextSection';
 import TreatmentCategoryShortInfo from '@/components/TreatmentCategoryShortInfo';
 import FlexibleTwoColumnLayout from '@/components/FlexibleTwoColumnLayout';
-import SectionNavigator from '@/components/SectionNavigator';
 import StructuredData from '@/components/StructuredData';
-import BotoxTreatmentsList from '@/components/BotoxTreatmentsList';
+import InfoSectionsWithNavigator from '@/components/InfoSectionsWithNavigator';
 import { getTreatmentCategoryPageData } from '@/types/page-data';
 
 interface BotoxPageProps {
@@ -80,37 +79,7 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
       )}
 
       {pageData.infoSections && (
-        <section className="bg-gray-50 relative">
-          <SectionNavigator
-            sections={pageData.infoSections.map((section, index) => ({
-              id: `section-${index}`,
-              title: section.title,
-            }))}
-          />
-          <div className="py-16">
-            <div className="lg:container-content">
-              <div className="space-y-12">
-                {pageData.infoSections.map((section, index) => (
-                  <div
-                    key={index}
-                    id={`section-${index}`}
-                    className="bg-white rounded-lg p-8 shadow-sm scroll-mt-80"
-                  >
-                    <h3 className="text-xl font-semibold text-gray-800 mb-4">{section.title}</h3>
-                    {section.botoxTreatments ? (
-                      <BotoxTreatmentsList
-                        lang={lang || 'de'}
-                        treatments={section.botoxTreatments}
-                      />
-                    ) : (
-                      <p className="text-gray-700 leading-relaxed">{section.content}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <InfoSectionsWithNavigator sections={pageData.infoSections} lang={lang || 'de'} />
       )}
     </>
   );
