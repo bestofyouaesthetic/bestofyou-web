@@ -132,7 +132,7 @@ export const homePageData: HomePageData = {
       name: 'Botox®',
       description:
         'Professionelle Faltenbehandlung für natürliche, strahlende Ergebnisse. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen.',
-      imageUrl: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/botox/botox_home_card_2.webp',
+      imageUrl: '/home/botox_card.webp',
       href: '/behandlungen/botox',
     },
     {
@@ -140,8 +140,7 @@ export const homePageData: HomePageData = {
       name: 'Hyaluron',
       description:
         'Volumengebung und Konturierung für natürlich schöne Gesichtszüge. Hochwertige Hyaluronsäure für optimale Ergebnisse.',
-      imageUrl:
-        'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card_2.webp',
+      imageUrl: '/home/hyaluron_card.webp',
       href: '/behandlungen/hyaluron',
     },
     {
@@ -149,7 +148,7 @@ export const homePageData: HomePageData = {
       name: 'Anti-Aging',
       description:
         'Ganzheitliche Anti-Aging-Behandlungen für jugendliche, strahlende Haut. Moderne Verfahren für nachhaltige Ergebnisse.',
-      imageUrl: '/faltenbehandlung.webp',
+      imageUrl: '/home/anti-aging_card.webp',
       href: '/behandlungen/anti-aging',
     },
     {
@@ -157,8 +156,7 @@ export const homePageData: HomePageData = {
       name: 'Biostimulatoren & Skinbooster',
       description:
         'Natürliche Hautverjüngung durch körpereigene Prozesse. Innovative Biostimulatoren für nachhaltige Ergebnisse.',
-      imageUrl:
-        'https://res.cloudinary.com/dxf2yr7ql/image/upload/biostimulatoren/biostimulatoren_home_card_2.webp',
+      imageUrl: '/home/biostimulatoren_card.webp',
       href: '/behandlungen/biostimulatoren',
     },
     {
@@ -166,8 +164,7 @@ export const homePageData: HomePageData = {
       name: 'Bodyshaping',
       description:
         'Gezielte perfekte Körperform ohne Operation. Moderne Behandlungen für eine definierte, natürliche Silhouette.',
-      imageUrl:
-        'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+      imageUrl: '/home/bodyshaping_card.webp',
       href: '/behandlungen/bodyshaping',
     },
   ],
