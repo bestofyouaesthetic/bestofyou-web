@@ -3,7 +3,7 @@ export type MenuKey =
   | 'botox'
   | 'hyaluron'
   | 'biostimulatoren'
-  | 'antiAging'
+  | 'anti-aging'
   | 'bodyshaping'
   | 'augenbrauenlifting'
   | 'migraeneBehandlung'
@@ -57,7 +57,7 @@ export const menuLabels: Record<MenuKey, string> = {
   botox: 'Botox ®',
   hyaluron: 'Hyaluron',
   biostimulatoren: 'Biostimulatoren & Skinbooster',
-  antiAging: 'Anti Aging',
+  'anti-aging': 'Anti Aging',
   bodyshaping: 'Bodyshaping',
 
   // Botox treatments
@@ -170,7 +170,7 @@ export const menuConfig: MenuItem[] = [
     ],
   },
   {
-    titleKey: 'antiAging',
+    titleKey: 'anti-aging',
     itemKeys: [
       'prpBehandlungAntiAging',
       'mesotherapie',
@@ -229,7 +229,7 @@ export const promptsConfig = {
     skinbooster: `Portrait of an East Asian woman with radiant, hydrated skin after Skinbooster treatment, modest natural look. Photorealistic, neutral bg, soft light. Square, ~20px side padding, no side crop, bottom-only. Transparent intended. --ar 1:1 --v 6 --q 2`,
   },
 
-  antiAging: {
+  'anti-aging': {
     prpBehandlungAntiAging: `Portrait of a woman in her 40s with a youthful glow after PRP Anti-Aging, modest natural beauty. Photorealistic, neutral bg, soft light. Square (600x600), ~20px side padding, no side crop, bottom-only. Transparent intended. --ar 1:1 --v 6 --q 2`,
     mesotherapie: `Portrait of a man in his 40s with healthy, even skin after Mesotherapy, realistic and modest. Photorealistic, neutral bg, soft light. Square, ~20px side padding, no side crop, bottom-only. Transparent intended. --ar 1:1 --v 6 --q 2`,
     halsstraffung: `Portrait focusing on the neck area of a woman in her 50s with smoother neck skin after tightening treatment, gentle 3/4 angle. Photorealistic, neutral bg, soft light. Square, ~20px side padding, no side crop, bottom-only. Transparent intended. --ar 1:1 --v 6 --q 2`,

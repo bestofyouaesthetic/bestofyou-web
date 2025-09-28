@@ -144,7 +144,7 @@ export const homePageData: HomePageData = {
       href: '/behandlungen/hyaluron',
     },
     {
-      key: 'antiAging',
+      key: 'anti-aging',
       name: 'Anti-Aging',
       description:
         'Ganzheitliche Anti-Aging-Behandlungen für jugendliche, strahlende Haut. Moderne Verfahren für nachhaltige Ergebnisse.',

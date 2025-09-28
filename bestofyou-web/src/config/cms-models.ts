@@ -38,7 +38,7 @@ const getRouteFolderName = (treatmentKey: MenuKey): string => {
     botox: 'botox',
     hyaluron: 'hyaluron',
     biostimulatoren: 'biostimulatoren',
-    antiAging: 'anti-aging',
+    'anti-aging': 'anti-aging',
     bodyshaping: 'bodyshaping',
     augenbrauenlifting: 'augenbrauenlifting',
     migraeneBehandlung: 'migraenebehandlung',
@@ -97,7 +97,7 @@ const getCloudinaryUrl = (treatmentKey: MenuKey): string => {
     botox: 'botox',
     hyaluron: 'hyaluron',
     biostimulatoren: 'biostimulatoren',
-    antiAging: 'anti-aging',
+    'anti-aging': 'anti-aging',
     bodyshaping: 'bodyshaping',
   };
 
@@ -128,7 +128,7 @@ const categoryDescriptions: Partial<Record<MenuKey, string>> = {
     'Professionelle Botox®-Behandlungen für natürliche Faltenreduktion und Gesichtsverjüngung',
   hyaluron: 'Hyaluron-Filler für Volumenaufbau und natürliche Gesichtsverschönerung',
   biostimulatoren: 'Biostimulatoren und Skinbooster für nachhaltige Hautverjüngung',
-  antiAging: 'Anti-Aging-Behandlungen für straffe, jugendliche Haut',
+  'anti-aging': 'Anti-Aging-Behandlungen für straffe, jugendliche Haut',
   bodyshaping: 'Bodyshaping-Behandlungen für eine definierte, schlanke Silhouette',
 };
 
@@ -268,9 +268,9 @@ export const homeTreatmentCards: CMSTreatment[] = [
       'Professional aesthetic medicine Hyaluron filler treatment, medical clinic setting, clean modern environment, professional doctor, natural results, high quality medical photography',
   },
   {
-    key: 'antiAging' as MenuKey,
+    key: 'anti-aging' as MenuKey,
     name: 'Anti-Aging',
-    categoryKey: 'antiAging' as MenuKey,
+    categoryKey: 'anti-aging' as MenuKey,
     path: '/',
     isCategory: false,
     category: 'Anti-Aging',
