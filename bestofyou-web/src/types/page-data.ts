@@ -182,7 +182,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_botox',
   heroSection: {
     image: {
-      src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/behandlungen/botox/botox.webp',
+      src: '/behandlungen/botox/botox.webp',
       alt: 'Botox treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Botox ®',
@@ -321,7 +321,7 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_hyaluron',
   heroSection: {
     image: {
-      src: '/behandlungen/hyaluron.webp',
+      src: '/behandlungen/hyaluron/hyaluron.webp',
       alt: 'Hyaluron treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Hyaluron',
@@ -414,7 +414,7 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_anti_aging',
   heroSection: {
     image: {
-      src: '/behandlungen/anti-aging.webp',
+      src: '/behandlungen/anti-aging/anti-aging.webp',
       alt: 'Anti-Aging treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Anti-Aging',
@@ -506,7 +506,7 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_biostimulatoren',
   heroSection: {
     image: {
-      src: '/behandlungen/biostimulatoren.webp',
+      src: '/behandlungen/biostimulatoren/biostimulatoren.webp',
       alt: 'Biostimulatoren treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Biostimulatoren',
@@ -597,7 +597,7 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_bodyshaping',
   heroSection: {
     image: {
-      src: '/behandlungen/bodyshaping.webp',
+      src: '/behandlungen/bodyshaping/bodyshaping.webp',
       alt: 'Bodyshaping treatment in Bonn - Best of You Ästhetik',
     },
     categoryBadge: 'Bodyshaping',
