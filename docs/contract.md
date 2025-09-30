@@ -5,7 +5,7 @@
 ## 1. BELEGVERTRAG (Main Agreement)
 
 Vertrag über die Belegung und Nutzung von Praxisräumlichkeiten und Infrastruktur für ärztliche (medizinisch-ästhetische) Behandlungen
-zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Standort Best Of You Aesthetics Bonn, Am Michaelshof 4a, 53115 Bonn ("Best Of You") und XXXX ("Belegarzt"), jeder für sich auch "Partei" und gemeinsam "Parteien"
+zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Standort Best Of You Aesthetics Bonn, Am Michaelshof 4a, 53177 Bonn ("Best Of You") und XXXX ("Belegarzt"), jeder für sich auch "Partei" und gemeinsam "Parteien"
 
 Übersicht über die vertraglichen Regelungen
 
@@ -43,7 +43,7 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 	•	„Chirurgisch-ästhetische Behandlungen“ sind privatärztliche – mithin als Selbstzahlerleistungen angebotene – invasive Prozeduren der ästhetischen Chirurgie, die unter Regionalanästhesie oder Narkose durchgeführt werden; bezüglich Chirurgisch-ästhetischer Behandlungen gilt Ziff. 26 dieses Vertrags.
 
-	•	„Praxisräumlichkeiten“ ist eine für die Durchführung Medizinisch-ästhetischer Behandlungen ausgestatte Arztpraxis mit der Anschrift Am Michaelshof 4a, 53115 Bonn(Praxiseinheit 3. Etage) inklusive ärztlichen Sprech- und Behandlungszimmern, Rezeptionsbereich, Wartebereich für Patienten, Abstell- bzw. Lagerraum, Patienten- und Mitarbeiter WC-Bereiche, Arztbüro, Küche/Sozialraum; ein Grundriss inkl. qm- Angaben liegt als Anlage 1 bei. Bezüglich Praxisräumlichkeiten an weiteren Standorten gilt ergänzend Ziff. 25 dieses Vertrags.
+	•	„Praxisräumlichkeiten“ ist eine für die Durchführung Medizinisch-ästhetischer Behandlungen ausgestatte Arztpraxis mit der Anschrift Am Michaelshof 4a, 53177 Bonn(Praxiseinheit 3. Etage) inklusive ärztlichen Sprech- und Behandlungszimmern, Rezeptionsbereich, Wartebereich für Patienten, Abstell- bzw. Lagerraum, Patienten- und Mitarbeiter WC-Bereiche, Arztbüro, Küche/Sozialraum; ein Grundriss inkl. qm- Angaben liegt als Anlage 1 bei. Bezüglich Praxisräumlichkeiten an weiteren Standorten gilt ergänzend Ziff. 25 dieses Vertrags.
 
 	•	„Praxisinventar“ ist eine Gesamtheit von Mobiliar, von (non single use) Medizinprodukten und anderen Gegenständen und Geräten (wie z.B. Medikamentenkühlschrank), mit denen eine Arztpraxis, in der Medizinisch-ästhetische Behandlungen vorgenommen werden, üblicherweise ausgerüstet ist. Eine Liste des Praxisinventars liegt als Anlage 2 bei. Nicht Bestandteil des Praxisinventars sind ärztliche Instrumente zur Mehrfachverwendung (wie ggfs. Nasenspekulum, Dermatoskope, Optiken), welche zur eigenen per- sönlichen Ausstattung des Belegarztes gehören.
 
