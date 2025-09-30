@@ -661,19 +661,19 @@ Anlage 3
 
 Anlage 2
 
-“Praxisinventar” Best Of You (Haddad und Shubei Management GbR Bad Godesberg Bonn)
-	•	Behandlungsstuhl
-1. Behandlungszeile
-2. 43” Zoll Samsung Frame in beiden Behandlungszimmern
-3. Beratungstisch und Beratungsinsel
-4. Sonos Musikboxen in jedem Raum
-5. Tragbares Telefon in allen Behandlungszimmern (Praxiskommunikation)
-6. Medikamentenkühlschrank (inkl. Persönliche Lockbox)
-7. Persönlicher Spind
-8. Zentrifuge
-9. Toiletten (m/w)
-10. Küche
-11. Spülmaschine
-12. Lagerraum
-13. Waschbecken (Desinfektion / Seife / Papierspender)
-14. Kaffeemaschine
+"Praxisinventar" Best Of You (Haddad und Shubei Management GbR Bad Godesberg Bonn)
+1. Behandlungsstuhl
+2. Behandlungszeile
+3. 43" Zoll Samsung Frame in beiden Behandlungszimmern
+4. Beratungstisch und Beratungsinsel
+5. Sonos Musikboxen in jedem Raum
+6. Tragbares Telefon in allen Behandlungszimmern (Praxiskommunikation)
+7. Medikamentenkühlschrank (inkl. Persönliche Lockbox)
+8. Persönlicher Spind
+9. Zentrifuge
+10. Toiletten (m/w)
+11. Küche
+12. Spülmaschine
+13. Lagerraum
+14. Waschbecken (Desinfektion / Seife / Papierspender)
+15. Kaffeemaschine
