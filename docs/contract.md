@@ -80,17 +80,17 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 ### Beziehungen zu Patienten, Patientenstamm
 
-1. Der Behandlungsvertrag über die vom Belegarzt angebotenen Medizinisch-ästhetischen Behand- lungen oder andere ärztliche Leistungen (i.S.v. §§ 630a ff. BGB) kommt ausschließlich zwischen dem Be- legarzt, der im eigenen Namen handelt, und seinen jeweiligen Patienten zustande.
+1. Der Behandlungsvertrag über die vom Belegarzt angebotenen medizinisch-ästhetischen Behandlungen oder andere ärztliche Leistungen (i.S.v. §§ 630a ff. BGB) kommt ausschließlich zwischen dem Be- legarzt, der im eigenen Namen handelt, und seinen jeweiligen Patienten zustande.
 
-2. Patienten, welche die Praxisräumlichkeiten frequentieren, sind ausschließlich Patienten des Beleg- arztes oder Anderer Belegärzte. Best Of You unterhält keinerlei Rechtsbeziehungen zu deren jeweiligen Patientenstamm. Davon ausgenommen sind Rechtbeziehungen infolge eines Tätigwerdens von Best Of You im Rahmen der Honorarabrechnung (siehe auch Ziff. 15.2).
+2. Patienten, welche die Praxisräumlichkeiten frequentieren, sind ausschließlich Patienten des Belegarztes oder anderer Belegärzte. Best Of You unterhält keine Rechtsbeziehungen zu ihrem jeweiligen Patientenstamm. Davon ausgenommen sind Rechtbeziehungen infolge eines Tätigwerdens von Best Of You im Rahmen der Honorarabrechnung (siehe auch Ziff. 15.2).
 
 ### Gebrauchsüberlassung der Praxisräumlichkeiten
 
-1. Best Of You überlässt dem Belegarzt an dessen Belegtagen die Praxisräumlichkeiten zum Gebrauch für Zwecke der medizinischen Leistungserbringung des Belegarztes im Sinne des Vertragsgegenstandes.
+1. Best Of You überlässt dem Belegarzt an dessen Belegten die Praxisräumlichkeiten zum Gebrauch für Zwecke der medizinischen Leistungserbringung des Belegarztes im Sinne des Vertragsgegenstandes.
 
-2. Best Of You gewährleistet, dass die Praxisräumlichkeiten alle Eigenschaften und Ausstattungen aufweisen, die für den Betrieb einer Arztpraxis einschl. der Vornahme Medizinisch-ästhetischer Behandlungen geboten sind wie etwa Oberflächen und Fußbodenbeschaffenheit, Flüssigkeitsdichtigkeit, Desinfizierbarkeit und Reinigbarkeit, ausreichende Anzahl und Position von Steckdosen, Ausrüstung mit Arbeitsflächen, hinreichende Beleuchtung und Belüftung.
+2. Best Of You gewährleistet, dass die Praxisräumlichkeiten alle Eigenschaften und Ausstattungen aufweisen, die für den Betrieb einer Arztpraxis einschl. der Vornahme medizinisch-ästhetischer Behandlungen geboten sind wie etwa Oberflächen und Fußbodenbeschaffenheit, Flüssigkeitsdichtigkeit, Desinfizierbarkeit und Reinigbarkeit, ausreichende Anzahl und Position von Steckdosen, Ausrüstung mit Arbeitsflächen, hinreichende Beleuchtung und Belüftung.
 
-3. Zur Ausstattung gehört ein W-LAN Zugang jeweils separat und individuell für den Belegarzt (Übertragungsgeschwindigkeit 50 MBit/s). Es gelten im Übrigen die Bedingungen zur Internetkonnektivi- tät gemäß Anlage 4.
+3. Zur Ausstattung gehört ein W-LAN Zugang jeweils separat und individuell für den Belegarzt (Übertragungsgeschwindigkeit 50 MBit/s). Es gelten im Übrigen die Bedingungen zur Internetkonnektivität gemäß Anlage 4.
 
 4. Die Gebrauchsüberlassung beinhaltet die volle Nutzung von Heizung, Frischwasser, Abwasser, Licht, Strom sowie die Mitnutzung von den Gemeinschaftseinrichtungen des Gebäudes (Treppenhaus, Klingel- bzw. Gegensprechanlage).
 5. Eine Sicherheit (Kaution) wird nicht verlangt.
@@ -114,15 +114,15 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 ### Bereitstellung von Medizinischem Verbrauchsmaterial
 
-1. Best Of You rüstet die Praxisräumlichkeiten mit Medizinischem Verbrauchsmaterial gemäß Anlage 3 aus, dass dem Belegarzt zur Entnahme aus den entsprechenden Behältnissen und zur verbrauchenden Anwendung im Rahmen seiner Medizinischen Leistungserbringung zur freien Verfügung steht.
+1. Best Of You rüstet die Praxisräumlichkeiten mit medizinischem Verbrauchsmaterial gemäß Anlage 3 aus, das dem Belegarzt zur Entnahme aus den entsprechenden Behältnissen und zur verbrauchenden Anwendung im Rahmen seiner medizinischen Leistungserbringung zur freien Verfügung steht.
 
-2. Bei der Auswahl von Arten und Fabrikaten des Medizinischem Verbrauchsmaterials in Anlage 3 hat sich Best Of You von erfahrenen Ärzten, die Medizinisch-ästhetische Behandlungen durchführen, beraten lassen. Gleichwohl ist diese Liste für den Belegarzt nicht verbindlich. Hat der Belegarzt eine Präferenz für andere konkrete Erzeugnisse (Medizinprodukte) und/oder andere Fabrikate (Medizinprodukte anderer Hersteller) als in Anlage 3 aufgeführt sind, so steht es ihm frei, deren Beschaffung durch Best Of You zu verlangen, woraufhin Best Of You die Bestände entsprechend ändern bzw. ergänzen wird. Diese Änderungs- bzw. Ergänzungsbeschaffung durch Best Of You steht unter dem Vorbehalt, dass die Beschaffungskosten des gewünschten abweichenden Bedarfs nicht höher sind als die Kosten für die in Anlage 3 aufgeführten Medizinprodukte. Sollte dies der Fall sein, steht es dem Belegarzt frei, den von ihm präfierten abweichenden Bedarf zu seinen Belegungszeitpunkten und -zeiträumen selbst in die Praxisräumlichkeiten mitzubringen.
+2. Bei der Auswahl von Arten und Fabrikaten des medizinischen Verbrauchsmaterials in Anlage 3 hat sich Best Of You von erfahrenen Ärzten, die medizinisch-ästhetische Behandlungen durchführen, beraten lassen. Gleichwohl ist diese Liste für den Belegarzt nicht verbindlich. Hat der Belegarzt eine Präferenz für andere konkrete Erzeugnisse (Medizinprodukte) und/oder andere Fabrikate (Medizinprodukte anderer Hersteller) als in Anlage 3 aufgeführt sind, so steht es ihm frei, deren Beschaffung durch Best Of You zu verlangen, woraufhin Best Of You die Bestände entsprechend ändern bzw. ergänzen wird. Diese Änderungs- bzw. Ergänzungsbeschaffung durch Best Of You steht unter dem Vorbehalt, dass die Beschaffungskosten des gewünschten abweichenden Bedarfs nicht höher sind als die Kosten für die in Anlage 3 aufgeführten Medizinprodukte. Sollte dies der Fall sein, steht es dem Belegarzt frei, den von ihm präfierten abweichenden Bedarf zu seinen Belegungszeitpunkten und -zeiträumen selbst in die Praxisräumlichkeiten mitzubringen.
 
-3. Best Of You trägt Sorge, dass für den Belegarzt stets Medizinisches Verbrauchsmaterial in ausreichender Menge und Qualität zur Verfügung steht. Soweit es sich dabei um Medizinprodukte handelt, ist der Belegarzt deren Betreiber und Anwender und unterliegt insoweit den Bestimmungen der Medizinprodukte-Betreiberverordnung. Der Belegarzt sichtet vor seinem ersten Belegungstag und danach in sinnvollen zeitlichen Abständen den von Best Of You gestellten Bestand des Medizinischen Verbrauchsmaterials und bestätigt, wenn er dieses für ausreichend erachtet.
+3. Best Of You trägt Sorge, dass für den Belegarzt stets medizinisches Verbrauchsmaterial in ausreichender Menge und Qualität zur Verfügung steht. Soweit es sich dabei um Medizinprodukte handelt, ist der Belegarzt deren Betreiber und Anwender und unterliegt insoweit den Bestimmungen der Medizinprodukte-Betreiberverordnung. Der Belegarzt richtet vor seinem ersten Belegungstag und danach in sinnvollen zeitlichen Abständen den von Best Of You gestellten Bestand des medizinischen Verbrauchsmaterials und bestätigt, wenn er dies für ausreichend erachtet.
 
 ### Hygiene, Betriebsführung
 
-1. Best Of You sorgt für die erforderliche Reinigung und Desinfektion der Praxisräumlichkeiten und des Praxisinventars und engagiert diesbezüglich geeignetes externes Reinigungspersonal. Reinigung und Desinfektion müssen einem Hygieneplan folgen. Best Of You unterbreitet diesbezüglich einen Vorschlag. Der Belegarzt ist aufgerufen, den Vorschlag kritisch zu prüfen und erforderlichenfalls zu ändern bzw. zu ergänzen. Hierbei wird es der Belegarzt unternehmen, sich mit den Anderen Belegärzten abstimmen. Der Hygieneplan wird im Einvernehmen mit dem Belegarzt und den anderen Belegärzten implementiert. Best Of You steht es frei, den Hygieneplan online zu hinterlegen; in diesem Fall erfolgen die vorgenannten Mitwirkungen des Belegarztes ebenfalls im Wege der online Kommunikation.
+1. Best Of You sorgt für die erforderliche Reinigung und Desinfektion der Praxisräumlichkeiten und des Praxisinventars und engagiert diesbezüglich geeignetes externes Reinigungspersonal. Reinigung und Desinfektion müssen einem Hygieneplan folgen. Best Of You unterbreitet diesbezüglich einen Vorschlag. Der Belegarzt ist aufgerufen, den Vorschlag kritisch zu prüfen und erforderlichenfalls zu ändern bzw. zu ergänzen. Hierbei wird es der Belegarzt unternehmen, sich mit den anderen Belegärzten abzustimmen. Der Hygieneplan wird im Einvernehmen mit dem Belegarzt und den anderen Belegärzten implementiert. Best Of You steht es frei, den Hygieneplan online zu hinterlegen; in diesem Fall erfolgen die vorgenannten Mitwirkungen des Belegarztes ebenfalls im Wege der Online-Kommunikation.
 2. Best Of You gewährleistet auch ansonsten die Betriebsfähigkeit der Praxisräumlichkeit inkl. Routinearbeiten wie z.B. Auffüllen eines Getränkekühlschranks im Patienten-Wartebereich, Auslage von Zeitschriften.
 3. Notwendige Instandhaltungen, Reparaturen bzw. Reparaturaustausche von Einrichtungen der Pra- xisräumlichkeiten und Praxisinventar und sonstige Aufgaben der Betriebsführung werden durch Best Of You wahrgenommen, wobei Best Of You hiermit auch Dritte beauftragen oder die zuständige Hausverwaltung des Objekts beauftragen kann.
 
@@ -133,31 +133,31 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 1. Best Of You besetzt die Praxisräumlichkeiten mit einer zuverlässigen Kraft, die den Empfangsbereich verwaltet („Rezeptionist“). Best Of You trägt Sorge, dass der Rezeptionist (m/w) über eine für diese Position angemessene Ausbildung oder Vorerfahrung verfügt und zuverlässig ist. Eine Ausbildung in einem medizinischen Fachberuf wird nicht zugesagt.
 
-2. Zu den Aufgaben und Dienstleistungen des Rezeptionisten („Rezeptionsdienstleistungen“) gehö- ren:
+2. Zu den Aufgaben und Dienstleistungen des Rezeptionistin („Rezeptionsdienstleistungen") gehören:
 
-3. Besetzung des Empfangstresens und Begrüßung von Patienten und Besuchern der Praxisräumlichkei- ten,
-4. Unterstützung des Patiententermin-Managements (siehe Ziff. 12).
-5. Administrative Aufnahme von Stammdaten zum Import in die eigene (elektronische) Behandlungsdo- kumentation des Belegarztes,
+3. Besetzung des Empfangstresens und Begrüßung von Patienten und Besuchern der Praxisräumlichkeiten,
+4. Unterstützung des Patienten-Termin-Managements (siehe Ziff. 12).
+5. Administrative Aufnahme von Stammdaten zum Import in die eigene (elektronische) Behandlungsdokumentation des Belegarztes,
 6. Austeilen von Standard-Anamnese-Fragebögen an Patienten (z.B. Fragen nach Allergien, Impfstatus) und Weiterleitung erhobener Daten an den Belegarzt,
-7. Formulargestützte Einholung notwendiger Datenschutzeinwilligungen sowie Einwilligungen und Er- klärungen für Zwecke der Honorarabrechnung,
+7. Formulargestützte Einholung notwendiger Datenschutzeinwilligungen sowie Einwilligungen und Erklärungen für Zwecke der Honorarabrechnung,
 
-8. Bei Direktzahlung des ärztlichen Behandlungshonorars am Empfangstresen: Funktion als „Kassie- rer“ inkl. Hilfestellung bei elektronischer Zahlung am Terminal (EC-Karte, Kreditkarte).
+8. Bei Direktzahlung des ärztlichen Behandlungshonorars am Empfangstresen: Funktion als „Kassierer" inkl. Hilfestellung bei elektronischer Zahlung am Terminal (EC-Karte, Kreditkarte).
 
 9. Folgende Tätigkeiten, (ohne darauf beschränkt zu sein), gehören nicht zu den Rezeptionsdienst- leistungen und der Rezeptionist ist angewiesen, nicht in dieser Weise tätig zu sein:
 10. Aufnahme von Patientenanamnesen (mit Ausnahme der administrativen Tätigkeit des Austeilens und Einsammelns von Fragebögen),
-11. Erläuterung bzw. Besprechung des Ablaufs bzw. Verlaufs oder der Nachsorge von Medizinisch-ästhe- tischen Behandlungen,
-12. Jede medizinische Assistenz bzw. Kontakt zu Patienten im Kontext der Durchführung der Medizi- nisch-ästhetischen Behandlungen,
+11. Erläuterung bzw. Besprechung des Ablaufs bzw. Verlaufs oder der Nachsorge von medizinisch-ästhetischen Behandlungen,
+12. Jede medizinische Assistenz bzw. Kontakt zu Patienten im Kontext der Durchführung der medizinisch-ästhetischen Behandlungen,
 13. Beteiligung an medizinischen Aufklärungen (formularbasiert und/oder als Patientengespräch) und/oder an der Einholung der korrespondierenden Einwilligungen (i.S.v. §§ 630d, 630e BGB; § 9 MBO/Ä),
 14. Dokumentation der ärztlichen Behandlung (i.S.v. §§ 630f BGB, § 10 MBO/Ä),
-15. Ausstellen ärztlicher Bescheinigungen (wie z.B. AU-Bescheinigung, Rezepte für Medizinische Arz- neimittel).
+15. Ausstellen ärztlicher Bescheinigungen (wie z.B. AU-Bescheinigung, Rezepte für medizinische Arzneimittel).
 
 16. Der Belegarzt ist gegenüber dem Rezeptionisten nicht weisungsbefugt. Der Belegarzt wird den Rezeptionisten mit der gebotenen Professionalität gegenübertreten; Best Of You trägt Sorge, dass der Rezeptionist sich ebenso verhält. Die Auswahl und Einplanung der konkreten Person, die am jeweiligen Belegungstag des Belegarztes tätig ist, verbleibt allein in der Zuständigkeit von Best Of You.
 
 ### Buchung von Belegungstagen
 
-1. Der Belegarzt teilt Best Of You (per E-Mail oder per anderer geeigneter – von den Parteien ggfs. festzulegen- der – Kommunikation) mit einem Vorlauf von mindestens 30 Tagen mit, welche/n Belegungstag/e der Belegarzt buchen möchte. Best Of You bestätigt Terminwünsche innerhalb von 5 Tagen, sofern die gewünschten Belegtage einplanbar sind und noch entsprechende Vakanzen bestehen. Die Parteien können für einen vorbestimmten Zeitraum bestimmte (Wochen)Tage fix einplanen.
+1. Der Belegarzt teilt Best Of You (per E-Mail oder per anderer geeigneter – von den Parteien ggfs. festzulegender – Kommunikation) mit einem Vorlauf von mindestens 30 Tagen mit, welche/n Belegungstag/e der Belegarzt buchen möchte. Best Of You bestätigt Terminwünsche innerhalb von 5 Tagen, sofern die gewünschten Belegtage einplanbar sind und noch entsprechende Vakanzen bestehen. Die Parteien können für einen vorbestimmten Zeitraum bestimmte (Wochen)Tage fix einplanen.
 
-2. Ein Belegungstag ist immer ein ganzer Arbeits- bzw. Werktag. Eine Stückelung von Belegungsta- gen in halbe Tage ist nur nach Rücksprache und Freigabe durch Best Of You möglich.
+2. Ein Belegungstag ist immer ein ganzer Arbeits- bzw. Werktag. Eine Stückelung von Belegungstagen in halben Tagen ist nur nach Rücksprache und Freigabe durch Best Of You möglich.
 
 3. Angefragte und bestätigte bzw. fix vereinbarte Belegungstage sind verbindlich. Ein Anspruch des Belegarztes auf Stornierung besteht nur, wenn diese mindestens 7 Tage vor dem Datum des betreffenden Belegungstages („Belegungstag- Stornierungsfrist“) durch schriftliche Mitteilung (E-Mail oder Tele- fonnachricht) an Best Of You erfolgt. Ansonsten verbleibt es bei der Verbindlichkeit auch im Falle einer vom Belegarzt nicht zu vertretenden Verhinderung mit Ausnahme von Fällen höherer Gewalt (i.S.v. Naturkatastrophen, politischen Unruhen, erzwungener Schließung von Arztpraxen z.B. wegen behördlich festgestellter Pandemie von nationaler Tragweite). Ist Best Of You nicht in der Lage, einen nach Ablauf der Belegungstag- Stornierungsfrist abgesagten oder vom Belegarzt nicht in Anspruch genommenen Belegungstag anderweitig an einen anderen Belegarzt zu vergeben, bleibt der Belegarzt insoweit zur Zahlung der Beleg-Vergütung gem. Ziff. 18 verpflichtet.
 
