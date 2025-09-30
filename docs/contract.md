@@ -324,22 +324,22 @@ im Folgenden „Auftragsverarbeiter“
 
 ABSCHNITT I
 Klausel 1: Zweck und Anwendungsbereich
-	•	Mit diesen Standardvertragsklauseln (im Folgenden „Klauseln“) soll die Einhaltung von Ar- tikel 28 Absätze 3 und 4 der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung perso- nenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung) sichergestellt werden.
-1. Die in Anhang I aufgeführten Verantwortlichen und Auftragsverarbeiter haben diesen Klau- seln zugestimmt, um die Einhaltung von Artikel 28 Absätze 3 und 4 der Verordnung (EU) 2016/679 und/oder Artikel 29 Absätze 3 und 4 der Verordnung (EU) 2018/1725 zu gewähr- leisten.
-2. Diese Klauseln gelten für die Verarbeitung personenbezogener Daten gemäß Anhang II.
-3. Die Anhänge I bis IV sind Bestandteil der Klauseln.
-4. Diese Klauseln gelten unbeschadet der Verpflichtungen, denen der Verantwortliche gemäß der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 unterliegt.
-5. Diese Klauseln stellen für sich allein genommen nicht sicher, dass die Verpflichtungen im Zusammenhang mit internationalen Datenübermittlungen gemäß Kapitel V der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 erfüllt werden.
+1. Mit diesen Standardvertragsklauseln (im Folgenden „Klauseln") soll die Einhaltung von Ar- tikel 28 Absätze 3 und 4 der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung perso- nenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung) sichergestellt werden.
+2. Die in Anhang I aufgeführten Verantwortlichen und Auftragsverarbeiter haben diesen Klau- seln zugestimmt, um die Einhaltung von Artikel 28 Absätze 3 und 4 der Verordnung (EU) 2016/679 und/oder Artikel 29 Absätze 3 und 4 der Verordnung (EU) 2018/1725 zu gewähr- leisten.
+3. Diese Klauseln gelten für die Verarbeitung personenbezogener Daten gemäß Anhang II.
+4. Die Anhänge I bis IV sind Bestandteil der Klauseln.
+5. Diese Klauseln gelten unbeschadet der Verpflichtungen, denen der Verantwortliche gemäß der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 unterliegt.
+6. Diese Klauseln stellen für sich allein genommen nicht sicher, dass die Verpflichtungen im Zusammenhang mit internationalen Datenübermittlungen gemäß Kapitel V der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 erfüllt werden.
 
 Klausel 2: Unabänderbarkeit der Klauseln
-	•	Die Parteien verpflichten sich, die Klauseln nicht zu ändern, es sei denn, zur Ergänzung oder Aktualisierung der in den Anhängen angegebenen Informationen.
-6. Dies hindert die Parteien nicht daran die in diesen Klauseln festgelegten Standardvertrags- klauseln in einen umfangreicheren Vertrag aufzunehmen und weitere Klauseln oder zusätzli- che Garantien hinzuzufügen, sofern diese weder unmittelbar noch mittelbar im Widerspruch zu den Klauseln stehen oder die Grundrechte oder Grundfreiheiten der betroffenen Personen beschneiden.
+1. Die Parteien verpflichten sich, die Klauseln nicht zu ändern, es sei denn, zur Ergänzung oder Aktualisierung der in den Anhängen angegebenen Informationen.
+2. Dies hindert die Parteien nicht daran die in diesen Klauseln festgelegten Standardvertrags- klauseln in einen umfangreicheren Vertrag aufzunehmen und weitere Klauseln oder zusätzli- che Garantien hinzuzufügen, sofern diese weder unmittelbar noch mittelbar im Widerspruch zu den Klauseln stehen oder die Grundrechte oder Grundfreiheiten der betroffenen Personen beschneiden.
 
 
 Klausel 3: Auslegung
-	•	Werden in diesen Klauseln die in der Verordnung (EU) 2016/679 bzw. der Verordnung (EU) 2018/1725 definierten Begriffe verwendet, so haben diese Begriffe dieselbe Bedeutung wie in der betreffenden Verordnung.
-7. Diese Klauseln sind im Lichte der Bestimmungen der Verordnung (EU) 2016/679 bzw. der Verordnung (EU) 2018/1725 auszulegen.
-8. Diese Klauseln dürfen nicht in einer Weise ausgelegt werden, die den in der Verordnung (EU) 2016/679 oder der Verordnung (EU) 2018/1725 vorgesehenen Rechten und Pflichten zuwi- derläuft oder die Grundrechte oder Grundfreiheiten der betroffenen Personen beschneidet.
+1. Werden in diesen Klauseln die in der Verordnung (EU) 2016/679 bzw. der Verordnung (EU) 2018/1725 definierten Begriffe verwendet, so haben diese Begriffe dieselbe Bedeutung wie in der betreffenden Verordnung.
+2. Diese Klauseln sind im Lichte der Bestimmungen der Verordnung (EU) 2016/679 bzw. der Verordnung (EU) 2018/1725 auszulegen.
+3. Diese Klauseln dürfen nicht in einer Weise ausgelegt werden, die den in der Verordnung (EU) 2016/679 oder der Verordnung (EU) 2018/1725 vorgesehenen Rechten und Pflichten zuwi- derläuft oder die Grundrechte oder Grundfreiheiten der betroffenen Personen beschneidet.
 
 
 Klausel 4: Vorrang
@@ -352,21 +352,21 @@ Klausel 6: Beschreibung der Verarbeitung
 Die Einzelheiten der Verarbeitungsvorgänge, insbesondere die Kategorien personenbezoge- ner Daten und die Zwecke, für die die personenbezogenen Daten im Auftrag des Verantwort- lichen verarbeitet werden, sind in Anhang II aufgeführt.
 
 Klausel 7: Pflichten der Parteien
-	•	Weisungen
+1. Weisungen
 9. Der Auftragsverarbeiter verarbeitet personenbezogene Daten nur auf dokumentierte Weisung des Verantwortlichen, es sei denn, er ist nach Unionsrecht oder nach dem Recht eines Mit- gliedstaats, dem er unterliegt, zur Verarbeitung verpflichtet. In einem solchen Fall teilt der Auftragsverarbeiter dem Verantwortlichen diese rechtlichen Anforderungen vor der Verarbei- tung mit, sofern das betreffende Recht dies nicht wegen eines wichtigen öffentlichen Interes- ses verbietet. Der Verantwortliche kann während der gesamten Dauer der Verarbeitung per- sonenbezogener Daten weitere Weisungen erteilen. Diese Weisungen sind stets zu dokumen- tieren.
 10. Der Auftragsverarbeiter informiert den Verantwortlichen unverzüglich, wenn er der Auffas- sung ist, dass vom Verantwortlichen erteilte Weisungen gegen die Verordnung (EU) 2016/679, die Verordnung (EU) 2018/1725 oder geltende Datenschutzbestimmungen der Union oder der Mitgliedstaaten verstoßen.
 11. Zweckbindung
 Der Auftragsverarbeiter verarbeitet die personenbezogenen Daten nur für den/die in Anhang II genannten spezifischen Zweck(e), sofern er keine weiteren Weisungen des Verantwortli- chen erhält.
-	•	Dauer der Verarbeitung personenbezogener Daten
+2. Dauer der Verarbeitung personenbezogener Daten
 Die Daten werden vom Auftragsverarbeiter nur für die in Anhang II angegebene Dauer ver- arbeitet.
-	•	Sicherheit der Verarbeitung
+3. Sicherheit der Verarbeitung
 12. Der Auftragsverarbeiter ergreift mindestens die in Anhang III aufgeführten technischen und organisatorischen Maßnahmen, um die Sicherheit der personenbezogenen Daten zu gewähr- leisten. Dies umfasst den Schutz der Daten vor einer Verletzung der Sicherheit, die, ob unbe- absichtigt oder unrechtmäßig, zur Vernichtung, zum Verlust, zur Veränderung oder zur unbe- fugten Offenlegung von beziehungsweise zum unbefugten Zugang zu den Daten führt (im Folgenden „Verletzung des Schutzes personenbezogener Daten“). Bei der Beurteilung des angemessenen Schutzniveaus tragen die Parteien dem Stand der Technik, den Implementie- rungskosten, der Art, dem Umfang, den Umständen und den Zwecken der Verarbeitung sowie den für die betroffenen Personen verbundenen Risiken gebührend Rechnung.
 13. Der Auftragsverarbeiter gewährt seinem Personal nur insoweit Zugang zu den personenbezo- genen Daten, die Gegenstand der Verarbeitung sind, als dies für die Durchführung, Verwal- tung und Überwachung des Vertrags unbedingt erforderlich ist. Der Auftragsverarbeiter ge- währleistet, dass sich die zur Verarbeitung der erhaltenen personenbezogenen Daten befugten Personen zur Vertraulichkeit verpflichtet haben oder einer angemessenen gesetzlichen Ver- schwiegenheitspflicht unterliegen.
 14. Sensible Daten
 Falls die Verarbeitung personenbezogene Daten betrifft, aus denen die rassische oder ethni- sche Herkunft, politische Meinungen, religiöse oder weltanschauliche Überzeugungen oder die Gewerkschaftszugehörigkeit hervorgehen, oder die genetische Daten oder biometrische Daten zum Zweck der eindeutigen Identifizierung einer natürlichen Person, Daten über die Gesundheit, das Sexualleben oder die sexuelle Ausrichtung einer Person oder Daten über
 
 strafrechtliche Verurteilungen und Straftaten enthalten (im Folgenden „sensible Daten“), wendet der Auftragsverarbeiter spezielle Beschränkungen und/oder zusätzlichen Garantien an.
-	•	Dokumentation und Einhaltung der Klauseln
+4. Dokumentation und Einhaltung der Klauseln
 15. Die Parteien müssen die Einhaltung dieser Klauseln nachweisen können.
 16. Der Auftragsverarbeiter bearbeitet Anfragen des Verantwortlichen bezüglich der Verarbei- tung von Daten gemäß diesen Klauseln umgehend und in angemessener Weise.
 17. Der Auftragsverarbeiter stellt dem Verantwortlichen alle Informationen zur Verfügung, die für den Nachweis der Einhaltung der in diesen Klauseln festgelegten und unmittelbar aus der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 hervorgehenden Pflichten erforderlich sind. Auf Verlangen des Verantwortlichen gestattet der Auftragsverar- beiter ebenfalls die Prüfung der unter diese Klauseln fallenden Verarbeitungstätigkeiten in angemessenen Abständen oder bei Anzeichen für eine Nichteinhaltung und trägt zu einer sol- chen Prüfung bei. Bei der Entscheidung über eine Überprüfung oder Prüfung kann der Ver- antwortliche einschlägige Zertifizierungen des Auftragsverarbeiters berücksichtigen.
@@ -379,38 +379,38 @@ strafrechtliche Verurteilungen und Straftaten enthalten (im Folgenden „sensibl
 24. Der Auftragsverarbeiter haftet gegenüber dem Verantwortlichen in vollem Umfang dafür, dass der Unterauftragsverarbeiter seinen Pflichten gemäß dem mit dem Auftragsverarbeiter
 
 geschlossenen Vertrag nachkommt. Der Auftragsverarbeiter benachrichtigt den Verantwort- lichen, wenn der Unterauftragsverarbeiter seine vertraglichen Pflichten nicht erfüllt.
-	•	Der Auftragsverarbeiter vereinbart mit dem Unterauftragsverarbeiter eine Drittbegünstigten- klausel, wonach der Verantwortliche – im Falle, dass der Auftragsverarbeiter faktisch oder rechtlich nicht mehr besteht oder zahlungsunfähig ist – das Recht hat, den Untervergabever- trag zu kündigen und den Unterauftragsverarbeiter anzuweisen, die personenbezogenen Daten zu löschen oder zurückzugeben.
+5. Der Auftragsverarbeiter vereinbart mit dem Unterauftragsverarbeiter eine Drittbegünstigten- klausel, wonach der Verantwortliche – im Falle, dass der Auftragsverarbeiter faktisch oder rechtlich nicht mehr besteht oder zahlungsunfähig ist – das Recht hat, den Untervergabever- trag zu kündigen und den Unterauftragsverarbeiter anzuweisen, die personenbezogenen Daten zu löschen oder zurückzugeben.
 25. Internationale Datenübermittlungen
 26. Jede Übermittlung von Daten durch den Auftragsverarbeiter an ein Drittland oder eine inter- nationale Organisation erfolgt ausschließlich auf der Grundlage dokumentierter Weisungen des Verantwortlichen oder zur Einhaltung einer speziellen Bestimmung nach dem Unions- recht oder dem Recht eines Mitgliedstaats, dem der Auftragsverarbeiter unterliegt, und muss mit Kapitel V der Verordnung (EU) 2016/679 oder der Verordnung (EU) 2018/1725 im Ein- klang stehen.
 27. Der Verantwortliche erklärt sich damit einverstanden, dass in Fällen, in denen der Auf- tragsverarbeiter einen Unterauftragsverarbeiter gemäß Klausel 7.7 für die Durchführung be- stimmter Verarbeitungstätigkeiten (im Auftrag des Verantwortlichen) in Anspruch nimmt und diese Verarbeitungstätigkeiten eine Übermittlung personenbezogener Daten im Sinne von Ka- pitel V der Verordnung (EU) 2016/679 beinhalten, der Auftragsverarbeiter und der Unterauf- tragsverarbeiter die Einhaltung von Kapitel V der Verordnung (EU) 2016/679 sicherstellen können, indem sie Standardvertragsklauseln verwenden, die von der Kommission gemäß Ar- tikel 46 Absatz 2 der Verordnung (EU) 2016/679 erlassen wurden, sofern die Voraussetzun- gen für die Anwendung dieser Standardvertragsklauseln erfüllt sind.
 
 
 Klausel 8: Unterstützung des Verantwortlichen
-	•	Der Auftragsverarbeiter unterrichtet den Verantwortlichen unverzüglich über jeden Antrag, den er von der betroffenen Person erhalten hat. Er beantwortet den Antrag nicht selbst, es sei denn, er wurde vom Verantwortlichen dazu ermächtigt.
+1. Der Auftragsverarbeiter unterrichtet den Verantwortlichen unverzüglich über jeden Antrag, den er von der betroffenen Person erhalten hat. Er beantwortet den Antrag nicht selbst, es sei denn, er wurde vom Verantwortlichen dazu ermächtigt.
 28. Unter Berücksichtigung der Art der Verarbeitung unterstützt der Auftragsverarbeiter den Ver- antwortlichen bei der Erfüllung von dessen Pflicht, Anträge betroffener Personen auf Aus- übung ihrer Rechte zu beantworten. Bei der Erfüllung seiner Pflichten gemäß den Buchstaben a und b befolgt der Auftragsverarbeiter die Weisungen des Verantwortlichen.
 29. Abgesehen von der Pflicht des Auftragsverarbeiters, den Verantwortlichen gemäß Klausel 8 Buchstabe b zu unterstützen, unterstützt der Auftragsverarbeiter unter Berücksichtigung der Art der Datenverarbeitung und der ihm zur Verfügung stehenden Informationen den Verant- wortlichen zudem bei der Einhaltung der folgenden Pflichten:
 30. Pflicht zur Durchführung einer Abschätzung der Folgen der vorgesehenen Verarbei- tungsvorgänge für den Schutz personenbezogener Daten (im Folgenden „Datenschutz- Folgenabschätzung“), wenn eine Form der Verarbeitung voraussichtlich ein hohes Ri- siko für die Rechte und Freiheiten natürlicher Personen zur Folge hat;
 31. Pflicht zur Konsultation der zuständigen Aufsichtsbehörde(n) vor der Verarbeitung, wenn aus einer Datenschutz-Folgenabschätzung hervorgeht, dass die Verarbeitung ein hohes Risiko zur Folge hätte, sofern der Verantwortliche keine Maßnahmen zur Ein- dämmung des Risikos trifft;
 
-	•	Pflicht zur Gewährleistung, dass die personenbezogenen Daten sachlich richtig und auf dem neuesten Stand sind, indem der Auftragsverarbeiter den Verantwortlichen unver- züglich unterrichtet, wenn er feststellt, dass die von ihm verarbeiteten personenbezoge- nen Daten unrichtig oder veraltet sind;
+2. Pflicht zur Gewährleistung, dass die personenbezogenen Daten sachlich richtig und auf dem neuesten Stand sind, indem der Auftragsverarbeiter den Verantwortlichen unver- züglich unterrichtet, wenn er feststellt, dass die von ihm verarbeiteten personenbezoge- nen Daten unrichtig oder veraltet sind;
 32. Verpflichtungen gemäß Artikel 32 der Verordnung (EU) 2016/679.
 33. Die Parteien legen in Anhang III die geeigneten technischen und organisatorischen Maßnah- men zur Unterstützung des Verantwortlichen durch den Auftragsverarbeiter bei der Anwen- dung dieser Klausel sowie den Anwendungsbereich und den Umfang der erforderlichen Un- terstützung fest.
 Klausel 9: Meldung von Verletzungen des Schutzes personenbezogener Daten
 Im Falle einer Verletzung des Schutzes personenbezogener Daten arbeitet der Auftragsverar- beiter mit dem Verantwortlichen zusammen und unterstützt ihn entsprechend, damit der Ver- antwortliche seinen Verpflichtungen gemäß den Artikeln 33 und 34 der Verordnung (EU) 2016/679 oder gegebenenfalls den Artikeln 34 und 35 der Verordnung (EU) 2018/1725 nach- kommen kann, wobei der Auftragsverarbeiter die Art der Verarbeitung und die ihm zur Ver- fügung stehenden Informationen berücksichtigt.
-	•	Verletzung des Schutzes der vom Verantwortlichen verarbeiteten Daten
+1. Verletzung des Schutzes der vom Verantwortlichen verarbeiteten Daten
 Im Falle einer Verletzung des Schutzes personenbezogener Daten im Zusammenhang mit den vom Verantwortlichen verarbeiteten Daten unterstützt der Auftragsverarbeiter den Verant- wortlichen wie folgt:
-	•	bei der unverzüglichen Meldung der Verletzung des Schutzes personenbezogener Daten an die zuständige(n) Aufsichtsbehörde(n), nachdem dem Verantwortlichen die Verletzung be- kannt wurde, sofern relevant (es sei denn, die Verletzung des Schutzes personenbezogener Daten führt voraussichtlich nicht zu einem Risiko für die persönlichen Rechte und Freiheiten natürlicher Personen);
+	bei der unverzüglichen Meldung der Verletzung des Schutzes personenbezogener Daten an die zuständige(n) Aufsichtsbehörde(n), nachdem dem Verantwortlichen die Verletzung be- kannt wurde, sofern relevant (es sei denn, die Verletzung des Schutzes personenbezogener Daten führt voraussichtlich nicht zu einem Risiko für die persönlichen Rechte und Freiheiten natürlicher Personen);
 34. bei der Einholung der folgenden Informationen, die gemäß Artikel 33 Absatz 3 der Verord- nung (EU) 2016/679 in der Meldung des Verantwortlichen anzugeben sind, wobei diese In- formationen mindestens Folgendes umfassen müssen:
 35. die Art der personenbezogenen Daten, soweit möglich, mit Angabe der Kategorien und der ungefähren Zahl der betroffenen Personen sowie der Kategorien und der ungefähren Zahl der betroffenen personenbezogenen Datensätze;
 36. die wahrscheinlichen Folgen der Verletzung des Schutzes personenbezogener Daten;
 37. die vom Verantwortlichen ergriffenen oder vorgeschlagenen Maßnahmen zur Behebung der Verletzung des Schutzes personenbezogener Daten und gegebenenfalls Maßnahmen zur Abmilderung ihrer möglichen nachteiligen Auswirkungen.
 Wenn und soweit nicht alle diese Informationen zur gleichen Zeit bereitgestellt werden kön- nen, enthält die ursprüngliche Meldung die zu jenem Zeitpunkt verfügbaren Informationen, und weitere Informationen werden, sobald sie verfügbar sind, anschließend ohne unangemes- sene Verzögerung bereitgestellt;
-	•	bei der Einhaltung der Pflicht gemäß Artikel 34 der Verordnung (EU) 2016/679, die be- troffene Person unverzüglich von der Verletzung des Schutzes personenbezogener Daten zu
+	bei der Einhaltung der Pflicht gemäß Artikel 34 der Verordnung (EU) 2016/679, die be- troffene Person unverzüglich von der Verletzung des Schutzes personenbezogener Daten zu
 
 benachrichtigen, wenn diese Verletzung voraussichtlich ein hohes Risiko für die Rechte und Freiheiten natürlicher Personen zur Folge hat.
-	•	Verletzung des Schutzes der vom Auftragsverarbeiter verarbeiteten Daten
+2. Verletzung des Schutzes der vom Auftragsverarbeiter verarbeiteten Daten
 Im Falle einer Verletzung des Schutzes personenbezogener Daten im Zusammenhang mit den vom Auftragsverarbeiter verarbeiteten Daten meldet der Auftragsverarbeiter diese dem Ver- antwortlichen unverzüglich, nachdem ihm die Verletzung bekannt wurde. Diese Meldung muss zumindest folgende Informationen enthalten:
-	•	eine Beschreibung der Art der Verletzung (möglichst unter Angabe der Kategorien und der ungefähren Zahl der betroffenen Personen und der ungefähren Zahl der betroffenen Datens- ätze);
+	eine Beschreibung der Art der Verletzung (möglichst unter Angabe der Kategorien und der ungefähren Zahl der betroffenen Personen und der ungefähren Zahl der betroffenen Datens- ätze);
 38. Kontaktdaten einer Anlaufstelle, bei der weitere Informationen über die Verletzung des Schut- zes personenbezogener Daten eingeholt werden können;
 39. die voraussichtlichen Folgen und die ergriffenen oder vorgeschlagenen Maßnahmen zur Be- hebung der Verletzung des Schutzes personenbezogener Daten, einschließlich Maßnahmen zur Abmilderung ihrer möglichen nachteiligen Auswirkungen.
 Wenn und soweit nicht alle diese Informationen zur gleichen Zeit bereitgestellt werden kön- nen, enthält die ursprüngliche Meldung die zu jenem Zeitpunkt verfügbaren Informationen, und weitere Informationen werden, sobald sie verfügbar sind, anschließend ohne unangemes- sene Verzögerung bereitgestellt.
@@ -419,17 +419,17 @@ Die Parteien legen in Anhang III alle sonstigen Angaben fest, die der Auftragsve
 
 ABSCHNITT III SCHLUSSBESTIMMUNGEN
 Klausel 10: Verstöße gegen die Klauseln und Beendigung des Vertrags
-	•	Falls der Auftragsverarbeiter seinen Pflichten gemäß diesen Klauseln nicht nachkommt, kann der Verantwortliche – unbeschadet der Bestimmungen der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 – den Auftragsverarbeiter anweisen, die Verarbei- tung personenbezogener Daten auszusetzen, bis er diese Klauseln einhält oder der Vertrag beendet ist. Der Auftragsverarbeiter unterrichtet den Verantwortlichen unverzüglich, wenn er aus welchen Gründen auch immer nicht in der Lage ist, diese Klauseln einzuhalten.
+1. Falls der Auftragsverarbeiter seinen Pflichten gemäß diesen Klauseln nicht nachkommt, kann der Verantwortliche – unbeschadet der Bestimmungen der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 – den Auftragsverarbeiter anweisen, die Verarbei- tung personenbezogener Daten auszusetzen, bis er diese Klauseln einhält oder der Vertrag beendet ist. Der Auftragsverarbeiter unterrichtet den Verantwortlichen unverzüglich, wenn er aus welchen Gründen auch immer nicht in der Lage ist, diese Klauseln einzuhalten.
 40. Der Verantwortliche ist berechtigt, den Vertrag zu kündigen, soweit er die Verarbeitung per- sonenbezogener Daten gemäß diesen Klauseln betrifft, wenn
 41. der Verantwortliche die Verarbeitung personenbezogener Daten durch den Auftragsver- arbeiter gemäß Buchstabe a ausgesetzt hat und die Einhaltung dieser Klauseln nicht in- nerhalb einer angemessenen Frist, in jedem Fall aber innerhalb eines Monats nach der Aussetzung, wiederhergestellt wurde;
 42. der Auftragsverarbeiter in erheblichem Umfang oder fortdauernd gegen diese Klauseln verstößt oder seine Verpflichtungen gemäß der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 nicht erfüllt;
 
-	•	der Auftragsverarbeiter einer bindenden Entscheidung eines zuständigen Gerichts oder der zuständigen Aufsichtsbehörde(n), die seine Pflichten gemäß diesen Klauseln, der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 zum Gegenstand hat, nicht nachkommt.
+	der Auftragsverarbeiter einer bindenden Entscheidung eines zuständigen Gerichts oder der zuständigen Aufsichtsbehörde(n), die seine Pflichten gemäß diesen Klauseln, der Verordnung (EU) 2016/679 und/oder der Verordnung (EU) 2018/1725 zum Gegenstand hat, nicht nachkommt.
 43. Der Auftragsverarbeiter ist berechtigt, den Vertrag zu kündigen, soweit er die Verarbeitung personenbezogener Daten gemäß diesen Klauseln betrifft, wenn der Verantwortliche auf der Erfüllung seiner Anweisungen besteht, nachdem er vom Auftragsverarbeiter darüber in Kenntnis gesetzt wurde, dass seine Anweisungen gegen geltende rechtliche Anforderungen gemäß Klausel 7.1 Buchstabe b verstoßen.
 44. Nach Beendigung des Vertrags löscht der Auftragsverarbeiter nach Wahl des Verantwortli- chen alle im Auftrag des Verantwortlichen verarbeiteten personenbezogenen Daten und be- scheinigt dem Verantwortlichen, dass dies erfolgt ist, oder er gibt alle personenbezogenen Daten an den Verantwortlichen zurück und löscht bestehende Kopien, sofern nicht nach dem Unionsrecht oder dem Recht der Mitgliedstaaten eine Verpflichtung zur Speicherung der per- sonenbezogenen Daten besteht. Bis zur Löschung oder Rückgabe der Daten gewährleistet der Auftragsverarbeiter weiterhin die Einhaltung dieser Klauseln.
 
 ANHANG I: Liste der Parteien
-	•	Verantwortlicher:
+1. Verantwortlicher:
 
 Name
 xxxx
@@ -440,7 +440,7 @@ Dr. med. XXXX Privatärztlicher Belegarzt
 XXX(E-Mail) 
 Unterschrift und Beitrittsdatum
 
-	•	Auftragsverarbeiter:
+2. Auftragsverarbeiter:
 
 Name
 Haddad und Shubei Management GbR
@@ -453,7 +453,7 @@ Unterschrift und Beitrittsdatum
 
 
 ANHANG II: Beschreibung der Verarbeitung
-	•	Kategorien betroffener Personen, deren personenbezogene Daten verarbeitet werden:
+1. Kategorien betroffener Personen, deren personenbezogene Daten verarbeitet werden:
 45. Potentielle Patienten des Verantwortlichen, die zu einer Terminvereinbarung anrufen;
 46. Patienten des Verantwortlichen.
 47. Kategorien personenbezogener Daten, die verarbeitet werden:
@@ -466,7 +466,7 @@ ANHANG II: Beschreibung der Verarbeitung
 54. Daten, die im Zusammenhang mit den Standard-Anamnese-Fragebögen erhoben werden (z.B. Vorerkrankungen, Allergien, Unverträglichkeiten)
 55. Art der Verarbeitung:
 Erheben, Speichern und Übermittlung von Daten im Rahmen des in Nummer 5. beschrie- benen Zwecks.
-	•	Zwecke, für den/die die personenbezogenen Daten im Auftrag des Verantwortlichen verarbei- tet werden
+2. Zwecke, für den/die die personenbezogenen Daten im Auftrag des Verantwortlichen verarbei- tet werden
 56. Einplanung und Vereinbarungen von Vorstellungs- und Behandlungsterminen von Patien- ten mit dem Belegarzt abhängig von den Vakanzen des Belegarztes (je nach seinen Bele- gungstagen) und den Patientenwünschen;
 57. Betrieb einer Webseite mit Startseite und einer individuellen Seite über die Patienten im Internet Termine mit dem Belegarzt vereinbaren können;
 58. Austeilen von Standard-Anamnese-Fragebögen an Patienten und Weiterleitung erhobener Daten an den Belegarzt;
@@ -474,11 +474,11 @@ Erheben, Speichern und Übermittlung von Daten im Rahmen des in Nummer 5. beschr
 60. Erstellung der Honorarabrechnungen für die vom Belegarzt an den Patienten erbrachten Leistungen;
 61. Funktion als „Kassierer“ inkl. Hilfestellung bei elektronischer Zahlung am Terminal (EC- Karte, Kreditkarte).
 
-	•	Dauer der Verarbeitung
+3. Dauer der Verarbeitung
 Die Dauer der Verarbeitung ist identisch mit der Laufzeit des zugrundeliegenden Dienst- leistungsvertrages. Sofern in diesem Vertrag nichts anderes vereinbart wurde, gelten die gleichen Kündigungsrechte und -voraussetzungen wie im zugrundeliegenden Vertrag über die Belegung und Nutzung von Praxisräumlichkeiten und Infrastruktur für ärztliche (me- dizinisch-ästhetische) Behandlungen.
 
 Bei der Verarbeitung durch (Unter-)Auftragsverarbeiter sind auch Gegenstand, Art und Dauer der Verarbeitung anzugeben.
-	•	Unterauftragsverarbeiter
+4. Unterauftragsverarbeiter
 62. Zahlungsdienstleister (z.B. wie TeleCash)
 63. Kategorien betroffener Personen, deren personenbezogene Daten verarbeitet werden:
 64. Patienten des Verantwortlichen.
@@ -495,7 +495,7 @@ Bei der Verarbeitung durch (Unter-)Auftragsverarbeiter sind auch Gegenstand, Art
 
 ANHANG III:	Technische und organisatorische Maßnahmen, einschließlich zur Ge- währleistung der Sicherheit der Daten
 Beschreibung der von dem/den Verantwortlichen ergriffenen technischen und organisatorischen Sicherheitsmaßnahmen (einschließlich aller relevanten Zertifizierungen) zur Gewährleistung ei- nes angemessenen Schutzniveaus unter Berücksichtigung der Art, des Umfangs, der Umstände und des Zwecks der Verarbeitung sowie der Risiken für die Rechte und Freiheiten natürlicher Perso- nen Beispiele für mögliche Maßnahmen:
-	•	Maßnahmen der Pseudonymisierung und Verschlüsselung personenbezogener Daten
+1. Maßnahmen der Pseudonymisierung und Verschlüsselung personenbezogener Daten
 75. Maßnahmen zur fortdauernden Sicherstellung der Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme und Dienste im Zusammenhang mit der Verarbeitung
 76. Maßnahmen zur Sicherstellung der Fähigkeit, die Verfügbarkeit der personenbezogenen Da- ten und den Zugang zu ihnen bei einem physischen oder technischen Zwischenfall rasch wie- derherzustellen
 77. Verfahren zur regelmäßigen Überprüfung, Bewertung und Evaluierung der Wirksamkeit der technischen und organisatorischen
@@ -515,18 +515,18 @@ Beschreibung der von dem/den Verantwortlichen ergriffenen technischen und organi
 91. Maßnahmen zur Ermöglichung der Datenübertragbarkeit und zur Gewährleistung der Lö- schung
 92. Bei Datenübermittlungen an (Unter-)Auftragsverarbeiter sind auch die spezifischen techni- schen und organisatorischen Maßnahmen zu beschreiben, die der (Unter-)Auftragsverarbeiter zur Unterstützung des Verantwortlichen ergreifen muss.
 
-	•	Beschreibung der spezifischen technischen und organisatorischen Maßnahmen, die der Auf- tragsverarbeiter zur Unterstützung des Verantwortlichen ergreifen muss
+2. Beschreibung der spezifischen technischen und organisatorischen Maßnahmen, die der Auf- tragsverarbeiter zur Unterstützung des Verantwortlichen ergreifen muss
 
 
 ANHANG IV: Liste der Unterauftragsverarbeiter
 
 
-	•	Der Verantwortliche hat die Inanspruchnahme folgender Unterauftragsverarbeiter geneh- migt:
+1. Der Verantwortliche hat die Inanspruchnahme folgender Unterauftragsverarbeiter geneh- migt:
 93. Shore GmbH
 Ridlerstraße 31
 80339 München
 
-	•	FastBill GmbH
+2. FastBill GmbH
 Taunustor 1-3
 60310 Frankfurt am Main
 
@@ -550,28 +550,28 @@ Verpflichtungen strafrechtliche Folgen für die Beteiligten im Sinne des § 203 
 Anlage 5
 
 “Belegvergütung” Best Of You Aesthetics GbR:
-	•	Fixe Belegvergütung
+1. Fixe Belegvergütung
 1. Tagespauschale für einen ganzen Belegtag (> 4 Stunden):
 2. Mo – Do:	40 Euro
 3. Fr – Sa:	50 Euro
 
-	•	Halbtagespauschale (nach Absprache bis 4 Stunden):
+2. Halbtagespauschale (nach Absprache bis 4 Stunden):
 4. Mo – Do 	30 Euro
 5. Fr und Sa:	35 Euro
 
 
 2)Variable Belegvergütung % vom Umsatz ab 0- 9000 Euro
-	•	35% des Nettoumsatzes für Behandlungen mit Botulinumtoxin (ohne USt.)
+	35% des Nettoumsatzes für Behandlungen mit Botulinumtoxin (ohne USt.)
 6. 40% des Nettoumsatzes für sonstige Behandlungen (u.a. Fillern ,PRP, Fett-Weg) (ohne USt.)
 
-	•	Variable Belegvergütung % vom Umsatz 9001-12000 Euro
+3. Variable Belegvergütung % vom Umsatz 9001-12000 Euro
 7. 25% des Nettoumsatzes für Behandlungen mit Botulinumtoxin (ohne USt.)
 8. 30% des Nettoumsatzes für sonstige Behandlungen (u.a. Fillern, PRP, Fett-Weg) (ohne USt.)
 9. Variable Belegvergütung % vom Umsatz ab 12001 Euro
 10. 15% des Nettoumsatzes für Behandlungen mit Botulinumtoxin (ohne USt.)
 11. 20% des Nettoumsatzes für sonstige Behandlungen (u.a. Fillern, PRP, Fett-Weg) (ohne USt.)
 
-	•	Variable Belegvergütung ab Start gleichbleibend
+4. Variable Belegvergütung ab Start gleichbleibend
 12. Für beratene Behandlungen mit Geräten (Beratung durch den Arzt, Durchführung von Mitarbeitern von Best Of You) kann der Belegarzt Best Of You eine Rechnung in Höhe von bis zu 50 Euro netto (zzgl. USt.) je Behandlungspaket stellen.
 
 Hinweis: Die variablen Kosten, welche im Rahmen der Behandlung anfallen und die nicht in Anlage 2 bzw. 3 aufgeführt sind, sind vom jeweiligen Belegarzt selbst zu tragen (ins- besondere z.B. Botulinumtoxin, Dermal Filler, PRP-Kanülen, etc.).
@@ -588,7 +588,7 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn ("Best
 Zwischen Best of You und dem Belegarzt wurde mit Datum XXX ein Vertrag über die Belegung und Nutzung von Praxisräumlichkeiten und Infrastruktur für ärztliche (medizinisch-ästhetische) Behandlungen ("Hauptvertrag") abgeschlossen.
 Best of You ist bereit, dem Belegarzt zusätzlich die Leistungen einer privatärztlichen Verrechnungsstelle – ausschließlich in Zusammenhang mit den ärztlichen Behandlungen, die im Hauptvertrag geregelt sind – anzubieten.
 Der Belegarzt möchte diese Abrechnungsdienstleistungen von Best of You in Anspruch nehmen. Dies vorausgeschickt vereinbaren die Parteien Folgendes:
-	•	Definitionen. Die im Hauptvertrag definierten Begriffe haben die dort festgelegte Bedeu- tung, es sei denn in dieser Zusatzvereinbarung ist etwas Abweichendes vereinbart.
+1. Definitionen. Die im Hauptvertrag definierten Begriffe haben die dort festgelegte Bedeu- tung, es sei denn in dieser Zusatzvereinbarung ist etwas Abweichendes vereinbart.
 1. Vorrang der Zusatzvereinbarung. Die Bestimmungen dieser Zusatzvereinbarung gehen im Zweifel den Vereinbarungen des Hauptvertrags vor.
 2. Vertragsgegenstand. Best of You bietet dem Belegarzt Abrechnungsdienste an, einschließlich der Verarbeitung der Rechnungen auf GOÄ-Basis sowie des Einzugs der entsprechenden Ent- geltzahlungsansprüche von den Patienten für die im Rahmen des Hauptvertrags durch den Belegarzt geleisteten Sprechstunden auf GOÄ-Basis („Honorare“). Dabei erfolgt der Forderungseinzug im Namen von Best of You, aber im Auftrag des Belegarztes.
 3. Fälligkeit. Die Honorare sind von den Patienten sofort (vor dem Verlassen der Praxis) per Kartenzahlung zu begleichen. Ausnahmsweise kann die Zahlung auch bar erfolgen.
@@ -598,7 +598,7 @@ Der Belegarzt möchte diese Abrechnungsdienstleistungen von Best of You in Anspr
 7. Name des Patienten (Anschrift, Geburtsdatum und andere Personalien liegen bei Best of You bereits im Rahmen der Sprechstundenvereinbarung vor),
 8. Behandlungsdatum,
 
-	•	wenn möglich die Diagnose,
+	wenn möglich die Diagnose,
 9. die angewandten GOÄ-Ziffern für die erbrachten Einzelleistungen sowie deren Be- schreibung in Kurzform,
 10. Anzahl der erbrachten Leistungen,
 11. deren Steigerungsfaktor (ggfs. über dem 3,5-Fachen gem. individueller Vereinba- rung nach § 2 Abs. 2 GOÄ),
@@ -606,18 +606,18 @@ Der Belegarzt möchte diese Abrechnungsdienstleistungen von Best of You in Anspr
 13. anwendbare Umsatzsteuer,
 14. Einzelbeträge und Gesamtbetrag in €.
 Der Belegarzt übermittelt diese Informationen im Anschluss an die Behandlung sofort an Best of You – entweder mündlich an den anwesenden Rezeptionisten von Best of You oder (soweit verfügbar) über eine Softwareplattform unter Nutzung der darin bereitgestellten Vorlage zur Dokumentation der Sprechstunden.
-	•	Abtretungsangebot. Die Übertragung dieser Informationen an Best of You gilt als Angebot des Belegarztes, die Honorare an Best of You  abzutreten.
+2. Abtretungsangebot. Die Übertragung dieser Informationen an Best of You gilt als Angebot des Belegarztes, die Honorare an Best of You  abzutreten.
 15. Vorab-Annahme des Abtretungsangebots, Best of You nimmt hiermit schon jetzt das Angebot des Belegarztes an, die Honorare an Best of You abzutreten, so dass die jeweiligen Honorarforderungen jeweils rechtswirksam an Best of You abgetreten werden, sobald Best of You die unter Ziff. 7 aufgeführten Informationen erhalten hat.
 16. Abrechnungsstellenfunktion. Best of You fungiert als privatärztliche Abrechnungsstelle und stellt im Auftrag des Belegarztes eine Rechnung aus, die sofort fällig ist.
 17. Anwendung der GOÄ
 Die Rechnung muss GOÄ-konform sein in der Weise, dass sie – unter Annahme einer Erstattungsfähigkeit durch private Krankenversicherer (PKV) – bei der PKV formal ein- reichungsfähig wäre
 Soweit im Ausnahmefall Behandlungen durchgeführt und abgerechnet werden, die typi- scherweise nicht in Ausübung des ärztlichen Berufes erbracht werden, können freie Preise vereinbart werden.
-	•	Übergabe der Rechnung an den Patienten. Best Of You druckt die Rechnung aus und übergibt dem Patienten die Rechnung vor dem Verlassen der Praxisräume oder sendet sie diesem postalisch zu.
+3. Übergabe der Rechnung an den Patienten. Best Of You druckt die Rechnung aus und übergibt dem Patienten die Rechnung vor dem Verlassen der Praxisräume oder sendet sie diesem postalisch zu.
 18. Rechnungseinzug per Karte. Best of You zieht die Rechnung vor Verlassen der Praxisräume ein, indem Sie dem Kunden auf einem von Best of You bereit gehaltenen Kartenterminal eine Kartentransaktion in Höhe des Betrags der erstellten Rechnung ohne jeden Abzug autorisieren lässt. Das Kartenterminal akzeptiert folgende Karten:
 Debitkarten: [GiroCard, Maestro, VPay]
 Kreditkarten: [Visa, MasterCard, American Express, Diners Club]
 
-	•	Ausnahmsweise: Barinkasso. Kann ausnahmsweise keine Kartentransaktion durchge- führt werden, weil der Kunde keine passende Karte mit sich führt oder bei der Bedienung des Kartenterminals technische Schwierigkeiten auftreten, kassiert Best of You den Abrechnungsbetrag in bar. Der Barbetrag wird dem Belegarzt ggf. am Ende der Sprechstunde ausgehändigt und der Erhalt vom Belegarzt quittiert.
+4. Ausnahmsweise: Barinkasso. Kann ausnahmsweise keine Kartentransaktion durchge- führt werden, weil der Kunde keine passende Karte mit sich führt oder bei der Bedienung des Kartenterminals technische Schwierigkeiten auftreten, kassiert Best of You den Abrechnungsbetrag in bar. Der Barbetrag wird dem Belegarzt ggf. am Ende der Sprechstunde ausgehändigt und der Erhalt vom Belegarzt quittiert.
 19. Abrechnungszyklus. Alle Zahlungen, die Best Of You von den Patienten erhält, werden [monatlich] abgerechnet, dies schließt alle Zahlungen, die während eines vollen Kalendermonats eingegangen sind, ein. Die Abrechnung und Auszahlung an den Belegarzt erfolgt [in den ersten zwei Wochen des darauffolgenden Kalendermonats].
 20. Rückforderung. Werden abgerechnete und dem Belegarzt bereits ausgekehrte Zahlungen gleich aus welchem Grund aufgrund der anwendbaren zahlungsdienstrechtlichen Vor- schriften oder den Regularien der Kartenorganisationen rückabgewickelt, ist der Belegarzt verpflichtet Best of You den rückabgewickelten Betrag zu erstatten. Best of You kann diese Rückforderung von fälligen Abrechnungsbeträgen einbehalten. In diesem Fall wird Best of You die abgetretene Honorarforderung an den Belegarzt rückabtreten.
 21. Entgelt, Für die in dieser Zusatzvereinbarung geregelten Abrechnungs- und Inkassodienst- leistungen erhält Best of You vom Belegarzt (neben den im Hauptvertrag vereinbarten Entgelten) eine Vergütung in Höhe von 1,0 % vom Netto-Rechnungsbetrag.
@@ -627,7 +627,7 @@ Kreditkarten: [Visa, MasterCard, American Express, Diners Club]
 25. Diese Zusatzvereinbarung legt abschließend die zwischen den Parteien getroffenen Vereinba- rungen bezüglich des Vertragsgegenstandes fest und ersetzt alle früheren Vereinbarungen diesbezüglich. Änderungen und Ergänzungen können nur durch eine schriftliche Vereinba- rung beider Parteien erfolgen; dies gilt auch für eine Änderung dieser Schriftformklausel selbst.
 26. Sollte eine oder mehrere Bestimmungen dieser Zusatzvereinbarung unwirksam oder undurch- führbar sein oder werden, berührt dies die Wirksamkeit dieses Vertrags im Übrigen nicht. Die Parteien verpflichten sich, in einem derartigen Fall eine wirksame und durchführbare Bestim- mung an die Stelle der unwirksamen oder undurchführbaren zu setzen, die dem Geist und Zweck der zu ersetzenden Bestimmung soweit wie möglich entspricht. Dies gilt auch für et- waige Vertragslücken.
 
-	•	Diese Zusatzvereinbarung unterliegt dem Recht von Deutschland unter Ausschluss dessen Kollisionsrechts. Ausschließlicher Gerichtsstand ist Bonn.
+5. Diese Zusatzvereinbarung unterliegt dem Recht von Deutschland unter Ausschluss dessen Kollisionsrechts. Ausschließlicher Gerichtsstand ist Bonn.
 27. Dieser Vertrag wird in zwei Ausfertigungen unterzeichnet, jeweils eine davon bestimmt für Best of You und den Belegarzt.
 
 [Datum, Unterschriften]
@@ -642,7 +642,7 @@ Anlage 3
 
 “Medizinisches Verbrauchsmaterial” Best Of You Aesthetics (Aufzählung nicht abschließend):
 
-	•	Es-Kompressen unsteril 7,5x7,5 8fach
+1. Es-Kompressen unsteril 7,5x7,5 8fach
 1. diverse Einweg-Kanülen (Sterican,TSK Laboratory)
 2. Anästhesie-Creme (ELMA 25mg/g)
 3. Behandlungshandschuhe in den Größen S, M und L
