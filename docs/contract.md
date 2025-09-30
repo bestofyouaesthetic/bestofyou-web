@@ -9,33 +9,33 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 Übersicht über die vertraglichen Regelungen
 
-	•	Definitionen
-1. Vertragsgegenstand
-2. Medizinische Leistungserbringung
-3. Beziehungen zu Patienten, Patientenstamm
-4. Gebrauchsüberlassung der Praxisräumlichkeiten
-5. Gebrauchsüberlassung des Praxisinventars
-6. Gemeinsame Vorschriften für Praxisräumlichkeiten und Praxisinventars
-7. Bereitstellung von Medizinischem Verbrauchsmaterial
-8. Hygiene, Betriebsführung
-9. Rezeptionsdienstleistungen
-10. Buchung von Belegungstagen
-11. Terminplanung mit Patienten
-12. Physischer Außenauftritt, Markenlizenz, Praxisschild, Visitenkarte
-13. Allgemeine Auskünfte gegenüber dem Publikum, Internetpräsenz, soziale Medien
-14. Honorarabrechnung
-15. Fakultative Inanspruchnahme von Elementen der Leistungspalette
-16. Vereinbarkeiten, Konflikte, Compliance
-17. Vergütung der CS-Leistungspalette
-18. Versicherung
-19. Vertraulichkeit
-20. Abtretung
-21. Ärztliche Schweigepflicht, Datenschutz
-22. Laufzeit und Beendigung
-23. Haftung
-24. Praxisräumlichkeiten an weiteren Standorten
-25. Chirurgisch-ästhetische Behandlungen
-26. Sonstige Klauseln
+1. Definitionen
+2. Vertragsgegenstand
+3. Medizinische Leistungserbringung
+4. Beziehungen zu Patienten, Patientenstamm
+5. Gebrauchsüberlassung der Praxisräumlichkeiten
+6. Gebrauchsüberlassung des Praxisinventars
+7. Gemeinsame Vorschriften für Praxisräumlichkeiten und Praxisinventars
+8. Bereitstellung von Medizinischem Verbrauchsmaterial
+9. Hygiene, Betriebsführung
+10. Rezeptionsdienstleistungen
+11. Buchung von Belegungstagen
+12. Terminplanung mit Patienten
+13. Physischer Außenauftritt, Markenlizenz, Praxisschild, Visitenkarte
+14. Allgemeine Auskünfte gegenüber dem Publikum, Internetpräsenz, soziale Medien
+15. Honorarabrechnung
+16. Fakultative Inanspruchnahme von Elementen der Leistungspalette
+17. Vereinbarkeiten, Konflikte, Regelkonformität
+18. Vergütung der Best Of You-Leistungspalette
+19. Versicherung
+20. Vertraulichkeit
+21. Abtretung
+22. Ärztliche Schweigepflicht, Datenschutz
+23. Laufzeit und Beendigung
+24. Haftung
+25. Praxisräumlichkeiten an weiteren Standorten
+26. Chirurgisch-ästhetische Behandlungen
+27. Sonstige Klauseln
 
 
 ### Definitionen
