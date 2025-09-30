@@ -259,35 +259,14 @@ Best Of You hat die Option, ihr Angebot zur Nutzung von Praxisräumlichkeiten so
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Anlagen:
-Anlage 1 :	Praxisräumlichkeiten (Grundriss) Anlage 2 :	Praxisinventar
+Anlage 1 :	Praxisräumlichkeiten (Grundriss) 
+Anlage 2 :	Praxisinventar
 Anlage 3 :	Medizinisches Verbrauchsmaterial
-Anlage 4:	Vertrag über Abrechnungsdienstleistungen Anlage 5 :	Beleg-Vergütung
+Anlage 4:	Vertrag über Abrechnungsdienstleistungen 
+Anlage 5 :	Beleg-Vergütung
 Anlage 6 :	Auftragsverarbeitungsvertrag
 Anlage 7 :	Zusatzvereinbarung Berufsgeheimnisträger
-
-
-
-
-
 
 *** Unterschriftenseite folgt ***
 
