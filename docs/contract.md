@@ -21,12 +21,12 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 	•	Rezeptionsdienstleistungen
 	•	Buchung von Belegungstagen
 	•	Terminplanung mit Patienten
-	•	Physischer Außenauftritt, Markenlizenz, Praxisschuld, Visitenkarte
+	•	Physischer Außenauftritt, Markenlizenz, Praxisschild, Visitenkarte
 	•	Allgemeine Auskünfte gegenüber dem Publikum, Internetpräsenz, soziale Medien
 	•	Honorarabrechnung
 	•	Fakultative Inanspruchnahme von Elementen der Leistungspalette
 	•	Vereinbarkeiten, Konflikte, Compliance
-	•	Vergütung der CS-Leistungspallette
+	•	Vergütung der CS-Leistungspalette
 	•	Versicherung
 	•	Vertraulichkeit
 	•	Abtretung
@@ -43,7 +43,7 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 	•	„Chirurgisch-ästhetische Behandlungen“ sind privatärztliche – mithin als Selbstzahlerleistungen angebotene – invasive Prozeduren der ästhetischen Chirurgie, die unter Regionalanästhesie oder Narkose durchgeführt werden; bezüglich Chirurgisch-ästhetischer Behandlungen gilt Ziff. 26 dieses Vertrags.
 
-	•	„Praxisräumlichkeiten“ ist eine für die Durchführung Medizinisch-ästhetischer Behandlungen ausgestatte Arztpraxis mit der Anschrift Am Michaelshof 4a, 53177 Bonn(Praxiseinheit 3. Etage) inklusive ärztlichen Sprech- und Behandlungszimmern, Rezeptionsbereich, Wartebereich für Patienten, Abstell- bzw. Lagerraum, Patienten- und Mitarbeiter WC-Bereiche, Arztbüro, Küche/Sozialraum; ein Grundriss inkl. qm- Angaben liegt als Anlage 1 bei. Bezüglich Praxisräumlichkeiten an weiteren Standorten gilt ergänzend Ziff. 25 dieses Vertrags.
+	•	„Praxisräumlichkeiten" ist eine für die Durchführung Medizinisch-ästhetischer Behandlungen ausgestattete Arztpraxis mit der Anschrift Am Michaelshof 4a, 53177 Bonn(Praxiseinheit 3. Etage) inklusive ärztlichen Sprech- und Behandlungszimmern, Rezeptionsbereich, Wartebereich für Patienten, Abstell- bzw. Lagerraum, Patienten- und Mitarbeiter WC-Bereiche, Arztbüro, Küche/Sozialraum; ein Grundriss inkl. qm- Angaben liegt als Anlage 1 bei. Bezüglich Praxisräumlichkeiten an weiteren Standorten gilt ergänzend Ziff. 25 dieses Vertrags.
 
 	•	„Praxisinventar“ ist eine Gesamtheit von Mobiliar, von (non single use) Medizinprodukten und anderen Gegenständen und Geräten (wie z.B. Medikamentenkühlschrank), mit denen eine Arztpraxis, in der Medizinisch-ästhetische Behandlungen vorgenommen werden, üblicherweise ausgerüstet ist. Eine Liste des Praxisinventars liegt als Anlage 2 bei. Nicht Bestandteil des Praxisinventars sind ärztliche Instrumente zur Mehrfachverwendung (wie ggfs. Nasenspekulum, Dermatoskope, Optiken), welche zur eigenen per- sönlichen Ausstattung des Belegarztes gehören.
 
@@ -74,7 +74,7 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 	•	Ausstellung ärztlicher Bescheinigungen,
 	•	Festlegung von Kontrollterminen mit behandelten Patienten,
 	•	Bestimmung der anwendbaren GOÄ-Ziffern und Faktoren.
-	•	Die Gestellung von medizinischem Assistenz- bzw. Hilfspersonal ist nicht Inhalt bzw. Element der Best Of You-Leistungspalette. Sollte der Belegarzt für bestimmte Medizinisch-ästhetische Behandlungen, die er an einem Belegungstag in der Praxisräumlichkeiten durchführt, eine solche Assistenz (z.B. ein/e medizinische Fachangestellte/r) benötigen, liegt es in seiner Zuständigkeit, eigenes Personal auf eigene Kosten mitzubringen. Die Praxisräumlichkeiten sind dahingehend ausgelegt, dass einer solchen Assistenzkraft, sofern sie nicht zugleich mit dem Belegarzt im Sprech- und Behandlungszimmer tätig ist, ein eigener Arbeitsbereich zur Verfügung steht.
+	•	Die Gestellung von medizinischem Assistenz- bzw. Hilfspersonal ist nicht Inhalt bzw. Element der Best Of You-Leistungspalette. Sollte der Belegarzt für bestimmte Medizinisch-ästhetische Behandlungen, die er an einem Belegungstag in den Praxisräumlichkeiten durchführt, eine solche Assistenz (z.B. ein/e medizinische Fachangestellte/r) benötigen, liegt es in seiner Zuständigkeit, eigenes Personal auf eigene Kosten mitzubringen. Die Praxisräumlichkeiten sind dahingehend ausgelegt, dass einer solchen Assistenzkraft, sofern sie nicht zugleich mit dem Belegarzt im Sprech- und Behandlungszimmer tätig ist, ein eigener Arbeitsbereich zur Verfügung steht.
 
 
 	•	Beziehungen zu Patienten, Patientenstamm
@@ -109,9 +109,9 @@ zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Stand
 
 
 	•	Bereitstellung von Medizinischem Verbrauchsmaterial
-	•	Best Of You rüstet die Praxisräumlichkeiten mit Medizinischem Verbrauchsmaterial gemäß Anlage 3 aus, dass dem Belegarzt zur Entnahme aus den entsprechenden Behältnissen und zur verbrauchenden Anwendung im Rahmen seiner Medizinische Leistungserbringung zur freien Verfügung steht.
+	•	Best Of You rüstet die Praxisräumlichkeiten mit Medizinischem Verbrauchsmaterial gemäß Anlage 3 aus, dass dem Belegarzt zur Entnahme aus den entsprechenden Behältnissen und zur verbrauchenden Anwendung im Rahmen seiner Medizinischen Leistungserbringung zur freien Verfügung steht.
 
-	•	Bei der Auswahl von Arten und Fabrikaten des Medizinischem Verbrauchsmaterials in Anlage 3 hat sich Best Of You von erfahrenen Ärzten, die Medizinisch-ästhetische Behandlungen durchführen, beraten lassen. Gleichwohl ist diese Liste für den Belegarzt nicht verbindlich. Hat der Belegarzt eine Präferenz für andere konkrete Erzeugnisse (Medizinprodukte) und/oder andere Fabrikate (Medizinprodukte anderer Hersteller) als in Anlage 3 aufgeführt sind, so steht es im frei, deren Beschaffung durch Best Of You zu verlangen, woraufhin Best Of You die Bestände entsprechend ändern bzw. ergänzen wird. Diese Änderungs- bzw. Ergänzungsbeschaffung durch Best Of You steht unter dem Vorbehalt, dass die Beschaffungskosten des gewünschten abweichenden Bedarfs nicht höher sind als die Kosten für die in Anlage 3 aufgeführten Medizinprodukte. Sollte dies der Fall sein, steht es dem Belegarzt frei, den von ihm präfierten abweichenden Bedarf zu seinen Belegungszeitpunkten und -zeiträumen selbst in die Praxisräumlichkeiten mitzubringen.
+	•	Bei der Auswahl von Arten und Fabrikaten des Medizinischem Verbrauchsmaterials in Anlage 3 hat sich Best Of You von erfahrenen Ärzten, die Medizinisch-ästhetische Behandlungen durchführen, beraten lassen. Gleichwohl ist diese Liste für den Belegarzt nicht verbindlich. Hat der Belegarzt eine Präferenz für andere konkrete Erzeugnisse (Medizinprodukte) und/oder andere Fabrikate (Medizinprodukte anderer Hersteller) als in Anlage 3 aufgeführt sind, so steht es ihm frei, deren Beschaffung durch Best Of You zu verlangen, woraufhin Best Of You die Bestände entsprechend ändern bzw. ergänzen wird. Diese Änderungs- bzw. Ergänzungsbeschaffung durch Best Of You steht unter dem Vorbehalt, dass die Beschaffungskosten des gewünschten abweichenden Bedarfs nicht höher sind als die Kosten für die in Anlage 3 aufgeführten Medizinprodukte. Sollte dies der Fall sein, steht es dem Belegarzt frei, den von ihm präfierten abweichenden Bedarf zu seinen Belegungszeitpunkten und -zeiträumen selbst in die Praxisräumlichkeiten mitzubringen.
 
 	•	Best Of You trägt Sorge, dass für den Belegarzt stets Medizinisches Verbrauchsmaterial in ausreichender Menge und Qualität zur Verfügung steht. Soweit es sich dabei um Medizinprodukte handelt, ist der Belegarzt deren Betreiber und Anwender und unterliegt insoweit den Bestimmungen der Medizinprodukte-Betreiberverordnung. Der Belegarzt sichtet vor seinem ersten Belegungstag und danach in sinnvollen zeitlichen Abständen den von Best Of You gestellten Bestand des Medizinischen Verbrauchsmaterials und bestätigt, wenn er dieses für ausreichend erachtet.
 
@@ -203,7 +203,7 @@ Alle vorstehend aufgeführten Bestandteile der Best Of You-Leistungspalette steh
 	•	Es liegt in der Verantwortlichkeit des Belegarztes alle Verpflichtungen aus dem Behandlungsver- trag mit den Patienten, einschl. der Vorschriften der §§ 630a ff. BGB, einzuhalten und die berufsrechtlichen Pflichten und Verhaltensmaßregeln zu befolgen.
 
 
-	•	Vergütung der Best Of You-Leistungspallette
+	•	Vergütung der Best Of You-Leistungspalette
 	•	Zur Abgeltung sämtlicher Gebrauchsüberlassung, Belieferung und Dienstleistungserbringung der Bestandteile der Best Of You-Leistungspalette zahlt der Belegarzt an CS für jeden Behandlungstag ein Entgelt („Beleg-Vergütung“), das sich aus einer fixen Pauschale plus einer variablen Komponente zusammensetzt. Die variable Komponente ist ein prozentualer Anteil am GOÄ-Honorarvolumen (ohne ggfs. gesondert berechnete Auslagen gem. § 10 GOÄ), das der Belegarzt am betreffenden Belegungstag realisiert. Realisiert bedeutet, dass die Honorarrechnung vom Patienten tatsächlich bezahlt wurde.
 
 	•	Fixe Pauschale (€-Betrag) und variable Komponente (%-Satz) der Best Of You-Vergütung werden in Anlage 5 beziffert. Die Best Of You-Vergütung versteht sich netto zzgl. anfallender USt.
