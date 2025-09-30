@@ -1,8 +1,8 @@
-# Best of You - Consolidated Contract Documents
+# Best of You - Vertragsdokumente
 
 ---
 
-## 1. BELEGVERTRAG (Main Agreement)
+## 1. BELEGVERTRAG
 
 Vertrag über die Belegung und Nutzung von Praxisräumlichkeiten und Infrastruktur für ärztliche (medizinisch-ästhetische) Behandlungen
 zwischen Haddad und Shubei Management GbR, Argelanderstr. 106, 53115 Bonn, Standort Best Of You Aesthetics Bonn, Am Michaelshof 4a, 53177 Bonn ("Best Of You") und XXXX ("Belegarzt"), jeder für sich auch "Partei" und gemeinsam "Parteien"
@@ -272,7 +272,7 @@ Anlage 7 :	Zusatzvereinbarung Berufsgeheimnisträger
 
 ---
 
-## 2. AUFTRAGSVERARBEITUNGSVERTRAG (Data Processing Agreement)
+## 2. AUFTRAGSVERARBEITUNGSVERTRAG
 
 Anlage 6
 
@@ -529,7 +529,7 @@ Verpflichtungen strafrechtliche Folgen für die Beteiligten im Sinne des § 203 
 
 ---
 
-## 3. BELEGVERGÜTUNG (Compensation Agreement)
+## 3. BELEGVERGÜTUNG
 
 Anlage 5
 
@@ -562,7 +562,7 @@ Hinweis: Die variablen Kosten, welche im Rahmen der Behandlung anfallen und die 
 
 ---
 
-## 4. ZUSATZVEREINBARUNG ABRECHNUNG (Additional Billing Agreement)
+## 4. ZUSATZVEREINBARUNG ABRECHNUNG
 
 Anlage 4
 Zusatzvereinbarung über Abrechnungsdienstleistungen
@@ -620,7 +620,7 @@ Kreditkarten: [Visa, MasterCard, American Express, Diners Club]
 
 ---
 
-## 5. MEDIZINISCHES VERBRAUCHSMATERIAL (Medical Consumables)
+## 5. MEDIZINISCHES VERBRAUCHSMATERIAL
 
 Anlage 3
 
@@ -641,7 +641,7 @@ Anlage 3
 
 ---
 
-## 6. PRAXISINVENTAR (Practice Inventory)
+## 6. PRAXISINVENTAR
 
 Anlage 2
 
