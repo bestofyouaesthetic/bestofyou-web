@@ -44,7 +44,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
             Bonn
           </>
         }
-        description="Eröffnung Ende September/Anfang Oktober 2025! Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
+        description="Soft Opening im Oktober 2025! Offizielle Eröffnung im November 2025. Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse."
       />
 
       {/* Treatment Cards Section - Now managed via CMS */}
