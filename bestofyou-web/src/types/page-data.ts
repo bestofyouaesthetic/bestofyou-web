@@ -119,7 +119,7 @@ export const homePageData: HomePageData = {
     categoryBadge: 'BEST OF YOU',
     title: 'Ihre Experten für\nästhetische\nBehandlungen in\nBonn',
     description:
-      'Eröffnung Ende September/Anfang Oktober 2025! Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse.',
+      'Soft Opening im Oktober 2025! Offizielle Eröffnung im November 2025. Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%. Unsere erfahrenen Ärzte bieten maßgeschneiderte Lösungen für natürliche, strahlende Ergebnisse.',
     cta: {
       href: '/behandlungen',
       text: 'LEISTUNGEN',
