@@ -31,7 +31,7 @@ const faltenbehandlungenPageData = {
           name: 'Stirnfalten',
           description:
             'Entspannung der Stirnmuskulatur für eine glatte, entspannte Stirn ohne Mimikfalten.',
-          imageUrl: '/home/botox_card.webp',
+          imageUrl: '/webp-gen/stirnfalten_1.webp',
           href: '/behandlungen/botox/stirnfalten',
         },
         {
@@ -39,7 +39,7 @@ const faltenbehandlungenPageData = {
           name: 'Zornesfalte',
           description:
             'Behandlung der Zornesfalte zwischen den Augenbrauen für einen entspannteren Gesichtsausdruck.',
-          imageUrl: '/home/botox_card.webp',
+          imageUrl: '/webp-gen/zornesfalte_2.webp',
           href: '/behandlungen/botox/zornesfalte',
         },
         {
@@ -47,7 +47,7 @@ const faltenbehandlungenPageData = {
           name: 'Krähenfüße',
           description:
             'Sanfte Behandlung der Lachfalten um die Augen für einen frischen, jugendlichen Ausdruck.',
-          imageUrl: '/home/botox_card.webp',
+          imageUrl: '/webp-gen/kraehenfuesse_1.webp',
           href: '/behandlungen/botox/kraehenfuesse',
         },
       ],
