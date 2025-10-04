@@ -31,14 +31,14 @@ const koerperbehandlungenPageData = {
           name: 'Lipolyse (Fett-weg-Spritze)',
           description:
             'Effektive Fettreduktion durch gezielte Injektionen für eine natürliche Körperformung.',
-          imageUrl: '/webp-gen/downloaded/lipolyse_2.webp',
+          imageUrl: '/webp-gen/lipolyse_1.webp',
           href: '/behandlungen/bodyshaping/lipolyse',
         },
         {
           key: 'bodyshaping-abnehmespritze',
           name: 'Abnehmespritze',
           description: 'Professionelle Abnehmspritze für gezielte Fettreduktion und Körperformung.',
-          imageUrl: '/webp-gen/downloaded/abnehmespritze_2.webp',
+          imageUrl: '/webp-gen/abnehmespritze_1.webp',
           href: '/behandlungen/bodyshaping/abnehmespritze',
         },
         {
@@ -46,7 +46,7 @@ const koerperbehandlungenPageData = {
           name: 'Sculptra® Body',
           description:
             'Biostimulator für natürliche Körperstraffung und -formung durch Kollagenstimulation.',
-          imageUrl: '/webp-gen/downloaded/abnehmespritze_2.webp',
+          imageUrl: '/webp-gen/sculptrabody_1.webp',
           href: '/behandlungen/bodyshaping/sculptrabody',
         },
       ],

@@ -82,7 +82,7 @@ const gesichtsbehandlungenPageData = {
           key: 'anti-aging-prp',
           name: 'PRP-Behandlung',
           description: 'Platelet Rich Plasma für natürliche Hautregeneration und Verjüngung.',
-          imageUrl: '/webp-gen/downloaded/prpbehandlungantiaging_2.webp',
+          imageUrl: '/webp-gen/prp_1.webp',
           href: '/behandlungen/anti-aging/prpbehandlungantiaging',
         },
         {
@@ -90,7 +90,7 @@ const gesichtsbehandlungenPageData = {
           name: 'Mesotherapie',
           description:
             'Intensive Hautpflege durch gezielte Injektionen von Nährstoffen und Wirkstoffen.',
-          imageUrl: '/webp-gen/downloaded/mesotherapie_2.webp',
+          imageUrl: '/webp-gen/mesotherapie_1.webp',
           href: '/behandlungen/anti-aging/mesotherapie',
         },
         {
@@ -98,28 +98,28 @@ const gesichtsbehandlungenPageData = {
           name: 'Halsstraffung',
           description:
             'Behandlung von Halsfalten und -straffung für einen jugendlichen Halsbereich.',
-          imageUrl: '/webp-gen/downloaded/halsstraffung_2.webp',
+          imageUrl: '/webp-gen/halsstrafung_1.webp',
           href: '/behandlungen/anti-aging/halsstraffung',
         },
         {
           key: 'anti-aging-dekollete',
           name: 'Dekolletéverjüngung',
           description: 'Verjüngung des Dekolletés für ein jugendliches, gepflegtes Aussehen.',
-          imageUrl: '/webp-gen/downloaded/dekolleteverjuengung_2.webp',
+          imageUrl: '/webp-gen/dekolleteverjuengung_2.webp',
           href: '/behandlungen/anti-aging/dekolleteverjuengung',
         },
         {
           key: 'anti-aging-handverjuengung',
           name: 'Handverjüngung',
           description: 'Verjüngung der Hände für ein harmonisches Gesamtbild.',
-          imageUrl: '/webp-gen/downloaded/handverjuengung_2.webp',
+          imageUrl: '/webp-gen/handverjuengung_1.webp',
           href: '/behandlungen/anti-aging/handverjuengung',
         },
         {
           key: 'anti-aging-fadenlifting',
           name: 'Fadenlifting',
           description: 'Natürliche Gesichtsstraffung durch resorbierbare Fäden ohne Operation.',
-          imageUrl: '/webp-gen/downloaded/fadenlifting_2.webp',
+          imageUrl: '/webp-gen/fadenlifting_1.webp',
           href: '/behandlungen/anti-aging/fadenlifting',
         },
       ],
