@@ -689,7 +689,7 @@ export const behandlungenPageData: BehandlungenPageData = {
   id: 'behandlungen_overview',
   pageHeader: {
     topText: 'BEST OF YOU',
-    mainTitle: 'Schönheitsbehandlungen in Bonn',
+    mainTitle: 'Ästhetische Medizin in Bonn',
   },
   treatmentSections: [
     {
