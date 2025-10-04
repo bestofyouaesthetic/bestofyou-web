@@ -79,7 +79,11 @@ export default async function BodyshapingPage({ params }: BodyshapingPageProps) 
       )}
 
       {pageData.infoSections && (
-        <InfoSectionsWithNavigator sections={pageData.infoSections} lang={lang || 'de'} />
+        <InfoSectionsWithNavigator
+          sections={pageData.infoSections}
+          lang={lang || 'de'}
+          category="bodyshaping"
+        />
       )}
     </>
   );

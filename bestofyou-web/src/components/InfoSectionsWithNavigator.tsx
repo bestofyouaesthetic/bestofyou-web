@@ -1,6 +1,6 @@
 import React from 'react';
 import SectionNavigator from './SectionNavigator';
-import BotoxTreatmentsList from './BotoxTreatmentsList';
+import TreatmentsList from './BotoxTreatmentsList';
 import { Lang } from '@/types/translations';
 
 interface InfoSection {
@@ -16,12 +16,14 @@ interface InfoSection {
 interface InfoSectionsWithNavigatorProps {
   sections: InfoSection[];
   lang: Lang;
+  category: string; // Add category prop
   className?: string;
 }
 
 const InfoSectionsWithNavigator: React.FC<InfoSectionsWithNavigatorProps> = ({
   sections,
   lang,
+  category,
   className = '',
 }) => {
   return (
@@ -43,7 +45,11 @@ const InfoSectionsWithNavigator: React.FC<InfoSectionsWithNavigatorProps> = ({
               >
                 <h3 className="text-xl font-semibold text-gray-800 mb-4">{section.title}</h3>
                 {section.botoxTreatments ? (
-                  <BotoxTreatmentsList lang={lang} treatments={section.botoxTreatments} />
+                  <TreatmentsList
+                    lang={lang}
+                    treatments={section.botoxTreatments}
+                    category={category}
+                  />
                 ) : (
                   <p className="text-gray-700 leading-relaxed">{section.content}</p>
                 )}

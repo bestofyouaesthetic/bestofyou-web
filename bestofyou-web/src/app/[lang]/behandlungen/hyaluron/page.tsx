@@ -81,7 +81,11 @@ export default async function HyaluronPage({ params }: HyaluronPageProps) {
       )}
 
       {pageData.infoSections && (
-        <InfoSectionsWithNavigator sections={pageData.infoSections} lang={lang || 'de'} />
+        <InfoSectionsWithNavigator
+          sections={pageData.infoSections}
+          lang={lang || 'de'}
+          category="hyaluron"
+        />
       )}
     </>
   );

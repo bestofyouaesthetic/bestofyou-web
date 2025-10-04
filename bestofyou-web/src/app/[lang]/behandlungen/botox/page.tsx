@@ -81,7 +81,11 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
       )}
 
       {pageData.infoSections && (
-        <InfoSectionsWithNavigator sections={pageData.infoSections} lang={lang || 'de'} />
+        <InfoSectionsWithNavigator
+          sections={pageData.infoSections}
+          lang={lang || 'de'}
+          category="botox"
+        />
       )}
     </>
   );

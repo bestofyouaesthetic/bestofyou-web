@@ -242,40 +242,40 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
             'Anhebung der Augenbrauen für einen wachen, frischen Blick und natürliche Gesichtsverjüngung.',
         },
         {
-          key: 'mundwinkelAnheben',
+          key: 'mundwinkelanheben',
           name: 'Mundwinkel anheben',
           description:
             'Korrektur hängender Mundwinkel für ein freundlicheres, jüngeres Erscheinungsbild.',
         },
         {
-          key: 'nasenspitzeAnheben',
+          key: 'nasenspitzeanheben',
           name: 'Nasenspitze anheben',
           description:
             'Subtile Anhebung der Nasenspitze für eine harmonischere Gesichtsproportion.',
         },
         {
-          key: 'bunnyLines',
+          key: 'bunnylines',
           name: 'Bunny Lines',
           description: 'Behandlung der Nasenfalten für ein harmonisches und entspanntes Lächeln.',
         },
         {
-          key: 'lipFlip',
+          key: 'lipflip',
           name: 'Lip Flip',
           description:
             'Subtile Lippenkorrektur für ein volleres, definiertes Lächeln ohne Volumen.',
         },
         {
-          key: 'microBotox',
+          key: 'microbotox',
           name: 'Micro-Botox®',
           description: 'Mikro-Botox® für feine, natürliche Verjüngung und Hautverbesserung.',
         },
         {
-          key: 'migraeneBehandlung',
+          key: 'migraenebehandlung',
           name: 'Migräne Behandlung',
           description: 'Behandlung von chronischer Migräne mit Botox® für Linderung der Symptome.',
         },
         {
-          key: 'zaehneknirschenBehandlung',
+          key: 'zaehneknirschenbehandlung',
           name: 'Zähneknirschen Behandlung',
           description:
             'Entspannung der Kaumuskulatur zur Behandlung von Zähneknirschen und Kieferverspannungen.',
@@ -287,7 +287,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
             'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform.',
         },
         {
-          key: 'gummySmile',
+          key: 'gummysmile',
           name: 'Gummy Smile',
           description:
             'Korrektur des Zahnfleischlachens für ein ausgewogenes und selbstbewusstes Lächeln.',
@@ -300,7 +300,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
         'Botox® wird auch erfolgreich zur Behandlung von Hyperhidrose (übermäßiges Schwitzen) eingesetzt. Besonders in den Achseln kann die Behandlung den Schweißfluss deutlich reduzieren und so für mehr Lebensqualität sorgen.',
       botoxTreatments: [
         {
-          key: 'schwitzenBehandlung',
+          key: 'schwitzenbehandlung',
           name: 'Schwitzen Behandlung',
           description:
             'Behandlung von übermäßigem Schwitzen (Hyperhidrose) in verschiedenen Körperbereichen.',
@@ -364,18 +364,18 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
         'Hyaluronsäure eignet sich für vielfältige Behandlungen im Gesichtsbereich. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
       botoxTreatments: [
         {
-          key: 'lippenvergroesserung',
+          key: 'lippenaufspritzen',
           name: 'Lippenvergrößerung',
           description:
             'Natürliche Lippenvergrößerung für volle, definierte Lippen mit harmonischen Proportionen.',
         },
         {
-          key: 'lippenkontur',
+          key: 'lippenaufspritzen',
           name: 'Lippenkontur',
           description: 'Definierung der Lippenkontur für ein ausgewogenes und attraktives Lächeln.',
         },
         {
-          key: 'nasolabialfalten',
+          key: 'nasolabialfalte',
           name: 'Nasolabialfalten',
           description:
             'Glättung der Falten zwischen Nase und Mundwinkeln für einen frischen Ausdruck.',
@@ -386,24 +386,49 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
           description: 'Behandlung der Falten um die Mundwinkel für ein jüngeres Erscheinungsbild.',
         },
         {
-          key: 'augenringe',
+          key: 'traenenrinne',
           name: 'Augenringe',
           description: 'Aufpolsterung der Tränenrinne für einen erholten und frischen Blick.',
         },
         {
-          key: 'wangenvolumen',
+          key: 'wangenaufbau',
           name: 'Wangenvolumen',
           description: 'Natürlicher Volumenaufbau der Wangen für jugendliche Gesichtskonturen.',
         },
         {
-          key: 'kielfalten',
-          name: 'Kielfalten',
-          description: 'Glättung der Falten um den Mund für ein harmonisches Lächeln.',
+          key: 'hyaluronidase',
+          name: 'Hyaluronidase',
+          description: 'Auflösung von Hyaluronsäure-Füllern bei Bedarf oder Korrektur.',
         },
         {
-          key: 'lippenlifting',
-          name: 'Lippenlifting',
-          description: 'Anhebung der Lippenwinkel für ein freundlicheres, jüngeres Aussehen.',
+          key: 'jawlinecontouring',
+          name: 'Jawline Contouring',
+          description: 'Definierung und Konturierung des Kiefers für ein markantes Profil.',
+        },
+        {
+          key: 'kinnaufbau',
+          name: 'Kinnaufbau',
+          description: 'Volumenaufbau am Kinn für harmonische Gesichtsproportionen.',
+        },
+        {
+          key: 'mundfalten',
+          name: 'Mundfalten/Raucherfalten',
+          description: 'Glättung der Falten um den Mund für ein jüngeres Erscheinungsbild.',
+        },
+        {
+          key: 'nasenkorrektur',
+          name: 'Nasenkorrektur',
+          description: 'Korrektur der Nasenform ohne Operation durch Hyaluronsäure.',
+        },
+        {
+          key: 'russianlipps',
+          name: 'Russian Lipps',
+          description: 'Natürliche Lippenvergrößerung mit dem Russian-Lipp-Technique.',
+        },
+        {
+          key: 'vlift',
+          name: 'V-Lift – Facelifting ohne OP',
+          description: 'Gesichtsstraffung ohne Operation durch gezielte Hyaluronsäure-Injektionen.',
         },
       ],
     },

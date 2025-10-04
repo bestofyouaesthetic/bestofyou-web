@@ -79,7 +79,11 @@ export default async function BiostimulatorenPage({ params }: BiostimulatorenPag
       )}
 
       {pageData.infoSections && (
-        <InfoSectionsWithNavigator sections={pageData.infoSections} lang={lang || 'de'} />
+        <InfoSectionsWithNavigator
+          sections={pageData.infoSections}
+          lang={lang || 'de'}
+          category="biostimulatoren"
+        />
       )}
     </>
   );

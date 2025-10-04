@@ -1,31 +1,32 @@
 import Link from 'next/link';
 import { Lang } from '@/types/translations';
 
-interface BotoxTreatment {
+interface Treatment {
   key: string;
   name: string;
   description: string;
 }
 
-interface BotoxTreatmentsListProps {
+interface TreatmentsListProps {
   lang: Lang;
-  treatments: BotoxTreatment[];
+  treatments: Treatment[];
+  category: string; // Add category prop
 }
 
-export default function BotoxTreatmentsList({ lang, treatments }: BotoxTreatmentsListProps) {
+export default function TreatmentsList({ lang, treatments, category }: TreatmentsListProps) {
   return (
     <div className="space-y-4">
       <p className="text-gray-700 leading-relaxed mb-6">
-        Botox® eignet sich hervorragend für die Behandlung verschiedener Falten und
-        Gesichtsbereiche. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie
-        geeigneten Behandlungsmöglichkeiten.
+        Unsere erfahrenen Ärzte beraten Sie individuell zu den für Sie geeigneten
+        Behandlungsmöglichkeiten. Jede Behandlung wird auf Ihre persönlichen Bedürfnisse und Wünsche
+        abgestimmt.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {treatments.map(treatment => (
           <Link
             key={treatment.key}
-            href={`/${lang}/behandlungen/botox/${treatment.key}`}
+            href={`/${lang}/behandlungen/${category}/${treatment.key}`}
             className="group flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200 hover:border-[#c7a97c] hover:shadow-md transition-all duration-200"
           >
             <div className="flex items-center space-x-3">
