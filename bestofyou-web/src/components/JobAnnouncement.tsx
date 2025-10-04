@@ -37,7 +37,7 @@ function JobAnnouncement({ lang }: JobAnnouncementProps) {
       title: 'Karriere bei Best of You',
       subtitle: 'Mini-Job: Empfang & Organisation (w/m/d)',
       location: 'Für unsere ästhetische Praxis in Bonn – Best of You Aesthetics',
-      startDate: 'Wir suchen dich – ab Oktober!',
+      startDate: 'Wir suchen dich – ab sofort!',
       description:
         'Du bist organisiert, freundlich und zuverlässig? Du liebst schöne Räume, klare Abläufe und einen stilvollen Umgang mit Menschen? Dann werde Teil unseres Praxisstarts im Bereich ästhetische Medizin (Botox, Hyaluron, später Laser und mehr).',
       tasks: {
@@ -81,7 +81,7 @@ function JobAnnouncement({ lang }: JobAnnouncementProps) {
       title: 'Career at Best of You',
       subtitle: 'Mini-Job: Reception & Organization (m/f/d)',
       location: 'For our aesthetic practice in Bonn – Best of You Aesthetics',
-      startDate: "We're looking for you – starting October!",
+      startDate: "We're looking for you – starting immediately!",
       description:
         'Are you organized, friendly and reliable? Do you love beautiful spaces, clear processes and stylish interaction with people? Then become part of our practice launch in aesthetic medicine (Botox, Hyaluron, later laser and more).',
       tasks: {
@@ -125,7 +125,7 @@ function JobAnnouncement({ lang }: JobAnnouncementProps) {
       title: 'الوظائف في Best of You',
       subtitle: 'وظيفة صغيرة: الاستقبال والتنظيم (ذكور/إناث/أخرى)',
       location: 'لعيادتنا التجميلية في بون – Best of You Aesthetics',
-      startDate: 'نبحث عنك – بداية من أكتوبر!',
+      startDate: 'نبحث عنك – بداية فورية!',
       description:
         'هل أنت منظم وودود وموثوق؟ هل تحب المساحات الجميلة والعمليات الواضحة والتفاعل الأنيق مع الناس؟ إذن انضم إلى انطلاق عيادتنا في الطب التجميلي (البوتوكس، الهيالورون، لاحقاً الليزر والمزيد).',
       tasks: {

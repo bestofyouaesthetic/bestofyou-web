@@ -18,17 +18,17 @@ export default function JobAnnouncementBanner({ lang }: JobAnnouncementBannerPro
   const translations = {
     de: {
       title: 'Stellenausschreibung',
-      subtitle: 'Mini-Job: Empfang & Organisation (w/m/d) - Ab Oktober',
+      subtitle: 'Mini-Job: Empfang & Organisation (w/m/d) - Ab sofort',
       cta: 'Jetzt bewerben',
     },
     en: {
       title: 'Job Opening',
-      subtitle: 'Mini-Job: Reception & Organization (m/f/d) - Starting October',
+      subtitle: 'Mini-Job: Reception & Organization (m/f/d) - Starting immediately',
       cta: 'Apply Now',
     },
     ar: {
       title: 'فرصة عمل',
-      subtitle: 'وظيفة صغيرة: الاستقبال والتنظيم (ذكور/إناث/أخرى) - بداية من أكتوبر',
+      subtitle: 'وظيفة صغيرة: الاستقبال والتنظيم (ذكور/إناث/أخرى) - بداية فورية',
       cta: 'تقدم الآن',
     },
   };
