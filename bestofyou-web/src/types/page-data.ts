@@ -171,8 +171,8 @@ export const homePageData: HomePageData = {
   contactSection: {
     title: 'Persönliche Beratung',
     description:
-      'Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und individuell.',
-    ctaText: 'Beratung anfragen',
+      'Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und individuell. Unsere unverbindliche Beratung gibt Ihnen die Möglichkeit, sich umfassend zu informieren, ohne sich festlegen zu müssen.',
+    ctaText: 'Beratung anfragen - Bald auch Online-Terminbuchung',
     ctaHref: '/kontakt?source=home',
   },
 };
@@ -191,12 +191,15 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
   },
   shortInfo: {
     shortFacts: [
-      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      {
+        label: 'Anwendungsgebiete',
+        value: 'Stirn-, Krähenfüße, Zornesfalten und weitere Mimikfalten',
+      },
+      { label: 'Behandlungsdauer', value: 'circa 10 bis 20 Minuten' },
+      { label: 'Betäubung', value: 'keine oder lokale Betäubungscreme' },
+      { label: 'Nachsorge', value: 'Hitze, Solarium und Sauna für 3-5 Tage vermeiden' },
+      { label: 'Gesellschaftsfähigkeit', value: 'meist direkt wieder gegeben' },
       { label: 'Kosten', value: 'ab 120 €' },
-      { label: 'Behandlungs-Dauer', value: 'ca. 20 Minuten' },
-      { label: 'Ausfallzeit', value: 'keine' },
-      { label: 'Nachsorge', value: 'kein ausgiebiges Sonnenbaden direkt nach der Behandlung' },
-      { label: 'Arbeitsfähig', value: 'sofort' },
     ],
   },
   introduction: {
@@ -330,12 +333,19 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
   },
   shortInfo: {
     shortFacts: [
-      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      {
+        label: 'Anwendungsgebiete',
+        value:
+          'Nasolabialfalten, Stirnfalten, Lippen- und Mundfalten, Knitterfältchen, Halsfalten und mehr',
+      },
+      { label: 'Behandlungsdauer', value: 'circa 15 bis 45 Minuten' },
+      { label: 'Betäubung', value: 'Anästhesiecreme' },
+      {
+        label: 'Nachsorge',
+        value: 'Kühlung, Wärme und Hitze (Sonne, Sauna, Solarium) für drei bis fünf Tage meiden',
+      },
+      { label: 'Gesellschaftsfähigkeit', value: 'sofort nach der Behandlung gegeben' },
       { label: 'Kosten', value: 'ab 180 €' },
-      { label: 'Behandlungs-Dauer', value: 'ca. 30-45 Minuten' },
-      { label: 'Ausfallzeit', value: '1-2 Tage' },
-      { label: 'Nachsorge', value: 'keine Massage, kein Sport für 24h' },
-      { label: 'Arbeitsfähig', value: 'sofort' },
     ],
   },
   introduction: {

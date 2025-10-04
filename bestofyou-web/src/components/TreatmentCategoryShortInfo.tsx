@@ -4,12 +4,16 @@ import React from 'react';
 
 interface TreatmentCategoryShortInfoProps {
   data: {
+    anwendungsgebiete?: string;
+    behandlungsdauer?: string;
     betäubung: string;
-    kosten: string;
-    behandlungsDauer: string;
-    ausfallzeit: string;
     nachsorge: string;
-    arbeitsfähig: string;
+    gesellschaftsfähigkeit?: string;
+    kosten: string;
+    // Legacy fields for backward compatibility
+    behandlungsDauer?: string;
+    ausfallzeit?: string;
+    arbeitsfähig?: string;
   };
   className?: string;
 }
@@ -19,12 +23,20 @@ export default function TreatmentCategoryShortInfo({
   className = '',
 }: TreatmentCategoryShortInfoProps) {
   const infoItems = [
+    ...(data.anwendungsgebiete
+      ? [{ label: 'Anwendungsgebiete', value: data.anwendungsgebiete }]
+      : []),
+    {
+      label: 'Behandlungsdauer',
+      value: data.behandlungsdauer || data.behandlungsDauer || '',
+    },
     { label: 'Betäubung', value: data.betäubung },
-    { label: 'Kosten', value: data.kosten },
-    { label: 'Behandlungs-Dauer', value: data.behandlungsDauer },
-    { label: 'Ausfallzeit', value: data.ausfallzeit },
     { label: 'Nachsorge', value: data.nachsorge },
-    { label: 'Arbeitsfähig', value: data.arbeitsfähig },
+    {
+      label: 'Gesellschaftsfähigkeit',
+      value: data.gesellschaftsfähigkeit || data.arbeitsfähig || '',
+    },
+    { label: 'Kosten', value: data.kosten },
   ];
 
   return (

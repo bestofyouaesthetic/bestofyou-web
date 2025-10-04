@@ -53,18 +53,20 @@ export default async function BotoxPage({ params }: BotoxPageProps) {
           leftContent={
             <TreatmentCategoryShortInfo
               data={{
+                anwendungsgebiete:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Anwendungsgebiete')?.value ||
+                  '',
+                behandlungsdauer:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Behandlungsdauer')?.value ||
+                  '',
                 betäubung:
                   pageData.shortInfo.shortFacts.find(f => f.label === 'Betäubung')?.value || '',
-                kosten: pageData.shortInfo.shortFacts.find(f => f.label === 'Kosten')?.value || '',
-                behandlungsDauer:
-                  pageData.shortInfo.shortFacts.find(f => f.label === 'Behandlungs-Dauer')?.value ||
-                  '',
-                ausfallzeit:
-                  pageData.shortInfo.shortFacts.find(f => f.label === 'Ausfallzeit')?.value || '',
                 nachsorge:
                   pageData.shortInfo.shortFacts.find(f => f.label === 'Nachsorge')?.value || '',
-                arbeitsfähig:
-                  pageData.shortInfo.shortFacts.find(f => f.label === 'Arbeitsfähig')?.value || '',
+                gesellschaftsfähigkeit:
+                  pageData.shortInfo.shortFacts.find(f => f.label === 'Gesellschaftsfähigkeit')
+                    ?.value || '',
+                kosten: pageData.shortInfo.shortFacts.find(f => f.label === 'Kosten')?.value || '',
               }}
             />
           }
