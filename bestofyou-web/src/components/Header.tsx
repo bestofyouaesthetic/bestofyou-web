@@ -50,7 +50,7 @@ export default function Header({ lang }: HeaderProps) {
   return (
     <header className="w-full sticky top-0 left-0 right-0 z-50" dir="ltr">
       {/* Contact Bar or Countdown */}
-      <ContactBar />
+      <ContactBar lang={lang} />
 
       {/* Job Announcement Banner */}
       <JobAnnouncementBanner lang={lang} />

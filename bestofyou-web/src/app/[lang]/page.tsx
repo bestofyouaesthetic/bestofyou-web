@@ -10,6 +10,7 @@ import JobAnnouncement from '@/components/JobAnnouncement';
 import TreatmentCardsSection from '@/components/TreatmentCardsSection';
 import ContactSection from '@/components/ContactSection';
 import FullWidthSection from '@/components/FullWidthSection';
+import AnchorScrollHandler from '@/components/AnchorScrollHandler';
 import { homePageData } from '@/types/page-data';
 import { IconType } from '@/util/icons';
 
@@ -31,6 +32,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
 
   return (
     <>
+      <AnchorScrollHandler />
       <HeroSection
         bgColor={homePageData.heroSection.bgColor}
         image={homePageData.heroSection.image}

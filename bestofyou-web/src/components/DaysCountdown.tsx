@@ -2,7 +2,11 @@
 
 import { useState, useEffect } from 'react';
 
-export function DaysCountdown() {
+interface DaysCountdownProps {
+  lang?: string;
+}
+
+export function DaysCountdown({ lang = 'de' }: DaysCountdownProps) {
   const [timeLeft, setTimeLeft] = useState({ days: '00' });
   const [displayDays, setDisplayDays] = useState('00');
   const [isMounted, setIsMounted] = useState(false);
@@ -140,15 +144,25 @@ export function DaysCountdown() {
               {typewriterText}
               {showLink && (
                 <a
-                  href={`#${vipSectionId}`}
+                  href={`/${lang}#${vipSectionId}`}
                   onClick={e => {
                     e.preventDefault();
-                    const element = document.getElementById(vipSectionId);
-                    if (element) {
-                      element.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start',
-                      });
+                    // Check if we're on the homepage
+                    const isHomePage =
+                      window.location.pathname === `/${lang}` || window.location.pathname === '/';
+
+                    if (isHomePage) {
+                      // If on homepage, just scroll to the VIP form section
+                      const element = document.getElementById(vipSectionId);
+                      if (element) {
+                        element.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        });
+                      }
+                    } else {
+                      // If not on homepage, navigate to homepage with VIP form anchor
+                      window.location.href = `/${lang}#${vipSectionId}`;
                     }
                   }}
                   className="text-white hover:text-gray-300 underline font-medium transition-colors duration-200 cursor-pointer"
