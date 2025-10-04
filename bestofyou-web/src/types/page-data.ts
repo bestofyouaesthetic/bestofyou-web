@@ -370,9 +370,10 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
             'Natürliche Lippenvergrößerung für volle, definierte Lippen mit harmonischen Proportionen.',
         },
         {
-          key: 'lippenaufspritzen',
-          name: 'Lippenkontur',
-          description: 'Definierung der Lippenkontur für ein ausgewogenes und attraktives Lächeln.',
+          key: 'russianlipps',
+          name: 'Russian Lipps',
+          description:
+            'Natürliche Lippenvergrößerung mit dem Russian-Lipp-Technique für besonders natürliche Ergebnisse.',
         },
         {
           key: 'nasolabialfalte',
@@ -419,11 +420,6 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
           key: 'nasenkorrektur',
           name: 'Nasenkorrektur',
           description: 'Korrektur der Nasenform ohne Operation durch Hyaluronsäure.',
-        },
-        {
-          key: 'russianlipps',
-          name: 'Russian Lipps',
-          description: 'Natürliche Lippenvergrößerung mit dem Russian-Lipp-Technique.',
         },
         {
           key: 'vlift',
