@@ -300,6 +300,389 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
   },
+
+  'botox-zornesfalte': {
+    hero: {
+      title: 'Zornesfalte behandeln mit Botox®',
+      description:
+        'Professionelle Behandlung der Zornesfalte für einen entspannten, freundlichen Gesichtsausdruck in Bonn',
+      categoryBadge: 'botox',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=zornesfalte',
+      },
+    },
+    overview: {
+      title: 'Was ist eine Zornesfalte?',
+      text: 'Die Zornesfalte, auch Glabellafalte genannt, entsteht zwischen den Augenbrauen und kann einen strengen oder müden Gesichtsausdruck verursachen. Sie entwickelt sich durch die wiederholte Aktivität der Muskulatur beim Stirnrunzeln und konzentrierten Schauen. Eine gezielte Botox®-Behandlung entspannt diese Muskulatur und sorgt für einen freundlicheren, entspannteren Gesichtsausdruck.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Botox®-Behandlung bei Zornesfalten?',
+      text: 'Bei der Zornesfalten-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur zwischen den Augenbrauen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden und die Falte geglättet wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Zornesfalte, Glabellafalte, Stirnrunzeln, Entspannung',
+      behandlungsdauer: '10-15 Minuten',
+      betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
+      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
+      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      kosten: 'ab 180€',
+    },
+    benefits: {
+      title: 'Vorteile der Botox® Zornesfalten-Behandlung',
+      text: 'Die Botox®-Behandlung bei Zornesfalten bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen freundlicheren, entspannteren Gesichtsausdruck ohne das typische "gefrorene" Aussehen. Die Ergebnisse sind natürlich und harmonisch. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Zornesfalten-Behandlung',
+      subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Botox®-Behandlung',
+      items: [
+        {
+          title: 'Wie lange hält die Wirkung an?',
+          content:
+            'Die Wirkung von Botox® bei Zornesfalten hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel, Muskelstärke und Lebensstil können die Dauer beeinflussen.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung oder Oberflächenanästhesie anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+        },
+        {
+          title: 'Bleibt mein Gesichtsausdruck natürlich?',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Gesichtsausdruck völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge, um die Zornesfalte zu reduzieren, ohne die natürliche Mimik zu beeinträchtigen.',
+        },
+        {
+          title: 'Wann sind die ersten Ergebnisse sichtbar?',
+          content:
+            'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein und die Muskulatur nicht zu stark zu beanspruchen.',
+        },
+        {
+          title: 'Gibt es Nebenwirkungen?',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Kopfschmerzen kommen. Wir beraten Sie ausführlich über alle möglichen Risiken.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Bereit für Ihre Zornesfalten-Behandlung?',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für einen entspannten, freundlichen Gesichtsausdruck.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=zornesfalte',
+      },
+      secondaryButton: {
+        text: 'Weitere Botox®-Behandlungen',
+        href: 'behandlungen/botox',
+      },
+    },
+  },
+
+  // Additional Hyaluron Treatments
+  'hyaluron-marionettenfalten': {
+    hero: {
+      title: 'Marionettenfalten mit Hyaluron behandeln',
+      description:
+        'Sanfte Behandlung der Marionettenfalten für einen positiveren, jugendlicheren Gesichtsausdruck in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=marionettenfalten',
+      },
+    },
+    overview: {
+      title: 'Was sind Marionettenfalten?',
+      text: 'Marionettenfalten entstehen von den Mundwinkeln nach unten und können einen traurigen oder müden Gesichtsausdruck verursachen. Sie entwickeln sich durch den natürlichen Alterungsprozess, bei dem die Haut an Elastizität verliert und das Volumen abnimmt. Eine gezielte Hyaluron-Behandlung kann diese Falten sanft auffüllen und für einen positiveren, jugendlicheren Gesichtsausdruck sorgen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Hyaluron-Behandlung bei Marionettenfalten?',
+      text: 'Bei der Marionettenfalten-Behandlung wird hochwertiges Hyaluronsäure-Gel gezielt in die Faltenbereiche injiziert. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen und Glättung der Falten. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Marionettenfalten, Mundwinkelfalten, Gesichtsverjüngung, Volumenaufbau',
+      behandlungsdauer: '20-30 Minuten',
+      betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
+      nachsorge: 'Kühlen, keine Hitze, kein Massieren, Lippenpflege',
+      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
+      kosten: 'ab 320€',
+    },
+    benefits: {
+      title: 'Vorteile der Hyaluron Marionettenfalten-Behandlung',
+      text: 'Die Hyaluron-Behandlung bei Marionettenfalten bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung ist reversibel und kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Haut.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Marionettenfalten-Behandlung',
+      subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Hyaluron-Behandlung',
+      items: [
+        {
+          title: 'Wie lange hält das Ergebnis an?',
+          content:
+            'Die Wirkung von Hyaluron bei Marionettenfalten hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren ab, wie Stoffwechsel, Lebensstil und der verwendeten Hyaluronsäure-Qualität.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Druckgefühl verspüren.',
+        },
+        {
+          title: 'Wie lange dauert die Heilung?',
+          content:
+            'Die Heilung ist sehr schnell. Leichte Schwellungen und Rötungen klingen innerhalb von 24-48 Stunden ab. Das finale Ergebnis ist nach 1-2 Wochen erreicht. Sie können sofort nach der Behandlung wieder Ihren normalen Tätigkeiten nachgehen.',
+        },
+        {
+          title: 'Kann das Ergebnis korrigiert werden?',
+          content:
+            'Ja, Hyaluron ist reversibel. Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Bereit für Ihre Marionettenfalten-Behandlung?',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für einen positiveren, jugendlicheren Gesichtsausdruck.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=marionettenfalten',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-nasolabialfalte': {
+    hero: {
+      title: 'Nasolabialfalten mit Hyaluron behandeln',
+      description:
+        'Professionelle Behandlung der Nasolabialfalten für eine harmonische Gesichtsform in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=nasolabialfalte',
+      },
+    },
+    overview: {
+      title: 'Was sind Nasolabialfalten?',
+      text: 'Nasolabialfalten verlaufen von den Nasenflügeln zu den Mundwinkeln und sind ein natürlicher Teil des Alterungsprozesses. Sie entstehen durch den Verlust von Volumen und Elastizität in der Haut. Diese Falten können einen müden oder ernsten Gesichtsausdruck verursachen. Eine gezielte Hyaluron-Behandlung kann diese Falten sanft auffüllen und für eine harmonischere Gesichtsform sorgen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Hyaluron-Behandlung bei Nasolabialfalten?',
+      text: 'Bei der Nasolabialfalten-Behandlung wird hochwertiges Hyaluronsäure-Gel gezielt in die Faltenbereiche injiziert. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen und Glättung der Falten. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Nasolabialfalten, Lachfalten, Gesichtsverjüngung, Volumenaufbau',
+      behandlungsdauer: '20-30 Minuten',
+      betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
+      nachsorge: 'Kühlen, keine Hitze, kein Massieren, Lippenpflege',
+      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
+      kosten: 'ab 350€',
+    },
+    benefits: {
+      title: 'Vorteile der Hyaluron Nasolabialfalten-Behandlung',
+      text: 'Die Hyaluron-Behandlung bei Nasolabialfalten bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung ist reversibel und kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Haut.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Nasolabialfalten-Behandlung',
+      subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Hyaluron-Behandlung',
+      items: [
+        {
+          title: 'Wie lange hält das Ergebnis an?',
+          content:
+            'Die Wirkung von Hyaluron bei Nasolabialfalten hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren ab, wie Stoffwechsel, Lebensstil und der verwendeten Hyaluronsäure-Qualität.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Druckgefühl verspüren.',
+        },
+        {
+          title: 'Wie lange dauert die Heilung?',
+          content:
+            'Die Heilung ist sehr schnell. Leichte Schwellungen und Rötungen klingen innerhalb von 24-48 Stunden ab. Das finale Ergebnis ist nach 1-2 Wochen erreicht. Sie können sofort nach der Behandlung wieder Ihren normalen Tätigkeiten nachgehen.',
+        },
+        {
+          title: 'Kann das Ergebnis korrigiert werden?',
+          content:
+            'Ja, Hyaluron ist reversibel. Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Bereit für Ihre Nasolabialfalten-Behandlung?',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine harmonische Gesichtsform.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=nasolabialfalte',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  // Biostimulatoren Treatments
+  'biostimulatoren-profhilo': {
+    hero: {
+      title: 'Profhilo® Behandlung',
+      description:
+        'Revolutionäre Biostimulatoren-Behandlung für natürlich strahlende, verjüngte Haut in Bonn',
+      categoryBadge: 'biostimulatoren',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=profhilo',
+      },
+    },
+    overview: {
+      title: 'Was ist Profhilo®?',
+      text: 'Profhilo® ist ein innovativer Biostimulator, der hochkonzentrierte Hyaluronsäure enthält und die körpereigene Kollagen- und Elastinproduktion anregt. Diese Behandlung ist besonders für die Verjüngung der Haut geeignet und sorgt für natürliche, strahlende Ergebnisse ohne künstliches Aussehen. Profhilo® wirkt von innen heraus und verbessert die Hautqualität nachhaltig.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Profhilo®-Behandlung?',
+      text: 'Bei der Profhilo®-Behandlung wird das Präparat gezielt in die tieferen Hautschichten injiziert. Die hochkonzentrierte Hyaluronsäure stimuliert die körpereigene Produktion von Kollagen und Elastin. Die Behandlung erfolgt an spezifischen Punkten im Gesicht und ist nahezu schmerzfrei. Die ersten Ergebnisse sind bereits nach 4 Wochen sichtbar, die volle Wirkung entfaltet sich nach 2-3 Monaten.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Hautverjüngung, Faltenreduktion, Hautqualitätsverbesserung, Strahlkraft',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Kühlung oder Oberflächenanästhesie',
+      nachsorge: 'Kühlen, keine Hitze, keine Massage, Sonnenschutz',
+      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 2-3 Monaten',
+      kosten: 'ab 450€',
+    },
+    benefits: {
+      title: 'Vorteile der Profhilo®-Behandlung',
+      text: 'Profhilo® bietet zahlreiche Vorteile: Die Behandlung regt die körpereigene Kollagenproduktion an und sorgt für natürliche, nachhaltige Ergebnisse. Es ist besonders schonend und eignet sich für alle Hauttypen. Die Behandlung verleiht der Haut mehr Strahlkraft und Elastizität. Die Wirkung hält 6-12 Monate an und kann bei Bedarf wiederholt werden.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Profhilo®-Behandlung',
+      subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Biostimulatoren-Behandlung',
+      items: [
+        {
+          title: 'Wie lange hält die Wirkung an?',
+          content:
+            'Die Wirkung von Profhilo® hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren ab, wie Stoffwechsel, Lebensstil und Hauttyp.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung oder Oberflächenanästhesie anwenden.',
+        },
+        {
+          title: 'Wann sind die ersten Ergebnisse sichtbar?',
+          content:
+            'Die ersten Ergebnisse sind bereits nach 4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 2-3 Monaten, wenn die körpereigene Kollagenproduktion vollständig angeregt wurde.',
+        },
+        {
+          title: 'Gibt es Nebenwirkungen?',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. Da es sich um eine natürliche Substanz handelt, sind allergische Reaktionen sehr selten.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Bereit für Ihre Profhilo®-Behandlung?',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für natürlich strahlende Haut.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=profhilo',
+      },
+      secondaryButton: {
+        text: 'Weitere Biostimulatoren-Behandlungen',
+        href: 'behandlungen/biostimulatoren',
+      },
+    },
+  },
+
+  // Bodyshaping Treatments
+  'bodyshaping-lipolyse': {
+    hero: {
+      title: 'Lipolyse Behandlung',
+      description:
+        'Effektive Fettreduktion durch Injektionslipolyse für eine schlankere, definierte Silhouette in Bonn',
+      categoryBadge: 'bodyshaping',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=lipolyse',
+      },
+    },
+    overview: {
+      title: 'Was ist Injektionslipolyse?',
+      text: 'Die Injektionslipolyse ist eine minimal-invasive Methode zur gezielten Fettreduktion durch die Injektion eines speziellen Wirkstoffs. Diese Behandlung eignet sich besonders für hartnäckige Fettpolster, die durch Sport und Ernährung schwer zu reduzieren sind. Die Behandlung ist sehr effektiv und führt zu natürlichen, dauerhaften Ergebnissen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Lipolyse-Behandlung?',
+      text: 'Bei der Injektionslipolyse wird ein spezieller Wirkstoff gezielt in die Fettzellen injiziert. Dieser löst die Fettzellen auf und sorgt dafür, dass sie vom Körper natürlich abgebaut werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar, die volle Wirkung entfaltet sich nach 6-8 Wochen.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Fettreduktion, Körperformung, Problemzonen, Silhouette',
+      behandlungsdauer: '30-60 Minuten',
+      betäubung: 'Lokalanästhesie',
+      nachsorge: 'Kühlen, keine Hitze, leichte Bewegung, ausreichend trinken',
+      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 6-8 Wochen',
+      kosten: 'ab 280€',
+    },
+    benefits: {
+      title: 'Vorteile der Lipolyse-Behandlung',
+      text: 'Die Injektionslipolyse bietet zahlreiche Vorteile: Sie ist minimal-invasiv und erfordert keine Operation. Die Behandlung ist sehr präzise und zielgerichtet. Die Ergebnisse sind natürlich und dauerhaft. Die Behandlung eignet sich für verschiedene Körperbereiche und ist besonders effektiv bei hartnäckigen Fettpolstern.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Lipolyse-Behandlung',
+      subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Bodyshaping-Behandlung',
+      items: [
+        {
+          title: 'Wie lange hält das Ergebnis an?',
+          content:
+            'Die Ergebnisse der Lipolyse sind dauerhaft, da die Fettzellen vollständig abgebaut werden. Bei einer gesunden Lebensweise bleiben die Ergebnisse bestehen.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung, sodass Sie während der Behandlung maximal ein leichtes Druckgefühl verspüren.',
+        },
+        {
+          title: 'Wann sind die ersten Ergebnisse sichtbar?',
+          content:
+            'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 6-8 Wochen, wenn der Körper die aufgelösten Fettzellen vollständig abgebaut hat.',
+        },
+        {
+          title: 'Gibt es Nebenwirkungen?',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Verhärtungen kommen.',
+        },
+        {
+          title: 'Für welche Körperbereiche eignet sich die Behandlung?',
+          content:
+            'Die Lipolyse eignet sich für verschiedene Bereiche wie Bauch, Hüften, Oberschenkel, Arme, Doppelkinn und andere Problemzonen. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Bereit für Ihre Lipolyse-Behandlung?',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine schlankere, definierte Silhouette.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=lipolyse',
+      },
+      secondaryButton: {
+        text: 'Weitere Bodyshaping-Behandlungen',
+        href: 'behandlungen/bodyshaping',
+      },
+    },
+  },
 };
 
 // Helper function to get treatment page data

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -9,27 +9,21 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function lipolysePage({ params }: TreatmentPageProps) {
+export default async function LipolysePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('bodyshaping-lipolyse');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: '/webp-gen/lipolyse_1.webp',
-          alt: 'Lipolyse Behandlung',
-        }}
-        categoryBadge="bodyshaping"
-        title={<>Lipolyse Behandlung</>}
-        description="Lipolyse in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=lipolyse`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/lipolyse_1.webp"
+      imageAlt="Lipolyse Behandlung"
+    />
   );
 }
 
