@@ -478,15 +478,24 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
         'Unser umfassendes Anti-Aging Programm bei Best of You Ästhetik umfasst verschiedene Behandlungsansätze, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
       botoxTreatments: [
         {
-          key: 'microneedling',
-          name: 'Microneedling',
-          description:
-            'Stimulation der Kollagenproduktion durch feine Nadeln für straffere, glattere Haut.',
+          key: 'dekolleteverjuengung',
+          name: 'Dekolletéverjüngung',
+          description: 'Verjüngung und Straffung des Dekolletés für jugendliche Ausstrahlung.',
         },
         {
-          key: 'chemische_peelings',
-          name: 'Chemische Peelings',
-          description: 'Tiefenreinigung und Verjüngung der Haut durch spezielle Säurebehandlungen.',
+          key: 'fadenlifting',
+          name: 'Fadenlifting',
+          description: 'Natürliche Hautstraffung durch resorbierbare Fäden ohne Operation.',
+        },
+        {
+          key: 'halsstraffung',
+          name: 'Halsstraffung',
+          description: 'Straffung der Halspartie für einen jugendlichen und definierten Hals.',
+        },
+        {
+          key: 'handverjuengung',
+          name: 'Handverjüngung',
+          description: 'Verjüngung der Hände durch Volumenaufbau und Hautstraffung.',
         },
         {
           key: 'mesotherapie',
@@ -494,29 +503,14 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
           description: 'Direkte Nährstoffversorgung der Haut durch Mikroinjektionen.',
         },
         {
-          key: 'radiofrequenz',
-          name: 'Radiofrequenz',
-          description: 'Hautstraffung durch Wärmeenergie für eine festere Gesichtskontur.',
+          key: 'prpbehandlungantiaging',
+          name: 'PRP-Behandlung',
+          description: 'Eigenbluttherapie für natürliche Hautverjüngung und -regeneration.',
         },
         {
-          key: 'led_lichttherapie',
-          name: 'LED-Lichttherapie',
-          description: 'Stimulation der Zellregeneration durch spezielle Lichtfrequenzen.',
-        },
-        {
-          key: 'hydrafacial',
-          name: 'HydraFacial',
-          description: 'Tiefenreinigung und Hydratation für sofort sichtbare Ergebnisse.',
-        },
-        {
-          key: 'dermapen',
-          name: 'Dermapen',
-          description: 'Präzise Hautverjüngung durch kontrollierte Mikroverletzungen.',
-        },
-        {
-          key: 'plasmabehandlung',
-          name: 'Plasmabehandlung',
-          description: 'Natürliche Hautstraffung durch Plasmaenergie ohne Schnitte.',
+          key: 'sonnengeschaedigtehaut',
+          name: 'Sonnengeschädigte Haut',
+          description: 'Behandlung von sonnengeschädigter Haut für eine gesunde, jugendliche Ausstrahlung.',
         },
       ],
     },
