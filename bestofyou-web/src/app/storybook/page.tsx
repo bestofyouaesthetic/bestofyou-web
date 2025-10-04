@@ -936,8 +936,7 @@ export default function StorybookPage() {
                             name: 'Bodyshaping',
                             description:
                               'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte Silhouette.',
-                            imageUrl:
-                              '/webp-gen/downloaded/bodyshaping_home_card_2.webp',
+                            imageUrl: '/webp-gen/downloaded/bodyshaping_home_card_2.webp',
                             href: '/behandlungen/bodyshaping',
                           }}
                           lang="de"
@@ -948,8 +947,7 @@ export default function StorybookPage() {
                             name: 'Hyaluron',
                             description:
                               'Natürliche Volumenaufbauung und Faltenbehandlung mit Hyaluronsäure.',
-                            imageUrl:
-                              '/webp-gen/hyalorun.webp',
+                            imageUrl: '/webp-gen/hyalorun.webp',
                             href: '/behandlungen/hyaluron',
                           }}
                           lang="de"
@@ -1075,8 +1073,7 @@ export default function StorybookPage() {
                             name: 'Bodyshaping',
                             description:
                               'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte Silhouette.',
-                            imageUrl:
-                              '/webp-gen/downloaded/bodyshaping_home_card_2.webp',
+                            imageUrl: '/webp-gen/downloaded/bodyshaping_home_card_2.webp',
                             href: '/behandlungen/bodyshaping',
                           },
                           {
@@ -1084,8 +1081,7 @@ export default function StorybookPage() {
                             name: 'Hyaluron',
                             description:
                               'Natürliche Volumenaufbauung und Faltenbehandlung mit Hyaluronsäure.',
-                            imageUrl:
-                              '/webp-gen/hyalorun.webp',
+                            imageUrl: '/webp-gen/hyalorun.webp',
                             href: '/behandlungen/hyaluron',
                           },
                         ]}
