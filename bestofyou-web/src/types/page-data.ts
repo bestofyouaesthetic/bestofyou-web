@@ -510,7 +510,8 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
         {
           key: 'sonnengeschaedigtehaut',
           name: 'Sonnengeschädigte Haut',
-          description: 'Behandlung von sonnengeschädigter Haut für eine gesunde, jugendliche Ausstrahlung.',
+          description:
+            'Behandlung von sonnengeschädigter Haut für eine gesunde, jugendliche Ausstrahlung.',
         },
       ],
     },
