@@ -7,6 +7,7 @@ import SingleColumnLayout from '@/components/SingleColumnLayout';
 import AnimatedSection from '@/components/AnimatedSection';
 import HomeTreatmentCards from '@/components/HomeTreatmentCards';
 import JobAnnouncement from '@/components/JobAnnouncement';
+import AnchorScrollHandler from '@/components/AnchorScrollHandler';
 
 // This function tells Next.js which paths to pre-render at build time
 export async function generateStaticParams() {
@@ -26,6 +27,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
 
   return (
     <div>
+      <AnchorScrollHandler />
       <HeroSection
         bgColor="bg-gray-200"
         image={{
