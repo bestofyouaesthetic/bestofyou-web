@@ -574,44 +574,34 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
         'Bei Best of You Ästhetik verwenden wir verschiedene bewährte Biostimulatoren, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
       botoxTreatments: [
         {
-          key: 'polylactic_acid',
-          name: 'Polylactic Acid (PLA)',
+          key: 'polynukleotide',
+          name: 'Polynukleotide',
           description: 'Natürliche Hautverjüngung durch Stimulation der Kollagenproduktion.',
         },
         {
-          key: 'calcium_hydroxylapatite',
-          name: 'Calcium Hydroxylapatite',
-          description: 'Volumenaufbau und Hautstraffung durch körpereigene Prozesse.',
+          key: 'profhilo',
+          name: 'Profhilo®',
+          description: 'Innovativer Biostimulator für natürliche Hautverjüngung und -straffung.',
         },
         {
-          key: 'polycaprolactone',
-          name: 'Polycaprolactone (PCL)',
-          description: 'Langzeitige Hautverjüngung mit sofortiger und nachhaltiger Wirkung.',
-        },
-        {
-          key: 'prp_behandlung',
+          key: 'prpbehandlung',
           name: 'PRP-Behandlung',
           description: 'Eigenbluttherapie für natürliche Hautverjüngung und -regeneration.',
+        },
+        {
+          key: 'radiesse',
+          name: 'Radiesse®',
+          description: 'Volumenaufbau und Hautstraffung durch Calcium Hydroxylapatite.',
+        },
+        {
+          key: 'sculptra',
+          name: 'Sculptra®',
+          description: 'Langzeitige Hautverjüngung mit sofortiger und nachhaltiger Wirkung.',
         },
         {
           key: 'skinbooster',
           name: 'Skinbooster',
           description: 'Intensive Hautfeuchtigkeit und -straffung durch Hyaluronsäure.',
-        },
-        {
-          key: 'mesotherapie',
-          name: 'Mesotherapie',
-          description: 'Direkte Nährstoffversorgung der Haut für optimale Regeneration.',
-        },
-        {
-          key: 'collagen_booster',
-          name: 'Collagen Booster',
-          description: 'Gezielte Stimulation der Kollagenproduktion für straffere Haut.',
-        },
-        {
-          key: 'elastin_booster',
-          name: 'Elastin Booster',
-          description: 'Verbesserung der Hautelastizität für jugendliche Spannkraft.',
         },
       ],
     },
