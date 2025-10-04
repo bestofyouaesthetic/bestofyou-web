@@ -646,44 +646,19 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
         'Bei Best of You Ästhetik bieten wir verschiedene bewährte Bodyshaping Methoden, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
       botoxTreatments: [
         {
-          key: 'fett_weg_spritze',
-          name: 'Fett-weg-Spritze',
+          key: 'abnehmespritze',
+          name: 'Abnehmespritze',
           description: 'Gezielte Fettreduktion durch Injektionen ohne Operation.',
         },
         {
-          key: 'cavitation',
-          name: 'Cavitation',
-          description: 'Schonende Fettreduktion durch Ultraschallwellen.',
+          key: 'lipolyse',
+          name: 'Lipolyse (Fett-weg-Spritze)',
+          description: 'Effektive Fettreduktion durch gezielte Injektionen in Problemzonen.',
         },
         {
-          key: 'radiofrequenz',
-          name: 'Radiofrequenz',
-          description: 'Hautstraffung und Cellulite-Reduktion durch Wärmeenergie.',
-        },
-        {
-          key: 'kryolipolyse',
-          name: 'Kryolipolyse',
-          description: 'Kältebehandlung zur gezielten Fettreduktion.',
-        },
-        {
-          key: 'endermologie',
-          name: 'Endermologie',
-          description: 'Manuelle Behandlung zur Verbesserung der Hautstruktur.',
-        },
-        {
-          key: 'lymphdrainage',
-          name: 'Lymphdrainage',
-          description: 'Entschlackung und Entwässerung des Gewebes.',
-        },
-        {
-          key: 'pressotherapie',
-          name: 'Pressotherapie',
-          description: 'Kompressionsbehandlung zur Entschlackung und Straffung.',
-        },
-        {
-          key: 'schwitzen_behandlung',
-          name: 'Schwitzen Behandlung',
-          description: 'Behandlung von übermäßigem Schwitzen mit Botox®.',
+          key: 'sculptrabody',
+          name: 'Sculptra® Body',
+          description: 'Natürliche Hautstraffung durch Stimulation der Kollagenproduktion.',
         },
       ],
     },
