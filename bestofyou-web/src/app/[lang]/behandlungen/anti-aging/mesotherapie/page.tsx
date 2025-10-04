@@ -16,7 +16,7 @@ export default async function mesotherapiePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/mesotherapie/mesotherapie_2.webp',
+          src: '/webp-gen/mesotherapie_1.webp',
           alt: 'Mesotherapie',
         }}
         categoryBadge="anti-aging"

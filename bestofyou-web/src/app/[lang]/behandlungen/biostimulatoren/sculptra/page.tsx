@@ -16,7 +16,7 @@ export default async function sculptraPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/sculptra/sculptra_2.webp',
+          src: '/webp-gen/downloaded/sculptra_2.webp',
           alt: 'Sculptra Behandlung',
         }}
         categoryBadge="biostimulatoren"

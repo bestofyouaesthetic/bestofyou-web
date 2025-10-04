@@ -16,7 +16,7 @@ export default async function zornesfaltePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/zornesfalte/zornesfalte_2.webp',
+          src: '/webp-gen/downloaded/zornesfalte_2.webp',
           alt: 'Zornesfalte unterspritzen mit Botox®',
         }}
         categoryBadge="botox"

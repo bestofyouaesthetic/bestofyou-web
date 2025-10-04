@@ -16,7 +16,7 @@ export default async function bunnylinesPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/bunnylines/bunnylines_2.webp',
+          src: '/webp-gen/downloaded/bunnylines_2.webp',
           alt: 'Bunny Lines mit Botox®',
         }}
         categoryBadge="botox"

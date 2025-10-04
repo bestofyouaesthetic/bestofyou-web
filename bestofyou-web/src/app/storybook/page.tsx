@@ -937,7 +937,7 @@ export default function StorybookPage() {
                             description:
                               'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte Silhouette.',
                             imageUrl:
-                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+                              '/webp-gen/downloaded/bodyshaping_home_card_2.webp',
                             href: '/behandlungen/bodyshaping',
                           }}
                           lang="de"
@@ -949,7 +949,7 @@ export default function StorybookPage() {
                             description:
                               'Natürliche Volumenaufbauung und Faltenbehandlung mit Hyaluronsäure.',
                             imageUrl:
-                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card.webp',
+                              '/webp-gen/hyalorun.webp',
                             href: '/behandlungen/hyaluron',
                           }}
                           lang="de"
@@ -1076,7 +1076,7 @@ export default function StorybookPage() {
                             description:
                               'Gezielte Körperform ohne Operation. Moderne Behandlungen für eine definierte Silhouette.',
                             imageUrl:
-                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/bodyshaping/bodyshaping_home_card_2.webp',
+                              '/webp-gen/downloaded/bodyshaping_home_card_2.webp',
                             href: '/behandlungen/bodyshaping',
                           },
                           {
@@ -1085,7 +1085,7 @@ export default function StorybookPage() {
                             description:
                               'Natürliche Volumenaufbauung und Faltenbehandlung mit Hyaluronsäure.',
                             imageUrl:
-                              'https://res.cloudinary.com/dxf2yr7ql/image/upload/hyaluron/hyaluron_home_card.webp',
+                              '/webp-gen/hyalorun.webp',
                             href: '/behandlungen/hyaluron',
                           },
                         ]}

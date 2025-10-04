@@ -16,7 +16,7 @@ export default async function profhiloPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/profhilo/profhilo_2.webp',
+          src: '/webp-gen/downloaded/profhilo_2.webp',
           alt: 'Profhilo Behandlung',
         }}
         categoryBadge="biostimulatoren"

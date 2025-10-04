@@ -16,7 +16,7 @@ export default async function polynukleotidePage({ params }: TreatmentPageProps)
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/polynukleotide/polynukleotide_2.webp',
+          src: '/webp-gen/downloaded/polynukleotide_2.webp',
           alt: 'Polynukleotide Behandlung',
         }}
         categoryBadge="biostimulatoren"

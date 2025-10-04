@@ -16,7 +16,7 @@ export default async function abnehmespritzePage({ params }: TreatmentPageProps)
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/abnehmespritze/abnehmespritze_2.webp',
+          src: '/webp-gen/abnehmespritze_1.webp',
           alt: 'Abnehmespritze',
         }}
         categoryBadge="bodyshaping"

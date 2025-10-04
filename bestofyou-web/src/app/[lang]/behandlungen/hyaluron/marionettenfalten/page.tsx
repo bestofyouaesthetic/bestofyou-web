@@ -16,7 +16,7 @@ export default async function marionettenfaltenPage({ params }: TreatmentPagePro
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/marionettenfalten/marionettenfalten_2.webp',
+          src: '/webp-gen/downloaded/marionettenfalten_2.webp',
           alt: 'Marionettenfalten mit Hyaluron',
         }}
         categoryBadge="hyaluron"

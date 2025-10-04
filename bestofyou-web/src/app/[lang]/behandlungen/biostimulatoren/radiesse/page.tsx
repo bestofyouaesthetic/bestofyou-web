@@ -16,7 +16,7 @@ export default async function radiessePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/radiesse/radiesse_2.webp',
+          src: '/webp-gen/downloaded/radiesse_2.webp',
           alt: 'Radiesse Behandlung',
         }}
         categoryBadge="biostimulatoren"

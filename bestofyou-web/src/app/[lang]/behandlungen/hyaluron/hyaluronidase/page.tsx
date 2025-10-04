@@ -16,7 +16,7 @@ export default async function hyaluronidasePage({ params }: TreatmentPageProps) 
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/hyaluronidase/hyaluronidase_2.webp',
+          src: '/webp-gen/hyalorun.webp',
           alt: 'Hyaluronidase Behandlung',
         }}
         categoryBadge="hyaluron"

@@ -16,7 +16,7 @@ export default async function wangenaufbauPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/wangenaufbau/wangenaufbau_2.webp',
+          src: '/webp-gen/downloaded/wangenaufbau_2.webp',
           alt: 'Wangenaufbau mit Hyaluron',
         }}
         categoryBadge="hyaluron"

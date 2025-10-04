@@ -16,7 +16,7 @@ export default async function gesichtsverschmaelerungPage({ params }: TreatmentP
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/gesichtsverschmaelerung/gesichtsverschmaelerung_2.webp',
+          src: '/webp-gen/downloaded/gesichtsverschmaelerung_2.webp',
           alt: 'Gesichtsverschmälerung mit Botox®',
         }}
         categoryBadge="botox"

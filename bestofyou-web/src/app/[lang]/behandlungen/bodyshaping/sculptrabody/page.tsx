@@ -16,7 +16,7 @@ export default async function sculptrabodyPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/bodyshaping/sculptrabody/sculptrabody_2.webp',
+          src: '/webp-gen/sculptrabody_1.webp',
           alt: 'Sculptra Body',
         }}
         categoryBadge="bodyshaping"

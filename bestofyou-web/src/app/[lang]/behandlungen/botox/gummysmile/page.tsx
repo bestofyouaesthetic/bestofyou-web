@@ -16,7 +16,7 @@ export default async function gummysmilePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/gummysmile/gummysmile_2.webp',
+          src: '/webp-gen/downloaded/gummysmile_2.webp',
           alt: 'Gummy Smile Behandlung mit Botox®',
         }}
         categoryBadge="botox"

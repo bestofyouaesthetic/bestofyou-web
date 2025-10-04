@@ -16,7 +16,7 @@ export default async function mundfaltenPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/mundfalten/mundfalten_2.webp',
+          src: '/webp-gen/downloaded/mundfalten_2.webp',
           alt: 'Mundfalten mit Hyaluron',
         }}
         categoryBadge="hyaluron"

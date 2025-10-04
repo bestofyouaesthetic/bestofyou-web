@@ -16,7 +16,7 @@ export default async function sonnengeschaedigtehautPage({ params }: TreatmentPa
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/sonnengeschaedigtehaut/sonnengeschaedigtehaut_2.webp',
+          src: '/webp-gen/anti-aging.webp',
           alt: 'Sonnengeschädigte Haut Behandlung',
         }}
         categoryBadge="anti-aging"

@@ -16,7 +16,7 @@ export default async function russianlippsPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/russianlipps/russianlipps_2.webp',
+          src: '/webp-gen/downloaded/russianlipps_2.webp',
           alt: 'Russian Lips mit Hyaluron',
         }}
         categoryBadge="hyaluron"

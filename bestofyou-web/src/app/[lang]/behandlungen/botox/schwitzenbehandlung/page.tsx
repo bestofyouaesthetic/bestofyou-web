@@ -16,7 +16,7 @@ export default async function schwitzenbehandlungPage({ params }: TreatmentPageP
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/schwitzenbehandlung/schwitzenbehandlung_2.webp',
+          src: '/webp-gen/downloaded/schwitzenbehandlung_2.webp',
           alt: 'Schwitzenbehandlung mit Botox®',
         }}
         categoryBadge="botox"

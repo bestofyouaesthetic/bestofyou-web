@@ -16,7 +16,7 @@ export default async function nasolabialfaltePage({ params }: TreatmentPageProps
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/nasolabialfalte/nasolabialfalte_2.webp',
+          src: '/webp-gen/downloaded/nasolabialfalte_2.webp',
           alt: 'Nasolabialfalte mit Hyaluron',
         }}
         categoryBadge="hyaluron"

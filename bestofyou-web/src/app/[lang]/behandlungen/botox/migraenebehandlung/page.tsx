@@ -16,7 +16,7 @@ export default async function migraenebehandlungPage({ params }: TreatmentPagePr
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/migraenebehandlung/migraenebehandlung_2.webp',
+          src: '/webp-gen/downloaded/migraenebehandlung_2.webp',
           alt: 'Migränebehandlung mit Botox®',
         }}
         categoryBadge="botox"

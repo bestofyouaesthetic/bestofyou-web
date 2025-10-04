@@ -16,7 +16,7 @@ export default async function fadenliftingPage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/fadenlifting/fadenlifting_2.webp',
+          src: '/webp-gen/fadenlifting_1.webp',
           alt: 'Fadenlifting Behandlung',
         }}
         categoryBadge="anti-aging"

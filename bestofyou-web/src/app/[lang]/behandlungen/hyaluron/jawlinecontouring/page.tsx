@@ -16,7 +16,7 @@ export default async function jawlinecontouringPage({ params }: TreatmentPagePro
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/jawlinecontouring/jawlinecontouring_2.webp',
+          src: '/webp-gen/downloaded/jawlinecontouring_2.webp',
           alt: 'Jawline Contouring mit Hyaluron',
         }}
         categoryBadge="hyaluron"

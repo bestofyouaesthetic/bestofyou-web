@@ -16,7 +16,7 @@ export default async function traenenrinnePage({ params }: TreatmentPageProps) {
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/traenenrinne/traenenrinne_2.webp',
+          src: '/webp-gen/downloaded/traenenrinne_2.webp',
           alt: 'Tränenrinne mit Hyaluron',
         }}
         categoryBadge="hyaluron"

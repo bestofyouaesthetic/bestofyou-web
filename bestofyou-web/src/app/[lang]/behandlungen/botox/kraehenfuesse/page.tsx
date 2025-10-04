@@ -16,7 +16,7 @@ export default async function kraehenfuessePage({ params }: TreatmentPageProps) 
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/kraehenfuesse/kraehenfuesse_2.webp',
+          src: '/webp-gen/downloaded/kraehenfuesse_2.webp',
           alt: 'Krähenfüße unterspritzen mit Botox®',
         }}
         categoryBadge="botox"

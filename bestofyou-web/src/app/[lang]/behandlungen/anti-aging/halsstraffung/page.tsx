@@ -16,7 +16,7 @@ export default async function halsstraffungPage({ params }: TreatmentPageProps) 
     <>
       <HeroSection
         image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/halsstraffung/halsstraffung_2.webp',
+          src: '/webp-gen/halsstrafung_1.webp',
           alt: 'Halsstraffung',
         }}
         categoryBadge="anti-aging"
