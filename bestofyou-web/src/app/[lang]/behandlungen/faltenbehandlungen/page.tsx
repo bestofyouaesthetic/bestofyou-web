@@ -68,7 +68,7 @@ const faltenbehandlungenPageData = {
           key: 'hyaluron-mundfalten',
           name: 'Mundfalten/Raucherfalten',
           description: 'Behandlung von Mundfalten und Raucherfalten für glatte, weiche Lippen.',
-          imageUrl: '/webp-gen/downloaded/mundfalten_2.webp',
+          imageUrl: '/webp-gen/mundfalten_1.webp',
           href: '/behandlungen/hyaluron/mundfalten',
         },
         {
