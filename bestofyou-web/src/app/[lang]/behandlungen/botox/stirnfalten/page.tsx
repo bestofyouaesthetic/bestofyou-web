@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,22 +11,19 @@ interface TreatmentPageProps {
 
 export default async function StirnfaltenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('botox-stirnfalten');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{ src: '/webp-gen/stirnfalten_1.webp', alt: 'Stirnfalten Behandlung mit Botox®' }}
-        categoryBadge="botox"
-        title={<>Stirnfalten unterspritzen mit Botox®</>}
-        description="Stirnfalten entfernen in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=stirnfalten`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/stirnfalten_1.webp"
+      imageAlt="Stirnfalten Behandlung mit Botox®"
+    />
   );
 }
 
