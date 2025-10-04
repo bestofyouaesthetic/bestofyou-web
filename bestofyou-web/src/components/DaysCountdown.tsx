@@ -19,15 +19,11 @@ export function DaysCountdown() {
   // Calculate initial days for SSR/hydration
   const now = new Date().getTime();
   const distance = launchDate - now;
-  const initialDays =
-    distance > 0
-      ? Math.floor(distance / (1000 * 60 * 60 * 24))
-          .toString()
-          .padStart(2, '0')
-      : '00';
+  const calculatedDays = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const initialDays = calculatedDays > 0 ? calculatedDays.toString().padStart(2, '0') : '00';
 
-  // Check if timer has already ended
-  const initialTimerEnded = distance <= 0;
+  // Check if timer has already ended (when days reach 0 or less)
+  const initialTimerEnded = calculatedDays <= 0;
 
   // Typewriter effect
   useEffect(() => {
@@ -79,6 +75,13 @@ export function DaysCountdown() {
       const newDays = Math.floor(distance / (1000 * 60 * 60 * 24))
         .toString()
         .padStart(2, '0');
+
+      // If days reach 0 or less, trigger the soft opening message
+      if (parseInt(newDays) <= 0) {
+        setTimerEnded(true);
+        clearInterval(timer);
+        return;
+      }
 
       setTimeLeft({
         days: newDays,
