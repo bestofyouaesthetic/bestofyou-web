@@ -31,14 +31,14 @@ const koerperbehandlungenPageData = {
           name: 'Lipolyse (Fett-weg-Spritze)',
           description:
             'Effektive Fettreduktion durch gezielte Injektionen für eine natürliche Körperformung.',
-          imageUrl: '/home/bodyshaping_card.webp',
+          imageUrl: '/webp-gen/downloaded/lipolyse_2.webp',
           href: '/behandlungen/bodyshaping/lipolyse',
         },
         {
           key: 'bodyshaping-abnehmespritze',
           name: 'Abnehmespritze',
           description: 'Professionelle Abnehmspritze für gezielte Fettreduktion und Körperformung.',
-          imageUrl: '/home/bodyshaping_card.webp',
+          imageUrl: '/webp-gen/downloaded/abnehmespritze_2.webp',
           href: '/behandlungen/bodyshaping/abnehmespritze',
         },
         {
@@ -46,7 +46,7 @@ const koerperbehandlungenPageData = {
           name: 'Sculptra® Body',
           description:
             'Biostimulator für natürliche Körperstraffung und -formung durch Kollagenstimulation.',
-          imageUrl: '/home/bodyshaping_card.webp',
+          imageUrl: '/webp-gen/downloaded/abnehmespritze_2.webp',
           href: '/behandlungen/bodyshaping/sculptrabody',
         },
       ],
@@ -61,7 +61,7 @@ const koerperbehandlungenPageData = {
           name: 'Schwitzen Behandlung',
           description:
             'Behandlung von übermäßigem Schwitzen (Hyperhidrose) für mehr Lebensqualität und Selbstvertrauen.',
-          imageUrl: '/home/botox_card.webp',
+          imageUrl: '/webp-gen/downloaded/schwitzenbehandlung_2.webp',
           href: '/behandlungen/botox/schwitzenbehandlung',
         },
       ],

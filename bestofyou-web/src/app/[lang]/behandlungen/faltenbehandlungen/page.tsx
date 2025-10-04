@@ -61,21 +61,21 @@ const faltenbehandlungenPageData = {
           key: 'hyaluron-marionettenfalten',
           name: 'Marionettenfalten',
           description: 'Aufpolsterung der Mundwinkel für ein jugendliches, harmonisches Lächeln.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/marionettenfalten_2.webp',
           href: '/behandlungen/hyaluron/marionettenfalten',
         },
         {
           key: 'hyaluron-mundfalten',
           name: 'Mundfalten/Raucherfalten',
           description: 'Behandlung von Mundfalten und Raucherfalten für glatte, weiche Lippen.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/mundfalten_2.webp',
           href: '/behandlungen/hyaluron/mundfalten',
         },
         {
           key: 'hyaluron-nasolabialfalte',
           name: 'Nasolabialfalte',
           description: 'Aufpolsterung der Nasolabialfalte für ein harmonisches Gesichtsprofil.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/nasolabialfalte_2.webp',
           href: '/behandlungen/hyaluron/nasolabialfalte',
         },
       ],
@@ -89,7 +89,7 @@ const faltenbehandlungenPageData = {
           key: 'biostimulatoren-profhilo',
           name: 'Profhilo®',
           description: 'Revolutionärer Biostimulator für natürliche Hautverjüngung und -straffung.',
-          imageUrl: '/home/biostimulatoren_card.webp',
+          imageUrl: '/webp-gen/downloaded/profhilo_2.webp',
           href: '/behandlungen/biostimulatoren/profhilo',
         },
         {
@@ -97,7 +97,7 @@ const faltenbehandlungenPageData = {
           name: 'Radiesse®',
           description:
             'Biostimulator für sofortige und langfristige Hautverjüngung durch Kollagenstimulation.',
-          imageUrl: '/home/biostimulatoren_card.webp',
+          imageUrl: '/webp-gen/downloaded/radiesse_2.webp',
           href: '/behandlungen/biostimulatoren/radiesse',
         },
         {
@@ -105,7 +105,7 @@ const faltenbehandlungenPageData = {
           name: 'Sculptra®',
           description:
             'Biostimulator für natürliche Gesichtsverjüngung durch körpereigene Kollagenproduktion.',
-          imageUrl: '/home/biostimulatoren_card.webp',
+          imageUrl: '/webp-gen/downloaded/sculptra_2.webp',
           href: '/behandlungen/biostimulatoren/sculptra',
         },
       ],

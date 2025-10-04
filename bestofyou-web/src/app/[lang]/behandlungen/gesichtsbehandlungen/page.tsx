@@ -31,28 +31,28 @@ const gesichtsbehandlungenPageData = {
           name: 'Lippen aufspritzen',
           description:
             'Natürliche Lippenvergrößerung und -formung für ein volleres, definiertes Lächeln.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/lippenaufspritzen_2.webp',
           href: '/behandlungen/hyaluron/lippenaufspritzen',
         },
         {
           key: 'hyaluron-wangenaufbau',
           name: 'Wangenaufbau',
           description: 'Volumenaufbau in den Wangen für jugendliche, pralle Gesichtskonturen.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/wangenaufbau_2.webp',
           href: '/behandlungen/hyaluron/wangenaufbau',
         },
         {
           key: 'hyaluron-kinnaufbau',
           name: 'Kinnaufbau',
           description: 'Kinnformung und -vergrößerung für ein definiertes, harmonisches Profil.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/kinnaufbau_2.webp',
           href: '/behandlungen/hyaluron/kinnaufbau',
         },
         {
           key: 'hyaluron-jawline',
           name: 'Jawline Contouring',
           description: 'Definierung der Kieferlinie für scharfe, attraktive Gesichtskonturen.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/jawlinecontouring_2.webp',
           href: '/behandlungen/hyaluron/jawlinecontouring',
         },
         {
@@ -60,7 +60,7 @@ const gesichtsbehandlungenPageData = {
           name: 'Nasenkorrektur',
           description:
             'Korrektur der Nasenform ohne Operation für ein harmonisches Gesichtsprofil.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/nasenkorrektur_2.webp',
           href: '/behandlungen/hyaluron/nasenkorrektur',
         },
         {
@@ -68,7 +68,7 @@ const gesichtsbehandlungenPageData = {
           name: 'V-Lift – Facelifting ohne OP',
           description:
             'Natürliches Facelifting durch gezielte Hyaluron-Injektionen für straffe Konturen.',
-          imageUrl: '/home/hyaluron_card.webp',
+          imageUrl: '/webp-gen/downloaded/vlift_2.webp',
           href: '/behandlungen/hyaluron/vlift',
         },
       ],
@@ -82,7 +82,7 @@ const gesichtsbehandlungenPageData = {
           key: 'anti-aging-prp',
           name: 'PRP-Behandlung',
           description: 'Platelet Rich Plasma für natürliche Hautregeneration und Verjüngung.',
-          imageUrl: '/home/anti-aging_card.webp',
+          imageUrl: '/webp-gen/downloaded/prpbehandlungantiaging_2.webp',
           href: '/behandlungen/anti-aging/prpbehandlungantiaging',
         },
         {
@@ -90,7 +90,7 @@ const gesichtsbehandlungenPageData = {
           name: 'Mesotherapie',
           description:
             'Intensive Hautpflege durch gezielte Injektionen von Nährstoffen und Wirkstoffen.',
-          imageUrl: '/home/anti-aging_card.webp',
+          imageUrl: '/webp-gen/downloaded/mesotherapie_2.webp',
           href: '/behandlungen/anti-aging/mesotherapie',
         },
         {
@@ -98,28 +98,28 @@ const gesichtsbehandlungenPageData = {
           name: 'Halsstraffung',
           description:
             'Behandlung von Halsfalten und -straffung für einen jugendlichen Halsbereich.',
-          imageUrl: '/home/anti-aging_card.webp',
+          imageUrl: '/webp-gen/downloaded/halsstraffung_2.webp',
           href: '/behandlungen/anti-aging/halsstraffung',
         },
         {
           key: 'anti-aging-dekollete',
           name: 'Dekolletéverjüngung',
           description: 'Verjüngung des Dekolletés für ein jugendliches, gepflegtes Aussehen.',
-          imageUrl: '/home/anti-aging_card.webp',
+          imageUrl: '/webp-gen/downloaded/dekolleteverjuengung_2.webp',
           href: '/behandlungen/anti-aging/dekolleteverjuengung',
         },
         {
           key: 'anti-aging-handverjuengung',
           name: 'Handverjüngung',
           description: 'Verjüngung der Hände für ein harmonisches Gesamtbild.',
-          imageUrl: '/home/anti-aging_card.webp',
+          imageUrl: '/webp-gen/downloaded/handverjuengung_2.webp',
           href: '/behandlungen/anti-aging/handverjuengung',
         },
         {
           key: 'anti-aging-fadenlifting',
           name: 'Fadenlifting',
           description: 'Natürliche Gesichtsstraffung durch resorbierbare Fäden ohne Operation.',
-          imageUrl: '/home/anti-aging_card.webp',
+          imageUrl: '/webp-gen/downloaded/fadenlifting_2.webp',
           href: '/behandlungen/anti-aging/fadenlifting',
         },
       ],
