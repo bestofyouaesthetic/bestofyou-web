@@ -10,9 +10,7 @@ interface DesktopTopNavigationProps {
 export default function DesktopTopNavigation({ lang }: DesktopTopNavigationProps) {
   return (
     <div className="hidden lg:flex items-center space-x-8">
-      <NavItem href={`/${lang}/preise`} showModal={true}>
-        Preise
-      </NavItem>
+      <NavItem href={`/${lang}/preise`}>Preise</NavItem>
 
       <NavItem href={`/${lang}/kontakt?source=navigation`}>Kontakt</NavItem>
 
