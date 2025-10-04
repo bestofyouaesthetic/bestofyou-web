@@ -110,7 +110,7 @@ export default function MobileMenu({ open, onToggle, lang }: MobileMenuProps) {
 
         {/* Termin Buchen Button */}
         <div className="px-6 py-4 border-b border-gray-200">
-          <BookAppointmentButton className="w-full" />
+          <BookAppointmentButton className="w-full" onMenuClose={onToggle} />
         </div>
 
         {/* Content */}
