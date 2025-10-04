@@ -7,12 +7,14 @@ interface BookAppointmentButtonProps {
   className?: string;
   variant?: 'primary' | 'secondary' | 'footer';
   fullWidth?: boolean;
+  onMenuClose?: () => void;
 }
 
 export default function BookAppointmentButton({
   className = '',
   variant = 'primary',
   fullWidth = false,
+  onMenuClose,
 }: BookAppointmentButtonProps) {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
 
@@ -33,6 +35,10 @@ export default function BookAppointmentButton({
 
   const handleClick = () => {
     setIsModalOpen(true);
+    // Close mobile menu if onMenuClose is provided
+    if (onMenuClose) {
+      onMenuClose();
+    }
   };
 
   return (
