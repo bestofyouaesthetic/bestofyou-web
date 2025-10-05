@@ -84,6 +84,43 @@ export interface IndividualTreatmentPageData {
   // Future: additional fields specific to individual treatments
 }
 
+// Termin buchen page data interface
+export interface TerminBuchenPageData {
+  id: string;
+  heroSection: GenericHeaderData;
+  vipSection: {
+    title: string;
+    subtitle: string;
+    description: string;
+    primaryButton: {
+      text: string;
+      href: string;
+    };
+    secondaryButton: {
+      text: string;
+      href: string;
+    };
+  };
+  contactInfo: {
+    address: {
+      name: string;
+      street: string;
+      city: string;
+    };
+    phone: string;
+    email: string;
+    hours: string[];
+  };
+  benefits: {
+    title: string;
+    items: {
+      icon: string;
+      title: string;
+      description: string;
+    }[];
+  };
+}
+
 // Home page data interfaces
 export interface TreatmentCard {
   key: string;
@@ -742,9 +779,69 @@ export const behandlungenPageData: BehandlungenPageData = {
   ],
 };
 
+// Termin buchen page data
+export const terminBuchenPageData: TerminBuchenPageData = {
+  id: 'termin-buchen',
+  heroSection: {
+    topText: 'TERMIN BUCHEN',
+    mainTitle: 'Vereinbaren Sie Ihren Beratungstermin',
+  },
+  vipSection: {
+    title: 'Frühbucher-Rabatt sichern',
+    subtitle: 'Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%!',
+    description:
+      'Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung. Terminbuchungen werden bald verfügbar sein - seien Sie dabei!',
+    primaryButton: {
+      text: 'Jetzt VIP-Liste anmelden',
+      href: '#vip-form',
+    },
+    secondaryButton: {
+      text: 'Beratungstermin anfragen',
+      href: '#appointment-form',
+    },
+  },
+  contactInfo: {
+    address: {
+      name: 'Best of You Aesthetics',
+      street: 'Am Michaelshof 4A 3.OG',
+      city: '53177 Bonn',
+    },
+    phone: 'Kommt bald',
+    email: 'info@bestofyou-aesthetic.de',
+    hours: ['Nach Terminvereinbarung', '(Wochenende im Soft Opening vor Ort)'],
+  },
+  benefits: {
+    title: 'Was Sie bei Ihrem Termin erwartet',
+    items: [
+      {
+        icon: 'info',
+        title: 'Unverbindliche Beratung',
+        description:
+          'Unsere erfahrenen Ärzte beraten Sie ausführlich über alle Behandlungsmöglichkeiten ohne Verpflichtung.',
+      },
+      {
+        icon: 'check',
+        title: 'Individuelle Behandlung',
+        description:
+          'Jede Behandlung wird auf Ihre persönlichen Bedürfnisse und Wünsche maßgeschneidert.',
+      },
+      {
+        icon: 'heart',
+        title: 'Moderne Methoden',
+        description:
+          'Wir verwenden die neuesten Technologien und bewährten Behandlungsmethoden für optimale Ergebnisse.',
+      },
+    ],
+  },
+};
+
 // Type-safe getter functions for specific page types
 export function getBehandlungenPageData(): BehandlungenPageData {
   return behandlungenPageData;
+}
+
+export function getTerminBuchenPageData(): TerminBuchenPageData {
+  return terminBuchenPageData;
 }
 
 export function getTreatmentCategoryPageData(pageId: string): TreatmentCategoryPageData {
