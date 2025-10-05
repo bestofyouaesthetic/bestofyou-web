@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,25 +11,19 @@ interface TreatmentPageProps {
 
 export default async function zaehneknirschenbehandlungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('botox-zaehneknirschenbehandlung');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: '/webp-gen/downloaded/zaehneknirschenbehandlung_2.webp',
-          alt: 'Zähneknirschen Behandlung mit Botox®',
-        }}
-        categoryBadge="botox"
-        title={<>Zähneknirschen Behandlung mit Botox®</>}
-        description="Zähneknirschen Behandlung in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=zaehneknirschenbehandlung`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/downloaded/zaehneknirschenbehandlung_2.webp"
+      imageAlt="Zähneknirschen Behandlung mit Botox®"
+    />
   );
 }
 
