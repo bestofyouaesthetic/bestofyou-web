@@ -1626,6 +1626,624 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
   },
 
+  'hyaluron-hyaluronidase': {
+    hero: {
+      title: 'Hyaluronidase Behandlung',
+      description: 'Schnelle und effektive Auflösung von Hyaluron für optimale Ergebnisse in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=hyaluronidase',
+      },
+    },
+    overview: {
+      title: 'Was ist Hyaluronidase?',
+      text: 'Hyaluronidase ist ein Enzym, das Hyaluronsäure schnell und effektiv auflösen kann. Diese Behandlung wird eingesetzt, wenn eine Korrektur oder vollständige Entfernung von Hyaluron erforderlich ist. Unsere erfahrenen Ärzte verwenden Hyaluronidase präzise und sicher, um optimale Ergebnisse zu erzielen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Hyaluronidase-Behandlung?',
+      text: 'Hyaluronidase wird direkt in die behandelte Region injiziert und beginnt sofort, die Hyaluronsäure aufzulösen. Das Enzym baut die Hyaluronsäure-Moleküle ab, wodurch das Volumen reduziert wird. Die Wirkung ist bereits nach wenigen Stunden sichtbar und vollständig nach 24-48 Stunden.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Hyaluron-Korrektur, Überkorrektur-Ausgleich, Volumen-Reduktion, Asymmetrie-Korrektur',
+      behandlungsdauer: '15-30 Minuten',
+      betäubung: 'Lokalanästhesie möglich',
+      nachsorge: 'Kühlen der behandelten Stelle, 24 Stunden kein Sport',
+      gesellschaftsfähigkeit: 'Sofort',
+      kosten: 'ab 150€',
+    },
+    benefits: {
+      title: 'Vorteile der Hyaluronidase-Behandlung',
+      text: 'Die Hyaluronidase-Behandlung bietet schnelle und präzise Korrekturmöglichkeiten. Sie ermöglicht es, unerwünschte Ergebnisse zu korrigieren und die gewünschte Ästhetik zu erreichen. Die Behandlung ist sicher, effektiv und bietet sofortige Verbesserungen.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Hyaluronidase',
+      subtitle: 'Alles was Sie über die Hyaluronidase-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis Hyaluronidase wirkt?',
+          content:
+            'Die Wirkung beginnt bereits nach wenigen Stunden und ist nach 24-48 Stunden vollständig. Sie werden eine deutliche Reduktion des Volumens bemerken.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir können bei Bedarf eine Lokalanästhesie anwenden, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Kann ich nach der Behandlung normal arbeiten?',
+          content:
+            'Ja, Sie können sofort nach der Behandlung Ihren normalen Aktivitäten nachgehen. Es gibt keine Ausfallzeit.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Hyaluronidase-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Hyaluronidase-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=hyaluronidase',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-jawlinecontouring': {
+    hero: {
+      title: 'Jawline Contouring mit Hyaluron',
+      description: 'Definierte und strukturierte Kieferlinie für ein elegantes Profil in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=jawlinecontouring',
+      },
+    },
+    overview: {
+      title: 'Was ist Jawline Contouring?',
+      text: 'Jawline Contouring mit Hyaluron ist eine innovative Behandlung zur Definition und Strukturierung der Kieferlinie. Durch präzise Injektionen von Hyaluronsäure wird die Kieferlinie konturiert und definiert, was zu einem eleganteren und strukturierteren Profil führt.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert das Jawline Contouring?',
+      text: 'Bei der Behandlung wird Hyaluronsäure strategisch entlang der Kieferlinie injiziert, um Definition und Struktur zu schaffen. Das Hyaluron fügt sich natürlich in das Gewebe ein und sorgt für ein elegantes, natürliches Ergebnis. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Kieferlinie-Definition, Profil-Verschönerung, Gesichtsstruktur, Konturierung',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 450€',
+    },
+    benefits: {
+      title: 'Vorteile des Jawline Contourings',
+      text: 'Das Jawline Contouring bietet eine natürliche und elegante Definition der Kieferlinie. Es verbessert das Profil, schafft mehr Struktur im Gesicht und sorgt für ein selbstbewussteres Aussehen. Die Ergebnisse sind sofort sichtbar und halten bis zu 12-18 Monate an.',
+    },
+    faq: {
+      title: 'Häufige Fragen zum Jawline Contouring',
+      subtitle: 'Alles was Sie über das Jawline Contouring wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse des Jawline Contourings halten in der Regel 12-18 Monate an, abhängig von der verwendeten Hyaluronsäure und Ihrem individuellen Stoffwechsel.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die ersten Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung entfaltet sich nach 1-2 Wochen, wenn eventuelle Schwellungen abgeklungen sind.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Jawline Contouring vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für ein Jawline Contouring.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=jawlinecontouring',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-kinnaufbau': {
+    hero: {
+      title: 'Kinnaufbau mit Hyaluron',
+      description: 'Definiertes und harmonisches Kinn für ein ausgewogenes Profil in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=kinnaufbau',
+      },
+    },
+    overview: {
+      title: 'Was ist ein Kinnaufbau?',
+      text: 'Der Kinnaufbau mit Hyaluron ist eine beliebte Behandlung zur Definition und Harmonisierung des Kinns. Durch gezielte Injektionen von Hyaluronsäure wird das Kinn definiert, verlängert oder verbreitert, um ein ausgewogenes und harmonisches Profil zu schaffen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert der Kinnaufbau?',
+      text: 'Bei der Behandlung wird Hyaluronsäure präzise in das Kinn injiziert, um die gewünschte Form und Definition zu erreichen. Das Hyaluron fügt sich natürlich in das Gewebe ein und sorgt für ein natürliches, harmonisches Ergebnis. Die Behandlung erfolgt mit sehr feinen Nadeln und ist gut tolerierbar.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Kinn-Definition, Profil-Harmonisierung, Kinn-Verlängerung, Gesichtsbalance',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 350€',
+    },
+    benefits: {
+      title: 'Vorteile des Kinnaufbaus',
+      text: 'Der Kinnaufbau mit Hyaluron bietet eine natürliche und harmonische Verbesserung des Profils. Er schafft mehr Balance im Gesicht, definiert das Kinn und sorgt für ein selbstbewussteres Aussehen. Die Ergebnisse sind sofort sichtbar und halten bis zu 12-18 Monate an.',
+    },
+    faq: {
+      title: 'Häufige Fragen zum Kinnaufbau',
+      subtitle: 'Alles was Sie über den Kinnaufbau wissen müssen',
+      items: [
+        {
+          title: 'Wie viel Hyaluron wird für das Kinn benötigt?',
+          content:
+            'Die Menge hängt von Ihren individuellen Bedürfnissen ab. In der Regel werden 0,5-2ml Hyaluronsäure verwendet, um das gewünschte Ergebnis zu erzielen.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die endgültigen Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort sichtbar. Die volle Wirkung und die endgültige Form entfalten sich nach 1-2 Wochen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Kinnaufbau vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für einen Kinnaufbau.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=kinnaufbau',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-mundfalten': {
+    hero: {
+      title: 'Mundfalten mit Hyaluron behandeln',
+      description: 'Natürliche Glättung der Mundfalten für ein verjüngtes Aussehen in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=mundfalten',
+      },
+    },
+    overview: {
+      title: 'Was sind Mundfalten?',
+      text: 'Mundfalten, auch als Marionettenfalten oder Nasolabialfalten bekannt, entstehen durch den natürlichen Alterungsprozess und Mimik. Diese Falten verlaufen von den Nasenflügeln zu den Mundwinkeln und können das Gesicht älter wirken lassen. Eine Behandlung mit Hyaluron kann diese Falten effektiv glätten und ein verjüngtes Aussehen schaffen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Mundfalten-Behandlung?',
+      text: 'Bei der Behandlung werden kleine Mengen Hyaluronsäure präzise in die Mundfalten injiziert. Das Hyaluron füllt die Falten auf und glättet sie von innen heraus. Die Behandlung erfolgt mit sehr feinen Nadeln und ist gut tolerierbar. Die Ergebnisse sind sofort sichtbar und halten bis zu 12-18 Monate an.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Mundfalten-Glättung, Marionettenfalten, Nasolabialfalten, Verjüngung',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 280€',
+    },
+    benefits: {
+      title: 'Vorteile der Mundfalten-Behandlung',
+      text: 'Die Hyaluron-Behandlung der Mundfalten bietet eine natürliche und effektive Verjüngung. Sie glättet die Falten, schafft mehr Volumen im Gesicht und sorgt für ein frisches, jugendliches Aussehen. Die Behandlung ist sicher, hat keine Ausfallzeit und bietet lang anhaltende Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Mundfalten-Behandlung',
+      subtitle: 'Alles was Sie über die Mundfalten-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse der Mundfalten-Behandlung halten in der Regel 12-18 Monate an, abhängig von der verwendeten Hyaluronsäure und Ihrem individuellen Stoffwechsel.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die ersten Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung entfaltet sich nach 1-2 Wochen, wenn eventuelle Schwellungen abgeklungen sind.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Mundfalten-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Mundfalten-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=mundfalten',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-nasenkorrektur': {
+    hero: {
+      title: 'Nasenkorrektur mit Hyaluron',
+      description: 'Non-invasive Nasenkorrektur für eine harmonische Nasenform in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=nasenkorrektur',
+      },
+    },
+    overview: {
+      title: 'Was ist eine Hyaluron-Nasenkorrektur?',
+      text: 'Die Nasenkorrektur mit Hyaluron ist eine innovative, non-invasive Alternative zur chirurgischen Nasenkorrektur. Durch präzise Injektionen von Hyaluronsäure können Nasenform, Nasenrücken und Nasenspitze harmonisiert und korrigiert werden. Diese Behandlung ist sicher, reversibel und bietet sofortige Ergebnisse.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Hyaluron-Nasenkorrektur?',
+      text: 'Bei der Behandlung wird Hyaluronsäure strategisch in verschiedene Bereiche der Nase injiziert, um die gewünschte Form zu erreichen. Das Hyaluron fügt sich natürlich in das Gewebe ein und sorgt für eine harmonische Nasenform. Die Behandlung erfolgt mit sehr feinen Nadeln und ist gut tolerierbar.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Nasenform-Korrektur, Nasenrücken-Glättung, Nasenspitze-Formung, Harmonisierung',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie empfohlen',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, vorsichtige Berührung',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 450€',
+    },
+    benefits: {
+      title: 'Vorteile der Hyaluron-Nasenkorrektur',
+      text: 'Die Hyaluron-Nasenkorrektur bietet eine sichere und effektive Alternative zur chirurgischen Nasenkorrektur. Sie ist reversibel, hat keine Ausfallzeit und bietet sofortige Ergebnisse. Die Behandlung kann bei Bedarf korrigiert oder angepasst werden.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Hyaluron-Nasenkorrektur',
+      subtitle: 'Alles was Sie über die Hyaluron-Nasenkorrektur wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse der Hyaluron-Nasenkorrektur halten in der Regel 12-18 Monate an, abhängig von der verwendeten Hyaluronsäure und Ihrem individuellen Stoffwechsel.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Kann die Behandlung korrigiert werden?',
+          content:
+            'Ja, die Hyaluron-Nasenkorrektur ist reversibel. Bei Bedarf kann das Hyaluron mit Hyaluronidase aufgelöst werden.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Nasenkorrektur vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Hyaluron-Nasenkorrektur.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=nasenkorrektur',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-russianlipps': {
+    hero: {
+      title: 'Russian Lipps mit Hyaluron',
+      description: 'Natürliche und elegante Lippenvergrößerung im Russian Lipps Stil in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=russianlipps',
+      },
+    },
+    overview: {
+      title: 'Was sind Russian Lipps?',
+      text: 'Russian Lipps sind eine spezielle Technik der Lippenvergrößerung, die für natürliche und elegante Ergebnisse bekannt ist. Diese Methode betont die Lippenkontur und schafft ein harmonisches, natürliches Aussehen. Die Behandlung erfolgt mit hochwertiger Hyaluronsäure und ist auf individuelle Gesichtsproportionen abgestimmt.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Russian Lipps Behandlung?',
+      text: 'Bei der Russian Lipps Behandlung wird Hyaluronsäure präzise in die Lippenkontur injiziert, um eine natürliche Form zu schaffen. Die Technik betont die Lippenform ohne übertriebene Volumenzunahme. Die Behandlung erfolgt mit sehr feinen Nadeln und ist gut tolerierbar.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Lippenvergrößerung, Lippenkontur, natürliche Lippenform, Harmonisierung',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Lippenpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 320€',
+    },
+    benefits: {
+      title: 'Vorteile der Russian Lipps Behandlung',
+      text: 'Die Russian Lipps Behandlung bietet eine natürliche und elegante Lippenvergrößerung. Sie schafft harmonische Proportionen, betont die Lippenkontur und sorgt für ein selbstbewusstes Aussehen. Die Ergebnisse sind sofort sichtbar und halten bis zu 12-18 Monate an.',
+    },
+    faq: {
+      title: 'Häufige Fragen zu Russian Lipps',
+      subtitle: 'Alles was Sie über Russian Lipps wissen müssen',
+      items: [
+        {
+          title: 'Wie unterscheiden sich Russian Lipps von normalen Lippenbehandlungen?',
+          content:
+            'Russian Lipps betonen die Lippenkontur und schaffen eine natürliche Form, während normale Lippenbehandlungen oft mehr Volumen fokussieren.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die endgültigen Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort sichtbar. Die volle Wirkung und die endgültige Form entfalten sich nach 1-2 Wochen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Russian Lipps vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für Russian Lipps.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=russianlipps',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-traenenrinne': {
+    hero: {
+      title: 'Tränenrinne mit Hyaluron behandeln',
+      description: 'Natürliche Glättung der Tränenrinne für ein verjüngtes Aussehen in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=traenenrinne',
+      },
+    },
+    overview: {
+      title: 'Was ist eine Tränenrinne?',
+      text: 'Die Tränenrinne ist eine Falte, die von der inneren Ecke des Auges nach unten verläuft. Sie kann das Gesicht müde und älter wirken lassen. Eine Behandlung mit Hyaluron kann diese Falte effektiv glätten und für ein frisches, verjüngtes Aussehen sorgen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Tränenrinne-Behandlung?',
+      text: 'Bei der Behandlung wird Hyaluronsäure präzise in die Tränenrinne injiziert, um sie aufzufüllen und zu glätten. Das Hyaluron fügt sich natürlich in das Gewebe ein und schafft ein natürliches, verjüngtes Aussehen. Die Behandlung erfolgt mit sehr feinen Nadeln und ist gut tolerierbar.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Tränenrinne-Glättung, Augenringe-Behandlung, Verjüngung, Frisches Aussehen',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 320€',
+    },
+    benefits: {
+      title: 'Vorteile der Tränenrinne-Behandlung',
+      text: 'Die Hyaluron-Behandlung der Tränenrinne bietet eine natürliche und effektive Verjüngung. Sie glättet die Falte, schafft ein frisches Aussehen und sorgt für mehr Ausstrahlung. Die Behandlung ist sicher, hat keine Ausfallzeit und bietet lang anhaltende Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Tränenrinne-Behandlung',
+      subtitle: 'Alles was Sie über die Tränenrinne-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse der Tränenrinne-Behandlung halten in der Regel 12-18 Monate an, abhängig von der verwendeten Hyaluronsäure und Ihrem individuellen Stoffwechsel.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die ersten Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung entfaltet sich nach 1-2 Wochen, wenn eventuelle Schwellungen abgeklungen sind.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Tränenrinne-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Tränenrinne-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=traenenrinne',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-vlift': {
+    hero: {
+      title: 'V-Lift mit Hyaluron',
+      description: 'Natürliches Gesichtslifting für ein verjüngtes und straffes Aussehen in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=vlift',
+      },
+    },
+    overview: {
+      title: 'Was ist ein V-Lift?',
+      text: 'Der V-Lift mit Hyaluron ist eine innovative Behandlung, die ein natürliches Gesichtslifting ohne Operation erreicht. Durch strategische Injektionen von Hyaluronsäure wird das Gesicht von innen heraus gestrafft und verjüngt, was zu einem V-förmigen, jugendlichen Gesichtsprofil führt.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert der V-Lift?',
+      text: 'Bei der V-Lift Behandlung wird Hyaluronsäure strategisch in verschiedene Bereiche des Gesichts injiziert, um ein natürliches Lifting-Effekt zu erzielen. Das Hyaluron hebt und strafft das Gewebe, schafft mehr Definition und sorgt für ein jugendliches, straffes Aussehen.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Gesichtslifting, V-Form-Profil, Straffung, Verjüngung, Definition',
+      behandlungsdauer: '60-90 Minuten',
+      betäubung: 'Lokalanästhesie empfohlen',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 650€',
+    },
+    benefits: {
+      title: 'Vorteile des V-Lifts',
+      text: 'Der V-Lift mit Hyaluron bietet eine natürliche Alternative zur chirurgischen Gesichtsstraffung. Er schafft ein jugendliches, definiertes Gesichtsprofil, strafft das Gewebe und sorgt für mehr Ausstrahlung. Die Behandlung ist sicher, reversibel und bietet sofortige Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zum V-Lift',
+      subtitle: 'Alles was Sie über den V-Lift wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse des V-Lifts halten in der Regel 12-18 Monate an, abhängig von der verwendeten Hyaluronsäure und Ihrem individuellen Stoffwechsel.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die ersten Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung und das endgültige Lifting entfalten sich nach 1-2 Wochen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'V-Lift vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für einen V-Lift.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=vlift',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
+  'hyaluron-wangenaufbau': {
+    hero: {
+      title: 'Wangenaufbau mit Hyaluron',
+      description: 'Natürlicher Wangenaufbau für ein jugendliches und definiertes Gesicht in Bonn',
+      categoryBadge: 'hyaluron',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=wangenaufbau',
+      },
+    },
+    overview: {
+      title: 'Was ist ein Wangenaufbau?',
+      text: 'Der Wangenaufbau mit Hyaluron ist eine beliebte Behandlung zur Wiederherstellung von Volumen und Definition in den Wangen. Durch gezielte Injektionen von Hyaluronsäure werden die Wangen aufgefüllt und konturiert, was zu einem jugendlichen und definierten Gesicht führt.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert der Wangenaufbau?',
+      text: 'Bei der Behandlung wird Hyaluronsäure präzise in die Wangen injiziert, um Volumen zu schaffen und die Gesichtskontur zu definieren. Das Hyaluron fügt sich natürlich in das Gewebe ein und sorgt für ein natürliches, jugendliches Aussehen. Die Behandlung erfolgt mit sehr feinen Nadeln und ist gut tolerierbar.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Wangenaufbau, Gesichtskontur, Volumen-Restaurierung, Verjüngung, Definition',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 380€',
+    },
+    benefits: {
+      title: 'Vorteile des Wangenaufbaus',
+      text: 'Der Wangenaufbau mit Hyaluron bietet eine natürliche und effektive Verjüngung. Er schafft mehr Volumen in den Wangen, definiert die Gesichtskontur und sorgt für ein jugendliches, straffes Aussehen. Die Ergebnisse sind sofort sichtbar und halten bis zu 12-18 Monate an.',
+    },
+    faq: {
+      title: 'Häufige Fragen zum Wangenaufbau',
+      subtitle: 'Alles was Sie über den Wangenaufbau wissen müssen',
+      items: [
+        {
+          title: 'Wie viel Hyaluron wird für die Wangen benötigt?',
+          content:
+            'Die Menge hängt von Ihren individuellen Bedürfnissen ab. In der Regel werden 1-3ml Hyaluronsäure pro Wange verwendet, um das gewünschte Ergebnis zu erzielen.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die endgültigen Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort sichtbar. Die volle Wirkung und die endgültige Form entfalten sich nach 1-2 Wochen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Wangenaufbau vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für einen Wangenaufbau.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=wangenaufbau',
+      },
+      secondaryButton: {
+        text: 'Weitere Hyaluron-Behandlungen',
+        href: 'behandlungen/hyaluron',
+      },
+    },
+  },
+
   // Biostimulatoren Treatments
   'biostimulatoren-profhilo': {
     hero: {

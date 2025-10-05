@@ -21,7 +21,7 @@ export default async function LippenaufspritzenPage({ params }: TreatmentPagePro
     <TreatmentPageLayout
       lang={lang}
       pageData={pageData}
-      imageSrc="/webp-gen/lippenaufspritzen_1.webp"
+      imageSrc="/webp-gen/downloaded/lippenaufspritzen_2.webp"
       imageAlt="Lippen aufspritzen mit Hyaluron"
     />
   );
