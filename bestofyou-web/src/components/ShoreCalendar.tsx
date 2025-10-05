@@ -44,7 +44,7 @@ export default function ShoreCalendar({
       <div className="relative">
         {/* Loading State */}
         {!isLoaded && (
-          <div className="flex items-center justify-center h-96 bg-gray-100 rounded-lg">
+          <div className="flex items-center justify-center h-[950px] bg-gray-100 rounded-lg">
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#c7a97c] mx-auto mb-4"></div>
               <p className="text-gray-600">Kalender wird geladen...</p>
@@ -56,7 +56,7 @@ export default function ShoreCalendar({
         <iframe
           src="https://connect.shore.com/widget/bestofyou-aesthetic?locale=de"
           width="100%"
-          height="600"
+          height="950"
           frameBorder="0"
           className={`rounded-lg transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0 absolute top-0 left-0'}`}
           onLoad={() => setIsLoaded(true)}
