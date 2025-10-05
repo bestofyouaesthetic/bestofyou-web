@@ -366,6 +366,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bestofyou-aesthetic.de/termin-buchen</loc>
+    <lastmod>2025-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bestofyou-aesthetic.de/unsubscribe</loc>
     <lastmod>2025-10-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -732,6 +738,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bestofyou-aesthetic.de/en/termin-buchen</loc>
+    <lastmod>2025-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bestofyou-aesthetic.de/en/unsubscribe</loc>
     <lastmod>2025-10-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -1093,6 +1105,12 @@
   </url>
   <url>
     <loc>https://www.bestofyou-aesthetic.de/ar/preise</loc>
+    <lastmod>2025-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bestofyou-aesthetic.de/ar/termin-buchen</loc>
     <lastmod>2025-10-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -12,9 +12,11 @@ export default function DesktopTopNavigation({ lang }: DesktopTopNavigationProps
     <div className="hidden lg:flex items-center space-x-8">
       <NavItem href={`/${lang}/preise`}>Preise</NavItem>
 
+      <NavItem href={`/${lang}/termin-buchen`}>Termin buchen</NavItem>
+
       <NavItem href={`/${lang}/kontakt?source=navigation`}>Kontakt</NavItem>
 
-      <BookAppointmentButton />
+      <BookAppointmentButton lang={lang} />
     </div>
   );
 }

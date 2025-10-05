@@ -96,6 +96,7 @@ export default function Header({ lang }: HeaderProps) {
             variant="primary"
             fullWidth
             className="shadow-lg !py-5 text-lg !rounded-none"
+            lang={lang}
           />
         </div>
       )}
