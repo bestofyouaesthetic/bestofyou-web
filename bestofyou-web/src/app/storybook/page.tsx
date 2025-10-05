@@ -15,6 +15,11 @@ import TreatmentCard from '@/components/TreatmentCard';
 import SectionHeader from '@/components/SectionHeader';
 import TreatmentCardsSection from '@/components/TreatmentCardsSection';
 import FullWidthSection from '@/components/FullWidthSection';
+import VIPSection from '@/components/VIPSection';
+import ContactInfoSection from '@/components/ContactInfoSection';
+import BenefitsSection from '@/components/BenefitsSection';
+import VipSubscribeForm from '@/components/VipSubscribeForm';
+import FAQSection from '@/components/FAQSection';
 
 export default function StorybookPage() {
   const [activeComponent, setActiveComponent] = useState('logo');
@@ -1204,6 +1209,160 @@ export default function StorybookPage() {
                     </div>
                   </div>
                 </Accordion>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'vip-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">VIPSection Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">VIP Section</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Displays VIP discount information with gradient background and CTA buttons.
+                </p>
+
+                <VIPSection
+                  title="Frühbucher-Rabatt sichern"
+                  subtitle="Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%!"
+                  description="Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung. Terminbuchungen werden bald verfügbar sein - seien Sie dabei!"
+                  primaryButton={{
+                    text: 'Jetzt VIP-Liste anmelden',
+                    href: '#vip-form',
+                  }}
+                  secondaryButton={{
+                    text: 'Beratungstermin anfragen',
+                    href: '#appointment-form',
+                  }}
+                  lang="de"
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'contact-info-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">
+                ContactInfoSection Component
+              </h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Contact Information</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Displays contact details with icons and formatted information.
+                </p>
+
+                <ContactInfoSection
+                  address={{
+                    name: 'Best of You Aesthetics',
+                    street: 'Am Michaelshof 4A 3.OG',
+                    city: '53177 Bonn',
+                  }}
+                  phone="Kommt bald"
+                  email="info@bestofyou-aesthetic.de"
+                  hours={['Nach Terminvereinbarung', '(Wochenende im Soft Opening vor Ort)']}
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'benefits-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">BenefitsSection Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">Benefits Section</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Displays a list of benefits with icons and descriptions.
+                </p>
+
+                <BenefitsSection
+                  title="Was Sie bei Ihrem Termin erwartet"
+                  items={[
+                    {
+                      icon: 'info',
+                      title: 'Unverbindliche Beratung',
+                      description:
+                        'Unsere erfahrenen Ärzte beraten Sie ausführlich über alle Behandlungsmöglichkeiten ohne Verpflichtung.',
+                    },
+                    {
+                      icon: 'check',
+                      title: 'Individuelle Behandlung',
+                      description:
+                        'Jede Behandlung wird auf Ihre persönlichen Bedürfnisse und Wünsche maßgeschneidert.',
+                    },
+                    {
+                      icon: 'heart',
+                      title: 'Moderne Methoden',
+                      description:
+                        'Wir verwenden die neuesten Technologien und bewährten Behandlungsmethoden für optimale Ergebnisse.',
+                    },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'vip-subscribe-form':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">VipSubscribeForm Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">VIP Subscribe Form</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Netlify form for VIP list subscription with validation.
+                </p>
+
+                <VipSubscribeForm lang="de" />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'faq-section':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">FAQSection Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">FAQ Section</h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Displays frequently asked questions in accordion format.
+                </p>
+
+                <FAQSection
+                  items={[
+                    {
+                      title: 'Wie lange dauert eine Botox®-Behandlung?',
+                      content:
+                        'Eine Botox®-Behandlung dauert in der Regel 15-30 Minuten. Der eigentliche Injektionsprozess ist sehr schnell und unkompliziert.',
+                    },
+                    {
+                      title: 'Wann sehe ich die ersten Ergebnisse?',
+                      content:
+                        'Die ersten Ergebnisse werden nach 3-5 Tagen sichtbar. Der volle Effekt entfaltet sich nach etwa 2 Wochen.',
+                    },
+                    {
+                      title: 'Wie lange hält die Wirkung an?',
+                      content:
+                        'Die Wirkung von Botox® hält in der Regel 3-6 Monate an. Danach kann eine Nachbehandlung erfolgen.',
+                    },
+                  ]}
+                />
               </div>
             </div>
           </div>

@@ -85,6 +85,31 @@ const components: ComponentItem[] = [
     name: 'Full Width Section',
     description: 'Full-width layout container',
   },
+  {
+    id: 'vip-section',
+    name: 'VIP Section',
+    description: 'VIP discount section with gradient background',
+  },
+  {
+    id: 'contact-info-section',
+    name: 'Contact Info Section',
+    description: 'Contact details with icons and formatting',
+  },
+  {
+    id: 'benefits-section',
+    name: 'Benefits Section',
+    description: 'Benefits list with icons and descriptions',
+  },
+  {
+    id: 'vip-subscribe-form',
+    name: 'VIP Subscribe Form',
+    description: 'VIP list subscription form',
+  },
+  {
+    id: 'faq-section',
+    name: 'FAQ Section',
+    description: 'Frequently asked questions accordion',
+  },
 ];
 
 export default function StorybookNavigation({

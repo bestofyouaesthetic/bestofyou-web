@@ -12,7 +12,6 @@ export default function AnchorScrollHandler({ delay = 800 }: AnchorScrollHandler
       // Add a small delay to ensure the DOM is ready
       setTimeout(() => {
         const element = document.getElementById(elementId);
-        console.log('Scrolling to element:', elementId, 'found:', element);
 
         if (element) {
           // Use the native scrollIntoView with the CSS scroll-mt-* classes handling the offset
@@ -20,7 +19,6 @@ export default function AnchorScrollHandler({ delay = 800 }: AnchorScrollHandler
             behavior: 'smooth',
             block: 'start',
           });
-          console.log('Scrolled to element');
         }
       }, 100);
     };
@@ -47,7 +45,6 @@ export default function AnchorScrollHandler({ delay = 800 }: AnchorScrollHandler
 
         if (href && (href.startsWith('#vip-form') || href.startsWith('#appointment-form'))) {
           event.preventDefault();
-          console.log('Handling click for:', href);
 
           // Update the URL hash
           window.history.pushState(null, '', href);
