@@ -86,30 +86,32 @@ export default function TreatmentPageLayout({
 
       {/* CTA Section */}
       <AnimatedSection animation="bounceDown" delay={800}>
-        <div className="container-content-y-8 bg-gray-50">
-          <div className="text-center">
-            <h2 className="text-3xl font-serif font-light text-gray-800 mb-6">
-              {pageData.cta.title}
-            </h2>
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              {pageData.cta.description}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`/${lang}/${pageData.cta.primaryButton.href}`}
-                className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200"
-              >
-                {pageData.cta.primaryButton.text}
-              </a>
-              <a
-                href={`/${lang}/${pageData.cta.secondaryButton.href}`}
-                className="inline-flex items-center justify-center px-8 py-4 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
-              >
-                {pageData.cta.secondaryButton.text}
-              </a>
+        <section className="relative border-0 outline-none bg-gray-50 w-full">
+          <div className="container-content-y-8">
+            <div className="text-center">
+              <h2 className="text-3xl font-serif font-light text-gray-800 mb-6">
+                {pageData.cta.title}
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                {pageData.cta.description}
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href={`/${lang}/${pageData.cta.primaryButton.href}`}
+                  className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200"
+                >
+                  {pageData.cta.primaryButton.text}
+                </a>
+                <a
+                  href={`/${lang}/${pageData.cta.secondaryButton.href}`}
+                  className="inline-flex items-center justify-center px-8 py-4 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
+                >
+                  {pageData.cta.secondaryButton.text}
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
       </AnimatedSection>
     </>
   );
