@@ -17,10 +17,10 @@
     X-Frame-Options = "DENY"
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self https://connect.shore.com)"
     
     # CSP - adjust as needed based on your requirements
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.shore.com https://booking-widget.shore-cdn.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://booking-widget.shore-cdn.com; img-src 'self' data: blob: https:; font-src 'self' https://booking-widget.shore-cdn.com; connect-src 'self' https:; frame-src 'self' https://www.google.com https://maps.google.com https://connect.shore.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.shore.com https://booking-widget.shore-cdn.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://booking-widget.shore-cdn.com; img-src 'self' data: blob: https:; font-src 'self' data: https://booking-widget.shore-cdn.com https://fonts.gstatic.com; connect-src 'self' https:; frame-src 'self' https://www.google.com https://maps.google.com https://connect.shore.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none';"
     
     # Cache control for HTML
     Cache-Control = "public, max-age=0, must-revalidate"
