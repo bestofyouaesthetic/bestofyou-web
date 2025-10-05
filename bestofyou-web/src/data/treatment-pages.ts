@@ -2245,6 +2245,349 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   },
 
   // Biostimulatoren Treatments
+  'biostimulatoren-polynukleotide': {
+    hero: {
+      title: 'Polynukleotide Behandlung',
+      description: 'Innovative Biostimulatoren-Therapie für natürlich verjüngte Haut in Bonn',
+      categoryBadge: 'biostimulatoren',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=polynukleotide',
+      },
+    },
+    overview: {
+      title: 'Was sind Polynukleotide?',
+      text: 'Polynukleotide sind innovative Biostimulatoren, die aus DNA-Fragmenten bestehen und eine natürliche Regeneration der Haut anregen. Diese Behandlung stimuliert die körpereigene Produktion von Kollagen und Hyaluronsäure, was zu einer sichtbaren Verjüngung und Straffung der Haut führt.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Polynukleotide-Behandlung?',
+      text: 'Bei der Behandlung werden Polynukleotide in die Haut injiziert, wo sie als biologische Signale wirken und die natürlichen Regenerationsprozesse der Haut aktivieren. Dies führt zur verstärkten Produktion von Kollagen, Elastin und Hyaluronsäure, was zu einer sichtbaren Verbesserung der Hautqualität führt.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Hautverjüngung, Faltenreduktion, Hautstraffung, Regeneration, Anti-Aging',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 280€',
+    },
+    benefits: {
+      title: 'Vorteile der Polynukleotide-Behandlung',
+      text: 'Die Polynukleotide-Behandlung bietet eine natürliche und nachhaltige Verjüngung der Haut. Sie stimuliert die körpereigene Regeneration, verbessert die Hautqualität und sorgt für ein frisches, jugendliches Aussehen. Die Ergebnisse entwickeln sich über mehrere Wochen und halten bis zu 12 Monate an.',
+    },
+    faq: {
+      title: 'Häufige Fragen zu Polynukleotiden',
+      subtitle: 'Alles was Sie über die Polynukleotide-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 2-3 Wochen sichtbar. Die volle Wirkung entfaltet sich über 6-8 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Polynukleotide-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Polynukleotide-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=polynukleotide',
+      },
+      secondaryButton: {
+        text: 'Weitere Biostimulatoren-Behandlungen',
+        href: 'behandlungen/biostimulatoren',
+      },
+    },
+  },
+
+  'biostimulatoren-prpbehandlung': {
+    hero: {
+      title: 'PRP-Behandlung (Platelet Rich Plasma)',
+      description: 'Natürliche Verjüngung mit körpereigenen Wachstumsfaktoren in Bonn',
+      categoryBadge: 'biostimulatoren',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=prpbehandlung',
+      },
+    },
+    overview: {
+      title: 'Was ist eine PRP-Behandlung?',
+      text: 'Die PRP-Behandlung (Platelet Rich Plasma) ist eine innovative Therapie, die körpereigene Wachstumsfaktoren nutzt, um die Hautregeneration zu stimulieren. Dabei wird Blutplasma mit erhöhter Thrombozytenkonzentration gewonnen und in die Haut injiziert, um natürliche Heilungs- und Verjüngungsprozesse zu aktivieren.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die PRP-Behandlung?',
+      text: 'Bei der Behandlung wird zunächst Blut entnommen und in einer Zentrifuge aufbereitet, um das plättchenreiche Plasma zu gewinnen. Dieses wird dann in die behandelten Hautbereiche injiziert, wo die Wachstumsfaktoren die Produktion von Kollagen und neuen Hautzellen anregen.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Hautverjüngung, Faltenreduktion, Narbenbehandlung, Haarausfall, Anti-Aging',
+      behandlungsdauer: '60-90 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 320€',
+    },
+    benefits: {
+      title: 'Vorteile der PRP-Behandlung',
+      text: 'Die PRP-Behandlung nutzt körpereigene Substanzen und ist daher sehr verträglich. Sie fördert die natürliche Hautregeneration, verbessert die Hautqualität und sorgt für ein frisches, verjüngtes Aussehen. Die Behandlung ist sicher und hat keine allergischen Reaktionen zur Folge.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur PRP-Behandlung',
+      subtitle: 'Alles was Sie über die PRP-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 3-4 Wochen sichtbar. Die volle Wirkung entfaltet sich über 6-8 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'PRP-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine PRP-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=prpbehandlung',
+      },
+      secondaryButton: {
+        text: 'Weitere Biostimulatoren-Behandlungen',
+        href: 'behandlungen/biostimulatoren',
+      },
+    },
+  },
+
+  'biostimulatoren-radiesse': {
+    hero: {
+      title: 'Radiesse® Behandlung',
+      description: 'Langanhaltende Hautstraffung und Faltenbehandlung in Bonn',
+      categoryBadge: 'biostimulatoren',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=radiesse',
+      },
+    },
+    overview: {
+      title: 'Was ist Radiesse®?',
+      text: 'Radiesse® ist ein innovativer Biostimulator auf Basis von Calcium Hydroxylapatit (CaHA), der sowohl sofortige als auch langfristige Ergebnisse bietet. Das Produkt füllt Falten auf und stimuliert gleichzeitig die körpereigene Kollagenproduktion für nachhaltige Hautverjüngung.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Radiesse®-Behandlung?',
+      text: 'Bei der Behandlung wird Radiesse® in die Haut injiziert, wo es sofort Volumen schafft und Falten auffüllt. Gleichzeitig stimuliert das Calcium Hydroxylapatit die körpereigene Kollagenproduktion, was zu einer natürlichen Hautstraffung und -verjüngung führt.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Faltenbehandlung, Hautstraffung, Volumenaufbau, Kollagenstimulation, Anti-Aging',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 350€',
+    },
+    benefits: {
+      title: 'Vorteile der Radiesse®-Behandlung',
+      text: 'Radiesse® bietet sowohl sofortige als auch langfristige Ergebnisse. Es füllt Falten auf und stimuliert gleichzeitig die Kollagenproduktion für nachhaltige Hautverjüngung. Die Ergebnisse halten bis zu 12-18 Monate an.',
+    },
+    faq: {
+      title: 'Häufige Fragen zu Radiesse®',
+      subtitle: 'Alles was Sie über die Radiesse®-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse der Radiesse®-Behandlung halten in der Regel 12-18 Monate an, da das Produkt sowohl sofortige als auch langfristige Kollagenstimulation bietet.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die ersten Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung durch Kollagenstimulation entfaltet sich über 6-8 Wochen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Radiesse®-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Radiesse®-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=radiesse',
+      },
+      secondaryButton: {
+        text: 'Weitere Biostimulatoren-Behandlungen',
+        href: 'behandlungen/biostimulatoren',
+      },
+    },
+  },
+
+  'biostimulatoren-sculptra': {
+    hero: {
+      title: 'Sculptra® Behandlung',
+      description: 'Natürliche Hautstraffung durch Kollagenstimulation in Bonn',
+      categoryBadge: 'biostimulatoren',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=sculptra',
+      },
+    },
+    overview: {
+      title: 'Was ist Sculptra®?',
+      text: 'Sculptra® ist ein innovativer Biostimulator auf Basis von Poly-L-Milchsäure (PLLA), der die körpereigene Kollagenproduktion anregt. Die Behandlung führt zu einer natürlichen Hautstraffung und -verjüngung, die sich über mehrere Monate entwickelt.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Sculptra®-Behandlung?',
+      text: 'Bei der Behandlung wird Sculptra® in die Haut injiziert, wo es als biologische Matrix wirkt und die körpereigene Kollagenproduktion stimuliert. Dies führt zu einer natürlichen Hautstraffung und -verjüngung, die sich über 3-6 Monate entwickelt.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Hautstraffung, Faltenreduktion, Gesichtskonturierung, Kollagenstimulation, Anti-Aging',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie empfohlen',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 450€',
+    },
+    benefits: {
+      title: 'Vorteile der Sculptra®-Behandlung',
+      text: 'Sculptra® bietet eine natürliche und nachhaltige Hautverjüngung durch Kollagenstimulation. Die Ergebnisse entwickeln sich über mehrere Monate und halten bis zu 2 Jahre an. Die Behandlung ist besonders wirksam bei Hautstraffung und Gesichtskonturierung.',
+    },
+    faq: {
+      title: 'Häufige Fragen zu Sculptra®',
+      subtitle: 'Alles was Sie über die Sculptra®-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar. Die volle Wirkung entfaltet sich über 3-6 Monate, da die Kollagenproduktion Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen. Die Ergebnisse halten bis zu 2 Jahre an.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Sculptra®-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Sculptra®-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=sculptra',
+      },
+      secondaryButton: {
+        text: 'Weitere Biostimulatoren-Behandlungen',
+        href: 'behandlungen/biostimulatoren',
+      },
+    },
+  },
+
+  'biostimulatoren-skinbooster': {
+    hero: {
+      title: 'Skinbooster Behandlung',
+      description: 'Intensive Hautfeuchtigkeit und natürliche Verjüngung in Bonn',
+      categoryBadge: 'biostimulatoren',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=skinbooster',
+      },
+    },
+    overview: {
+      title: 'Was sind Skinbooster?',
+      text: 'Skinbooster sind spezielle Hyaluronsäure-Injektionen, die tief in die Haut eingebracht werden, um die Hautfeuchtigkeit zu verbessern und eine natürliche Verjüngung zu erreichen. Diese Behandlung sorgt für strahlende, hydratisierte Haut von innen heraus.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Skinbooster-Behandlung?',
+      text: 'Bei der Behandlung wird Hyaluronsäure in sehr feinen Injektionen gleichmäßig in die Haut eingebracht. Das Hyaluron bindet Wasser und sorgt für eine intensive Hydratation, was zu strahlender, verjüngter Haut führt.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Hautfeuchtigkeit, Hautverjüngung, Strahlkraft, Hydratation, Anti-Aging',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 250€',
+    },
+    benefits: {
+      title: 'Vorteile der Skinbooster-Behandlung',
+      text: 'Skinbooster bieten eine intensive Hydratation der Haut und sorgen für strahlende, verjüngte Haut. Die Behandlung ist besonders wirksam bei trockener Haut und sorgt für ein frisches, gesundes Aussehen.',
+    },
+    faq: {
+      title: 'Häufige Fragen zu Skinboostern',
+      subtitle: 'Alles was Sie über die Skinbooster-Behandlung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse der Skinbooster-Behandlung halten in der Regel 6-9 Monate an, abhängig von Ihrem individuellen Stoffwechsel und Lebensstil.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Skinbooster-Behandlung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Skinbooster-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=skinbooster',
+      },
+      secondaryButton: {
+        text: 'Weitere Biostimulatoren-Behandlungen',
+        href: 'behandlungen/biostimulatoren',
+      },
+    },
+  },
+
   'biostimulatoren-profhilo': {
     hero: {
       title: 'Profhilo® Behandlung',

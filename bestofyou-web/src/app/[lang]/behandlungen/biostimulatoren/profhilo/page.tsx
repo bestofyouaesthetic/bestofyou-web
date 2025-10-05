@@ -21,7 +21,7 @@ export default async function ProfhiloPage({ params }: TreatmentPageProps) {
     <TreatmentPageLayout
       lang={lang}
       pageData={pageData}
-      imageSrc="/webp-gen/profhilo_1.webp"
+      imageSrc="/webp-gen/downloaded/profhilo_2.webp"
       imageAlt="Profhilo® Behandlung"
     />
   );
