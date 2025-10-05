@@ -110,6 +110,11 @@ const components: ComponentItem[] = [
     name: 'FAQ Section',
     description: 'Frequently asked questions accordion',
   },
+  {
+    id: 'shore-calendar',
+    name: 'Shore Calendar',
+    description: 'Shore calendar iframe integration',
+  },
 ];
 
 export default function StorybookNavigation({

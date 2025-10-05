@@ -1,11 +1,11 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import ContactForm from '@/components/ContactForm';
 import GenericHeader from '@/components/GenericHeader';
 import VIPSection from '@/components/VIPSection';
 import ContactInfoSection from '@/components/ContactInfoSection';
 import BenefitsSection from '@/components/BenefitsSection';
 import VipSubscribeForm from '@/components/VipSubscribeForm';
+import ShoreCalendar from '@/components/ShoreCalendar';
 import AnchorScrollHandler from '@/components/AnchorScrollHandler';
 import { getTerminBuchenPageData } from '@/types/page-data';
 
@@ -40,6 +40,19 @@ export default async function TerminBuchenPage({ params }: TerminBuchenPageProps
         mainTitle={pageData.heroSection.mainTitle}
       />
 
+      {/* Shore Calendar Section */}
+      <section
+        id="appointment-form"
+        className="relative border-0 outline-none bg-white w-full scroll-mt-48"
+      >
+        <div className="container-content-y-8">
+          <ShoreCalendar
+            title="Termin buchen"
+            description="Wählen Sie einen passenden Termin für Ihre Beratung oder Behandlung"
+          />
+        </div>
+      </section>
+
       {/* VIP Discount Section */}
       <VIPSection
         title={pageData.vipSection.title}
@@ -53,20 +66,12 @@ export default async function TerminBuchenPage({ params }: TerminBuchenPageProps
       {/* Contact Information Section */}
       <section className="relative border-0 outline-none bg-gray-50 w-full">
         <div className="container-content-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Details */}
-            <ContactInfoSection
-              address={pageData.contactInfo.address}
-              phone={pageData.contactInfo.phone}
-              email={pageData.contactInfo.email}
-              hours={pageData.contactInfo.hours}
-            />
-
-            {/* Appointment Booking Form */}
-            <div id="appointment-form" className="scroll-mt-48">
-              <ContactForm lang={lang} title="Termin anfragen" />
-            </div>
-          </div>
+          <ContactInfoSection
+            address={pageData.contactInfo.address}
+            phone={pageData.contactInfo.phone}
+            email={pageData.contactInfo.email}
+            hours={pageData.contactInfo.hours}
+          />
         </div>
       </section>
 

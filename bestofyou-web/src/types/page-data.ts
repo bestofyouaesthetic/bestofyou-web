@@ -784,19 +784,19 @@ export const terminBuchenPageData: TerminBuchenPageData = {
   id: 'termin-buchen',
   heroSection: {
     topText: 'TERMIN BUCHEN',
-    mainTitle: 'Vereinbaren Sie Ihren Beratungstermin',
+    mainTitle: 'Vereinbaren Sie Ihren Beratungs- oder Behandlungstermin',
   },
   vipSection: {
     title: 'Frühbucher-Rabatt sichern',
     subtitle: 'Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%!',
     description:
-      'Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung. Terminbuchungen werden bald verfügbar sein - seien Sie dabei!',
+      'Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung. Buchen Sie jetzt Ihren Beratungs- oder Behandlungstermin!',
     primaryButton: {
       text: 'Jetzt VIP-Liste anmelden',
       href: '#vip-form',
     },
     secondaryButton: {
-      text: 'Beratungstermin anfragen',
+      text: 'Termin direkt buchen',
       href: '#appointment-form',
     },
   },
@@ -811,13 +811,13 @@ export const terminBuchenPageData: TerminBuchenPageData = {
     hours: ['Nach Terminvereinbarung', '(Wochenende im Soft Opening vor Ort)'],
   },
   benefits: {
-    title: 'Was Sie bei Ihrem Termin erwartet',
+    title: 'Was Sie bei Ihrem Beratungs- oder Behandlungstermin erwartet',
     items: [
       {
         icon: 'info',
-        title: 'Unverbindliche Beratung',
+        title: 'Unverbindliche Beratung oder direkte Behandlung',
         description:
-          'Unsere erfahrenen Ärzte beraten Sie ausführlich über alle Behandlungsmöglichkeiten ohne Verpflichtung.',
+          'Unsere erfahrenen Ärzte beraten Sie ausführlich über alle Behandlungsmöglichkeiten ohne Verpflichtung oder führen Ihre gewünschte Behandlung direkt durch.',
       },
       {
         icon: 'check',

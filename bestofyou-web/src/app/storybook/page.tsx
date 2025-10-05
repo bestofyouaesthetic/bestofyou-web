@@ -20,6 +20,7 @@ import ContactInfoSection from '@/components/ContactInfoSection';
 import BenefitsSection from '@/components/BenefitsSection';
 import VipSubscribeForm from '@/components/VipSubscribeForm';
 import FAQSection from '@/components/FAQSection';
+import ShoreCalendar from '@/components/ShoreCalendar';
 
 export default function StorybookPage() {
   const [activeComponent, setActiveComponent] = useState('logo');
@@ -1362,6 +1363,30 @@ export default function StorybookPage() {
                         'Die Wirkung von Botox® hält in der Regel 3-6 Monate an. Danach kann eine Nachbehandlung erfolgen.',
                     },
                   ]}
+                />
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'shore-calendar':
+        return (
+          <div className="p-8">
+            <div className="max-w-6xl">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">ShoreCalendar Component</h1>
+
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                  Shore Calendar Integration
+                </h2>
+                <p className="text-sm text-gray-600 mb-6">
+                  Shore calendar iframe integration for appointment booking with loading state and
+                  helpful information.
+                </p>
+
+                <ShoreCalendar
+                  title="Termin buchen"
+                  description="Wählen Sie einen passenden Termin für Ihre unverbindliche Beratung"
                 />
               </div>
             </div>
