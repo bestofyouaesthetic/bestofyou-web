@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import { getTreatmentPageData } from '@/data/treatment-pages';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,25 +11,19 @@ interface TreatmentPageProps {
 
 export default async function handverjuengungPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('anti-aging-handverjuengung');
+
+  if (!pageData) {
+    return <div>Treatment page data not found</div>;
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: '/webp-gen/handverjuengung_1.webp',
-          alt: 'Handverjüngung',
-        }}
-        categoryBadge="anti-aging"
-        title={<>Handverjüngung</>}
-        description="Handverjüngung in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=handverjuengung`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/handverjuengung_1.webp"
+      imageAlt="Handverjüngung"
+    />
   );
 }
 

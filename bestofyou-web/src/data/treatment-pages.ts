@@ -2741,6 +2741,628 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
   },
+
+  // Anti-Aging Treatments
+  'anti-aging-dekolleteverjuengung': {
+    hero: {
+      title: 'Décolletéverjüngung',
+      description: 'Natürliche Verjüngung des Dekolletés für strahlende Haut in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=dekolleteverjuengung',
+      },
+    },
+    overview: {
+      title: 'Was ist eine Décolletéverjüngung?',
+      text: 'Die Décolletéverjüngung ist eine spezialisierte Behandlung zur Verjüngung der Haut im Dekolleté-Bereich. Dieser Bereich ist besonders empfindlich und zeigt oft als erstes Zeichen der Hautalterung. Durch gezielte Behandlungen können Falten, Pigmentflecken und Hauterschlaffung effektiv behandelt werden.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Décolletéverjüngung?',
+      text: 'Die Behandlung erfolgt durch verschiedene Methoden wie Hyaluron-Injektionen, Laserbehandlungen oder Biostimulatoren. Diese stimulieren die körpereigene Kollagenproduktion und verbessern die Hautqualität. Das Dekolleté wird von innen heraus verjüngt und erhält seine natürliche Strahlkraft zurück.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Dekolleté-Verjüngung, Faltenreduktion, Pigmentflecken, Hautstraffung, Anti-Aging',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 320€',
+    },
+    benefits: {
+      title: 'Vorteile der Décolletéverjüngung',
+      text: 'Die Décolletéverjüngung bietet eine natürliche und effektive Behandlung der empfindlichen Haut im Dekolleté-Bereich. Sie reduziert Falten, verbessert die Hautstruktur und sorgt für ein jugendliches, strahlendes Aussehen. Die Behandlung ist sicher und bietet lang anhaltende Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Décolletéverjüngung',
+      subtitle: 'Alles was Sie über die Décolletéverjüngung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 2-3 Wochen sichtbar. Die volle Wirkung entfaltet sich über 6-8 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Décolletéverjüngung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Décolletéverjüngung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=dekolleteverjuengung',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  'anti-aging-fadenlifting': {
+    hero: {
+      title: 'Fadenlifting',
+      description: 'Natürliches Gesichtslifting ohne Operation in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=fadenlifting',
+      },
+    },
+    overview: {
+      title: 'Was ist ein Fadenlifting?',
+      text: 'Das Fadenlifting ist eine minimalinvasive Behandlung zur Gesichtsstraffung ohne Operation. Spezielle Fäden werden unter die Haut eingebracht, um das Gewebe zu heben und zu straffen. Diese Methode bietet natürliche und sofortige Ergebnisse mit minimaler Ausfallzeit.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert das Fadenlifting?',
+      text: 'Bei der Behandlung werden resorbierbare Fäden mit kleinen Widerhaken oder Noppen unter die Haut eingebracht. Diese Fäden heben das Gewebe an und stimulieren gleichzeitig die Kollagenproduktion. Das Ergebnis ist ein natürliches Lifting, das sich über mehrere Monate weiter verbessert.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Gesichtslifting, Hautstraffung, Faltenreduktion, Gewebehebung, Anti-Aging',
+      behandlungsdauer: '60-90 Minuten',
+      betäubung: 'Lokalanästhesie empfohlen',
+      nachsorge: 'Kühlen, 48 Stunden kein Sport, sanfte Gesichtspflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 3-5 Tagen',
+      kosten: 'ab 650€',
+    },
+    benefits: {
+      title: 'Vorteile des Fadenliftings',
+      text: 'Das Fadenlifting bietet eine natürliche Alternative zur chirurgischen Gesichtsstraffung. Es ist minimalinvasiv, hat kurze Ausfallzeiten und bietet sofortige sowie langfristige Ergebnisse. Die Behandlung ist sicher und die Fäden lösen sich natürlich auf.',
+    },
+    faq: {
+      title: 'Häufige Fragen zum Fadenlifting',
+      subtitle: 'Alles was Sie über das Fadenlifting wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse des Fadenliftings halten in der Regel 12-18 Monate an. Die Fäden lösen sich auf, aber das neu gebildete Kollagen sorgt für langfristige Verbesserungen.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wann sehe ich die ersten Ergebnisse?',
+          content:
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung entfaltet sich über 3-6 Monate.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Fadenlifting vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für ein Fadenlifting.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=fadenlifting',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  'anti-aging-halsstraffung': {
+    hero: {
+      title: 'Halsstraffung',
+      description: 'Natürliche Straffung des Halses für ein verjüngtes Aussehen in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=halsstraffung',
+      },
+    },
+    overview: {
+      title: 'Was ist eine Halsstraffung?',
+      text: 'Die Halsstraffung ist eine spezialisierte Behandlung zur Verbesserung der Hautqualität und Straffung des Halses. Dieser Bereich zeigt oft früh Zeichen der Hautalterung wie Schlaffheit, Falten und schlaffe Haut. Moderne Behandlungen können diese Probleme effektiv und natürlich angehen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Halsstraffung?',
+      text: 'Die Behandlung erfolgt durch verschiedene Methoden wie Radiofrequenz, Laser oder Biostimulatoren. Diese stimulieren die Kollagenproduktion und straffen die Haut von innen heraus. Die Haut wird fester, elastischer und erhält ihre natürliche Spannkraft zurück.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Halsstraffung, Hautstraffung, Faltenreduktion, Gewebestraffung, Anti-Aging',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 380€',
+    },
+    benefits: {
+      title: 'Vorteile der Halsstraffung',
+      text: 'Die Halsstraffung bietet eine natürliche und effektive Verbesserung der Hautqualität im Halsbereich. Sie strafft schlaffe Haut, reduziert Falten und sorgt für ein jugendliches, definiertes Aussehen. Die Behandlung ist sicher und bietet lang anhaltende Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Halsstraffung',
+      subtitle: 'Alles was Sie über die Halsstraffung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich über 3-6 Monate, da die Kollagenproduktion Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 3-4 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Halsstraffung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Halsstraffung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=halsstraffung',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  'anti-aging-handverjuengung': {
+    hero: {
+      title: 'Handverjüngung',
+      description: 'Natürliche Verjüngung der Hände für strahlende Haut in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=handverjuengung',
+      },
+    },
+    overview: {
+      title: 'Was ist eine Handverjüngung?',
+      text: 'Die Handverjüngung ist eine spezialisierte Behandlung zur Verjüngung der Haut an den Händen. Die Haut an den Händen ist dünn und zeigt oft früh Zeichen der Hautalterung wie Falten, Pigmentflecken und Volumenverlust. Moderne Behandlungen können diese Probleme effektiv behandeln.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Handverjüngung?',
+      text: 'Die Behandlung erfolgt durch verschiedene Methoden wie Hyaluron-Injektionen, Laserbehandlungen oder Biostimulatoren. Diese füllen Volumenverluste auf, reduzieren Falten und verbessern die Hautstruktur. Die Hände erhalten ihre natürliche Jugendlichkeit und Strahlkraft zurück.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Handverjüngung, Volumenaufbau, Faltenreduktion, Pigmentbehandlung, Anti-Aging',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Handpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 280€',
+    },
+    benefits: {
+      title: 'Vorteile der Handverjüngung',
+      text: 'Die Handverjüngung bietet eine natürliche und effektive Behandlung der empfindlichen Haut an den Händen. Sie füllt Volumenverluste auf, reduziert Falten und sorgt für ein jugendliches, gepflegtes Aussehen. Die Behandlung ist sicher und bietet lang anhaltende Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Handverjüngung',
+      subtitle: 'Alles was Sie über die Handverjüngung wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 1-2 Wochen sichtbar. Die volle Wirkung entfaltet sich über 4-6 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Handverjüngung vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Handverjüngung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=handverjuengung',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  'anti-aging-mesotherapie': {
+    hero: {
+      title: 'Mesotherapie',
+      description: 'Intensive Hautbehandlung mit Mikroinjektionen in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=mesotherapie',
+      },
+    },
+    overview: {
+      title: 'Was ist Mesotherapie?',
+      text: 'Die Mesotherapie ist eine innovative Behandlungsmethode, bei der spezielle Wirkstoff-Cocktails direkt in die Haut injiziert werden. Diese Behandlung versorgt die Haut mit essentiellen Nährstoffen und stimuliert die natürlichen Regenerationsprozesse für strahlende, verjüngte Haut.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Mesotherapie?',
+      text: 'Bei der Behandlung werden kleine Mengen von Wirkstoff-Cocktails mit sehr feinen Nadeln direkt in die Haut injiziert. Diese Cocktails enthalten Vitamine, Mineralien und andere Wirkstoffe, die die Hautregeneration stimulieren und die Hautqualität von innen heraus verbessern.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Hautverjüngung, Nährstoffversorgung, Regeneration, Anti-Aging, Hautqualität',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Tagen',
+      kosten: 'ab 180€',
+    },
+    benefits: {
+      title: 'Vorteile der Mesotherapie',
+      text: 'Die Mesotherapie bietet eine natürliche und effektive Behandlung der Haut durch gezielte Nährstoffversorgung. Sie verbessert die Hautqualität, stimuliert die Regeneration und sorgt für ein frisches, gesundes Aussehen. Die Behandlung ist sicher und hat keine Ausfallzeit.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Mesotherapie',
+      subtitle: 'Alles was Sie über die Mesotherapie wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 1-2 Wochen sichtbar. Die volle Wirkung entfaltet sich über 4-6 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 4-6 Behandlungen im Abstand von 2-3 Wochen, gefolgt von monatlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Mesotherapie vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Mesotherapie.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=mesotherapie',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  'anti-aging-prpbehandlungantiaging': {
+    hero: {
+      title: 'PRP-Behandlung Anti-Aging',
+      description: 'Natürliche Verjüngung mit körpereigenen Wachstumsfaktoren in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=prpbehandlungantiaging',
+      },
+    },
+    overview: {
+      title: 'Was ist eine PRP-Behandlung Anti-Aging?',
+      text: 'Die PRP-Behandlung Anti-Aging ist eine innovative Therapie, die körpereigene Wachstumsfaktoren für eine natürliche Hautverjüngung nutzt. Dabei wird Blutplasma mit erhöhter Thrombozytenkonzentration gewonnen und in die Haut injiziert, um natürliche Heilungs- und Verjüngungsprozesse zu aktivieren.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die PRP-Behandlung Anti-Aging?',
+      text: 'Bei der Behandlung wird zunächst Blut entnommen und in einer Zentrifuge aufbereitet, um das plättchenreiche Plasma zu gewinnen. Dieses wird dann in die behandelten Hautbereiche injiziert, wo die Wachstumsfaktoren die Produktion von Kollagen und neuen Hautzellen anregen.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Hautverjüngung, Faltenreduktion, Hautregeneration, Anti-Aging, Kollagenstimulation',
+      behandlungsdauer: '60-90 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 350€',
+    },
+    benefits: {
+      title: 'Vorteile der PRP-Behandlung Anti-Aging',
+      text: 'Die PRP-Behandlung Anti-Aging nutzt körpereigene Substanzen und ist daher sehr verträglich. Sie fördert die natürliche Hautregeneration, verbessert die Hautqualität und sorgt für ein frisches, verjüngtes Aussehen. Die Behandlung ist sicher und hat keine allergischen Reaktionen zur Folge.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur PRP-Behandlung Anti-Aging',
+      subtitle: 'Alles was Sie über die PRP-Behandlung Anti-Aging wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 3-4 Wochen sichtbar. Die volle Wirkung entfaltet sich über 6-8 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'PRP-Behandlung Anti-Aging vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine PRP-Behandlung Anti-Aging.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=prpbehandlungantiaging',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  'anti-aging-sonnengeschaedigtehaut': {
+    hero: {
+      title: 'Sonnengeschädigte Haut Behandlung',
+      description: 'Reparatur und Verjüngung sonnengeschädigter Haut in Bonn',
+      categoryBadge: 'anti-aging',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=sonnengeschaedigtehaut',
+      },
+    },
+    overview: {
+      title: 'Was ist die Behandlung sonnengeschädigter Haut?',
+      text: 'Die Behandlung sonnengeschädigter Haut ist eine spezialisierte Therapie zur Reparatur und Verjüngung von Haut, die durch UV-Strahlung geschädigt wurde. Diese Behandlung kann Pigmentflecken, Falten, raue Haut und andere Schäden effektiv behandeln und die Hautqualität deutlich verbessern.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Behandlung sonnengeschädigter Haut?',
+      text: 'Die Behandlung erfolgt durch verschiedene Methoden wie Laserbehandlungen, chemische Peelings oder Biostimulatoren. Diese stimulieren die Hautregeneration, reduzieren Pigmentflecken und verbessern die Hautstruktur. Die Haut wird von innen heraus repariert und verjüngt.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Sonnenschäden-Reparatur, Pigmentbehandlung, Hautverjüngung, Faltenreduktion, Anti-Aging',
+      behandlungsdauer: '45-60 Minuten',
+      betäubung: 'Lokalanästhesie oder Kühlung',
+      nachsorge: 'Sonnenschutz, 24 Stunden kein Sport, intensive Hautpflege',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      kosten: 'ab 320€',
+    },
+    benefits: {
+      title: 'Vorteile der Behandlung sonnengeschädigter Haut',
+      text: 'Die Behandlung sonnengeschädigter Haut bietet eine natürliche und effektive Reparatur von UV-Schäden. Sie reduziert Pigmentflecken, verbessert die Hautstruktur und sorgt für ein frisches, gesundes Aussehen. Die Behandlung ist sicher und bietet lang anhaltende Ergebnisse.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Behandlung sonnengeschädigter Haut',
+      subtitle: 'Alles was Sie über die Behandlung sonnengeschädigter Haut wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 2-3 Wochen sichtbar. Die volle Wirkung entfaltet sich über 6-8 Wochen, da die Hautregeneration Zeit benötigt.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie oder Kühlung, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Wie oft sollte die Behandlung wiederholt werden?',
+          content:
+            'Für optimale Ergebnisse empfehlen wir 3-4 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Behandlung sonnengeschädigter Haut vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für die Behandlung sonnengeschädigter Haut.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=sonnengeschaedigtehaut',
+      },
+      secondaryButton: {
+        text: 'Weitere Anti-Aging-Behandlungen',
+        href: 'behandlungen/anti-aging',
+      },
+    },
+  },
+
+  // Bodyshaping Treatments
+  'bodyshaping-abnehmespritze': {
+    hero: {
+      title: 'Abnehmespritze',
+      description: 'Effektive Fettreduktion mit der Abnehmespritze in Bonn',
+      categoryBadge: 'bodyshaping',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=abnehmespritze',
+      },
+    },
+    overview: {
+      title: 'Was ist die Abnehmespritze?',
+      text: 'Die Abnehmespritze ist eine innovative Behandlungsmethode zur gezielten Fettreduktion. Dabei wird ein spezieller Wirkstoff direkt in die Problemzonen injiziert, um Fettzellen aufzulösen und den Stoffwechsel zu aktivieren. Diese Behandlung ist besonders effektiv für kleinere Problemzonen.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert die Abnehmespritze?',
+      text: 'Bei der Behandlung wird ein spezieller Wirkstoff mit sehr feinen Nadeln direkt in die Fettschicht der Problemzone injiziert. Dieser Wirkstoff aktiviert den natürlichen Fettabbau und sorgt dafür, dass die Fettzellen aufgelöst und über das Lymphsystem abtransportiert werden.',
+    },
+    keyInfo: {
+      anwendungsgebiete: 'Fettreduktion, Problemzonen, Bauch, Hüften, Oberschenkel, Arme',
+      behandlungsdauer: '30-45 Minuten',
+      betäubung: 'Lokalanästhesie empfohlen',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, Lymphdrainage empfohlen',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Tagen',
+      kosten: 'ab 180€',
+    },
+    benefits: {
+      title: 'Vorteile der Abnehmespritze',
+      text: 'Die Abnehmespritze bietet eine natürliche und effektive Methode zur Fettreduktion. Sie ist minimalinvasiv, hat kurze Ausfallzeiten und ermöglicht eine gezielte Behandlung kleinerer Problemzonen. Die Behandlung ist sicher und hat keine chirurgischen Risiken.',
+    },
+    faq: {
+      title: 'Häufige Fragen zur Abnehmespritze',
+      subtitle: 'Alles was Sie über die Abnehmespritze wissen müssen',
+      items: [
+        {
+          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          content:
+            'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 6-8 Wochen, wenn der Körper die aufgelösten Fettzellen vollständig abgebaut hat.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Für welche Bereiche eignet sich die Behandlung?',
+          content:
+            'Die Abnehmespritze eignet sich besonders für kleinere Problemzonen wie Bauch, Hüften, Oberschenkel, Arme oder Doppelkinn.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Abnehmespritze vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Abnehmespritze-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=abnehmespritze',
+      },
+      secondaryButton: {
+        text: 'Weitere Bodyshaping-Behandlungen',
+        href: 'behandlungen/bodyshaping',
+      },
+    },
+  },
+
+  'bodyshaping-sculptrabody': {
+    hero: {
+      title: 'Sculptra Body',
+      description: 'Körpershaping und Hautstraffung mit Sculptra in Bonn',
+      categoryBadge: 'bodyshaping',
+      bgColor: 'bg-gray-50',
+      cta: {
+        text: 'Termin vereinbaren',
+        icon: 'CALENDAR',
+        href: 'kontakt?treatment=sculptrabody',
+      },
+    },
+    overview: {
+      title: 'Was ist Sculptra Body?',
+      text: 'Sculptra Body ist eine innovative Behandlungsmethode zur Körpershaping und Hautstraffung. Dabei wird ein spezieller Biostimulator injiziert, der die körpereigene Kollagenproduktion anregt und für eine natürliche Straffung der Haut sorgt. Diese Behandlung ist besonders effektiv für größere Körperbereiche.',
+    },
+    howItWorks: {
+      title: 'Wie funktioniert Sculptra Body?',
+      text: 'Bei der Behandlung wird Sculptra, ein Biostimulator auf Basis von Poly-L-Milchsäure, in die behandelten Körperbereiche injiziert. Dieser Wirkstoff stimuliert die körpereigene Kollagenproduktion und sorgt für eine natürliche Straffung und Volumengewinnung der Haut.',
+    },
+    keyInfo: {
+      anwendungsgebiete:
+        'Körpershaping, Hautstraffung, Volumengewinnung, Gesäß, Oberschenkel, Arme',
+      behandlungsdauer: '60-90 Minuten',
+      betäubung: 'Lokalanästhesie empfohlen',
+      nachsorge: 'Kühlen, 48 Stunden kein Sport, Lymphdrainage empfohlen',
+      gesellschaftsfähigkeit: 'Sofort, vollständig nach 3-5 Tagen',
+      kosten: 'ab 450€',
+    },
+    benefits: {
+      title: 'Vorteile von Sculptra Body',
+      text: 'Sculptra Body bietet eine natürliche und langfristige Lösung für Körpershaping und Hautstraffung. Es nutzt körpereigene Prozesse und sorgt für natürliche, anhaltende Ergebnisse. Die Behandlung ist sicher und hat keine chirurgischen Risiken.',
+    },
+    faq: {
+      title: 'Häufige Fragen zu Sculptra Body',
+      subtitle: 'Alles was Sie über Sculptra Body wissen müssen',
+      items: [
+        {
+          title: 'Wie lange halten die Ergebnisse?',
+          content:
+            'Die Ergebnisse von Sculptra Body halten in der Regel 2-3 Jahre an. Das neu gebildete Kollagen sorgt für langfristige Verbesserungen.',
+        },
+        {
+          title: 'Ist die Behandlung schmerzhaft?',
+          content:
+            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+        },
+        {
+          title: 'Für welche Bereiche eignet sich die Behandlung?',
+          content:
+            'Sculptra Body eignet sich besonders für größere Körperbereiche wie Gesäß, Oberschenkel, Arme oder Bauch.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Sculptra Body vereinbaren',
+      description:
+        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Sculptra Body-Behandlung.',
+      primaryButton: {
+        text: 'Termin vereinbaren',
+        href: 'kontakt?treatment=sculptrabody',
+      },
+      secondaryButton: {
+        text: 'Weitere Bodyshaping-Behandlungen',
+        href: 'behandlungen/bodyshaping',
+      },
+    },
+  },
 };
 
 // Helper function to get treatment page data

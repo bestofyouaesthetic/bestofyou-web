@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import { getTreatmentPageData } from '@/data/treatment-pages';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,25 +11,19 @@ interface TreatmentPageProps {
 
 export default async function prpbehandlungantiagingPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('anti-aging-prpbehandlungantiaging');
+
+  if (!pageData) {
+    return <div>Treatment page data not found</div>;
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: '/webp-gen/prp_1.webp',
-          alt: 'PRP Anti-Aging Behandlung',
-        }}
-        categoryBadge="anti-aging"
-        title={<>PRP Anti-Aging Behandlung</>}
-        description="PRP Anti-Aging in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=prpbehandlungantiaging`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/prp_1.webp"
+      imageAlt="PRP Anti-Aging Behandlung"
+    />
   );
 }
 
