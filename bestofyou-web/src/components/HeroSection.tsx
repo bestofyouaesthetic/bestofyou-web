@@ -45,7 +45,7 @@ export default function HeroSection({
           <section
             className={`relative z-10 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 flex items-center`}
           >
-            <div className="max-w-2xl border-0 outline-none">
+            <div className="max-w-2xl border-0 outline-none overflow-hidden">
               {/* Golden Line and Category */}
               <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
                 <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
@@ -56,14 +56,14 @@ export default function HeroSection({
 
               {/* Main Heading */}
               <div className="space-y-2 md:space-y-4 border-0 outline-none">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none break-words hyphens-auto">
                   {title}
                 </h1>
               </div>
 
               {/* Description */}
               {description && (
-                <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
+                <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none break-words hyphens-auto">
                   {description}
                 </p>
               )}

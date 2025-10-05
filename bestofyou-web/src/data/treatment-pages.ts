@@ -418,25 +418,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® beim Augenbrauenlifting hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel, Muskelstärke und Lebensstil können die Dauer beeinflussen.',
+          content:
+            'Die Wirkung von Botox® beim Augenbrauenlifting hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel, Muskelstärke und Lebensstil können die Dauer beeinflussen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung oder Oberflächenanästhesie anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung oder Oberflächenanästhesie anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Bleibt mein Gesichtsausdruck natürlich?',
-          content: 'Ja, bei korrekter Dosierung bleibt Ihr Gesichtsausdruck völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge, um die Augenbrauen sanft anzuheben.',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Gesichtsausdruck völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge, um die Augenbrauen sanft anzuheben.',
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content: 'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein.',
+          content:
+            'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihr Augenbrauenlifting?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für einen wachen, frischen Blick.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für einen wachen, frischen Blick.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=augenbrauenlifting',
@@ -486,21 +491,25 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei Bunny Lines hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Muskelstärke ab.',
+          content:
+            'Die Wirkung von Botox® bei Bunny Lines hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Muskelstärke ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Bleibt mein Lächeln natürlich?',
-          content: 'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Bunny Lines-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für ein harmonisches Lächeln.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für ein harmonisches Lächeln.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=bunnylines',
@@ -515,7 +524,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-gesichtsverschmaelerung': {
     hero: {
       title: 'Gesichtsverschmälerung mit Botox®',
-      description: 'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform in Bonn',
+      description:
+        'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -533,7 +543,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei der Gesichtsverschmälerung wird Botox® gezielt in die Kaumuskulatur (Masseter) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch sie sich allmählich zurückbilden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar, die volle Wirkung entfaltet sich nach 2-3 Monaten.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Gesichtsverschmälerung, Masseter-Reduktion, elegante Gesichtsform, Kieferformung',
+      anwendungsgebiete:
+        'Gesichtsverschmälerung, Masseter-Reduktion, elegante Gesichtsform, Kieferformung',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
@@ -550,25 +561,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei der Gesichtsverschmälerung hält in der Regel 6-12 Monate an. Da die Muskeln sich zurückbilden, kann die Wirkung länger anhalten als bei anderen Botox®-Behandlungen.',
+          content:
+            'Die Wirkung von Botox® bei der Gesichtsverschmälerung hält in der Regel 6-12 Monate an. Da die Muskeln sich zurückbilden, kann die Wirkung länger anhalten als bei anderen Botox®-Behandlungen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content: 'Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 2-3 Monaten, wenn sich die Muskeln vollständig zurückgebildet haben.',
+          content:
+            'Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 2-3 Monaten, wenn sich die Muskeln vollständig zurückgebildet haben.',
         },
         {
           title: 'Beeinträchtigt die Behandlung das Kauen?',
-          content: 'Nein, die Behandlung beeinträchtigt das normale Kauen nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
+          content:
+            'Nein, die Behandlung beeinträchtigt das normale Kauen nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Gesichtsverschmälerung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine elegante Gesichtsform.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine elegante Gesichtsform.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=gesichtsverschmaelerung',
@@ -601,7 +617,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei der Gummy Smile-Behandlung wird Botox® gezielt in die Oberlippenmuskulatur injiziert. Das Botulinumtoxin entspannt die Muskeln, die die Oberlippe nach oben ziehen, wodurch weniger Zahnfleisch beim Lächeln sichtbar wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Gummy Smile, Oberlippenkorrektur, harmonisches Lächeln, Selbstbewusstsein',
+      anwendungsgebiete:
+        'Gummy Smile, Oberlippenkorrektur, harmonisches Lächeln, Selbstbewusstsein',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
@@ -618,25 +635,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei der Gummy Smile-Behandlung hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel und Muskelstärke können die Dauer beeinflussen.',
+          content:
+            'Die Wirkung von Botox® bei der Gummy Smile-Behandlung hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel und Muskelstärke können die Dauer beeinflussen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Bleibt mein Lächeln natürlich?',
-          content: 'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
         },
         {
           title: 'Beeinträchtigt die Behandlung das Sprechen?',
-          content: 'Nein, die Behandlung beeinträchtigt das normale Sprechen nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
+          content:
+            'Nein, die Behandlung beeinträchtigt das normale Sprechen nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Gummy Smile-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für ein selbstbewusstes Lächeln.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für ein selbstbewusstes Lächeln.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=gummysmile',
@@ -651,7 +673,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-halsfalten': {
     hero: {
       title: 'Halsfalten mit Botox® behandeln',
-      description: 'Professionelle Behandlung von Halsfalten für eine glatte, jugendliche Halspartie in Bonn',
+      description:
+        'Professionelle Behandlung von Halsfalten für eine glatte, jugendliche Halspartie in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -686,25 +709,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei Halsfalten hält in der Regel 3-6 Monate an. Die Halspartie ist sehr beweglich, daher kann die Wirkung hier etwas kürzer sein als bei anderen Bereichen.',
+          content:
+            'Die Wirkung von Botox® bei Halsfalten hält in der Regel 3-6 Monate an. Die Halspartie ist sehr beweglich, daher kann die Wirkung hier etwas kürzer sein als bei anderen Bereichen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Beeinträchtigt die Behandlung das Schlucken?',
-          content: 'Nein, die Behandlung beeinträchtigt das normale Schlucken nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
+          content:
+            'Nein, die Behandlung beeinträchtigt das normale Schlucken nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content: 'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein.',
+          content:
+            'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Halsfalten-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine glatte, jugendliche Halspartie.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine glatte, jugendliche Halspartie.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=halsfalten',
@@ -737,7 +765,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei der Hyperhidrose-Behandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Hyperhidrose, übermäßiges Schwitzen, Achseln, Hände, Füße, Lebensqualität',
+      anwendungsgebiete:
+        'Hyperhidrose, übermäßiges Schwitzen, Achseln, Hände, Füße, Lebensqualität',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
@@ -754,25 +783,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei Hyperhidrose hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Lebensstil ab.',
+          content:
+            'Die Wirkung von Botox® bei Hyperhidrose hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Lebensstil ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Stechen verspüren.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Stechen verspüren.',
         },
         {
           title: 'Für welche Körperbereiche eignet sich die Behandlung?',
-          content: 'Die Behandlung eignet sich besonders für Achseln, Hände und Füße. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten für Ihren spezifischen Fall.',
+          content:
+            'Die Behandlung eignet sich besonders für Achseln, Hände und Füße. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten für Ihren spezifischen Fall.',
         },
         {
           title: 'Gibt es Nebenwirkungen?',
-          content: 'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Hyperhidrose-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Lebensqualität.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Lebensqualität.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=hyperhidrose',
@@ -822,21 +856,25 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® beim Lip Flip hält in der Regel 3-6 Monate an. Die Lippenpartie ist sehr beweglich, daher kann die Wirkung hier etwas kürzer sein als bei anderen Bereichen.',
+          content:
+            'Die Wirkung von Botox® beim Lip Flip hält in der Regel 3-6 Monate an. Die Lippenpartie ist sehr beweglich, daher kann die Wirkung hier etwas kürzer sein als bei anderen Bereichen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Bleibt mein Lächeln natürlich?',
-          content: 'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihren Lip Flip?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für natürlich vollere Lippen.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für natürlich vollere Lippen.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=lipflip',
@@ -869,7 +907,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei der Masseter-Behandlung wird Botox® gezielt in die Kaumuskulatur (Masseter) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch sie sich allmählich zurückbilden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar, die volle Wirkung entfaltet sich nach 2-3 Monaten.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Masseter-Reduktion, Gesichtsverschmälerung, elegante Gesichtsform, Kieferformung',
+      anwendungsgebiete:
+        'Masseter-Reduktion, Gesichtsverschmälerung, elegante Gesichtsform, Kieferformung',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
@@ -886,25 +925,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei der Masseter-Behandlung hält in der Regel 6-12 Monate an. Da die Muskeln sich zurückbilden, kann die Wirkung länger anhalten als bei anderen Botox®-Behandlungen.',
+          content:
+            'Die Wirkung von Botox® bei der Masseter-Behandlung hält in der Regel 6-12 Monate an. Da die Muskeln sich zurückbilden, kann die Wirkung länger anhalten als bei anderen Botox®-Behandlungen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content: 'Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 2-3 Monaten, wenn sich die Muskeln vollständig zurückgebildet haben.',
+          content:
+            'Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 2-3 Monaten, wenn sich die Muskeln vollständig zurückgebildet haben.',
         },
         {
           title: 'Beeinträchtigt die Behandlung das Kauen?',
-          content: 'Nein, die Behandlung beeinträchtigt das normale Kauen nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
+          content:
+            'Nein, die Behandlung beeinträchtigt das normale Kauen nicht. Wir verwenden eine moderate Dosierung, die die Muskeln entspannt, ohne die Funktionalität zu beeinträchtigen.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Masseter-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine elegante Gesichtsform.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine elegante Gesichtsform.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=masseter',
@@ -954,25 +998,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Micro Botox® hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Hauttyp, Lebensstil und Pflege ab.',
+          content:
+            'Die Wirkung von Micro Botox® hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Hauttyp, Lebensstil und Pflege ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und eine Oberflächenanästhesie. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und eine Oberflächenanästhesie. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Für welche Hauttypen eignet sich die Behandlung?',
-          content: 'Micro Botox® eignet sich für alle Hauttypen und ist besonders effektiv bei öliger Haut, großen Poren und feinen Linien. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
+          content:
+            'Micro Botox® eignet sich für alle Hauttypen und ist besonders effektiv bei öliger Haut, großen Poren und feinen Linien. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
         },
         {
           title: 'Gibt es Nebenwirkungen?',
-          content: 'Mögliche Nebenwirkungen sind leichte Rötungen oder Schwellungen, die jedoch schnell abklingen. Da es sich um eine sehr sanfte Behandlung handelt, sind Nebenwirkungen sehr selten.',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Rötungen oder Schwellungen, die jedoch schnell abklingen. Da es sich um eine sehr sanfte Behandlung handelt, sind Nebenwirkungen sehr selten.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Micro Botox®-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für natürlich strahlende Haut.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für natürlich strahlende Haut.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=microbotox',
@@ -1022,25 +1071,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei der Migräne-Behandlung hält in der Regel 12 Wochen an. Die Behandlung wird alle 12 Wochen wiederholt, um die optimale Wirkung zu erhalten.',
+          content:
+            'Die Wirkung von Botox® bei der Migräne-Behandlung hält in der Regel 12 Wochen an. Die Behandlung wird alle 12 Wochen wiederholt, um die optimale Wirkung zu erhalten.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Für wen eignet sich die Behandlung?',
-          content: 'Die Behandlung eignet sich für Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat). Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
+          content:
+            'Die Behandlung eignet sich für Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat). Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
         },
         {
           title: 'Gibt es Nebenwirkungen?',
-          content: 'Mögliche Nebenwirkungen sind leichte Rötungen oder Schwellungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Rötungen oder Schwellungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Migräne-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Lebensqualität.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Lebensqualität.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=migraene',
@@ -1073,7 +1127,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei unserer professionellen Migränebehandlung wird Botox® nach einem speziellen Protokoll an 31-39 präzise definierten Punkten im Kopf- und Nackenbereich injiziert. Das Botulinumtoxin blockiert die schmerzauslösenden Nervenimpulse und entspannt die Muskulatur. Die Behandlung erfolgt alle 12 Wochen mit sehr feinen Nadeln und ist nahezu schmerzfrei.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Chronische Migräne, chronische Kopfschmerzen, Lebensqualität, Schmerzmanagement',
+      anwendungsgebiete:
+        'Chronische Migräne, chronische Kopfschmerzen, Lebensqualität, Schmerzmanagement',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten, Kopfschmerztagebuch führen',
@@ -1090,25 +1145,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wird die Behandlung von der Krankenkasse übernommen?',
-          content: 'Ja, bei chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) wird die Behandlung von den meisten Krankenkassen übernommen. Wir beraten Sie gerne über die Kostenübernahme.',
+          content:
+            'Ja, bei chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) wird die Behandlung von den meisten Krankenkassen übernommen. Wir beraten Sie gerne über die Kostenübernahme.',
         },
         {
           title: 'Wie oft muss die Behandlung wiederholt werden?',
-          content: 'Die Behandlung wird alle 12 Wochen wiederholt, um die optimale Wirkung zu erhalten. Die meisten Patienten benötigen 2-3 Behandlungen, bevor die volle Wirkung eintritt.',
+          content:
+            'Die Behandlung wird alle 12 Wochen wiederholt, um die optimale Wirkung zu erhalten. Die meisten Patienten benötigen 2-3 Behandlungen, bevor die volle Wirkung eintritt.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Für wen eignet sich die Behandlung?',
-          content: 'Die Behandlung eignet sich für Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) und chronischen Spannungskopfschmerzen. Wir führen eine ausführliche Anamnese durch.',
+          content:
+            'Die Behandlung eignet sich für Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) und chronischen Spannungskopfschmerzen. Wir führen eine ausführliche Anamnese durch.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre professionelle Migränebehandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine bessere Lebensqualität.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für eine bessere Lebensqualität.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=migraenebehandlung',
@@ -1123,7 +1183,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-mundwinkelanheben': {
     hero: {
       title: 'Mundwinkel anheben mit Botox®',
-      description: 'Harmonische Korrektur der Mundwinkel für einen positiven Gesichtsausdruck in Bonn',
+      description:
+        'Harmonische Korrektur der Mundwinkel für einen positiven Gesichtsausdruck in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1141,7 +1202,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Beim Mundwinkelanheben wird Botox® gezielt in die Muskulatur um die Mundwinkel injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Mundwinkel sanft anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Mundwinkelanheben, positiver Gesichtsausdruck, trauriger Ausdruck, harmonisches Lächeln',
+      anwendungsgebiete:
+        'Mundwinkelanheben, positiver Gesichtsausdruck, trauriger Ausdruck, harmonisches Lächeln',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
@@ -1158,25 +1220,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® beim Mundwinkelanheben hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel, Muskelstärke und Lebensstil können die Dauer beeinflussen.',
+          content:
+            'Die Wirkung von Botox® beim Mundwinkelanheben hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel, Muskelstärke und Lebensstil können die Dauer beeinflussen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung oder Oberflächenanästhesie anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung oder Oberflächenanästhesie anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Bleibt mein Lächeln natürlich?',
-          content: 'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge, um die Mundwinkel sanft anzuheben.',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Lächeln völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge, um die Mundwinkel sanft anzuheben.',
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content: 'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein.',
+          content:
+            'Die ersten Effekte zeigen sich bereits nach 3-7 Tagen. Die volle Wirkung entfaltet sich nach etwa 2 Wochen. Es ist wichtig, nach der Behandlung geduldig zu sein.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihr Mundwinkelanheben?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für einen positiven Gesichtsausdruck.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für einen positiven Gesichtsausdruck.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=mundwinkelanheben',
@@ -1226,25 +1293,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® beim Nasenspitzeanheben hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel und Muskelstärke können die Dauer beeinflussen.',
+          content:
+            'Die Wirkung von Botox® beim Nasenspitzeanheben hält in der Regel 3-6 Monate an. Individuelle Faktoren wie Stoffwechsel und Muskelstärke können die Dauer beeinflussen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Bleibt mein Gesichtsausdruck natürlich?',
-          content: 'Ja, bei korrekter Dosierung bleibt Ihr Gesichtsausdruck völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
+          content:
+            'Ja, bei korrekter Dosierung bleibt Ihr Gesichtsausdruck völlig natürlich. Wir arbeiten sehr präzise und verwenden nur die notwendige Menge für ein harmonisches Ergebnis.',
         },
         {
           title: 'Wie stark kann die Nasenspitze angehoben werden?',
-          content: 'Die Anhebung ist subtil und natürlich. Wir können die Nasenspitze um 2-4mm anheben, was für ein harmonischeres Profil sorgt, ohne unnatürlich zu wirken.',
+          content:
+            'Die Anhebung ist subtil und natürlich. Wir können die Nasenspitze um 2-4mm anheben, was für ein harmonischeres Profil sorgt, ohne unnatürlich zu wirken.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihr Nasenspitzeanheben?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für ein harmonischeres Profil.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für ein harmonischeres Profil.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=nasenspitzeanheben',
@@ -1277,7 +1349,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei der Schwitzenbehandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Übermäßiges Schwitzen, Hyperhidrose, Achseln, Hände, Füße, Lebensqualität',
+      anwendungsgebiete:
+        'Übermäßiges Schwitzen, Hyperhidrose, Achseln, Hände, Füße, Lebensqualität',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
@@ -1294,25 +1367,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei der Schwitzenbehandlung hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Lebensstil ab.',
+          content:
+            'Die Wirkung von Botox® bei der Schwitzenbehandlung hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Lebensstil ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Stechen verspüren.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Stechen verspüren.',
         },
         {
           title: 'Für welche Körperbereiche eignet sich die Behandlung?',
-          content: 'Die Behandlung eignet sich besonders für Achseln, Hände und Füße. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten für Ihren spezifischen Fall.',
+          content:
+            'Die Behandlung eignet sich besonders für Achseln, Hände und Füße. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten für Ihren spezifischen Fall.',
         },
         {
           title: 'Gibt es Nebenwirkungen?',
-          content: 'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
+          content:
+            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Schwitzenbehandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Komfort.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Komfort.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=schwitzenbehandlung',
@@ -1327,7 +1405,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-zaehneknirschenbehandlung': {
     hero: {
       title: 'Zähneknirschen mit Botox® behandeln',
-      description: 'Effektive Behandlung von Zähneknirschen für gesunde Zähne und entspannte Kiefermuskulatur in Bonn',
+      description:
+        'Effektive Behandlung von Zähneknirschen für gesunde Zähne und entspannte Kiefermuskulatur in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1345,7 +1424,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Bei der Zähneknirschen-Behandlung wird Botox® gezielt in die Kaumuskulatur (Masseter) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch die Kraft beim Zähneknirschen reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar, die volle Wirkung entfaltet sich nach 4-6 Wochen.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Zähneknirschen, Bruxismus, Kieferverspannungen, Zahnschäden, Kopfschmerzen',
+      anwendungsgebiete:
+        'Zähneknirschen, Bruxismus, Kieferverspannungen, Zahnschäden, Kopfschmerzen',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
@@ -1362,25 +1442,30 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
-          content: 'Die Wirkung von Botox® bei der Zähneknirschen-Behandlung hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Muskelstärke und Lebensstil ab.',
+          content:
+            'Die Wirkung von Botox® bei der Zähneknirschen-Behandlung hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Muskelstärke und Lebensstil ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
-          content: 'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
+          content:
+            'Die Behandlung ist nahezu schmerzfrei. Wir verwenden sehr feine Nadeln und können bei Bedarf eine Kühlung anwenden. Die meisten Patienten empfinden nur ein leichtes Stechen.',
         },
         {
           title: 'Beeinträchtigt die Behandlung das Kauen?',
-          content: 'Nein, die Behandlung beeinträchtigt das normale Kauen nicht. Wir verwenden eine moderate Dosierung, die die Kraft beim Zähneknirschen reduziert, ohne die normale Kauffunktion zu beeinträchtigen.',
+          content:
+            'Nein, die Behandlung beeinträchtigt das normale Kauen nicht. Wir verwenden eine moderate Dosierung, die die Kraft beim Zähneknirschen reduziert, ohne die normale Kauffunktion zu beeinträchtigen.',
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content: 'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 4-6 Wochen, wenn sich die Muskeln vollständig entspannt haben.',
+          content:
+            'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 4-6 Wochen, wenn sich die Muskeln vollständig entspannt haben.',
         },
       ],
     },
     cta: {
       title: 'Bereit für Ihre Zähneknirschen-Behandlung?',
-      description: 'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für gesunde Zähne und entspannte Kiefermuskulatur.',
+      description:
+        'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für gesunde Zähne und entspannte Kiefermuskulatur.',
       primaryButton: {
         text: 'Termin vereinbaren',
         href: 'kontakt?treatment=zaehneknirschenbehandlung',

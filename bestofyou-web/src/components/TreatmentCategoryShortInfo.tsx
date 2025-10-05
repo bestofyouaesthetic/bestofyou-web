@@ -43,7 +43,8 @@ export default function TreatmentCategoryShortInfo({
     <div className={`${className}`}>
       <h2 className="text-2xl font-semibold text-gray-800 mb-6">Kurzinfo zur Behandlung</h2>
 
-      <div className="overflow-hidden border border-[#c7a97c] rounded-lg">
+      {/* Desktop Table View */}
+      <div className="hidden md:block overflow-hidden border border-[#c7a97c] rounded-lg">
         <table className="w-full">
           <tbody>
             {infoItems.map((item, index) => (
@@ -58,6 +59,19 @@ export default function TreatmentCategoryShortInfo({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile Card View */}
+      <div className="md:hidden space-y-3">
+        {infoItems.map((item, index) => (
+          <div
+            key={index}
+            className={`p-4 rounded-lg border border-[#c7a97c] ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}
+          >
+            <div className="text-sm font-medium text-gray-900 mb-1">{item.label}</div>
+            <div className="text-sm text-gray-700">{item.value}</div>
+          </div>
+        ))}
       </div>
     </div>
   );

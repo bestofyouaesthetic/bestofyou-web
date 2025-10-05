@@ -1,6 +1,6 @@
 /**
  * Treatment Pages Enhancement TODO List
- * 
+ *
  * This file contains the remaining treatment pages that need to be converted
  * to use the modular data system with TreatmentPageLayout component.
  */
@@ -25,7 +25,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Augenbrauenlifting',
     priority: 'high',
     status: 'pending',
-    notes: 'Professional eyebrow lifting for a fresh, awake look'
+    notes: 'Professional eyebrow lifting for a fresh, awake look',
   },
   {
     id: 'botox-bunnylines',
@@ -34,7 +34,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Bunny Lines / Nasenfalten',
     priority: 'high',
     status: 'pending',
-    notes: 'Gentle treatment of nasal folds for harmonious smile'
+    notes: 'Gentle treatment of nasal folds for harmonious smile',
   },
   {
     id: 'botox-gesichtsverschmaelerung',
@@ -43,7 +43,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Gesichtsverschmälerung',
     priority: 'high',
     status: 'pending',
-    notes: 'Targeted facial slimming for elegant, defined facial shape'
+    notes: 'Targeted facial slimming for elegant, defined facial shape',
   },
   {
     id: 'botox-gummysmile',
@@ -52,7 +52,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Gummy Smile',
     priority: 'high',
     status: 'pending',
-    notes: 'Correction of gum smile for balanced, confident smile'
+    notes: 'Correction of gum smile for balanced, confident smile',
   },
   {
     id: 'botox-halsfalten',
@@ -61,7 +61,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Halsfalten',
     priority: 'high',
     status: 'pending',
-    notes: 'Neck wrinkle treatment for smoother neck appearance'
+    notes: 'Neck wrinkle treatment for smoother neck appearance',
   },
   {
     id: 'botox-hyperhidrose',
@@ -70,7 +70,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Hyperhidrose',
     priority: 'high',
     status: 'pending',
-    notes: 'Excessive sweating treatment'
+    notes: 'Excessive sweating treatment',
   },
   {
     id: 'botox-lipflip',
@@ -79,7 +79,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Lip Flip',
     priority: 'high',
     status: 'pending',
-    notes: 'Subtle lip correction for fuller, defined smile without volume'
+    notes: 'Subtle lip correction for fuller, defined smile without volume',
   },
   {
     id: 'botox-masseter',
@@ -88,7 +88,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Masseter',
     priority: 'high',
     status: 'pending',
-    notes: 'Masseter muscle treatment for jaw slimming'
+    notes: 'Masseter muscle treatment for jaw slimming',
   },
   {
     id: 'botox-microbotox',
@@ -97,7 +97,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Micro Botox',
     priority: 'high',
     status: 'pending',
-    notes: 'Micro-Botox for fine, natural rejuvenation and skin improvement'
+    notes: 'Micro-Botox for fine, natural rejuvenation and skin improvement',
   },
   {
     id: 'botox-migraene',
@@ -106,7 +106,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Migräne',
     priority: 'high',
     status: 'pending',
-    notes: 'Migraine treatment with Botox'
+    notes: 'Migraine treatment with Botox',
   },
   {
     id: 'botox-migraenebehandlung',
@@ -115,7 +115,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Migränebehandlung',
     priority: 'high',
     status: 'pending',
-    notes: 'Professional migraine treatment'
+    notes: 'Professional migraine treatment',
   },
   {
     id: 'botox-mundwinkelanheben',
@@ -124,7 +124,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Mundwinkelanheben',
     priority: 'high',
     status: 'pending',
-    notes: 'Corner of mouth lifting for positive facial expression'
+    notes: 'Corner of mouth lifting for positive facial expression',
   },
   {
     id: 'botox-nasenspitzeanheben',
@@ -133,7 +133,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Nasenspitzeanheben',
     priority: 'high',
     status: 'pending',
-    notes: 'Nose tip lifting'
+    notes: 'Nose tip lifting',
   },
   {
     id: 'botox-schwitzenbehandlung',
@@ -142,7 +142,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Schwitzenbehandlung',
     priority: 'high',
     status: 'pending',
-    notes: 'Sweating treatment'
+    notes: 'Sweating treatment',
   },
   {
     id: 'botox-zaehneknirschenbehandlung',
@@ -151,7 +151,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Zähneknirschenbehandlung',
     priority: 'high',
     status: 'pending',
-    notes: 'Teeth grinding treatment'
+    notes: 'Teeth grinding treatment',
   },
 
   // Hyaluron Treatments (5 remaining) - MEDIUM PRIORITY
@@ -163,7 +163,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Hyaluronidase',
     priority: 'medium',
     status: 'pending',
-    notes: 'Hyaluron dissolving enzyme treatment'
+    notes: 'Hyaluron dissolving enzyme treatment',
   },
   {
     id: 'hyaluron-jawlinecontouring',
@@ -172,7 +172,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Jawline Contouring',
     priority: 'medium',
     status: 'pending',
-    notes: 'Jawline contouring with hyaluron'
+    notes: 'Jawline contouring with hyaluron',
   },
   {
     id: 'hyaluron-kinnaufbau',
@@ -181,7 +181,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Kinnaufbau',
     priority: 'medium',
     status: 'pending',
-    notes: 'Chin augmentation with hyaluron'
+    notes: 'Chin augmentation with hyaluron',
   },
   {
     id: 'hyaluron-mundfalten',
@@ -190,7 +190,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Mundfalten',
     priority: 'medium',
     status: 'pending',
-    notes: 'Mouth wrinkle treatment with hyaluron'
+    notes: 'Mouth wrinkle treatment with hyaluron',
   },
   {
     id: 'hyaluron-nasenkorrektur',
@@ -199,7 +199,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Nasenkorrektur',
     priority: 'medium',
     status: 'pending',
-    notes: 'Non-surgical nose correction with hyaluron'
+    notes: 'Non-surgical nose correction with hyaluron',
   },
   {
     id: 'hyaluron-russianlipps',
@@ -208,7 +208,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Russian Lipps',
     priority: 'medium',
     status: 'pending',
-    notes: 'Russian lip technique for natural lip enhancement'
+    notes: 'Russian lip technique for natural lip enhancement',
   },
   {
     id: 'hyaluron-traenenrinne',
@@ -217,7 +217,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Tränenrinne',
     priority: 'medium',
     status: 'pending',
-    notes: 'Tear trough treatment with hyaluron'
+    notes: 'Tear trough treatment with hyaluron',
   },
   {
     id: 'hyaluron-vlift',
@@ -226,7 +226,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'V-Lift',
     priority: 'medium',
     status: 'pending',
-    notes: 'V-Lift technique for facial lifting'
+    notes: 'V-Lift technique for facial lifting',
   },
   {
     id: 'hyaluron-wangenaufbau',
@@ -235,7 +235,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Wangenaufbau',
     priority: 'medium',
     status: 'pending',
-    notes: 'Cheek augmentation with hyaluron'
+    notes: 'Cheek augmentation with hyaluron',
   },
 
   // Biostimulatoren Treatments (4 remaining) - LOW PRIORITY
@@ -247,7 +247,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Polynukleotide',
     priority: 'low',
     status: 'pending',
-    notes: 'Polynucleotide treatment for skin rejuvenation'
+    notes: 'Polynucleotide treatment for skin rejuvenation',
   },
   {
     id: 'biostimulatoren-prpbehandlung',
@@ -256,7 +256,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'PRP-Behandlung',
     priority: 'low',
     status: 'pending',
-    notes: 'PRP (Platelet Rich Plasma) treatment'
+    notes: 'PRP (Platelet Rich Plasma) treatment',
   },
   {
     id: 'biostimulatoren-radiesse',
@@ -265,7 +265,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Radiesse',
     priority: 'low',
     status: 'pending',
-    notes: 'Radiesse biostimulator treatment'
+    notes: 'Radiesse biostimulator treatment',
   },
   {
     id: 'biostimulatoren-sculptra',
@@ -274,7 +274,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Sculptra',
     priority: 'low',
     status: 'pending',
-    notes: 'Sculptra biostimulator treatment'
+    notes: 'Sculptra biostimulator treatment',
   },
   {
     id: 'biostimulatoren-skinbooster',
@@ -283,7 +283,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Skinbooster',
     priority: 'low',
     status: 'pending',
-    notes: 'Skin booster treatment for hydration'
+    notes: 'Skin booster treatment for hydration',
   },
 
   // Anti-Aging Treatments (6 remaining) - LOW PRIORITY
@@ -294,7 +294,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Décolletéverjüngung',
     priority: 'low',
     status: 'pending',
-    notes: 'Décolleté rejuvenation treatment'
+    notes: 'Décolleté rejuvenation treatment',
   },
   {
     id: 'anti-aging-fadenlifting',
@@ -303,7 +303,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Fadenlifting',
     priority: 'low',
     status: 'pending',
-    notes: 'Thread lifting treatment'
+    notes: 'Thread lifting treatment',
   },
   {
     id: 'anti-aging-halsstraffung',
@@ -312,7 +312,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Halsstraffung',
     priority: 'low',
     status: 'pending',
-    notes: 'Neck tightening treatment'
+    notes: 'Neck tightening treatment',
   },
   {
     id: 'anti-aging-handverjuengung',
@@ -321,7 +321,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Handverjüngung',
     priority: 'low',
     status: 'pending',
-    notes: 'Hand rejuvenation treatment'
+    notes: 'Hand rejuvenation treatment',
   },
   {
     id: 'anti-aging-mesotherapie',
@@ -330,7 +330,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Mesotherapie',
     priority: 'low',
     status: 'pending',
-    notes: 'Mesotherapy treatment'
+    notes: 'Mesotherapy treatment',
   },
   {
     id: 'anti-aging-prpbehandlungantiaging',
@@ -339,7 +339,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'PRP-Behandlung Anti-Aging',
     priority: 'low',
     status: 'pending',
-    notes: 'PRP anti-aging treatment'
+    notes: 'PRP anti-aging treatment',
   },
   {
     id: 'anti-aging-sonnengeschaedigtehaut',
@@ -348,7 +348,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Sonnengeschädigte Haut',
     priority: 'low',
     status: 'pending',
-    notes: 'Sun-damaged skin treatment'
+    notes: 'Sun-damaged skin treatment',
   },
 
   // Bodyshaping Treatments (1 remaining) - LOW PRIORITY
@@ -360,7 +360,7 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Abnehmespritze',
     priority: 'low',
     status: 'pending',
-    notes: 'Fat dissolving injection treatment'
+    notes: 'Fat dissolving injection treatment',
   },
   {
     id: 'bodyshaping-sculptrabody',
@@ -369,8 +369,8 @@ export const treatmentPagesTodo: TreatmentPageTodo[] = [
     germanName: 'Sculptra Body',
     priority: 'low',
     status: 'pending',
-    notes: 'Sculptra body contouring treatment'
-  }
+    notes: 'Sculptra body contouring treatment',
+  },
 ];
 
 // Helper functions
@@ -382,7 +382,9 @@ export function getTodosByPriority(priority: 'high' | 'medium' | 'low'): Treatme
   return treatmentPagesTodo.filter(todo => todo.priority === priority);
 }
 
-export function getTodosByStatus(status: 'pending' | 'in_progress' | 'completed'): TreatmentPageTodo[] {
+export function getTodosByStatus(
+  status: 'pending' | 'in_progress' | 'completed'
+): TreatmentPageTodo[] {
   return treatmentPagesTodo.filter(todo => todo.status === status);
 }
 

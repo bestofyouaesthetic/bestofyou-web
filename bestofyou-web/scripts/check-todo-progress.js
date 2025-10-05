@@ -2,7 +2,7 @@
 
 /**
  * Treatment Pages TODO Progress Checker
- * 
+ *
  * This script checks the current progress of treatment page enhancements
  * and provides a summary of completed vs remaining tasks.
  */
@@ -16,13 +16,15 @@ const todoContent = fs.readFileSync(todoPath, 'utf8');
 
 // Extract data using regex (simple parsing)
 const todoMatches = todoContent.match(/status: '(pending|in_progress|completed)'/g);
-const categoryMatches = todoContent.match(/category: '(botox|hyaluron|biostimulatoren|anti-aging|bodyshaping)'/g);
+const categoryMatches = todoContent.match(
+  /category: '(botox|hyaluron|biostimulatoren|anti-aging|bodyshaping)'/g
+);
 const priorityMatches = todoContent.match(/priority: '(high|medium|low)'/g);
 
 const statusCounts = {
   completed: 0,
   in_progress: 0,
-  pending: 0
+  pending: 0,
 };
 
 const categoryCounts = {
@@ -30,13 +32,13 @@ const categoryCounts = {
   hyaluron: 0,
   biostimulatoren: 0,
   'anti-aging': 0,
-  bodyshaping: 0
+  bodyshaping: 0,
 };
 
 const priorityCounts = {
   high: 0,
   medium: 0,
-  low: 0
+  low: 0,
 };
 
 // Count statuses
@@ -61,7 +63,7 @@ const total = statusCounts.completed + statusCounts.in_progress + statusCounts.p
 const completedPercentage = Math.round((statusCounts.completed / total) * 100);
 
 console.log('\n🎯 TREATMENT PAGES ENHANCEMENT PROGRESS\n');
-console.log('=' .repeat(50));
+console.log('='.repeat(50));
 
 console.log('\n📊 OVERALL PROGRESS:');
 console.log(`✅ Completed: ${statusCounts.completed}/${total} (${completedPercentage}%)`);
@@ -70,14 +72,18 @@ console.log(`⏳ Pending: ${statusCounts.pending}/${total}`);
 
 console.log('\n📋 BY CATEGORY:');
 Object.entries(categoryCounts).forEach(([category, count]) => {
-  const completed = todoContent.match(new RegExp(`category: '${category}'[\\s\\S]*?status: 'completed'`, 'g'))?.length || 0;
+  const completed =
+    todoContent.match(new RegExp(`category: '${category}'[\\s\\S]*?status: 'completed'`, 'g'))
+      ?.length || 0;
   const percentage = Math.round((completed / count) * 100);
   console.log(`  ${category.padEnd(15)}: ${completed}/${count} (${percentage}%)`);
 });
 
 console.log('\n⚡ BY PRIORITY:');
 Object.entries(priorityCounts).forEach(([priority, count]) => {
-  const completed = todoContent.match(new RegExp(`priority: '${priority}'[\\s\\S]*?status: 'completed'`, 'g'))?.length || 0;
+  const completed =
+    todoContent.match(new RegExp(`priority: '${priority}'[\\s\\S]*?status: 'completed'`, 'g'))
+      ?.length || 0;
   const percentage = Math.round((completed / count) * 100);
   const icon = priority === 'high' ? '🔴' : priority === 'medium' ? '🟡' : '🟢';
   console.log(`  ${icon} ${priority.padEnd(6)}: ${completed}/${count} (${percentage}%)`);
@@ -91,6 +97,6 @@ if (statusCounts.pending > 0) {
   console.log('  4. Test and verify each conversion');
 }
 
-console.log('\n' + '=' .repeat(50));
+console.log('\n' + '='.repeat(50));
 console.log('💡 Run this script anytime to check progress!');
-console.log('=' .repeat(50) + '\n');
+console.log('='.repeat(50) + '\n');
