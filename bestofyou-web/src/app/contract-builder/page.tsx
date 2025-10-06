@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 interface VersionInfo {
   nummer: string;
@@ -133,10 +134,71 @@ interface ContractSchema {
   documents: Document[];
 }
 
+interface ContractIndex {
+  id: string;
+  name: string;
+  folder: string;
+}
+
+interface ContractsIndex {
+  contracts: ContractIndex[];
+}
+
 const ContractBuilderPage = () => {
+  const searchParams = useSearchParams();
   const [contractData, setContractData] = useState<ContractSchema | null>(null);
   const [jsonInput, setJsonInput] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [availableContracts, setAvailableContracts] = useState<ContractIndex[]>([]);
+  const [selectedContractId, setSelectedContractId] = useState<string>('');
+
+  // Load available contracts on mount
+  useEffect(() => {
+    const loadContractsIndex = async () => {
+      try {
+        const response = await fetch('/contracts/contracts.json');
+        if (response.ok) {
+          const data: ContractsIndex = await response.json();
+          setAvailableContracts(data.contracts);
+        }
+      } catch (err) {
+        console.error('Failed to load contracts index:', err);
+      }
+    };
+    loadContractsIndex();
+  }, []);
+
+  // Load contract from URL parameter
+  useEffect(() => {
+    const contractId = searchParams.get('contract');
+    if (contractId && availableContracts.length > 0) {
+      const contract = availableContracts.find(c => c.id === contractId);
+      if (contract) {
+        setSelectedContractId(contractId);
+        loadContractFromFile(contract.folder);
+      }
+    }
+  }, [searchParams, availableContracts]);
+
+  const loadContractFromFile = async (folder: string) => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch(`/contracts/${folder}/contract.json`);
+      if (!response.ok) {
+        throw new Error('Contract file not found');
+      }
+      const data: ContractSchema = await response.json();
+      setContractData(data);
+      setJsonInput(JSON.stringify(data, null, 2));
+    } catch (err) {
+      setError(`Failed to load contract: ${err instanceof Error ? err.message : 'Unknown error'}`);
+      setContractData(null);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleLoadContract = () => {
     try {
@@ -149,283 +211,14 @@ const ContractBuilderPage = () => {
     }
   };
 
-  const handleLoadExample = () => {
-    const exampleContract: ContractSchema = {
-      documents: [
-        {
-          schemaVersion: '1.0.0',
-          dokument: {
-            id: 'BV-2025-001',
-            titel: 'Belegarztvertrag',
-            untertitel: '',
-            status: 'Entwurf',
-            sprache: 'de-DE',
-            wasserzeichen: '',
-            version: {
-              nummer: '1.0',
-              datum: '06. Oktober 2025',
-              aenderungsprotokoll: [],
-            },
-          },
-          parteien: {
-            anbieter: {
-              rechtsname: 'Best of You GmbH',
-              adresse: 'Musterstraße 123, 80331 München',
-              marke: '',
-              kontakt: {
-                name: 'Geschäftsführung',
-                email: 'info@bestofyou.de',
-                telefon: '+49 (0) 89 123456-0',
-              },
-            },
-            belegarzt: {
-              titel: 'Dr. med.',
-              vollerName: 'Dr. med. Maria Müller',
-              geburtsdatum: '15. März 1980',
-              adresse: 'Beispielweg 45, 80333 München',
-              kontakt: {
-                email: 'dr.mueller@praxis-beispiel.de',
-                telefon: '+49 (0) 89 987654-0',
-              },
-            },
-          },
-          metadaten: {
-            unterzeichnungsort: 'München',
-            unterzeichnungsdatum: '06. Oktober 2025',
-            anwendbaresRecht: 'Bundesrepublik Deutschland',
-            gerichtsstand: 'Amtsgericht München',
-          },
-          variablen: {
-            standort: 'München, Musterstraße 123',
-            vertragsbeginn: '01. November 2025',
-            laufzeitMonate: 24,
-            kuendigungsfristMonate: 3,
-            seitenkopfLinks: 'Best of You GmbH',
-            seitenkopfRechts: 'Belegarztvertrag',
-            seitenfussLinks: '',
-            seitenfussRechts: '',
-            waehrung: 'EUR',
-          },
-          vertrag: {
-            praeambel:
-              'zwischen der Best of You GmbH, vertreten durch die Geschäftsführung, Musterstraße 123, 80331 München – nachfolgend „Betreiber" genannt – und Dr. med. Maria Müller, Beispielweg 45, 80333 München – nachfolgend „Belegarzt" genannt – wird folgender Vertrag geschlossen:',
-            definitionen: [],
-            abschnitte: [
-              {
-                id: 's1',
-                zeichen: '§ 1',
-                titel: 'Vertragsgegenstand',
-                klauseln: [
-                  {
-                    id: 'k1_1',
-                    absatz: '(1)',
-                    text: 'Der Betreiber überlässt dem Belegarzt die in Anlage 1 näher bezeichneten Praxisräumlichkeiten zur Durchführung medizinisch-ästhetischer Behandlungen im Rahmen seiner ärztlichen Tätigkeit.',
-                  },
-                  {
-                    id: 'k1_2',
-                    absatz: '(2)',
-                    text: 'Der Belegarzt verpflichtet sich, die überlassenen Räumlichkeiten ausschließlich für die vereinbarten medizinischen Zwecke zu nutzen und die gesetzlichen sowie berufsrechtlichen Bestimmungen einzuhalten.',
-                  },
-                ],
-              },
-              {
-                id: 's2',
-                zeichen: '§ 2',
-                titel: 'Vertragslaufzeit',
-                klauseln: [
-                  {
-                    id: 'k2_1',
-                    absatz: '(1)',
-                    text: 'Dieser Vertrag beginnt am 01. November 2025 und wird für die Dauer von 24 Monaten geschlossen.',
-                  },
-                  {
-                    id: 'k2_2',
-                    absatz: '(2)',
-                    text: 'Der Vertrag verlängert sich nach Ablauf der Erstlaufzeit automatisch um jeweils weitere 12 Monate, sofern er nicht von einer Vertragspartei mit einer Frist von 3 Monaten zum Monatsende schriftlich gekündigt wird.',
-                  },
-                ],
-              },
-              {
-                id: 's3',
-                zeichen: '§ 3',
-                titel: 'Vergütung',
-                klauseln: [
-                  {
-                    id: 'k3_1',
-                    absatz: '(1)',
-                    text: 'Die Vergütungsregelungen sind in Anlage 2 zum Vertrag festgelegt.',
-                  },
-                  {
-                    id: 'k3_2',
-                    absatz: '(2)',
-                    text: 'Alle Beträge verstehen sich zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer.',
-                  },
-                ],
-              },
-              {
-                id: 's4',
-                zeichen: '§ 4',
-                titel: 'Salvatorische Klausel',
-                klauseln: [
-                  {
-                    id: 'k4_1',
-                    absatz: '(1)',
-                    text: 'Sollten einzelne Bestimmungen dieses Vertrages unwirksam oder undurchführbar sein oder werden, so wird hierdurch die Wirksamkeit der übrigen Bestimmungen nicht berührt.',
-                  },
-                  {
-                    id: 'k4_2',
-                    absatz: '(2)',
-                    text: 'Die Vertragsparteien verpflichten sich, anstelle der unwirksamen oder undurchführbaren Bestimmung eine wirksame Regelung zu treffen, die dem wirtschaftlichen Zweck der unwirksamen Bestimmung am nächsten kommt.',
-                  },
-                ],
-              },
-            ],
-            unterschriften: [
-              {
-                rolle: 'betreiber',
-                bezeichnung: 'Best of You GmbH',
-                ort: 'München',
-                datum: '06. Oktober 2025',
-                name: 'Die Geschäftsführung',
-                signaturBild: '',
-              },
-              {
-                rolle: 'belegarzt',
-                bezeichnung: 'Belegarzt',
-                ort: 'München',
-                datum: '06. Oktober 2025',
-                name: 'Dr. med. Maria Müller',
-                signaturBild: '',
-              },
-            ],
-          },
-          anlagen: [],
-          anhaenge: [],
-        },
-        {
-          schemaVersion: '1.0.0',
-          dokument: {
-            id: 'BV-2025-001-A1',
-            titel: 'Anlage 1 zum Belegarztvertrag',
-            untertitel: 'Beschreibung der Praxisräumlichkeiten',
-            status: 'Entwurf',
-            sprache: 'de-DE',
-            wasserzeichen: '',
-            version: {
-              nummer: '1.0',
-              datum: '06. Oktober 2025',
-              aenderungsprotokoll: [],
-            },
-          },
-          parteien: {
-            anbieter: {
-              rechtsname: 'Best of You GmbH',
-              adresse: 'Musterstraße 123, 80331 München',
-              marke: '',
-              kontakt: {
-                name: 'Geschäftsführung',
-                email: 'info@bestofyou.de',
-                telefon: '+49 (0) 89 123456-0',
-              },
-            },
-            belegarzt: {
-              titel: 'Dr. med.',
-              vollerName: 'Dr. med. Maria Müller',
-              geburtsdatum: '15. März 1980',
-              adresse: 'Beispielweg 45, 80333 München',
-              kontakt: {
-                email: 'dr.mueller@praxis-beispiel.de',
-                telefon: '+49 (0) 89 987654-0',
-              },
-            },
-          },
-          metadaten: {
-            unterzeichnungsort: 'München',
-            unterzeichnungsdatum: '06. Oktober 2025',
-            anwendbaresRecht: 'Bundesrepublik Deutschland',
-            gerichtsstand: 'Amtsgericht München',
-          },
-          variablen: {
-            standort: 'München, Musterstraße 123',
-            vertragsbeginn: '01. November 2025',
-            laufzeitMonate: null,
-            kuendigungsfristMonate: null,
-            seitenkopfLinks: 'Best of You GmbH',
-            seitenkopfRechts: 'Anlage 1',
-            seitenfussLinks: '',
-            seitenfussRechts: '',
-            waehrung: 'EUR',
-          },
-          vertrag: {
-            praeambel: '',
-            definitionen: [],
-            abschnitte: [
-              {
-                id: 's1',
-                zeichen: '1.',
-                titel: 'Praxisräumlichkeiten',
-                klauseln: [
-                  {
-                    id: 'k1_1',
-                    text: 'Dem Belegarzt werden folgende Räumlichkeiten in der Best of You GmbH, Musterstraße 123, 80331 München zur Nutzung überlassen:',
-                    unterpunkte: [
-                      {
-                        id: 'k1_1_a',
-                        text: 'Behandlungsraum Nr. 1 (ca. 25 qm)',
-                      },
-                      {
-                        id: 'k1_1_b',
-                        text: 'Behandlungsraum Nr. 2 (ca. 20 qm)',
-                      },
-                      {
-                        id: 'k1_1_c',
-                        text: 'Mitnutzung des Empfangsbereichs',
-                      },
-                      {
-                        id: 'k1_1_d',
-                        text: 'Mitnutzung des Wartebereichs',
-                      },
-                    ],
-                  },
-                ],
-              },
-              {
-                id: 's2',
-                zeichen: '2.',
-                titel: 'Ausstattung',
-                klauseln: [
-                  {
-                    id: 'k2_1',
-                    text: 'Die Räumlichkeiten sind mit folgender medizinischer Grundausstattung versehen:',
-                    unterpunkte: [
-                      {
-                        id: 'k2_1_a',
-                        text: 'Behandlungsliegen',
-                      },
-                      {
-                        id: 'k2_1_b',
-                        text: 'Medizinische Beleuchtung',
-                      },
-                      {
-                        id: 'k2_1_c',
-                        text: 'Hygienische Waschgelegenheiten',
-                      },
-                    ],
-                  },
-                ],
-              },
-            ],
-            unterschriften: [],
-          },
-          anlagen: [],
-          anhaenge: [],
-        },
-      ],
-    };
-
-    setJsonInput(JSON.stringify(exampleContract, null, 2));
-    setContractData(exampleContract);
-    setError('');
+  const handleContractSelect = (contractId: string) => {
+    const contract = availableContracts.find(c => c.id === contractId);
+    if (contract) {
+      setSelectedContractId(contractId);
+      loadContractFromFile(contract.folder);
+      // Update URL
+      window.history.pushState({}, '', `/contract-builder?contract=${contractId}`);
+    }
   };
 
   return (
@@ -433,19 +226,51 @@ const ContractBuilderPage = () => {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <h1 className="text-4xl font-bold mb-8 text-gray-900">Contract Builder</h1>
 
-        {/* Input Section */}
-        <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <h2 className="text-2xl font-semibold mb-4 text-gray-800">Load Contract Data</h2>
-          <div className="space-y-4">
+        {/* Contract Selector */}
+        {availableContracts.length > 0 && (
+          <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-800">Select Contract</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {availableContracts.map(contract => (
+                <button
+                  key={contract.id}
+                  onClick={() => handleContractSelect(contract.id)}
+                  className={`p-4 rounded-lg border-2 transition-all ${
+                    selectedContractId === contract.id
+                      ? 'border-blue-600 bg-blue-50'
+                      : 'border-gray-300 hover:border-blue-400'
+                  }`}
+                >
+                  <div className="font-semibold text-gray-800">{contract.name}</div>
+                  <div className="text-sm text-gray-600 mt-1">{contract.id}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Loading State */}
+        {loading && (
+          <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded mb-8">
+            Loading contract...
+          </div>
+        )}
+
+        {/* Manual Input Section */}
+        <details className="bg-white rounded-lg shadow-md p-6 mb-8">
+          <summary className="text-2xl font-semibold mb-4 text-gray-800 cursor-pointer">
+            Manual JSON Input (Optional)
+          </summary>
+          <div className="space-y-4 mt-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Paste JSON Contract Schema
+                Edit or Paste JSON Contract Schema
               </label>
               <textarea
                 value={jsonInput}
                 onChange={e => setJsonInput(e.target.value)}
                 className="w-full h-48 p-3 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Paste your contract JSON here..."
+                placeholder="Paste your contract JSON here or select a contract above..."
               />
             </div>
             {error && (
@@ -458,19 +283,14 @@ const ContractBuilderPage = () => {
                 onClick={handleLoadContract}
                 className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
               >
-                Load Contract
-              </button>
-              <button
-                onClick={handleLoadExample}
-                className="px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors font-medium"
-              >
-                Load Example
+                Load from JSON
               </button>
               <button
                 onClick={() => {
                   setJsonInput('');
                   setContractData(null);
                   setError('');
+                  setSelectedContractId('');
                 }}
                 className="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors font-medium"
               >
@@ -478,7 +298,7 @@ const ContractBuilderPage = () => {
               </button>
             </div>
           </div>
-        </div>
+        </details>
 
         {/* Contract Preview Section */}
         {contractData && (
@@ -515,7 +335,7 @@ const ContractBuilderPage = () => {
                   <div className="mb-8">
                     <h2 className="text-2xl font-bold mb-4 text-gray-800">Vertragsparteien</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {/* Anbieter */}
+                      {/* Betreiber */}
                       <div className="bg-gray-50 p-4 rounded-lg">
                         <h3 className="font-semibold text-lg mb-2 text-gray-700">Betreiber</h3>
                         <p className="font-medium">{doc.parteien.anbieter.rechtsname}</p>
@@ -773,3 +593,4 @@ const ContractBuilderPage = () => {
 };
 
 export default ContractBuilderPage;
+
