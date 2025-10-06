@@ -8,4 +8,3 @@ interface ContractBuilderLayoutProps {
 export default function ContractBuilderLayout({ children }: ContractBuilderLayoutProps) {
   return children;
 }
-

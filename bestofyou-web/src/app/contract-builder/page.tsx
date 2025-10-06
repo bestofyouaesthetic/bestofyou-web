@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 interface VersionInfo {
@@ -144,7 +144,7 @@ interface ContractsIndex {
   contracts: ContractIndex[];
 }
 
-const ContractBuilderPage = () => {
+const ContractBuilderContent = () => {
   const searchParams = useSearchParams();
   const [contractData, setContractData] = useState<ContractSchema | null>(null);
   const [jsonInput, setJsonInput] = useState('');
@@ -198,7 +198,7 @@ const ContractBuilderPage = () => {
         month: 'long',
         year: 'numeric',
       });
-      
+
       const allVariables = {
         ...doctorData.variables,
         CURRENT_DATE: currentDate,
@@ -216,21 +216,22 @@ const ContractBuilderPage = () => {
 
       // Convert string numbers to actual numbers for laufzeitMonate and kuendigungsfristMonate
       contractData.documents.forEach(doc => {
-        if (typeof doc.variablen.laufzeitMonate === 'string') {
-          doc.variablen.laufzeitMonate = parseInt(doc.variablen.laufzeitMonate as any, 10);
+        const laufzeit = doc.variablen.laufzeitMonate;
+        if (typeof laufzeit === 'string') {
+          doc.variablen.laufzeitMonate = parseInt(laufzeit, 10);
         }
-        if (typeof doc.variablen.kuendigungsfristMonate === 'string') {
-          doc.variablen.kuendigungsfristMonate = parseInt(
-            doc.variablen.kuendigungsfristMonate as any,
-            10
-          );
+        const kuendigungsfrist = doc.variablen.kuendigungsfristMonate;
+        if (typeof kuendigungsfrist === 'string') {
+          doc.variablen.kuendigungsfristMonate = parseInt(kuendigungsfrist, 10);
         }
       });
 
       setContractData(contractData);
       setJsonInput(JSON.stringify(contractData, null, 2));
     } catch (err) {
-      setError(`Failed to generate contract: ${err instanceof Error ? err.message : 'Unknown error'}`);
+      setError(
+        `Failed to generate contract: ${err instanceof Error ? err.message : 'Unknown error'}`
+      );
       setContractData(null);
     } finally {
       setLoading(false);
@@ -629,5 +630,19 @@ const ContractBuilderPage = () => {
   );
 };
 
-export default ContractBuilderPage;
+const ContractBuilderPage = () => {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading contract builder...</p>
+        </div>
+      </div>
+    }>
+      <ContractBuilderContent />
+    </Suspense>
+  );
+};
 
+export default ContractBuilderPage;
