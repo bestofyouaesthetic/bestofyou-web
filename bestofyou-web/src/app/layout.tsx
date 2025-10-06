@@ -38,13 +38,15 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <>
-      {/* Hidden Netlify form for unsubscribe functionality */}
-      <form name="unsubscribe" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-        <input type="email" name="email" />
-        <input type="hidden" name="form-name" value="unsubscribe" />
-      </form>
-      {children}
-    </>
+    <html lang="de">
+      <body>
+        {/* Hidden Netlify form for unsubscribe functionality */}
+        <form name="unsubscribe" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+          <input type="email" name="email" />
+          <input type="hidden" name="form-name" value="unsubscribe" />
+        </form>
+        {children}
+      </body>
+    </html>
   );
 }
