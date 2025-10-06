@@ -137,7 +137,7 @@ interface ContractSchema {
 interface ContractIndex {
   id: string;
   name: string;
-  folder: string;
+  variables: Record<string, string>;
 }
 
 interface ContractsIndex {
@@ -176,24 +176,61 @@ const ContractBuilderPage = () => {
       const contract = availableContracts.find(c => c.id === contractId);
       if (contract) {
         setSelectedContractId(contractId);
-        loadContractFromFile(contract.folder);
+        generateContractFromTemplate(contract);
       }
     }
   }, [searchParams, availableContracts]);
 
-  const loadContractFromFile = async (folder: string) => {
+  const generateContractFromTemplate = async (doctorData: ContractIndex) => {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`/contracts/${folder}/contract.json`);
-      if (!response.ok) {
-        throw new Error('Contract file not found');
+      // Load template
+      const templateResponse = await fetch('/contracts/template.json');
+      if (!templateResponse.ok) {
+        throw new Error('Template file not found');
       }
-      const data: ContractSchema = await response.json();
-      setContractData(data);
-      setJsonInput(JSON.stringify(data, null, 2));
+      let templateText = await templateResponse.text();
+
+      // Add current date and document ID to variables
+      const currentDate = new Date().toLocaleDateString('de-DE', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      });
+      
+      const allVariables = {
+        ...doctorData.variables,
+        CURRENT_DATE: currentDate,
+        DOCUMENT_ID: `BV-2025-${doctorData.id}`,
+      };
+
+      // Replace all placeholders
+      Object.entries(allVariables).forEach(([key, value]) => {
+        const regex = new RegExp(`{{${key}}}`, 'g');
+        templateText = templateText.replace(regex, value);
+      });
+
+      // Parse the processed template
+      const contractData: ContractSchema = JSON.parse(templateText);
+
+      // Convert string numbers to actual numbers for laufzeitMonate and kuendigungsfristMonate
+      contractData.documents.forEach(doc => {
+        if (typeof doc.variablen.laufzeitMonate === 'string') {
+          doc.variablen.laufzeitMonate = parseInt(doc.variablen.laufzeitMonate as any, 10);
+        }
+        if (typeof doc.variablen.kuendigungsfristMonate === 'string') {
+          doc.variablen.kuendigungsfristMonate = parseInt(
+            doc.variablen.kuendigungsfristMonate as any,
+            10
+          );
+        }
+      });
+
+      setContractData(contractData);
+      setJsonInput(JSON.stringify(contractData, null, 2));
     } catch (err) {
-      setError(`Failed to load contract: ${err instanceof Error ? err.message : 'Unknown error'}`);
+      setError(`Failed to generate contract: ${err instanceof Error ? err.message : 'Unknown error'}`);
       setContractData(null);
     } finally {
       setLoading(false);
@@ -215,7 +252,7 @@ const ContractBuilderPage = () => {
     const contract = availableContracts.find(c => c.id === contractId);
     if (contract) {
       setSelectedContractId(contractId);
-      loadContractFromFile(contract.folder);
+      generateContractFromTemplate(contract);
       // Update URL
       window.history.pushState({}, '', `/contract-builder?contract=${contractId}`);
     }

@@ -1,0 +1,272 @@
+{
+  "documents": [
+    {
+      "schemaVersion": "1.0.0",
+      "dokument": {
+        "id": "{{DOCUMENT_ID}}",
+        "titel": "Belegarztvertrag",
+        "untertitel": "",
+        "status": "Entwurf",
+        "sprache": "de-DE",
+        "wasserzeichen": "",
+        "version": {
+          "nummer": "1.0",
+          "datum": "{{CURRENT_DATE}}",
+          "aenderungsprotokoll": []
+        }
+      },
+      "parteien": {
+        "anbieter": {
+          "rechtsname": "Best of You GmbH",
+          "adresse": "Musterstraße 123, 80331 München",
+          "marke": "",
+          "kontakt": {
+            "name": "Geschäftsführung",
+            "email": "info@bestofyou.de",
+            "telefon": "+49 (0) 89 123456-0"
+          }
+        },
+        "belegarzt": {
+          "titel": "{{TITEL}}",
+          "vollerName": "{{VOLLER_NAME}}",
+          "geburtsdatum": "{{GEBURTSDATUM}}",
+          "adresse": "{{ADRESSE}}",
+          "kontakt": {
+            "email": "{{EMAIL}}",
+            "telefon": "{{TELEFON}}"
+          }
+        }
+      },
+      "metadaten": {
+        "unterzeichnungsort": "München",
+        "unterzeichnungsdatum": "{{CURRENT_DATE}}",
+        "anwendbaresRecht": "Bundesrepublik Deutschland",
+        "gerichtsstand": "Amtsgericht München"
+      },
+      "variablen": {
+        "standort": "München, Musterstraße 123",
+        "vertragsbeginn": "{{VERTRAGSBEGINN}}",
+        "laufzeitMonate": "{{LAUFZEIT_MONATE}}",
+        "kuendigungsfristMonate": "{{KUENDIGUNGSFRIST_MONATE}}",
+        "seitenkopfLinks": "Best of You GmbH",
+        "seitenkopfRechts": "Belegarztvertrag",
+        "seitenfussLinks": "",
+        "seitenfussRechts": "",
+        "waehrung": "EUR"
+      },
+      "vertrag": {
+        "praeambel": "zwischen der Best of You GmbH, vertreten durch die Geschäftsführung, Musterstraße 123, 80331 München – nachfolgend \\\"Betreiber\\\" genannt – und {{VOLLER_NAME}}, {{ADRESSE}} – nachfolgend \\\"Belegarzt\\\" genannt – wird folgender Vertrag geschlossen:",
+        "definitionen": [],
+        "abschnitte": [
+          {
+            "id": "s1",
+            "zeichen": "§ 1",
+            "titel": "Vertragsgegenstand",
+            "klauseln": [
+              {
+                "id": "k1_1",
+                "absatz": "(1)",
+                "text": "Der Betreiber überlässt dem Belegarzt die in Anlage 1 näher bezeichneten Praxisräumlichkeiten zur Durchführung medizinisch-ästhetischer Behandlungen im Rahmen seiner ärztlichen Tätigkeit."
+              },
+              {
+                "id": "k1_2",
+                "absatz": "(2)",
+                "text": "Der Belegarzt verpflichtet sich, die überlassenen Räumlichkeiten ausschließlich für die vereinbarten medizinischen Zwecke zu nutzen und die gesetzlichen sowie berufsrechtlichen Bestimmungen einzuhalten."
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "zeichen": "§ 2",
+            "titel": "Vertragslaufzeit",
+            "klauseln": [
+              {
+                "id": "k2_1",
+                "absatz": "(1)",
+                "text": "Dieser Vertrag beginnt am {{VERTRAGSBEGINN}} und wird für die Dauer von {{LAUFZEIT_MONATE}} Monaten geschlossen."
+              },
+              {
+                "id": "k2_2",
+                "absatz": "(2)",
+                "text": "Der Vertrag verlängert sich nach Ablauf der Erstlaufzeit automatisch um jeweils weitere 12 Monate, sofern er nicht von einer Vertragspartei mit einer Frist von {{KUENDIGUNGSFRIST_MONATE}} Monaten zum Monatsende schriftlich gekündigt wird."
+              }
+            ]
+          },
+          {
+            "id": "s3",
+            "zeichen": "§ 3",
+            "titel": "Vergütung",
+            "klauseln": [
+              {
+                "id": "k3_1",
+                "absatz": "(1)",
+                "text": "Die Vergütungsregelungen sind in Anlage 2 zum Vertrag festgelegt."
+              },
+              {
+                "id": "k3_2",
+                "absatz": "(2)",
+                "text": "Alle Beträge verstehen sich zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer."
+              }
+            ]
+          },
+          {
+            "id": "s4",
+            "zeichen": "§ 4",
+            "titel": "Salvatorische Klausel",
+            "klauseln": [
+              {
+                "id": "k4_1",
+                "absatz": "(1)",
+                "text": "Sollten einzelne Bestimmungen dieses Vertrages unwirksam oder undurchführbar sein oder werden, so wird hierdurch die Wirksamkeit der übrigen Bestimmungen nicht berührt."
+              },
+              {
+                "id": "k4_2",
+                "absatz": "(2)",
+                "text": "Die Vertragsparteien verpflichten sich, anstelle der unwirksamen oder undurchführbaren Bestimmung eine wirksame Regelung zu treffen, die dem wirtschaftlichen Zweck der unwirksamen Bestimmung am nächsten kommt."
+              }
+            ]
+          }
+        ],
+        "unterschriften": [
+          {
+            "rolle": "betreiber",
+            "bezeichnung": "Best of You GmbH",
+            "ort": "München",
+            "datum": "{{CURRENT_DATE}}",
+            "name": "Die Geschäftsführung",
+            "signaturBild": ""
+          },
+          {
+            "rolle": "belegarzt",
+            "bezeichnung": "Belegarzt",
+            "ort": "München",
+            "datum": "{{CURRENT_DATE}}",
+            "name": "{{VOLLER_NAME}}",
+            "signaturBild": ""
+          }
+        ]
+      },
+      "anlagen": [],
+      "anhaenge": []
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "dokument": {
+        "id": "{{DOCUMENT_ID}}-A1",
+        "titel": "Anlage 1 zum Belegarztvertrag",
+        "untertitel": "Beschreibung der Praxisräumlichkeiten",
+        "status": "Entwurf",
+        "sprache": "de-DE",
+        "wasserzeichen": "",
+        "version": {
+          "nummer": "1.0",
+          "datum": "{{CURRENT_DATE}}",
+          "aenderungsprotokoll": []
+        }
+      },
+      "parteien": {
+        "anbieter": {
+          "rechtsname": "Best of You GmbH",
+          "adresse": "Musterstraße 123, 80331 München",
+          "marke": "",
+          "kontakt": {
+            "name": "Geschäftsführung",
+            "email": "info@bestofyou.de",
+            "telefon": "+49 (0) 89 123456-0"
+          }
+        },
+        "belegarzt": {
+          "titel": "{{TITEL}}",
+          "vollerName": "{{VOLLER_NAME}}",
+          "geburtsdatum": "{{GEBURTSDATUM}}",
+          "adresse": "{{ADRESSE}}",
+          "kontakt": {
+            "email": "{{EMAIL}}",
+            "telefon": "{{TELEFON}}"
+          }
+        }
+      },
+      "metadaten": {
+        "unterzeichnungsort": "München",
+        "unterzeichnungsdatum": "{{CURRENT_DATE}}",
+        "anwendbaresRecht": "Bundesrepublik Deutschland",
+        "gerichtsstand": "Amtsgericht München"
+      },
+      "variablen": {
+        "standort": "München, Musterstraße 123",
+        "vertragsbeginn": "{{VERTRAGSBEGINN}}",
+        "laufzeitMonate": null,
+        "kuendigungsfristMonate": null,
+        "seitenkopfLinks": "Best of You GmbH",
+        "seitenkopfRechts": "Anlage 1",
+        "seitenfussLinks": "",
+        "seitenfussRechts": "",
+        "waehrung": "EUR"
+      },
+      "vertrag": {
+        "praeambel": "",
+        "definitionen": [],
+        "abschnitte": [
+          {
+            "id": "s1",
+            "zeichen": "1.",
+            "titel": "Praxisräumlichkeiten",
+            "klauseln": [
+              {
+                "id": "k1_1",
+                "text": "Dem Belegarzt werden folgende Räumlichkeiten in der Best of You GmbH, Musterstraße 123, 80331 München zur Nutzung überlassen:",
+                "unterpunkte": [
+                  {
+                    "id": "k1_1_a",
+                    "text": "Behandlungsraum Nr. 1 (ca. 25 qm)"
+                  },
+                  {
+                    "id": "k1_1_b",
+                    "text": "Behandlungsraum Nr. 2 (ca. 20 qm)"
+                  },
+                  {
+                    "id": "k1_1_c",
+                    "text": "Mitnutzung des Empfangsbereichs"
+                  },
+                  {
+                    "id": "k1_1_d",
+                    "text": "Mitnutzung des Wartebereichs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "zeichen": "2.",
+            "titel": "Ausstattung",
+            "klauseln": [
+              {
+                "id": "k2_1",
+                "text": "Die Räumlichkeiten sind mit folgender medizinischer Grundausstattung versehen:",
+                "unterpunkte": [
+                  {
+                    "id": "k2_1_a",
+                    "text": "Behandlungsliegen"
+                  },
+                  {
+                    "id": "k2_1_b",
+                    "text": "Medizinische Beleuchtung"
+                  },
+                  {
+                    "id": "k2_1_c",
+                    "text": "Hygienische Waschgelegenheiten"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "unterschriften": []
+      },
+      "anlagen": [],
+      "anhaenge": []
+    }
+  ]
+}
+

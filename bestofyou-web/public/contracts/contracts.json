@@ -3,7 +3,32 @@
     {
       "id": "dr_maria_mueller",
       "name": "Dr. med. Maria Müller",
-      "folder": "contract1"
+      "variables": {
+        "TITEL": "Dr. med.",
+        "VOLLER_NAME": "Dr. med. Maria Müller",
+        "GEBURTSDATUM": "15. März 1980",
+        "ADRESSE": "Beispielweg 45, 80333 München",
+        "EMAIL": "dr.mueller@praxis-beispiel.de",
+        "TELEFON": "+49 (0) 89 987654-0",
+        "VERTRAGSBEGINN": "01. November 2025",
+        "LAUFZEIT_MONATE": "24",
+        "KUENDIGUNGSFRIST_MONATE": "3"
+      }
+    },
+    {
+      "id": "dr_hana_koch",
+      "name": "Dr. med. Hana Koch",
+      "variables": {
+        "TITEL": "Dr. med.",
+        "VOLLER_NAME": "Dr. med. Hana Koch",
+        "GEBURTSDATUM": "10. April 1985",
+        "ADRESSE": "Beispielweg 46, 80333 München",
+        "EMAIL": "dr.koch@praxis-beispiel.de",
+        "TELEFON": "+49 (0) 89 987654-1",
+        "VERTRAGSBEGINN": "01. November 2025",
+        "LAUFZEIT_MONATE": "24",
+        "KUENDIGUNGSFRIST_MONATE": "3"
+      }
     }
   ]
 }
