@@ -155,207 +155,205 @@ const ContractBuilderPage = () => {
         {
           schemaVersion: '1.0.0',
           dokument: {
-            id: 'DOC-2025-001',
+            id: 'BV-2025-001',
             titel: 'Belegarztvertrag',
-            untertitel: 'Vertrag über die Nutzung medizinisch-ästhetischer Praxisräume',
+            untertitel: '',
             status: 'Entwurf',
             sprache: 'de-DE',
-            wasserzeichen: 'ENTWURF',
+            wasserzeichen: '',
             version: {
               nummer: '1.0',
-              datum: '2025-10-06',
-              aenderungsprotokoll: ['Erste Version erstellt'],
+              datum: '06. Oktober 2025',
+              aenderungsprotokoll: [],
             },
           },
           parteien: {
             anbieter: {
               rechtsname: 'Best of You GmbH',
               adresse: 'Musterstraße 123, 80331 München',
-              marke: 'Best of You Aesthetic',
+              marke: '',
               kontakt: {
-                name: 'Max Mustermann',
-                email: 'kontakt@bestofyou.de',
-                telefon: '+49 89 12345678',
+                name: 'Geschäftsführung',
+                email: 'info@bestofyou.de',
+                telefon: '+49 (0) 89 123456-0',
               },
             },
             belegarzt: {
               titel: 'Dr. med.',
               vollerName: 'Dr. med. Maria Müller',
-              geburtsdatum: '01.01.1980',
+              geburtsdatum: '15. März 1980',
               adresse: 'Beispielweg 45, 80333 München',
               kontakt: {
-                email: 'dr.mueller@example.de',
-                telefon: '+49 89 87654321',
+                email: 'dr.mueller@praxis-beispiel.de',
+                telefon: '+49 (0) 89 987654-0',
               },
             },
           },
           metadaten: {
             unterzeichnungsort: 'München',
-            unterzeichnungsdatum: '06.10.2025',
-            anwendbaresRecht: 'Recht der Bundesrepublik Deutschland',
-            gerichtsstand: 'München',
+            unterzeichnungsdatum: '06. Oktober 2025',
+            anwendbaresRecht: 'Bundesrepublik Deutschland',
+            gerichtsstand: 'Amtsgericht München',
           },
           variablen: {
             standort: 'München, Musterstraße 123',
-            vertragsbeginn: '01.11.2025',
+            vertragsbeginn: '01. November 2025',
             laufzeitMonate: 24,
             kuendigungsfristMonate: 3,
             seitenkopfLinks: 'Best of You GmbH',
             seitenkopfRechts: 'Belegarztvertrag',
-            seitenfussLinks: 'Seite',
-            seitenfussRechts: 'Vertraulich',
+            seitenfussLinks: '',
+            seitenfussRechts: '',
             waehrung: 'EUR',
           },
           vertrag: {
             praeambel:
-              'Die Vertragsparteien vereinbaren unter Berücksichtigung der gegenseitigen Rechte und Pflichten folgende Zusammenarbeit im Bereich der medizinisch-ästhetischen Behandlungen.',
-            definitionen: [
-              {
-                id: 'def_med_aesthetik',
-                begriff: 'Medizinisch-ästhetische Behandlungen',
-                text: 'Alle medizinischen Behandlungen im Bereich der ästhetischen Medizin, die der Belegarzt im Rahmen dieses Vertrages durchführt.',
-              },
-            ],
+              'zwischen der Best of You GmbH, vertreten durch die Geschäftsführung, Musterstraße 123, 80331 München – nachfolgend „Betreiber" genannt – und Dr. med. Maria Müller, Beispielweg 45, 80333 München – nachfolgend „Belegarzt" genannt – wird folgender Vertrag geschlossen:',
+            definitionen: [],
             abschnitte: [
               {
                 id: 's1',
                 zeichen: '§ 1',
-                titel: 'Vertragsparteien',
+                titel: 'Vertragsgegenstand',
                 klauseln: [
                   {
                     id: 'k1_1',
                     absatz: '(1)',
-                    text: 'Der Anbieter stellt dem Belegarzt Praxisräume zur Verfügung.',
+                    text: 'Der Betreiber überlässt dem Belegarzt die in Anlage 1 näher bezeichneten Praxisräumlichkeiten zur Durchführung medizinisch-ästhetischer Behandlungen im Rahmen seiner ärztlichen Tätigkeit.',
                   },
                   {
                     id: 'k1_2',
                     absatz: '(2)',
-                    text: 'Der Belegarzt nutzt diese Räume zur Durchführung medizinisch-ästhetischer Behandlungen.',
+                    text: 'Der Belegarzt verpflichtet sich, die überlassenen Räumlichkeiten ausschließlich für die vereinbarten medizinischen Zwecke zu nutzen und die gesetzlichen sowie berufsrechtlichen Bestimmungen einzuhalten.',
                   },
                 ],
               },
               {
                 id: 's2',
                 zeichen: '§ 2',
-                titel: 'Vertragsgegenstand',
+                titel: 'Vertragslaufzeit',
                 klauseln: [
                   {
                     id: 'k2_1',
                     absatz: '(1)',
-                    text: 'Gegenstand dieses Vertrages ist die Überlassung von Praxisräumen sowie die Regelung der Zusammenarbeit zwischen Anbieter und Belegarzt.',
+                    text: 'Dieser Vertrag beginnt am 01. November 2025 und wird für die Dauer von 24 Monaten geschlossen.',
+                  },
+                  {
+                    id: 'k2_2',
+                    absatz: '(2)',
+                    text: 'Der Vertrag verlängert sich nach Ablauf der Erstlaufzeit automatisch um jeweils weitere 12 Monate, sofern er nicht von einer Vertragspartei mit einer Frist von 3 Monaten zum Monatsende schriftlich gekündigt wird.',
                   },
                 ],
               },
               {
                 id: 's3',
                 zeichen: '§ 3',
-                titel: 'Laufzeit und Kündigung',
+                titel: 'Vergütung',
                 klauseln: [
                   {
                     id: 'k3_1',
                     absatz: '(1)',
-                    text: 'Der Vertrag beginnt am 01.11.2025 und läuft für 24 Monate.',
+                    text: 'Die Vergütungsregelungen sind in Anlage 2 zum Vertrag festgelegt.',
                   },
                   {
                     id: 'k3_2',
                     absatz: '(2)',
-                    text: 'Die Kündigungsfrist beträgt 3 Monate zum Monatsende.',
+                    text: 'Alle Beträge verstehen sich zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer.',
+                  },
+                ],
+              },
+              {
+                id: 's4',
+                zeichen: '§ 4',
+                titel: 'Salvatorische Klausel',
+                klauseln: [
+                  {
+                    id: 'k4_1',
+                    absatz: '(1)',
+                    text: 'Sollten einzelne Bestimmungen dieses Vertrages unwirksam oder undurchführbar sein oder werden, so wird hierdurch die Wirksamkeit der übrigen Bestimmungen nicht berührt.',
+                  },
+                  {
+                    id: 'k4_2',
+                    absatz: '(2)',
+                    text: 'Die Vertragsparteien verpflichten sich, anstelle der unwirksamen oder undurchführbaren Bestimmung eine wirksame Regelung zu treffen, die dem wirtschaftlichen Zweck der unwirksamen Bestimmung am nächsten kommt.',
                   },
                 ],
               },
             ],
             unterschriften: [
               {
-                rolle: 'anbieter',
-                bezeichnung: 'Für den Anbieter',
+                rolle: 'betreiber',
+                bezeichnung: 'Best of You GmbH',
                 ort: 'München',
-                datum: '06.10.2025',
-                name: 'Max Mustermann',
+                datum: '06. Oktober 2025',
+                name: 'Die Geschäftsführung',
                 signaturBild: '',
               },
               {
                 rolle: 'belegarzt',
-                bezeichnung: 'Für den Belegarzt',
+                bezeichnung: 'Belegarzt',
                 ort: 'München',
-                datum: '06.10.2025',
+                datum: '06. Oktober 2025',
                 name: 'Dr. med. Maria Müller',
                 signaturBild: '',
               },
             ],
           },
-          anlagen: [
-            {
-              id: 'anlage_1',
-              titel: 'Praxisräumlichkeiten (Grundriss)',
-              typ: 'anlage_praxisraeume',
-              referenzDatei: 'grundriss.pdf',
-              raeume: [
-                { raum: 'Behandlungsraum 1', nutzung: 'Hauptbehandlungsraum' },
-                { raum: 'Behandlungsraum 2', nutzung: 'Kleinere Behandlungen' },
-                { raum: 'Wartebereich', nutzung: 'Patientenwartebereich' },
-              ],
-            },
-          ],
-          anhaenge: [
-            {
-              id: 'grundrissPdf',
-              label: 'Grundriss (Anlage 1)',
-              pfad: '/dokumente/grundriss.pdf',
-            },
-          ],
+          anlagen: [],
+          anhaenge: [],
         },
         {
           schemaVersion: '1.0.0',
           dokument: {
-            id: 'ANLAGE-2025-001',
-            titel: 'Anlage 1',
-            untertitel: 'Praxisräumlichkeiten und Ausstattung',
+            id: 'BV-2025-001-A1',
+            titel: 'Anlage 1 zum Belegarztvertrag',
+            untertitel: 'Beschreibung der Praxisräumlichkeiten',
             status: 'Entwurf',
             sprache: 'de-DE',
-            wasserzeichen: 'ENTWURF',
+            wasserzeichen: '',
             version: {
               nummer: '1.0',
-              datum: '2025-10-06',
-              aenderungsprotokoll: ['Erste Version erstellt'],
+              datum: '06. Oktober 2025',
+              aenderungsprotokoll: [],
             },
           },
           parteien: {
             anbieter: {
               rechtsname: 'Best of You GmbH',
               adresse: 'Musterstraße 123, 80331 München',
-              marke: 'Best of You Aesthetic',
+              marke: '',
               kontakt: {
-                name: 'Max Mustermann',
-                email: 'kontakt@bestofyou.de',
-                telefon: '+49 89 12345678',
+                name: 'Geschäftsführung',
+                email: 'info@bestofyou.de',
+                telefon: '+49 (0) 89 123456-0',
               },
             },
             belegarzt: {
               titel: 'Dr. med.',
               vollerName: 'Dr. med. Maria Müller',
-              geburtsdatum: '01.01.1980',
+              geburtsdatum: '15. März 1980',
               adresse: 'Beispielweg 45, 80333 München',
               kontakt: {
-                email: 'dr.mueller@example.de',
-                telefon: '+49 89 87654321',
+                email: 'dr.mueller@praxis-beispiel.de',
+                telefon: '+49 (0) 89 987654-0',
               },
             },
           },
           metadaten: {
             unterzeichnungsort: 'München',
-            unterzeichnungsdatum: '06.10.2025',
-            anwendbaresRecht: 'Recht der Bundesrepublik Deutschland',
-            gerichtsstand: 'München',
+            unterzeichnungsdatum: '06. Oktober 2025',
+            anwendbaresRecht: 'Bundesrepublik Deutschland',
+            gerichtsstand: 'Amtsgericht München',
           },
           variablen: {
             standort: 'München, Musterstraße 123',
-            vertragsbeginn: '01.11.2025',
+            vertragsbeginn: '01. November 2025',
             laufzeitMonate: null,
             kuendigungsfristMonate: null,
             seitenkopfLinks: 'Best of You GmbH',
             seitenkopfRechts: 'Anlage 1',
-            seitenfussLinks: 'Seite',
-            seitenfussRechts: 'Vertraulich',
+            seitenfussLinks: '',
+            seitenfussRechts: '',
             waehrung: 'EUR',
           },
           vertrag: {
@@ -365,11 +363,54 @@ const ContractBuilderPage = () => {
               {
                 id: 's1',
                 zeichen: '1.',
-                titel: 'Beschreibung der Räumlichkeiten',
+                titel: 'Praxisräumlichkeiten',
                 klauseln: [
                   {
                     id: 'k1_1',
-                    text: 'Die folgenden Räumlichkeiten werden dem Belegarzt zur Verfügung gestellt.',
+                    text: 'Dem Belegarzt werden folgende Räumlichkeiten in der Best of You GmbH, Musterstraße 123, 80331 München zur Nutzung überlassen:',
+                    unterpunkte: [
+                      {
+                        id: 'k1_1_a',
+                        text: 'Behandlungsraum Nr. 1 (ca. 25 qm)',
+                      },
+                      {
+                        id: 'k1_1_b',
+                        text: 'Behandlungsraum Nr. 2 (ca. 20 qm)',
+                      },
+                      {
+                        id: 'k1_1_c',
+                        text: 'Mitnutzung des Empfangsbereichs',
+                      },
+                      {
+                        id: 'k1_1_d',
+                        text: 'Mitnutzung des Wartebereichs',
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                id: 's2',
+                zeichen: '2.',
+                titel: 'Ausstattung',
+                klauseln: [
+                  {
+                    id: 'k2_1',
+                    text: 'Die Räumlichkeiten sind mit folgender medizinischer Grundausstattung versehen:',
+                    unterpunkte: [
+                      {
+                        id: 'k2_1_a',
+                        text: 'Behandlungsliegen',
+                      },
+                      {
+                        id: 'k2_1_b',
+                        text: 'Medizinische Beleuchtung',
+                      },
+                      {
+                        id: 'k2_1_c',
+                        text: 'Hygienische Waschgelegenheiten',
+                      },
+                    ],
                   },
                 ],
               },
@@ -476,9 +517,11 @@ const ContractBuilderPage = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Anbieter */}
                       <div className="bg-gray-50 p-4 rounded-lg">
-                        <h3 className="font-semibold text-lg mb-2 text-gray-700">Anbieter</h3>
+                        <h3 className="font-semibold text-lg mb-2 text-gray-700">Betreiber</h3>
                         <p className="font-medium">{doc.parteien.anbieter.rechtsname}</p>
-                        <p className="text-sm text-gray-600">{doc.parteien.anbieter.marke}</p>
+                        {doc.parteien.anbieter.marke && (
+                          <p className="text-sm text-gray-600">{doc.parteien.anbieter.marke}</p>
+                        )}
                         <p className="text-sm text-gray-600 mt-2">
                           {doc.parteien.anbieter.adresse}
                         </p>
