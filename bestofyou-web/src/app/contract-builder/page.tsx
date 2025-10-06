@@ -157,145 +157,145 @@ const ContractBuilderPage = () => {
           dokument: {
             id: 'DOC-2025-001',
             titel: 'Belegarztvertrag',
-        untertitel: 'Vertrag über die Nutzung medizinisch-ästhetischer Praxisräume',
-        status: 'Entwurf',
-        sprache: 'de-DE',
-        wasserzeichen: 'ENTWURF',
-        version: {
-          nummer: '1.0',
-          datum: '2025-10-06',
-          aenderungsprotokoll: ['Erste Version erstellt'],
-        },
-      },
-      parteien: {
-        anbieter: {
-          rechtsname: 'Best of You GmbH',
-          adresse: 'Musterstraße 123, 80331 München',
-          marke: 'Best of You Aesthetic',
-          kontakt: {
-            name: 'Max Mustermann',
-            email: 'kontakt@bestofyou.de',
-            telefon: '+49 89 12345678',
+            untertitel: 'Vertrag über die Nutzung medizinisch-ästhetischer Praxisräume',
+            status: 'Entwurf',
+            sprache: 'de-DE',
+            wasserzeichen: 'ENTWURF',
+            version: {
+              nummer: '1.0',
+              datum: '2025-10-06',
+              aenderungsprotokoll: ['Erste Version erstellt'],
+            },
           },
-        },
-        belegarzt: {
-          titel: 'Dr. med.',
-          vollerName: 'Dr. med. Maria Müller',
-          geburtsdatum: '01.01.1980',
-          adresse: 'Beispielweg 45, 80333 München',
-          kontakt: {
-            email: 'dr.mueller@example.de',
-            telefon: '+49 89 87654321',
+          parteien: {
+            anbieter: {
+              rechtsname: 'Best of You GmbH',
+              adresse: 'Musterstraße 123, 80331 München',
+              marke: 'Best of You Aesthetic',
+              kontakt: {
+                name: 'Max Mustermann',
+                email: 'kontakt@bestofyou.de',
+                telefon: '+49 89 12345678',
+              },
+            },
+            belegarzt: {
+              titel: 'Dr. med.',
+              vollerName: 'Dr. med. Maria Müller',
+              geburtsdatum: '01.01.1980',
+              adresse: 'Beispielweg 45, 80333 München',
+              kontakt: {
+                email: 'dr.mueller@example.de',
+                telefon: '+49 89 87654321',
+              },
+            },
           },
-        },
-      },
-      metadaten: {
-        unterzeichnungsort: 'München',
-        unterzeichnungsdatum: '06.10.2025',
-        anwendbaresRecht: 'Recht der Bundesrepublik Deutschland',
-        gerichtsstand: 'München',
-      },
-      variablen: {
-        standort: 'München, Musterstraße 123',
-        vertragsbeginn: '01.11.2025',
-        laufzeitMonate: 24,
-        kuendigungsfristMonate: 3,
-        seitenkopfLinks: 'Best of You GmbH',
-        seitenkopfRechts: 'Belegarztvertrag',
-        seitenfussLinks: 'Seite',
-        seitenfussRechts: 'Vertraulich',
-        waehrung: 'EUR',
-      },
-      vertrag: {
-        praeambel:
-          'Die Vertragsparteien vereinbaren unter Berücksichtigung der gegenseitigen Rechte und Pflichten folgende Zusammenarbeit im Bereich der medizinisch-ästhetischen Behandlungen.',
-        definitionen: [
-          {
-            id: 'def_med_aesthetik',
-            begriff: 'Medizinisch-ästhetische Behandlungen',
-            text: 'Alle medizinischen Behandlungen im Bereich der ästhetischen Medizin, die der Belegarzt im Rahmen dieses Vertrages durchführt.',
+          metadaten: {
+            unterzeichnungsort: 'München',
+            unterzeichnungsdatum: '06.10.2025',
+            anwendbaresRecht: 'Recht der Bundesrepublik Deutschland',
+            gerichtsstand: 'München',
           },
-        ],
-        abschnitte: [
-          {
-            id: 's1',
-            zeichen: '§ 1',
-            titel: 'Vertragsparteien',
-            klauseln: [
+          variablen: {
+            standort: 'München, Musterstraße 123',
+            vertragsbeginn: '01.11.2025',
+            laufzeitMonate: 24,
+            kuendigungsfristMonate: 3,
+            seitenkopfLinks: 'Best of You GmbH',
+            seitenkopfRechts: 'Belegarztvertrag',
+            seitenfussLinks: 'Seite',
+            seitenfussRechts: 'Vertraulich',
+            waehrung: 'EUR',
+          },
+          vertrag: {
+            praeambel:
+              'Die Vertragsparteien vereinbaren unter Berücksichtigung der gegenseitigen Rechte und Pflichten folgende Zusammenarbeit im Bereich der medizinisch-ästhetischen Behandlungen.',
+            definitionen: [
               {
-                id: 'k1_1',
-                absatz: '(1)',
-                text: 'Der Anbieter stellt dem Belegarzt Praxisräume zur Verfügung.',
+                id: 'def_med_aesthetik',
+                begriff: 'Medizinisch-ästhetische Behandlungen',
+                text: 'Alle medizinischen Behandlungen im Bereich der ästhetischen Medizin, die der Belegarzt im Rahmen dieses Vertrages durchführt.',
+              },
+            ],
+            abschnitte: [
+              {
+                id: 's1',
+                zeichen: '§ 1',
+                titel: 'Vertragsparteien',
+                klauseln: [
+                  {
+                    id: 'k1_1',
+                    absatz: '(1)',
+                    text: 'Der Anbieter stellt dem Belegarzt Praxisräume zur Verfügung.',
+                  },
+                  {
+                    id: 'k1_2',
+                    absatz: '(2)',
+                    text: 'Der Belegarzt nutzt diese Räume zur Durchführung medizinisch-ästhetischer Behandlungen.',
+                  },
+                ],
               },
               {
-                id: 'k1_2',
-                absatz: '(2)',
-                text: 'Der Belegarzt nutzt diese Räume zur Durchführung medizinisch-ästhetischer Behandlungen.',
+                id: 's2',
+                zeichen: '§ 2',
+                titel: 'Vertragsgegenstand',
+                klauseln: [
+                  {
+                    id: 'k2_1',
+                    absatz: '(1)',
+                    text: 'Gegenstand dieses Vertrages ist die Überlassung von Praxisräumen sowie die Regelung der Zusammenarbeit zwischen Anbieter und Belegarzt.',
+                  },
+                ],
+              },
+              {
+                id: 's3',
+                zeichen: '§ 3',
+                titel: 'Laufzeit und Kündigung',
+                klauseln: [
+                  {
+                    id: 'k3_1',
+                    absatz: '(1)',
+                    text: 'Der Vertrag beginnt am 01.11.2025 und läuft für 24 Monate.',
+                  },
+                  {
+                    id: 'k3_2',
+                    absatz: '(2)',
+                    text: 'Die Kündigungsfrist beträgt 3 Monate zum Monatsende.',
+                  },
+                ],
+              },
+            ],
+            unterschriften: [
+              {
+                rolle: 'anbieter',
+                bezeichnung: 'Für den Anbieter',
+                ort: 'München',
+                datum: '06.10.2025',
+                name: 'Max Mustermann',
+                signaturBild: '',
+              },
+              {
+                rolle: 'belegarzt',
+                bezeichnung: 'Für den Belegarzt',
+                ort: 'München',
+                datum: '06.10.2025',
+                name: 'Dr. med. Maria Müller',
+                signaturBild: '',
               },
             ],
           },
-          {
-            id: 's2',
-            zeichen: '§ 2',
-            titel: 'Vertragsgegenstand',
-            klauseln: [
-              {
-                id: 'k2_1',
-                absatz: '(1)',
-                text: 'Gegenstand dieses Vertrages ist die Überlassung von Praxisräumen sowie die Regelung der Zusammenarbeit zwischen Anbieter und Belegarzt.',
-              },
-            ],
-          },
-          {
-            id: 's3',
-            zeichen: '§ 3',
-            titel: 'Laufzeit und Kündigung',
-            klauseln: [
-              {
-                id: 'k3_1',
-                absatz: '(1)',
-                text: 'Der Vertrag beginnt am 01.11.2025 und läuft für 24 Monate.',
-              },
-              {
-                id: 'k3_2',
-                absatz: '(2)',
-                text: 'Die Kündigungsfrist beträgt 3 Monate zum Monatsende.',
-              },
-            ],
-          },
-        ],
-        unterschriften: [
-          {
-            rolle: 'anbieter',
-            bezeichnung: 'Für den Anbieter',
-            ort: 'München',
-            datum: '06.10.2025',
-            name: 'Max Mustermann',
-            signaturBild: '',
-          },
-          {
-            rolle: 'belegarzt',
-            bezeichnung: 'Für den Belegarzt',
-            ort: 'München',
-            datum: '06.10.2025',
-            name: 'Dr. med. Maria Müller',
-            signaturBild: '',
-          },
-        ],
-      },
-      anlagen: [
-        {
-          id: 'anlage_1',
-          titel: 'Praxisräumlichkeiten (Grundriss)',
-          typ: 'anlage_praxisraeume',
-          referenzDatei: 'grundriss.pdf',
-          raeume: [
-            { raum: 'Behandlungsraum 1', nutzung: 'Hauptbehandlungsraum' },
-            { raum: 'Behandlungsraum 2', nutzung: 'Kleinere Behandlungen' },
-            { raum: 'Wartebereich', nutzung: 'Patientenwartebereich' },
+          anlagen: [
+            {
+              id: 'anlage_1',
+              titel: 'Praxisräumlichkeiten (Grundriss)',
+              typ: 'anlage_praxisraeume',
+              referenzDatei: 'grundriss.pdf',
+              raeume: [
+                { raum: 'Behandlungsraum 1', nutzung: 'Hauptbehandlungsraum' },
+                { raum: 'Behandlungsraum 2', nutzung: 'Kleinere Behandlungen' },
+                { raum: 'Wartebereich', nutzung: 'Patientenwartebereich' },
+              ],
+            },
           ],
-        },
-      ],
           anhaenge: [
             {
               id: 'grundrissPdf',
@@ -468,7 +468,7 @@ const ContractBuilderPage = () => {
                         {doc.dokument.wasserzeichen}
                       </div>
                     )}
-              </div>
+                  </div>
 
                   {/* Parties Section */}
                   <div className="mb-8">
@@ -479,7 +479,9 @@ const ContractBuilderPage = () => {
                         <h3 className="font-semibold text-lg mb-2 text-gray-700">Anbieter</h3>
                         <p className="font-medium">{doc.parteien.anbieter.rechtsname}</p>
                         <p className="text-sm text-gray-600">{doc.parteien.anbieter.marke}</p>
-                        <p className="text-sm text-gray-600 mt-2">{doc.parteien.anbieter.adresse}</p>
+                        <p className="text-sm text-gray-600 mt-2">
+                          {doc.parteien.anbieter.adresse}
+                        </p>
                         <div className="mt-3 text-sm">
                           {doc.parteien.anbieter.kontakt.name && (
                             <p>
@@ -488,10 +490,12 @@ const ContractBuilderPage = () => {
                             </p>
                           )}
                           <p>
-                            <span className="font-medium">E-Mail:</span> {doc.parteien.anbieter.kontakt.email}
+                            <span className="font-medium">E-Mail:</span>{' '}
+                            {doc.parteien.anbieter.kontakt.email}
                           </p>
                           <p>
-                            <span className="font-medium">Telefon:</span> {doc.parteien.anbieter.kontakt.telefon}
+                            <span className="font-medium">Telefon:</span>{' '}
+                            {doc.parteien.anbieter.kontakt.telefon}
                           </p>
                         </div>
                       </div>
@@ -503,13 +507,17 @@ const ContractBuilderPage = () => {
                         <p className="text-sm text-gray-600">
                           Geburtsdatum: {doc.parteien.belegarzt.geburtsdatum}
                         </p>
-                        <p className="text-sm text-gray-600 mt-2">{doc.parteien.belegarzt.adresse}</p>
+                        <p className="text-sm text-gray-600 mt-2">
+                          {doc.parteien.belegarzt.adresse}
+                        </p>
                         <div className="mt-3 text-sm">
                           <p>
-                            <span className="font-medium">E-Mail:</span> {doc.parteien.belegarzt.kontakt.email}
+                            <span className="font-medium">E-Mail:</span>{' '}
+                            {doc.parteien.belegarzt.kontakt.email}
                           </p>
                           <p>
-                            <span className="font-medium">Telefon:</span> {doc.parteien.belegarzt.kontakt.telefon}
+                            <span className="font-medium">Telefon:</span>{' '}
+                            {doc.parteien.belegarzt.kontakt.telefon}
                           </p>
                         </div>
                       </div>
@@ -524,16 +532,19 @@ const ContractBuilderPage = () => {
                         <span className="font-medium">Standort:</span> {doc.variablen.standort}
                       </div>
                       <div>
-                        <span className="font-medium">Vertragsbeginn:</span> {doc.variablen.vertragsbeginn}
+                        <span className="font-medium">Vertragsbeginn:</span>{' '}
+                        {doc.variablen.vertragsbeginn}
                       </div>
                       {doc.variablen.laufzeitMonate && (
                         <div>
-                          <span className="font-medium">Laufzeit:</span> {doc.variablen.laufzeitMonate} Monate
+                          <span className="font-medium">Laufzeit:</span>{' '}
+                          {doc.variablen.laufzeitMonate} Monate
                         </div>
                       )}
                       {doc.variablen.kuendigungsfristMonate && (
                         <div>
-                          <span className="font-medium">Kündigungsfrist:</span> {doc.variablen.kuendigungsfristMonate} Monate
+                          <span className="font-medium">Kündigungsfrist:</span>{' '}
+                          {doc.variablen.kuendigungsfristMonate} Monate
                         </div>
                       )}
                       <div>
@@ -658,19 +669,25 @@ const ContractBuilderPage = () => {
 
                   {/* Metadata */}
                   <div className="mb-8 bg-yellow-50 p-4 rounded-lg">
-                    <h3 className="font-semibold text-lg mb-3 text-gray-700">Rechtliche Hinweise</h3>
+                    <h3 className="font-semibold text-lg mb-3 text-gray-700">
+                      Rechtliche Hinweise
+                    </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                       <div>
-                        <span className="font-medium">Anwendbares Recht:</span> {doc.metadaten.anwendbaresRecht}
+                        <span className="font-medium">Anwendbares Recht:</span>{' '}
+                        {doc.metadaten.anwendbaresRecht}
                       </div>
                       <div>
-                        <span className="font-medium">Gerichtsstand:</span> {doc.metadaten.gerichtsstand}
+                        <span className="font-medium">Gerichtsstand:</span>{' '}
+                        {doc.metadaten.gerichtsstand}
                       </div>
                       <div>
-                        <span className="font-medium">Unterzeichnungsort:</span> {doc.metadaten.unterzeichnungsort}
+                        <span className="font-medium">Unterzeichnungsort:</span>{' '}
+                        {doc.metadaten.unterzeichnungsort}
                       </div>
                       <div>
-                        <span className="font-medium">Unterzeichnungsdatum:</span> {doc.metadaten.unterzeichnungsdatum}
+                        <span className="font-medium">Unterzeichnungsdatum:</span>{' '}
+                        {doc.metadaten.unterzeichnungsdatum}
                       </div>
                     </div>
                   </div>
