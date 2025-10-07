@@ -1,0 +1,901 @@
+{
+  "documents": [
+    {
+      "schemaVersion": "1.0.0",
+      "dokument": {
+        "id": "BV-2025-dr_emilia_baidac",
+        "titel": "Belegarztvertrag über die Belegung und Nutzung von Praxisräumlichkeiten",
+        "untertitel": "Best of You Aesthetics – Belegarztvertrag",
+        "status": "Entwurf",
+        "sprache": "de-DE",
+        "wasserzeichen": "",
+        "version": {
+          "nummer": "1.0",
+          "datum": "06. Oktober 2025",
+          "aenderungsprotokoll": []
+        }
+      },
+      "parteien": {
+        "anbieter": {
+          "rechtsname": "Haddad & Shubei Management GbR",
+          "adresse": "Argelanderstraße 106, 53115 Bonn, handelnd unter der Marke \\\"Best of You Aesthetics Bonn\\\", Am Michaelshof 4a, 53177 Bonn",
+          "marke": "Best of You Aesthetics Bonn",
+          "kontakt": {
+            "name": "Geschäftsführung",
+            "email": "info@bestofyou-aesthetic.de",
+            "telefon": "+49 (0) 228 XXX-XXXX"
+          }
+        },
+        "belegarzt": {
+          "titel": "Dr. med.",
+          "vollerName": "Dr. med. Emilia Baidac",
+          "geburtsdatum": "geboren 15.05.1980",
+          "adresse": "Berlinerstrasse 28, 53604 Bad Honnef",
+          "kontakt": {
+            "email": "dr.baidac@bestofyou-aesthetic.de",
+            "telefon": "+49 (0) 228 XXX-XXXX"
+          }
+        }
+      },
+      "metadaten": {
+        "unterzeichnungsort": "Bonn",
+        "unterzeichnungsdatum": "",
+        "anwendbaresRecht": "Bundesrepublik Deutschland",
+        "gerichtsstand": "Bonn"
+      },
+      "variablen": {
+        "standort": "Am Michaelshof 4a, 53177 Bonn",
+        "vertragsbeginn": "",
+        "laufzeitMonate": null,
+        "kuendigungsfristMonate": 3,
+        "seitenkopfLinks": "Best of You Aesthetics",
+        "seitenkopfRechts": "Belegarztvertrag",
+        "seitenfussLinks": "",
+        "seitenfussRechts": "",
+        "waehrung": "EUR"
+      },
+      "vertrag": {
+        "praeambel": "Best of You und der Belegarzt jeweils eine \\\"Partei\\\" und gemeinsam die \\\"Parteien\\\".",
+        "definitionen": [
+          {
+            "id": "def_1_1",
+            "begriff": "Medizinisch-ästhetische Behandlungen",
+            "text": "sind privatärztliche – mithin als Selbstzahlerleistungen angebotene – Prozeduren der Faltenglättung sowie des Liftings bzw. Contourings mittels Unterspritzung mit Botox®, Hyaluronsäure oder Eigenblut (PRP), oder mittels Fadenlifting, sowie andere nicht operativ-chirurgische Methoden der ästhetischen Medizin (z. B. Platelet-Rich-Plasma-Behandlung der Haarwurzeln). Diesen Prozeduren ist gemeinsam, dass sie lege artis ohne Anästhesie oder allenfalls unter lokaler Betäubung (z. B. mittels Anästhesiecreme) durchgeführt werden können."
+          },
+          {
+            "id": "def_1_2",
+            "begriff": "Chirurgisch-ästhetische Behandlungen",
+            "text": "sind privatärztliche – mithin als Selbstzahlerleistungen angebotene – invasive Prozeduren der ästhetischen Chirurgie, die unter Regionalanästhesie oder Allgemeinanästhesie (Narkose) durchgeführt werden; bezüglich Chirurgisch-ästhetischer Behandlungen gilt Ziff. 26 dieses Vertrags."
+          },
+          {
+            "id": "def_1_3",
+            "begriff": "Praxisräumlichkeiten",
+            "text": "ist die für die Durchführung medizinisch-ästhetischer Behandlungen ausgestattete Arztpraxis am Standort Am Michaelshof 4a, 53177 Bonn (3. Obergeschoss), einschließlich ärztlicher Sprech- und Behandlungszimmer, Rezeptionsbereich, Wartebereich für Patienten, Abstell-/Lagerräume, Patienten- und Mitarbeiter-WC-Bereiche, Arztbüro sowie Küche/Sozialraum; ein Grundriss inkl. m²-Angaben liegt als Anlage 1 bei. Bezüglich Praxisräumlichkeiten an weiteren Standorten gilt ergänzend Ziff. 25 dieses Vertrags."
+          },
+          {
+            "id": "def_1_4",
+            "begriff": "Praxisinventar",
+            "text": "ist die Gesamtheit von Mobiliar, nicht zur einmaligen Verwendung bestimmten (non-single-use) Medizinprodukten sowie weiteren Gegenständen und Geräten (z. B. Medikamentenkühlschrank), mit denen eine Praxis, in der medizinisch-ästhetische Behandlungen vorgenommen werden, üblicherweise ausgerüstet ist. Eine Inventarliste liegt als Anlage 2 bei. Nicht Bestandteil des Praxisinventars sind ärztliche Instrumente zur Mehrfachverwendung (z. B. Nasenspekulum, Dermatoskope, Optiken), die zur persönlichen Ausstattung des Belegarztes gehören."
+          },
+          {
+            "id": "def_1_5",
+            "begriff": "Medizinisches Verbrauchsmaterial",
+            "text": "sind single-use-Medizinprodukte (z. B. Spritzen, Kanülen, Pflaster, Mullbinden, Tupfer, Hautdesinfektionsmittel), die üblicherweise im Praxis- oder Sprechstundenbedarf einer Praxis vorzufinden sind, in der medizinisch-ästhetische Behandlungen vorgenommen werden. Eine Materialliste liegt als Anlage 3 bei. Nicht zum medizinischen Verbrauchsmaterial zählen verschreibungspflichtige Arzneimittel, insbesondere – ohne darauf beschränkt zu sein – Botulinumtoxin oder Anästhesiesalben."
+          },
+          {
+            "id": "def_1_6",
+            "begriff": "Belegungstag",
+            "text": "ist ein durch Kalenderdatum definierter voller Tag im Umfang von 8 Arbeitsstunden oder ein halber Tag im Umfang von 4 Arbeitsstunden (jeweils à 60 Minuten), an dem der Belegarzt in den Praxisräumlichkeiten – unter Nutzung der Best-of-You-Leistungspalette (vgl. Ziff. 2.1) – medizinisch-ästhetische Behandlungen an seinen Patienten anbieten und durchführen kann."
+          }
+        ],
+        "abschnitte": [
+          {
+            "id": "s2",
+            "zeichen": "§ 2",
+            "titel": "Vertragsgegenstand",
+            "klauseln": [
+              {
+                "id": "k2_1",
+                "absatz": "2.1",
+                "text": "Best of You stellt dem Belegarzt im Wege der Gebrauchsüberlassung, Belieferung und Dienstleistungserbringung die in diesem Vertrag aufgeführten Räumlichkeiten, Sachmittel, Infrastruktur sowie organisatorische Unterstützungsleistungen zur Verfügung (zusammen die \\\"Best-of-You-Leistungspalette\\\"). Hierdurch soll es dem Belegarzt ermöglicht werden, höchstpersönlich und in eigener Sprechstunde – und damit im eigenen Namen und auf eigene Rechnung – medizinisch-ästhetische Behandlungen seiner Patienten durchzuführen."
+              },
+              {
+                "id": "k2_2",
+                "absatz": "2.2",
+                "text": "Der Belegarzt ist durch diesen Vertrag nicht darauf festgelegt, die Best-of-You-Leistungspalette ausschließlich für medizinisch-ästhetische Behandlungen in Anspruch zu nehmen. Es steht ihm vielmehr frei, auch andere Behandlungen anzubieten und durchzuführen, zu deren Vornahme der Belegarzt lege artis – unter Nutzung der Best-of-You-Leistungspalette, insbesondere der Praxisräumlichkeiten (vgl. Ziff. 1.3), des Praxisinventars (vgl. Ziff. 1.4) und des medizinischen Verbrauchsmaterials (vgl. Ziff. 1.5) – im Gebiet seiner Approbation oder fachärztlichen Weiterbildung befähigt ist."
+              },
+              {
+                "id": "k2_3",
+                "absatz": "2.3",
+                "text": "Die Bereitstellung der Best-of-You-Leistungspalette durch die GbR erfolgt nicht zur Ermöglichung vertragsärztlicher (kassenärztlicher) Leistungen. Die Parteien sind sich einig, dass solche Leistungen in den Praxisräumlichkeiten durch den Belegarzt weder angeboten noch erbracht werden. Es gilt im Übrigen Ziff. 17.2."
+              },
+              {
+                "id": "k2_4",
+                "absatz": "2.4",
+                "text": "Den Parteien ist bewusst, dass Best of You dem Belegarzt die Best-of-You-Leistungspalette nicht exklusiv anbietet und gewährt. Leistungspaletten nach diesem Vertrag können auch von anderen Ärzten in Anspruch genommen werden, die in den Praxisräumlichkeiten eigene Sprechstunden für medizinisch-ästhetische Behandlungen vornehmen (nachfolgend \\\"andere Belegärzte\\\"). Best of You managt die Ressourcen der Leistungspalette dergestalt, dass – angesichts der Ausstattung der Praxisräumlichkeiten mit nicht mehr als zwei Sprech- und Behandlungszimmern – am selben Belegungstag nicht mehr als ein weiterer anderer Belegarzt parallel zum Belegarzt in den Praxisräumlichkeiten tätig ist."
+              }
+            ]
+          },
+          {
+            "id": "s3",
+            "zeichen": "§ 3",
+            "titel": "Medizinische Leistungserbringung",
+            "klauseln": [
+              {
+                "id": "k3_1",
+                "absatz": "3.1",
+                "text": "Sämtliche Entscheidungen und Aspekte im Zusammenhang mit der Erbringung medizinisch-ästhetischer Behandlungen (vgl. Ziff. 1.1) stehen in der alleinigen Verantwortlichkeit des Belegarztes. Hierzu gehören insbesondere, ohne darauf beschränkt zu sein:",
+                "unterpunkte": [
+                  {
+                    "id": "k3_1_a",
+                    "text": "Anamnese der Patienten, einschließlich Konzeption und Einsatz von Anamnesebögen sowie Befragung der Patienten"
+                  },
+                  {
+                    "id": "k3_1_b",
+                    "text": "Indikationsstellung, d. h. die Feststellung, ob im Einzelfall eine ästhetische Indikation besteht (einschließlich der Ablehnung vom Patienten gewünschter Interventionen)"
+                  },
+                  {
+                    "id": "k3_1_c",
+                    "text": "Festlegung des Leistungsspektrums: Entscheidung über die konkret vom Belegarzt angebotenen und durchgeführten Prozeduren"
+                  },
+                  {
+                    "id": "k3_1_d",
+                    "text": "Aufklärung und Einwilligung der Patienten einschließlich deren Dokumentation"
+                  },
+                  {
+                    "id": "k3_1_e",
+                    "text": "Auswahl, Beschaffung und Bereithaltung von Arzneimitteln, die appliziert oder ggf. posttherapeutisch verordnet werden"
+                  },
+                  {
+                    "id": "k3_1_f",
+                    "text": "Entsprechendes hinsichtlich Medizinprodukten; Medizinisches Verbrauchsmaterial (vgl. Ziff. 1.5) steht als fakultativer Bestandteil der Best-of-You-Leistungspalette (vgl. Ziff. 2.1) zur Verfügung"
+                  },
+                  {
+                    "id": "k3_1_g",
+                    "text": "Bereithaltung nicht zur Einmalverwendung bestimmter (non-single-use) Medizinprodukte/Instrumente mit Patientenkontakt zur Vornahme der Behandlungen (vgl. Ziff. 1.4)"
+                  },
+                  {
+                    "id": "k3_1_h",
+                    "text": "Anfertigung und Führung der Behandlungsdokumentation"
+                  },
+                  {
+                    "id": "k3_1_i",
+                    "text": "Ausstellung ärztlicher Bescheinigungen"
+                  },
+                  {
+                    "id": "k3_1_j",
+                    "text": "Festlegung von Kontrollterminen mit behandelten Patienten"
+                  },
+                  {
+                    "id": "k3_1_k",
+                    "text": "Bestimmung der anwendbaren GOÄ-Ziffern und Faktoren für die ärztliche Abrechnung im eigenen Namen und auf eigene Rechnung (vgl. Ziff. 2.1)"
+                  }
+                ]
+              },
+              {
+                "id": "k3_2",
+                "absatz": "3.2",
+                "text": "Die Gestellung von medizinischem Assistenz- bzw. Hilfspersonal ist kein Bestandteil der Best-of-You-Leistungspalette (vgl. Ziff. 2.1). Benötigt der Belegarzt für bestimmte Behandlungen, die er an einem Belegungstag (vgl. Ziff. 1.6) in den Praxisräumlichkeiten (vgl. Ziff. 1.3) durchführt, Assistenzpersonal (z. B. eine medizinische Fachangestellte), so obliegt es allein seiner Zuständigkeit, entsprechendes eigenes Personal auf eigene Kosten einzusetzen. Die Praxisräumlichkeiten sind so ausgelegt, dass einer solchen Assistenzkraft – sofern sie nicht zugleich mit dem Belegarzt im Sprech- und Behandlungszimmer tätig ist – ein eigener Arbeitsbereich zur Verfügung steht."
+              }
+            ]
+          },
+          {
+            "id": "s4",
+            "zeichen": "§ 4",
+            "titel": "Beziehungen zu Patienten, Patientenstamm",
+            "klauseln": [
+              {
+                "id": "k4_1",
+                "absatz": "4.1",
+                "text": "Der Behandlungsvertrag über die vom Belegarzt angebotenen medizinisch-ästhetischen Behandlungen oder andere ärztliche Leistungen (i. S. v. §§ 630a ff. BGB) kommt ausschließlich zwischen dem Belegarzt, der im eigenen Namen handelt, und seinen jeweiligen Patienten zustande."
+              },
+              {
+                "id": "k4_2",
+                "absatz": "4.2",
+                "text": "Patienten, die die Praxisräumlichkeiten (vgl. § 1.3) frequentieren, sind ausschließlich Patienten des Belegarztes oder anderer Belegärzte (vgl. § 2.4). Best of You unterhält keinerlei Rechtsbeziehungen zu deren jeweiligen Patientenstamm. Ausgenommen sind Rechtsbeziehungen ausdrücklich aufgrund eines gesonderten Tätigwerdens von Best of You im Rahmen der Honorarabrechnung (vgl. § 15.2)."
+              }
+            ]
+          },
+          {
+            "id": "s5",
+            "zeichen": "§ 5",
+            "titel": "Gebrauchsüberlassung der Praxisräumlichkeiten",
+            "klauseln": [
+              {
+                "id": "k5_1",
+                "absatz": "5.1",
+                "text": "Best of You überlässt dem Belegarzt an dessen Belegungstagen (vgl. § 1.6) die Praxisräumlichkeiten (vgl. § 1.3) zum Gebrauch für Zwecke der medizinischen Leistungserbringung des Belegarztes im Sinne des Vertragsgegenstands (vgl. § 2)."
+              },
+              {
+                "id": "k5_2",
+                "absatz": "5.2",
+                "text": "Best of You gewährleistet, dass die Praxisräumlichkeiten die für den Betrieb einer Arztpraxis einschließlich der Vornahme medizinisch-ästhetischer Behandlungen gebotenen Eigenschaften und Ausstattungen aufweisen (u. a. geeignete Oberflächen/Fußböden, Flüssigkeitsdichtigkeit, Desinfizier- und Reinigbarkeit, ausreichende Steckdosen, Arbeitsflächen, Beleuchtung und Belüftung)."
+              },
+              {
+                "id": "k5_3",
+                "absatz": "5.3",
+                "text": "Zur Ausstattung gehört ein WLAN-Zugang, jeweils separat und individuell für den Belegarzt (typ. Übertragungsgeschwindigkeit 250 Mbit/s). Im Übrigen gelten die Bedingungen zur Internetkonnektivität gemäß Anlage 4."
+              },
+              {
+                "id": "k5_4",
+                "absatz": "5.4",
+                "text": "Die Gebrauchsüberlassung umfasst die Nutzung von Heizung, Frisch- und Abwasser, Licht, Strom sowie die Mitnutzung der Gemeinschaftseinrichtungen des Gebäudes (Treppenhaus, Klingel-/Gegensprechanlage)."
+              },
+              {
+                "id": "k5_5",
+                "absatz": "5.5",
+                "text": "Eine Sicherheit (Kaution) wird nicht verlangt."
+              }
+            ]
+          },
+          {
+            "id": "s6",
+            "zeichen": "§ 6",
+            "titel": "Gebrauchsüberlassung des Praxisinventars",
+            "klauseln": [
+              {
+                "id": "k6_1",
+                "absatz": "6.1",
+                "text": "Best of You überlässt dem Belegarzt an dessen Belegungstagen das in Anlage 2 bezeichnete Praxisinventar (vgl. § 1.4) zur Nutzung."
+              },
+              {
+                "id": "k6_2",
+                "absatz": "6.2",
+                "text": "Best of You gewährleistet, dass das Praxisinventar funktionsfähig, ordnungsgemäß gewartet und für die beabsichtigte Nutzung geeignet ist; Betreiber-/Anwenderrollen ergeben sich aus § 8."
+              },
+              {
+                "id": "k6_3",
+                "absatz": "6.3",
+                "text": "Hat der Belegarzt besondere Vorgaben zur Verwendung des Praxisinventars oder bringt eigene Instrumente/Geräte ein, gelten die Verantwortlichkeiten nach § 8; die Nutzung erfordert vorherige Abstimmung mit Best of You."
+              }
+            ]
+          },
+          {
+            "id": "s7",
+            "zeichen": "§ 7",
+            "titel": "Gemeinsame Vorschriften für Praxisräumlichkeiten und Praxisinventar",
+            "klauseln": [
+              {
+                "id": "k7_1",
+                "absatz": "7.1",
+                "text": "Der Belegarzt behandelt Praxisräumlichkeiten und Praxisinventar schonend, beachtet Brandschutz/Sicherheitsvorgaben und die Hausordnung."
+              },
+              {
+                "id": "k7_2",
+                "absatz": "7.2",
+                "text": "Beschädigungen, Funktionsstörungen oder Gefahren sind unverzüglich an Best of You zu melden."
+              },
+              {
+                "id": "k7_3",
+                "absatz": "7.3",
+                "text": "Untervermietung oder Überlassung an Dritte bedürfen der vorherigen schriftlichen Zustimmung von Best of You."
+              }
+            ]
+          },
+          {
+            "id": "s8",
+            "zeichen": "§ 8",
+            "titel": "Bereitstellung von medizinischem Verbrauchsmaterial",
+            "klauseln": [
+              {
+                "id": "k8_1",
+                "absatz": "8.1",
+                "text": "Best of You rüstet die Praxis – sofern vereinbart – mit medizinischem Verbrauchsmaterial gemäß Anlage 3 aus (vgl. § 1.5); Abrechnung nach Anlage 5."
+              },
+              {
+                "id": "k8_2",
+                "absatz": "8.2",
+                "text": "Bei Auswahl von Arten/Fabrikaten berücksichtigt Best of You marktübliche Qualität; medizinische Spezifikationen/Präferenzen des Belegarztes werden, soweit praktikabel, berücksichtigt."
+              },
+              {
+                "id": "k8_3",
+                "absatz": "8.3",
+                "text": "Best of You sorgt für laufende Verfügbarkeit im üblichen Umfang; besonderer Mehrbedarf ist vom Belegarzt rechtzeitig anzuzeigen."
+              }
+            ]
+          },
+          {
+            "id": "s9",
+            "zeichen": "§ 9",
+            "titel": "Hygiene, Facility Management",
+            "klauseln": [
+              {
+                "id": "k9_1",
+                "absatz": "9.1",
+                "text": "Best of You sorgt für die erforderliche Reinigung der Praxisräumlichkeiten nach Hygieneplan und RKI-Empfehlungen."
+              },
+              {
+                "id": "k9_2",
+                "absatz": "9.2",
+                "text": "Best of You gewährleistet im Übrigen den ordnungsgemäßen Betrieb der Praxisinfrastruktur (Belüftung, Beleuchtung, Sanitär), unbeschadet der medizinischen Eigenverantwortung des Belegarztes (vgl. § 3)."
+              },
+              {
+                "id": "k9_3",
+                "absatz": "9.3",
+                "text": "Notwendige Instandhaltungen/Reparaturen veranlasst Best of You zeitnah; der Belegarzt wirkt mit (Schadensanzeige, Zugang, Schonung)."
+              },
+              {
+                "id": "k9_4",
+                "absatz": "9.4",
+                "text": "Der Belegarzt gestattet Best of You Zutritt/Kontrollen zur Wahrnehmung von Betriebs-/Hygiene-/Sicherheitsmaßnahmen, soweit erforderlich und unter Wahrung der Schweigepflicht/DSGVO (vgl. § 22)."
+              }
+            ]
+          },
+          {
+            "id": "s10",
+            "zeichen": "§ 10",
+            "titel": "Rezeptionsdienstleistungen",
+            "klauseln": [
+              {
+                "id": "k10_1",
+                "absatz": "10.1",
+                "text": "Best of You besetzt die Praxis – sofern vereinbart – mit Rezeptionspersonal zu den in Anlage 5 genannten Zeiten/SLAs."
+              },
+              {
+                "id": "k10_2",
+                "absatz": "10.2",
+                "text": "Aufgaben/Dienstleistungen: Empfang, Telefon/Terminannahme, Kalenderpflege, organisatorische Hinweise; keine medizinische Beratung."
+              },
+              {
+                "id": "k10_3",
+                "absatz": "10.3",
+                "text": "Nicht geschuldet sind medizinische Auskünfte, Diagnosen, Therapieempfehlungen oder Aufklärungen."
+              },
+              {
+                "id": "k10_4",
+                "absatz": "10.4",
+                "text": "Der Belegarzt erteilt dem Rezeptionspersonal organisatorische Weisungen; medizinische Inhalte bleiben ausschließlich dem Belegarzt vorbehalten (vgl. § 3)."
+              }
+            ]
+          },
+          {
+            "id": "s11",
+            "zeichen": "§ 11",
+            "titel": "Buchung von Belegungstagen",
+            "klauseln": [
+              {
+                "id": "k11_1",
+                "absatz": "11.1",
+                "text": "Der Belegarzt teilt Best of You die gewünschten Belegungstage rechtzeitig mit; Bestätigung erfolgt durch Best of You."
+              },
+              {
+                "id": "k11_2",
+                "absatz": "11.2",
+                "text": "Ein Belegungstag ist ein voller Tag (8 Std.) oder ein halber Tag (4 Std.) (vgl. § 1.6); abweichende Zeitkontingente nach Absprache."
+              },
+              {
+                "id": "k11_3",
+                "absatz": "11.3",
+                "text": "Angefragte/bestätigte Termine können nur nach den in Anlage 5 genannten Fristen/Regeln geändert/abgesagt werden."
+              }
+            ]
+          },
+          {
+            "id": "s12",
+            "zeichen": "§ 12",
+            "titel": "Terminplanung mit Patienten",
+            "klauseln": [
+              {
+                "id": "k12_1",
+                "absatz": "12.1",
+                "text": "Best of You unterstützt – sofern vereinbart – das Terminmanagement (z. B. über Shore) als organisatorische Leistung (vgl. § 10, § 22 AVV/Anlagen 6/B2)."
+              },
+              {
+                "id": "k12_2",
+                "absatz": "12.2",
+                "text": "Die Unterstützung begründet keine medizinischen Erklärungen; rechtsverbindliche Informationen erteilt ausschließlich der Belegarzt."
+              },
+              {
+                "id": "k12_3",
+                "absatz": "12.3",
+                "text": "Der Belegarzt erhält rechtzeitig Terminübersichten/Änderungsmitteilungen nach dem in Anlage 5 beschriebenen Verfahren."
+              },
+              {
+                "id": "k12_4",
+                "absatz": "12.4",
+                "text": "No-Show/Absage-Regeln und etwaige Ausfallpauschalen regelt der Belegarzt in eigener Verantwortung; Best of You kann organisatorisch unterstützen (vgl. § 15.3, Anlage F)."
+              }
+            ]
+          },
+          {
+            "id": "s13",
+            "zeichen": "§ 13",
+            "titel": "Physischer Außenauftritt, Markenlizenz, Praxisschild, Visitenkarte",
+            "klauseln": [
+              {
+                "id": "k13_1",
+                "absatz": "13.1",
+                "text": "Die Parteien sind sich einig, dass Best of You keine medizinischen Leistungen erbringt und nicht als Behandler gegenüber dem Publikum auftritt (vgl. § 2)."
+              },
+              {
+                "id": "k13_2",
+                "absatz": "13.2",
+                "text": "Für seinen Außenauftritt kann der Belegarzt – nicht exklusiv – die Marke \\\"Best of You Aesthetics\\\" nach Absprache nutzen."
+              },
+              {
+                "id": "k13_3",
+                "absatz": "13.3",
+                "text": "Praxisschilder/Visitenkarten am Standort werden nach Absprache mit Best of You freigegeben."
+              },
+              {
+                "id": "k13_4",
+                "absatz": "13.4",
+                "text": "Administrative Dispositionen (z. B. Türbeschilderung, Briefkasten, Klingel) nimmt Best of You vor; Inhalte bedürfen vorheriger Abstimmung."
+              }
+            ]
+          },
+          {
+            "id": "s14",
+            "zeichen": "§ 14",
+            "titel": "Allgemeine Auskünfte gegenüber dem Publikum, Internetpräsenz, soziale Medien",
+            "klauseln": [
+              {
+                "id": "k14_1",
+                "absatz": "14.1",
+                "text": "Best of You unterhält eine Telefon-Hotline für organisatorische Auskünfte; keine medizinische Beratung."
+              },
+              {
+                "id": "k14_2",
+                "absatz": "14.2",
+                "text": "Best of You unterhält Webseiten/Social-Media-Auftritte für Deutschland; Inhalte/Markennutzung."
+              },
+              {
+                "id": "k14_3",
+                "absatz": "14.3",
+                "text": "Dem Belegarzt kann – nicht exklusiv – eine Profilseite/Darstellung angeboten werden."
+              },
+              {
+                "id": "k14_4",
+                "absatz": "14.4",
+                "text": "Best of You kann Marketingmaßnahmen anbieten; medizinische Aussagen bedürfen der Fach-/Rechtskonformität und Freigabe durch den Belegarzt."
+              }
+            ]
+          },
+          {
+            "id": "s15",
+            "zeichen": "§ 15",
+            "titel": "Honorarabrechnung",
+            "klauseln": [
+              {
+                "id": "k15_1",
+                "absatz": "15.1",
+                "text": "Der Belegarzt legt eigenverantwortlich die GOÄ-Ziffern/Faktoren fest und rechnet im eigenen Namen und auf eigene Rechnung ab (vgl. § 2)."
+              },
+              {
+                "id": "k15_2",
+                "absatz": "15.2",
+                "text": "Der Belegarzt kann in einem gesonderten Vertrag mit Best of You Abrechnungsdienstleistungen vereinbaren (vgl. Anlage 4); Rollen nach DSGVO/§ 22 werden dort geregelt."
+              },
+              {
+                "id": "k15_3",
+                "absatz": "15.3",
+                "text": "Fehlt ein solcher Vertrag, erbringt Best of You keine Abrechnungsleistungen; organisatorische Unterstützung (z. B. Rechnungslayout, Versand) nur, soweit ausdrücklich vereinbart (vgl. Anlage 5)."
+              },
+              {
+                "id": "k15_4",
+                "absatz": "15.4",
+                "text": "Der Belegarzt ist für die ordnungsgemäße Versteuerung und Buchführung seiner Honorare allein verantwortlich."
+              }
+            ]
+          },
+          {
+            "id": "s16",
+            "zeichen": "§ 16",
+            "titel": "Fakultative Inanspruchnahme von Elementen der Leistungspalette",
+            "klauseln": [
+              {
+                "id": "k16_1",
+                "text": "Alle vorstehend aufgeführten Best-Of-You-Leistungen sind – soweit nicht ausdrücklich anders vereinbart – fakultativ und werden gemäß Anlage 5 (Beleg-Vergütung/Preise/SLAs) separat vergütet."
+              }
+            ]
+          },
+          {
+            "id": "s17",
+            "zeichen": "§ 17",
+            "titel": "Vereinbarkeiten, Konflikte, Compliance",
+            "klauseln": [
+              {
+                "id": "k17_1",
+                "absatz": "17.1",
+                "text": "Nebentätigkeiten/Kooperationen des Belegarztes sind zulässig, soweit sie nicht mit diesem Vertrag kollidieren."
+              },
+              {
+                "id": "k17_2",
+                "absatz": "17.2",
+                "text": "Vertragsärztliche (kassenärztliche) Leistungen sind vom Leistungsbild dieses Vertrages ausgeschlossen (vgl. § 2.3)."
+              },
+              {
+                "id": "k17_3",
+                "absatz": "17.3",
+                "text": "Der Belegarzt beachtet berufsrechtliche/gesetzliche Vorgaben (MBO-Ä, HWG, IfSG, u.a.); Best of You wahrt Betriebs-/Sicherheits-/Hygienevorgaben."
+              }
+            ]
+          },
+          {
+            "id": "s18",
+            "zeichen": "§ 18",
+            "titel": "Vergütung",
+            "klauseln": [
+              {
+                "id": "k18_1",
+                "absatz": "18.1",
+                "text": "Zur Abgeltung sämtlicher gebuchten Leistungen zahlt der Belegarzt die in Anlage 5 (\\\"Beleg-Vergütung/Preise\\\") vereinbarten Entgelte."
+              },
+              {
+                "id": "k18_2",
+                "absatz": "18.2",
+                "text": "Fixe Pauschalen, Zeitkontingente, Mindestabnahmen, Storno-/Umbuchungsregeln ergeben sich aus Anlage 5."
+              },
+              {
+                "id": "k18_3",
+                "absatz": "18.3",
+                "text": "Mit der Beleg-Vergütung sind die vertraglich geschuldeten Leistungen von Best of You abgegolten; Mehrleistungen nur nach vorheriger Vereinbarung gemäß Anlage 5."
+              }
+            ]
+          },
+          {
+            "id": "s19",
+            "zeichen": "§ 19",
+            "titel": "Versicherung",
+            "klauseln": [
+              {
+                "id": "k19_1",
+                "absatz": "19.1",
+                "text": "Der Belegarzt muss eine ausreichende Berufshaftpflichtversicherung (gem. § 31 MBO/Ä) unterhalten, welche auch etwaige Schadensfälle aus der Erbringung von medizinisch-ästhetischen Behandlungen und – soweit anwendbar – Chirurgisch-ästhetische Behandlungen umfasst; auf Wunsch sind Best of You entsprechende Nachweise des Versicherers vorzulegen."
+              },
+              {
+                "id": "k19_2",
+                "absatz": "19.2",
+                "text": "Best of You unterhält eine branchenübliche Betriebshaftpflicht für die räumlich-sachlichen Risiken ihres Verantwortungsbereichs."
+              }
+            ]
+          },
+          {
+            "id": "s20",
+            "zeichen": "§ 20",
+            "titel": "Vertraulichkeit",
+            "klauseln": [
+              {
+                "id": "k20_1",
+                "text": "Der Belegarzt behandelt Geschäfts-/Betriebsgeheimnisse von Best of You vertraulich; Entsprechendes gilt umgekehrt. Patientengeheimnisse richten sich nach § 22 (ärztliche Schweigepflicht/DSGVO)."
+              }
+            ]
+          },
+          {
+            "id": "s21",
+            "zeichen": "§ 21",
+            "titel": "Abtretung",
+            "klauseln": [
+              {
+                "id": "k21_1",
+                "text": "Dieser Vertrag als Ganzes und einzelne Rechte/Pflichten dürfen nur mit vorheriger schriftlicher Zustimmung der jeweils anderen Partei abgetreten/übertragen werden."
+              }
+            ]
+          },
+          {
+            "id": "s22",
+            "zeichen": "§ 22",
+            "titel": "Ärztliche Schweigepflicht, Datenschutz",
+            "klauseln": [
+              {
+                "id": "k22_1",
+                "text": "Die Parteien sind sich ihrer Schweigepflicht (§ 203 StGB) und Datenschutz-Pflichten (DSGVO) bewusst. Soweit Best of You im Auftrag des Belegarztes personenbezogene Daten verarbeitet, gilt der Auftragsverarbeitungsvertrag gemäß Anlage 6; genehmigte Unterauftragsverarbeiter (z. B. Shore, FastBill) sind in Anlage 6 bzw. der Unteranlage zu Anlage 6 gelistet."
+              }
+            ]
+          },
+          {
+            "id": "s23",
+            "zeichen": "§ 23",
+            "titel": "Laufzeit und Beendigung",
+            "klauseln": [
+              {
+                "id": "k23_1",
+                "text": "Dieser Vertrag tritt mit Unterzeichnung durch beide Parteien in Kraft. Er kann von beiden Parteien mit einer Frist von 3 Monaten gekündigt werden. Das Recht beider Parteien zur fristlosen Kündigung aus wichtigem Grund bleibt unberührt. Kündigungen bedürfen der Schriftform."
+              }
+            ]
+          },
+          {
+            "id": "s24",
+            "zeichen": "§ 24",
+            "titel": "Haftung",
+            "klauseln": [
+              {
+                "id": "k24_1",
+                "absatz": "24.1",
+                "text": "Der Belegarzt stellt Best of You von Ansprüchen Dritter frei, die aus medizinischen Leistungen des Belegarztes resultieren."
+              },
+              {
+                "id": "k24_2",
+                "absatz": "24.2",
+                "text": "Best of You haftet nach diesem Vertrag für räumlich-sachliche Pflichten (Verkehrssicherung etc.) nach den gesetzlichen Vorschriften; medizinische Haftung der GbR ist ausgeschlossen (vgl. § 2, § 3)."
+              },
+              {
+                "id": "k24_3",
+                "absatz": "24.3",
+                "text": "Bei leichter Fahrlässigkeit haftet Best of You nur bei Verletzung wesentlicher Vertragspflichten (Kardinalpflichten), begrenzt auf den vertragstypischen, vorhersehbaren Schaden."
+              },
+              {
+                "id": "k24_4",
+                "absatz": "24.4",
+                "text": "Eine weitergehende Haftung von Best of You ist ausgeschlossen."
+              }
+            ]
+          },
+          {
+            "id": "s25",
+            "zeichen": "§ 25",
+            "titel": "Praxisräumlichkeiten an weiteren Standorten",
+            "klauseln": [
+              {
+                "id": "k25_1",
+                "text": "Best of You kann die Leistungspalette an weiteren Standorten anbieten. Geltung, Abweichungen und Preise je Standort ergeben sich aus Anlage A-Standorte."
+              }
+            ]
+          },
+          {
+            "id": "s26",
+            "zeichen": "§ 26",
+            "titel": "Chirurgisch-ästhetische Behandlungen",
+            "klauseln": [
+              {
+                "id": "k26_1",
+                "text": "Best of You kann die Leistungspalette für chirurgisch-ästhetische Behandlungen (vgl. § 1.2) erweitern. Zusätzliche Zulassungen/Anforderungen (z. B. Anästhesie, Recovery-Bereiche, Hygiene) werden in eigenen Anlagen geregelt und sind Voraussetzung für die Nutzung."
+              }
+            ]
+          },
+          {
+            "id": "s27",
+            "zeichen": "§ 27",
+            "titel": "Sonstige Klauseln",
+            "klauseln": [
+              {
+                "id": "k27_1",
+                "absatz": "27.1",
+                "text": "Dieser Vertrag legt die Vereinbarungen der Parteien abschließend fest; Nebenabreden bestehen nicht."
+              },
+              {
+                "id": "k27_2",
+                "absatz": "27.2",
+                "text": "(Salvatorisch) Sollte eine Bestimmung unwirksam sein/werden, bleibt der Vertrag im Übrigen wirksam; anstelle der unwirksamen Bestimmung gilt eine wirksame Regelung, die dem wirtschaftlichen Zweck am nächsten kommt."
+              },
+              {
+                "id": "k27_3",
+                "absatz": "27.3",
+                "text": "(Recht/Gerichtsstand) Es gilt deutsches Recht; Gerichtsstand ist – soweit zulässig – Bonn."
+              },
+              {
+                "id": "k27_4",
+                "absatz": "27.4",
+                "text": "(Ausfertigungen/Textform) Dieser Vertrag wird in zwei Ausfertigungen unterzeichnet. Änderungen/Ergänzungen bedürfen der Textform, soweit nicht gesetzlich die Schriftform vorgeschrieben ist."
+              }
+            ]
+          }
+        ],
+        "unterschriften": [
+          {
+            "rolle": "betreiber",
+            "bezeichnung": "Best of You Aesthetics (Haddad & Shubei Management GbR)",
+            "ort": "",
+            "datum": "",
+            "name": "",
+            "signaturBild": ""
+          },
+          {
+            "rolle": "belegarzt",
+            "bezeichnung": "Belegarzt",
+            "ort": "",
+            "datum": "",
+            "name": "",
+            "signaturBild": ""
+          }
+        ]
+      },
+      "anlagen": [
+        {
+          "id": "anlage_1",
+          "titel": "Anlage 1: Praxisräumlichkeiten (Grundriss)",
+          "typ": "grundriss",
+          "referenzDatei": "",
+          "raeume": []
+        },
+        {
+          "id": "anlage_2",
+          "titel": "Anlage 2: Praxisinventar",
+          "typ": "inventarliste",
+          "referenzDatei": "",
+          "raeume": []
+        },
+        {
+          "id": "anlage_3",
+          "titel": "Anlage 3: Medizinisches Verbrauchsmaterial",
+          "typ": "materialliste",
+          "referenzDatei": "",
+          "raeume": []
+        },
+        {
+          "id": "anlage_4",
+          "titel": "Anlage 4: Vertrag über Abrechnungsdienstleistungen",
+          "typ": "abrechnungsvertrag",
+          "referenzDatei": "",
+          "raeume": []
+        },
+        {
+          "id": "anlage_5",
+          "titel": "Anlage 5: Beleg-Vergütung",
+          "typ": "verguetung",
+          "referenzDatei": "",
+          "raeume": []
+        },
+        {
+          "id": "anlage_6",
+          "titel": "Anlage 6: Auftragsverarbeitungsvertrag",
+          "typ": "avv",
+          "referenzDatei": "",
+          "raeume": []
+        },
+        {
+          "id": "anlage_7",
+          "titel": "Anlage 7: Zusatzvereinbarung Berufsgeheimnisträger",
+          "typ": "zusatzvereinbarung",
+          "referenzDatei": "",
+          "raeume": []
+        }
+      ],
+      "anhaenge": []
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "dokument": {
+        "id": "BV-2025-dr_emilia_baidac-anlage1",
+        "titel": "Anlage 1 - Praxisräumlichkeiten (Grundriss)",
+        "untertitel": "Best of You Aesthetics – Belegarztvertrag",
+        "status": "Entwurf",
+        "sprache": "de-DE",
+        "wasserzeichen": "",
+        "version": {
+          "nummer": "1.0",
+          "datum": "06. Oktober 2025",
+          "aenderungsprotokoll": []
+        }
+      },
+      "parteien": {
+        "anbieter": {
+          "rechtsname": "Haddad & Shubei Management GbR",
+          "adresse": "Argelanderstraße 106, 53115 Bonn, handelnd unter der Marke \"Best of You Aesthetics Bonn\", Am Michaelshof 4a, 53177 Bonn",
+          "marke": "Best of You Aesthetics Bonn",
+          "kontakt": {
+            "name": "Geschäftsführung",
+            "email": "info@bestofyou-aesthetic.de",
+            "telefon": "+49 (0) 228 XXX-XXXX"
+          }
+        },
+        "belegarzt": {
+          "titel": "Dr. med.",
+          "vollerName": "Dr. med. Emilia Baidac",
+          "geburtsdatum": "geboren 15.05.1980",
+          "adresse": "Berlinerstrasse 28, 53604 Bad Honnef",
+          "kontakt": {
+            "email": "dr.baidac@bestofyou-aesthetic.de",
+            "telefon": "+49 (0) 228 XXX-XXXX"
+          }
+        }
+      },
+      "metadaten": {
+        "unterzeichnungsort": "Bonn",
+        "unterzeichnungsdatum": "",
+        "anwendbaresRecht": "Bundesrepublik Deutschland",
+        "gerichtsstand": "Bonn"
+      },
+      "variablen": {
+        "standort": "Am Michaelshof 4a, 53177 Bonn",
+        "vertragsbeginn": "",
+        "laufzeitMonate": null,
+        "kuendigungsfristMonate": 3,
+        "seitenkopfLinks": "Best of You Aesthetics",
+        "seitenkopfRechts": "Anlage 1 - Praxisräumlichkeiten",
+        "seitenfussLinks": "",
+        "seitenfussRechts": "",
+        "waehrung": "EUR"
+      },
+      "vertrag": {
+        "praeambel": "Diese Anlage enthält die detaillierte Aufstellung der Praxisräumlichkeiten am Standort Am Michaelshof 4a, 53177 Bonn (3. Obergeschoss).",
+        "definitionen": [],
+        "abschnitte": [
+          {
+            "id": "s1",
+            "zeichen": "§ 1",
+            "titel": "Raumaufteilung",
+            "klauseln": [
+              {
+                "id": "k1_1",
+                "text": "Die Praxisräumlichkeiten umfassen folgende Räume:"
+              }
+            ]
+          }
+        ],
+        "unterschriften": []
+      },
+      "anlagen": [
+        {
+          "id": "grundriss_plan",
+          "titel": "Grundriss der Praxisräumlichkeiten",
+          "typ": "grundriss",
+          "referenzDatei": "Grundriss.png",
+          "raeume": [
+            {
+              "id": "raum_1",
+              "bezeichnung": "Raum 1",
+              "nutzung": "Wartezimmer",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_2",
+              "bezeichnung": "Raum 2",
+              "nutzung": "Behandlungszimmer 1",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_3",
+              "bezeichnung": "Raum 3",
+              "nutzung": "Behandlungszimmer 2",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_4",
+              "bezeichnung": "Raum 4",
+              "nutzung": "Empfang",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_5",
+              "bezeichnung": "Raum 5",
+              "nutzung": "Reserve (ggf. zukünftig Raum für kleine OPs)",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_6",
+              "bezeichnung": "Raum 6",
+              "nutzung": "Behandlungszimmer 3",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_7",
+              "bezeichnung": "Raum 7",
+              "nutzung": "Lager/Personalumkleide",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "raum_8",
+              "bezeichnung": "Raum 8",
+              "nutzung": "Personalaufenthalt mit Kaffeeküche",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "wc_rechts",
+              "bezeichnung": "WC rechts",
+              "nutzung": "Personal WC",
+              "flaeche": "",
+              "ausstattung": []
+            },
+            {
+              "id": "wc_links",
+              "bezeichnung": "WC links",
+              "nutzung": "Patienten WC",
+              "flaeche": "",
+              "ausstattung": []
+            }
+          ]
+        }
+      ],
+      "anhaenge": []
+    }
+  ]
+}

@@ -1,144 +1,179 @@
 # Contracts Directory
 
-This directory contains the contract template system for doctor contracts.
+This directory contains the contract builder system for doctor contracts.
 
 ## Structure
 
 ```
 contracts/
-├── template.json       # Main contract template with placeholders
-├── contracts.json      # Lists all doctors with their variables
-└── contract1/          # (Optional) Custom contract overrides
+├── template.json              # Template with {{PLACEHOLDERS}} for simple contracts
+├── contracts.json             # Index listing all doctors
+└── dr_emilia_baidac/         # Folder with custom contract (optional)
     └── contract.json
 ```
 
-## ✨ How It Works
+## 🎯 Two Ways to Manage Contracts
 
-The system uses a **template + variables** approach:
+### Method 1: Custom Contract (Folder-Based) ✅ **Recommended for Complex Contracts**
 
-1. **`template.json`** contains the contract with `{{PLACEHOLDERS}}`
-2. **`contracts.json`** defines doctor-specific variables
-3. System **merges** template with variables to generate each contract
+For contracts with specific content (like Dr. Emilia Baidac), use a dedicated folder:
 
-## 🚀 Adding a New Doctor Contract (2 Steps!)
+**Step 1:** Create folder with `contract.json`:
+```
+contracts/dr_emilia_baidac/contract.json
+```
 
-### Step 1: Edit `contracts.json`
-
-Duplicate an object and change the variables:
-
+**Step 2:** Add to `contracts.json` with `folder` property:
 ```json
 {
-  "contracts": [
-    {
-      "id": "dr_maria_mueller",
-      "name": "Dr. med. Maria Müller",
-      "variables": {
-        "TITEL": "Dr. med.",
-        "VOLLER_NAME": "Dr. med. Maria Müller",
-        "GEBURTSDATUM": "15. März 1980",
-        "ADRESSE": "Beispielweg 45, 80333 München",
-        "EMAIL": "dr.mueller@praxis-beispiel.de",
-        "TELEFON": "+49 (0) 89 987654-0",
-        "VERTRAGSBEGINN": "01. November 2025",
-        "LAUFZEIT_MONATE": "24",
-        "KUENDIGUNGSFRIST_MONATE": "3"
-      }
-    },
-    {
-      "id": "dr_john_doe",
-      "name": "Dr. med. John Doe",
-      "variables": {
-        "TITEL": "Dr. med.",
-        "VOLLER_NAME": "Dr. med. John Doe",
-        "GEBURTSDATUM": "20. Juni 1975",
-        "ADRESSE": "Hauptstraße 100, 80333 München",
-        "EMAIL": "dr.doe@praxis-doe.de",
-        "TELEFON": "+49 (0) 89 111222-0",
-        "VERTRAGSBEGINN": "01. Dezember 2025",
-        "LAUFZEIT_MONATE": "36",
-        "KUENDIGUNGSFRIST_MONATE": "6"
-      }
-    }
-  ]
+  "id": "dr_emilia_baidac",
+  "name": "Dr. med. Emilia Baidac",
+  "folder": "dr_emilia_baidac",  ← Points to folder
+  "variables": {}  ← Can be empty
 }
 ```
 
-### Step 2: Done!
+✅ **Full control** over contract content  
+✅ **No placeholders** needed  
+✅ **Edit `contract.json` directly** in the folder
 
-Access the contract at: `/contract-builder?contract=dr_john_doe`
+---
 
-## 📝 Available Variables
+### Method 2: Template-Based (Variable Replacement)
 
-These placeholders in `template.json` will be replaced:
+For simple contracts with same structure but different doctor data:
+
+**Step 1:** Add to `contracts.json` **without** `folder`:
+```json
+{
+  "id": "dr_john_doe",
+  "name": "Dr. med. John Doe",
+  "variables": {
+    "TITEL": "Dr. med.",
+    "VOLLER_NAME": "Dr. med. John Doe",
+    "GEBURTSDATUM": "20. Juni 1975",
+    "ADRESSE": "Hauptstraße 100, 80333 München",
+    "EMAIL": "dr.doe@praxis.de",
+    "TELEFON": "+49 (0) 89 111222-0",
+    "VERTRAGSBEGINN": "01. Dezember 2025",
+    "LAUFZEIT_MONATE": "36",
+    "KUENDIGUNGSFRIST_MONATE": "6"
+  }
+}
+```
+
+✅ **Fast setup** - just variables  
+✅ **Uses `template.json`** with placeholder replacement  
+✅ **Good for standardized** contracts
+
+---
+
+## 📁 Current Setup
+
+### Dr. Emilia Baidac
+- **Type**: Custom contract (folder-based)
+- **Location**: `/contracts/dr_emilia_baidac/contract.json`
+- **URL**: `/contract-builder?contract=dr_emilia_baidac`
+- **Features**: 
+  - Full Belegarztvertrag with 27 paragraphs
+  - 6 definitions (§1)
+  - 7 Anlagen (attachments)
+  - Real contract data for Haddad & Shubei Management GbR
+  - Location: Am Michaelshof 4a, 53177 Bonn
+
+---
+
+## 🚀 Adding Another Doctor
+
+### If they need a custom contract:
+```bash
+# 1. Create folder
+mkdir contracts/dr_new_doctor
+
+# 2. Copy and edit contract.json
+cp contracts/dr_emilia_baidac/contract.json contracts/dr_new_doctor/contract.json
+# Edit the file with doctor-specific data
+
+# 3. Add to contracts.json
+{
+  "id": "dr_new_doctor",
+  "name": "Dr. med. New Doctor",
+  "folder": "dr_new_doctor"
+}
+```
+
+### If they can use the template:
+```json
+# Just add to contracts.json (no folder needed)
+{
+  "id": "dr_simple",
+  "name": "Dr. med. Simple",
+  "variables": { ... }
+}
+```
+
+---
+
+## 📋 Available Variables (for template-based)
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `{{TITEL}}` | Doctor's title | `Dr. med.` |
-| `{{VOLLER_NAME}}` | Full name | `Dr. med. Maria Müller` |
-| `{{GEBURTSDATUM}}` | Birth date | `15. März 1980` |
-| `{{ADRESSE}}` | Full address | `Beispielweg 45, 80333 München` |
-| `{{EMAIL}}` | Email address | `dr.mueller@praxis.de` |
-| `{{TELEFON}}` | Phone number | `+49 (0) 89 123456-0` |
-| `{{VERTRAGSBEGINN}}` | Contract start | `01. November 2025` |
-| `{{LAUFZEIT_MONATE}}` | Duration in months | `24` |
-| `{{KUENDIGUNGSFRIST_MONATE}}` | Notice period | `3` |
-| `{{DOCUMENT_ID}}` | Auto-generated | `BV-2025-dr_mueller` |
-| `{{CURRENT_DATE}}` | Auto-generated | `06. Oktober 2025` |
+| `TITEL` | Doctor's title | `Dr. med.` |
+| `VOLLER_NAME` | Full name | `Dr. med. Maria Müller` |
+| `GEBURTSDATUM` | Birth date | `15. März 1980` |
+| `ADRESSE` | Full address | `Beispielweg 45, 80333 München` |
+| `EMAIL` | Email address | `dr.mueller@praxis.de` |
+| `TELEFON` | Phone number | `+49 (0) 89 123456-0` |
+| `VERTRAGSBEGINN` | Contract start | `01. November 2025` |
+| `LAUFZEIT_MONATE` | Duration in months | `24` |
+| `KUENDIGUNGSFRIST_MONATE` | Notice period | `3` |
+| `BETREIBER_NAME` | Provider name | `Best of You GmbH` |
+| `BETREIBER_ADRESSE` | Provider address | `Musterstraße 123` |
+| `BETREIBER_MARKE` | Brand name | `Best of You Aesthetics` |
+| `PRAXIS_STANDORT` | Practice location | `Am Michaelshof 4a, 53177 Bonn` |
+| `GERICHTSSTAND` | Jurisdiction | `Bonn` |
 
-## 🎨 Customizing the Template
+**Auto-generated:**
+- `DOCUMENT_ID` - Generated from doctor ID
+- `CURRENT_DATE` - Today's date in German format
 
-To modify the contract template for ALL doctors:
+---
 
-1. Edit `/public/contracts/template.json`
-2. Use `{{VARIABLE_NAME}}` for placeholders
-3. All contracts will automatically use the new template
+## 🔄 How The System Works
 
-## 🔧 Advanced: Per-Doctor Overrides (Optional)
-
-If you need a completely different contract for one doctor:
-
-1. Create folder: `contracts/contract1/`
-2. Copy `template.json` to `contracts/contract1/contract.json`
-3. Edit manually (no placeholders needed)
-4. Update `contracts.json`:
-   ```json
-   {
-     "id": "dr_special",
-     "name": "Dr. Special Case",
-     "folder": "contract1",  ← Add this to load from folder
-     "variables": { ... }
-   }
-   ```
-
-**Note:** If `folder` is specified, the system loads from that folder instead of using the template.
-
-## 🌐 URL Access
-
-After adding to `contracts.json`:
 ```
-http://localhost:3000/contract-builder?contract=dr_john_doe
+1. User visits: /contract-builder?contract=dr_emilia_baidac
+                         ↓
+2. System checks contracts.json
+                         ↓
+3a. If "folder" exists → Load from /contracts/{folder}/contract.json
+3b. If no "folder" → Load template.json + replace {{PLACEHOLDERS}}
+                         ↓
+4. Display rendered contract + show editable JSON
 ```
 
-Or just visit `/contract-builder` and click the doctor card!
+---
 
-## ⚡ Auto-Generated Features
+## ✏️ Manual Editing
 
-The system automatically:
-- ✅ Replaces all `{{PLACEHOLDERS}}` with doctor data
-- ✅ Generates `DOCUMENT_ID` from doctor ID
-- ✅ Inserts current date
-- ✅ Creates main contract + Anlage 1
-- ✅ Formats with proper legal structure
-- ✅ Shows in selector UI
+Once loaded, contracts can be edited in the JSON text box:
+- Make changes to the JSON
+- Click "Load from JSON" to preview
+- Perfect for testing modifications
 
-## 📋 Example Workflow
+---
 
-```bash
-# 1. Edit contracts.json - add new doctor object
-vim public/contracts/contracts.json
+## 📂 Folder Structure Example
 
-# 2. That's it! Access the contract:
-# http://localhost:3000/contract-builder?contract=dr_new_doctor
+```
+contracts/
+├── template.json                    # Template for simple contracts
+├── contracts.json                   # Doctor index
+├── dr_emilia_baidac/               # Custom contract
+│   └── contract.json
+├── dr_another_doctor/              # Another custom contract
+│   └── contract.json
+└── README.md
 ```
 
-No folders to create, no JSON files to duplicate! 🎉
+**Template-based doctors** don't need folders - they're generated on-the-fly!

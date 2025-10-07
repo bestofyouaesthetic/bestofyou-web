@@ -137,6 +137,7 @@ interface ContractSchema {
 interface ContractIndex {
   id: string;
   name: string;
+  folder?: string;
   variables: Record<string, string>;
 }
 
@@ -185,6 +186,19 @@ const ContractBuilderContent = () => {
     setLoading(true);
     setError('');
     try {
+      // If folder is specified, load directly from folder
+      if (doctorData.folder) {
+        const response = await fetch(`/contracts/${doctorData.folder}/contract.json`);
+        if (!response.ok) {
+          throw new Error('Contract file not found');
+        }
+        const contractData: ContractSchema = await response.json();
+        setContractData(contractData);
+        setJsonInput(JSON.stringify(contractData, null, 2));
+        setLoading(false);
+        return;
+      }
+
       // Load template
       const templateResponse = await fetch('/contracts/template.json');
       if (!templateResponse.ok) {
@@ -518,30 +532,36 @@ const ContractBuilderContent = () => {
                         {doc.anlagen.map(anlage => (
                           <div key={anlage.id} className="bg-gray-50 p-4 rounded-lg">
                             <h4 className="font-semibold text-gray-800 mb-2">{anlage.titel}</h4>
-                            {anlage.referenzDatei && (
-                              <p className="text-sm text-gray-600 mb-2">
-                                Datei: {anlage.referenzDatei}
-                              </p>
-                            )}
                             {anlage.raeume && anlage.raeume.length > 0 && (
-                              <div className="mt-3">
-                                <p className="text-sm font-medium mb-2">Räume:</p>
-                                <table className="w-full text-sm">
+                              <div className="mt-3 mb-4">
+                                <p className="text-sm font-medium mb-2">Raumaufteilung:</p>
+                                <table className="w-full text-sm bg-white rounded border border-gray-200">
                                   <thead className="bg-gray-100">
                                     <tr>
-                                      <th className="text-left p-2">Raum</th>
-                                      <th className="text-left p-2">Nutzung</th>
+                                      <th className="text-left p-3 border-b font-semibold">Raum</th>
+                                      <th className="text-left p-3 border-b font-semibold">Nutzung</th>
                                     </tr>
                                   </thead>
                                   <tbody>
                                     {anlage.raeume.map((raum, idx) => (
-                                      <tr key={idx} className="border-t">
-                                        <td className="p-2">{raum.raum}</td>
-                                        <td className="p-2">{raum.nutzung}</td>
+                                      <tr key={idx} className="border-b last:border-b-0 hover:bg-gray-50">
+                                        <td className="p-3">{raum.bezeichnung}</td>
+                                        <td className="p-3">{raum.nutzung}</td>
                                       </tr>
                                     ))}
                                   </tbody>
                                 </table>
+                              </div>
+                            )}
+                            {anlage.referenzDatei && (
+                              <div className="mt-4">
+                                <p className="text-sm font-medium mb-2">Grundriss:</p>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={`/contracts/${selectedContractId}/${anlage.referenzDatei}`}
+                                  alt={anlage.titel}
+                                  className="w-full max-w-4xl border border-gray-300 rounded-lg shadow-md"
+                                />
                               </div>
                             )}
                           </div>

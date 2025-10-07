@@ -1,0 +1,27 @@
+Anlage 1 - Praxisräumlichkeiten (Grundriss)
+
+Raum
+Nutzung
+Raum 1
+Wartezimmer
+Raum 2
+Behandlungszimmer 1
+Raum 3
+Behandlungszimmer 2
+Raum 4
+Empfang
+Raum 5
+Reserve (ggf. zukünftig Raum für kleine OPs)
+Raum 6
+Behandlungszimmer 3
+Raum 7
+Lager/Personalumkleide
+Raum 8
+Personalaufenthalt mit Kaffeeküche
+WC rechts
+Personal WC
+WC links
+Patienten WC
+
+<Grundriss image>
+ 

@@ -1,33 +1,25 @@
 {
   "contracts": [
     {
-      "id": "dr_maria_mueller",
-      "name": "Dr. med. Maria Müller",
+      "id": "dr_emilia_baidac",
+      "name": "Dr. med. Emilia Baidac",
+      "folder": "dr_emilia_baidac",
       "variables": {
         "TITEL": "Dr. med.",
-        "VOLLER_NAME": "Dr. med. Maria Müller",
-        "GEBURTSDATUM": "15. März 1980",
-        "ADRESSE": "Beispielweg 45, 80333 München",
-        "EMAIL": "dr.mueller@praxis-beispiel.de",
-        "TELEFON": "+49 (0) 89 987654-0",
-        "VERTRAGSBEGINN": "01. November 2025",
-        "LAUFZEIT_MONATE": "24",
-        "KUENDIGUNGSFRIST_MONATE": "3"
-      }
-    },
-    {
-      "id": "dr_hana_koch",
-      "name": "Dr. med. Hana Koch",
-      "variables": {
-        "TITEL": "Dr. med.",
-        "VOLLER_NAME": "Dr. med. Hana Koch",
-        "GEBURTSDATUM": "10. April 1985",
-        "ADRESSE": "Beispielweg 46, 80333 München",
-        "EMAIL": "dr.koch@praxis-beispiel.de",
-        "TELEFON": "+49 (0) 89 987654-1",
-        "VERTRAGSBEGINN": "01. November 2025",
-        "LAUFZEIT_MONATE": "24",
-        "KUENDIGUNGSFRIST_MONATE": "3"
+        "VOLLER_NAME": "Dr. med. Emilia Baidac",
+        "GEBURTSDATUM": "15.05.1980",
+        "ADRESSE": "Berlinerstrasse 28, 53604 Bad Honnef",
+        "EMAIL": "dr.baidac@bestofyou-aesthetic.de",
+        "TELEFON": "+49 (0) 228 XXX-XXXX",
+        "VERTRAGSBEGINN": "",
+        "LAUFZEIT_MONATE": "",
+        "KUENDIGUNGSFRIST_MONATE": "3",
+        "BETREIBER_NAME": "Haddad & Shubei Management GbR",
+        "BETREIBER_ADRESSE": "Argelanderstraße 106, 53115 Bonn",
+        "BETREIBER_MARKE": "Best of You Aesthetics Bonn",
+        "PRAXIS_STANDORT": "Am Michaelshof 4a, 53177 Bonn",
+        "PRAXIS_DETAILS": "Am Michaelshof 4a, 53177 Bonn (3. Obergeschoss)",
+        "GERICHTSSTAND": "Bonn"
       }
     }
   ]
