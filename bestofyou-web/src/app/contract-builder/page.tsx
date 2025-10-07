@@ -101,8 +101,11 @@ interface Vertrag {
 }
 
 interface Raum {
-  raum: string;
+  id: string;
+  bezeichnung: string;
   nutzung: string;
+  flaeche?: string;
+  ausstattung?: string[];
 }
 
 interface Anlage {
@@ -539,12 +542,17 @@ const ContractBuilderContent = () => {
                                   <thead className="bg-gray-100">
                                     <tr>
                                       <th className="text-left p-3 border-b font-semibold">Raum</th>
-                                      <th className="text-left p-3 border-b font-semibold">Nutzung</th>
+                                      <th className="text-left p-3 border-b font-semibold">
+                                        Nutzung
+                                      </th>
                                     </tr>
                                   </thead>
                                   <tbody>
                                     {anlage.raeume.map((raum, idx) => (
-                                      <tr key={idx} className="border-b last:border-b-0 hover:bg-gray-50">
+                                      <tr
+                                        key={idx}
+                                        className="border-b last:border-b-0 hover:bg-gray-50"
+                                      >
                                         <td className="p-3">{raum.bezeichnung}</td>
                                         <td className="p-3">{raum.nutzung}</td>
                                       </tr>
@@ -652,14 +660,16 @@ const ContractBuilderContent = () => {
 
 const ContractBuilderPage = () => {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading contract builder...</p>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading contract builder...</p>
+          </div>
         </div>
-      </div>
-    }>
+      }
+    >
       <ContractBuilderContent />
     </Suspense>
   );
