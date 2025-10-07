@@ -745,75 +745,11 @@
     },
     {
       "schemaVersion": "1.0.0",
+      "dokumentTyp": "anlage",
       "dokument": {
         "id": "BV-2025-dr_emilia_baidac-anlage1",
-        "titel": "Anlage 1 - Praxisräumlichkeiten (Grundriss)",
-        "untertitel": "Best of You Aesthetics – Belegarztvertrag",
-        "status": "Entwurf",
-        "sprache": "de-DE",
-        "wasserzeichen": "",
-        "version": {
-          "nummer": "1.0",
-          "datum": "06. Oktober 2025",
-          "aenderungsprotokoll": []
-        }
-      },
-      "parteien": {
-        "anbieter": {
-          "rechtsname": "Haddad & Shubei Management GbR",
-          "adresse": "Argelanderstraße 106, 53115 Bonn, handelnd unter der Marke \"Best of You Aesthetics Bonn\", Am Michaelshof 4a, 53177 Bonn",
-          "marke": "Best of You Aesthetics Bonn",
-          "kontakt": {
-            "name": "Geschäftsführung",
-            "email": "info@bestofyou-aesthetic.de",
-            "telefon": "+49 (0) 228 XXX-XXXX"
-          }
-        },
-        "belegarzt": {
-          "titel": "Dr. med.",
-          "vollerName": "Dr. med. Emilia Baidac",
-          "geburtsdatum": "geboren 15.05.1980",
-          "adresse": "Berlinerstrasse 28, 53604 Bad Honnef",
-          "kontakt": {
-            "email": "dr.baidac@bestofyou-aesthetic.de",
-            "telefon": "+49 (0) 228 XXX-XXXX"
-          }
-        }
-      },
-      "metadaten": {
-        "unterzeichnungsort": "Bonn",
-        "unterzeichnungsdatum": "",
-        "anwendbaresRecht": "Bundesrepublik Deutschland",
-        "gerichtsstand": "Bonn"
-      },
-      "variablen": {
-        "standort": "Am Michaelshof 4a, 53177 Bonn",
-        "vertragsbeginn": "",
-        "laufzeitMonate": null,
-        "kuendigungsfristMonate": 3,
-        "seitenkopfLinks": "Best of You Aesthetics",
-        "seitenkopfRechts": "Anlage 1 - Praxisräumlichkeiten",
-        "seitenfussLinks": "",
-        "seitenfussRechts": "",
-        "waehrung": "EUR"
-      },
-      "vertrag": {
-        "praeambel": "Diese Anlage enthält die detaillierte Aufstellung der Praxisräumlichkeiten am Standort Am Michaelshof 4a, 53177 Bonn (3. Obergeschoss).",
-        "definitionen": [],
-        "abschnitte": [
-          {
-            "id": "s1",
-            "zeichen": "§ 1",
-            "titel": "Raumaufteilung",
-            "klauseln": [
-              {
-                "id": "k1_1",
-                "text": "Die Praxisräumlichkeiten umfassen folgende Räume:"
-              }
-            ]
-          }
-        ],
-        "unterschriften": []
+        "titel": "Anlage 1",
+        "untertitel": "Praxisräumlichkeiten (Grundriss)"
       },
       "anlagen": [
         {
@@ -894,8 +830,7 @@
             }
           ]
         }
-      ],
-      "anhaenge": []
+      ]
     }
   ]
 }

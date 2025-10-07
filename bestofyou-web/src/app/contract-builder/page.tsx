@@ -12,11 +12,11 @@ interface VersionInfo {
 interface Dokument {
   id: string;
   titel: string;
-  untertitel: string;
-  status: string;
-  sprache: string;
-  wasserzeichen: string;
-  version: VersionInfo;
+  untertitel?: string;
+  status?: string;
+  sprache?: string;
+  wasserzeichen?: string;
+  version?: VersionInfo;
 }
 
 interface Kontakt {
@@ -124,13 +124,14 @@ interface Anhang {
 
 interface Document {
   schemaVersion: string;
+  dokumentTyp?: 'vertrag' | 'anlage';
   dokument: Dokument;
-  parteien: Parteien;
-  metadaten: Metadaten;
-  variablen: Variablen;
-  vertrag: Vertrag;
-  anlagen: Anlage[];
-  anhaenge: Anhang[];
+  parteien?: Parteien;
+  metadaten?: Metadaten;
+  variablen?: Variablen;
+  vertrag?: Vertrag;
+  anlagen?: Anlage[];
+  anhaenge?: Anhang[];
 }
 
 interface ContractSchema {
@@ -238,13 +239,15 @@ const ContractBuilderContent = () => {
 
       // Convert string numbers to actual numbers for laufzeitMonate and kuendigungsfristMonate
       contractData.documents.forEach(doc => {
-        const laufzeit = doc.variablen.laufzeitMonate;
-        if (typeof laufzeit === 'string') {
-          doc.variablen.laufzeitMonate = parseInt(laufzeit, 10);
-        }
-        const kuendigungsfrist = doc.variablen.kuendigungsfristMonate;
-        if (typeof kuendigungsfrist === 'string') {
-          doc.variablen.kuendigungsfristMonate = parseInt(kuendigungsfrist, 10);
+        if (doc.variablen) {
+          const laufzeit = doc.variablen.laufzeitMonate;
+          if (typeof laufzeit === 'string') {
+            doc.variablen.laufzeitMonate = parseInt(laufzeit, 10);
+          }
+          const kuendigungsfrist = doc.variablen.kuendigungsfristMonate;
+          if (typeof kuendigungsfrist === 'string') {
+            doc.variablen.kuendigungsfristMonate = parseInt(kuendigungsfrist, 10);
+          }
         }
       });
 
@@ -477,11 +480,13 @@ const ContractBuilderContent = () => {
                       {doc.dokument.untertitel && (
                         <p className="text-xl text-gray-600 mb-4">{doc.dokument.untertitel}</p>
                       )}
-                      <div className="flex justify-between text-sm text-gray-500">
-                        <span>Version: {doc.dokument.version.nummer}</span>
-                        <span>Status: {doc.dokument.status}</span>
-                        <span>Datum: {doc.dokument.version.datum}</span>
-                      </div>
+                      {doc.dokument.version && (
+                        <div className="flex justify-between text-sm text-gray-500">
+                          <span>Version: {doc.dokument.version.nummer}</span>
+                          {doc.dokument.status && <span>Status: {doc.dokument.status}</span>}
+                          <span>Datum: {doc.dokument.version.datum}</span>
+                        </div>
+                      )}
                       {doc.dokument.wasserzeichen && (
                         <div className="mt-4 text-red-500 font-bold text-2xl opacity-30">
                           {doc.dokument.wasserzeichen}
@@ -489,271 +494,353 @@ const ContractBuilderContent = () => {
                       )}
                     </div>
 
-                    {/* Parties Section */}
-                    <div className="mb-8">
-                      <h2 className="text-2xl font-bold mb-4 text-gray-800">Vertragsparteien</h2>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {/* Betreiber */}
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                          <h3 className="font-semibold text-lg mb-2 text-gray-700">Betreiber</h3>
-                          <p className="font-medium">{doc.parteien.anbieter.rechtsname}</p>
-                          {doc.parteien.anbieter.marke && (
-                            <p className="text-sm text-gray-600">{doc.parteien.anbieter.marke}</p>
-                          )}
-                          <p className="text-sm text-gray-600 mt-2">
-                            {doc.parteien.anbieter.adresse}
-                          </p>
-                          <div className="mt-3 text-sm">
-                            {doc.parteien.anbieter.kontakt.name && (
-                              <p>
-                                <span className="font-medium">Kontakt:</span>{' '}
-                                {doc.parteien.anbieter.kontakt.name}
-                              </p>
-                            )}
-                            <p>
-                              <span className="font-medium">E-Mail:</span>{' '}
-                              {doc.parteien.anbieter.kontakt.email}
-                            </p>
-                            <p>
-                              <span className="font-medium">Telefon:</span>{' '}
-                              {doc.parteien.anbieter.kontakt.telefon}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Belegarzt */}
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                          <h3 className="font-semibold text-lg mb-2 text-gray-700">Belegarzt</h3>
-                          <p className="font-medium">{doc.parteien.belegarzt.vollerName}</p>
-                          <p className="text-sm text-gray-600">
-                            Geburtsdatum: {doc.parteien.belegarzt.geburtsdatum}
-                          </p>
-                          <p className="text-sm text-gray-600 mt-2">
-                            {doc.parteien.belegarzt.adresse}
-                          </p>
-                          <div className="mt-3 text-sm">
-                            <p>
-                              <span className="font-medium">E-Mail:</span>{' '}
-                              {doc.parteien.belegarzt.kontakt.email}
-                            </p>
-                            <p>
-                              <span className="font-medium">Telefon:</span>{' '}
-                              {doc.parteien.belegarzt.kontakt.telefon}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Variables Section */}
-                    <div className="mb-8 bg-blue-50 p-4 rounded-lg">
-                      <h3 className="font-semibold text-lg mb-3 text-gray-700">Vertragsdaten</h3>
-                      <div className="grid grid-cols-2 gap-3 text-sm">
-                        <div>
-                          <span className="font-medium">Standort:</span> {doc.variablen.standort}
-                        </div>
-                        <div>
-                          <span className="font-medium">Vertragsbeginn:</span>{' '}
-                          {doc.variablen.vertragsbeginn}
-                        </div>
-                        {doc.variablen.laufzeitMonate && (
-                          <div>
-                            <span className="font-medium">Laufzeit:</span>{' '}
-                            {doc.variablen.laufzeitMonate} Monate
+                    {/* Check if this is an Anlage (simplified view) or full contract */}
+                    {doc.dokumentTyp === 'anlage' ? (
+                      /* Simplified Anlage View - Only show annexes (table + image) */
+                      <>
+                        {/* Annexes for Anlage */}
+                        {doc.anlagen && doc.anlagen.length > 0 && (
+                          <div className="mb-8">
+                            {doc.anlagen.map(anlage => (
+                              <div key={anlage.id} className="bg-gray-50 p-6 rounded-lg">
+                                {anlage.raeume && anlage.raeume.length > 0 && (
+                                  <div className="mb-6">
+                                    <table className="w-full text-sm bg-white rounded border border-gray-200">
+                                      <thead className="bg-gray-100">
+                                        <tr>
+                                          <th className="text-left p-3 border-b font-semibold">
+                                            Raum
+                                          </th>
+                                          <th className="text-left p-3 border-b font-semibold">
+                                            Nutzung
+                                          </th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        {anlage.raeume.map((raum, idx) => (
+                                          <tr
+                                            key={idx}
+                                            className="border-b last:border-b-0 hover:bg-gray-50"
+                                          >
+                                            <td className="p-3">{raum.bezeichnung}</td>
+                                            <td className="p-3">{raum.nutzung}</td>
+                                          </tr>
+                                        ))}
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                )}
+                                {anlage.referenzDatei && (
+                                  <div className="mt-6">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={`/contracts/${selectedContractId}/${anlage.referenzDatei}`}
+                                      alt={anlage.titel}
+                                      className="w-full max-w-4xl border border-gray-300 rounded-lg shadow-md"
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                            ))}
                           </div>
                         )}
-                        {doc.variablen.kuendigungsfristMonate && (
-                          <div>
-                            <span className="font-medium">Kündigungsfrist:</span>{' '}
-                            {doc.variablen.kuendigungsfristMonate} Monate
-                          </div>
-                        )}
-                        <div>
-                          <span className="font-medium">Währung:</span> {doc.variablen.waehrung}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Preamble */}
-                    {doc.vertrag.praeambel && (
-                      <div className="mb-8">
-                        <h2 className="text-2xl font-bold mb-4 text-gray-800">Präambel</h2>
-                        <p className="text-gray-700 leading-relaxed">{doc.vertrag.praeambel}</p>
-                      </div>
-                    )}
-
-                    {/* Definitions */}
-                    {doc.vertrag.definitionen.length > 0 && (
-                      <div className="mb-8">
-                        <h2 className="text-2xl font-bold mb-4 text-gray-800">Definitionen</h2>
-                        <div className="space-y-4">
-                          {doc.vertrag.definitionen.map(def => (
-                            <div key={def.id} className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-800 mb-2">{def.begriff}</h4>
-                              <p className="text-gray-700 text-sm">{def.text}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Contract Sections */}
-                    <div className="mb-8">
-                      <h2 className="text-2xl font-bold mb-6 text-gray-800">
-                        Vertragsbestimmungen
-                      </h2>
-                      <div className="space-y-6">
-                        {doc.vertrag.abschnitte.map(abschnitt => (
-                          <div key={abschnitt.id} className="border-l-4 border-blue-500 pl-4">
-                            <h3 className="text-xl font-semibold mb-3 text-gray-800">
-                              {abschnitt.zeichen} {abschnitt.titel}
-                            </h3>
-                            <div className="space-y-3">
-                              {abschnitt.klauseln.map(klausel => (
-                                <div key={klausel.id} className="text-gray-700">
-                                  {klausel.absatz && (
-                                    <span className="font-medium mr-2">{klausel.absatz}</span>
+                      </>
+                    ) : (
+                      /* Full Contract View - Show everything */
+                      <>
+                        {/* Parties Section */}
+                        {doc.parteien && (
+                          <div className="mb-8">
+                            <h2 className="text-2xl font-bold mb-4 text-gray-800">
+                              Vertragsparteien
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              {/* Betreiber */}
+                              <div className="bg-gray-50 p-4 rounded-lg">
+                                <h3 className="font-semibold text-lg mb-2 text-gray-700">
+                                  Betreiber
+                                </h3>
+                                <p className="font-medium">{doc.parteien.anbieter.rechtsname}</p>
+                                {doc.parteien.anbieter.marke && (
+                                  <p className="text-sm text-gray-600">
+                                    {doc.parteien.anbieter.marke}
+                                  </p>
+                                )}
+                                <p className="text-sm text-gray-600 mt-2">
+                                  {doc.parteien.anbieter.adresse}
+                                </p>
+                                <div className="mt-3 text-sm">
+                                  {doc.parteien.anbieter.kontakt.name && (
+                                    <p>
+                                      <span className="font-medium">Kontakt:</span>{' '}
+                                      {doc.parteien.anbieter.kontakt.name}
+                                    </p>
                                   )}
-                                  <span>{klausel.text}</span>
-                                  {klausel.unterpunkte && klausel.unterpunkte.length > 0 && (
-                                    <ul className="ml-8 mt-2 space-y-1">
-                                      {klausel.unterpunkte.map(punkt => (
-                                        <li key={punkt.id} className="list-disc">
-                                          {punkt.text}
-                                        </li>
-                                      ))}
-                                    </ul>
+                                  <p>
+                                    <span className="font-medium">E-Mail:</span>{' '}
+                                    {doc.parteien.anbieter.kontakt.email}
+                                  </p>
+                                  <p>
+                                    <span className="font-medium">Telefon:</span>{' '}
+                                    {doc.parteien.anbieter.kontakt.telefon}
+                                  </p>
+                                </div>
+                              </div>
+
+                              {/* Belegarzt */}
+                              <div className="bg-gray-50 p-4 rounded-lg">
+                                <h3 className="font-semibold text-lg mb-2 text-gray-700">
+                                  Belegarzt
+                                </h3>
+                                <p className="font-medium">{doc.parteien.belegarzt.vollerName}</p>
+                                <p className="text-sm text-gray-600">
+                                  Geburtsdatum: {doc.parteien.belegarzt.geburtsdatum}
+                                </p>
+                                <p className="text-sm text-gray-600 mt-2">
+                                  {doc.parteien.belegarzt.adresse}
+                                </p>
+                                <div className="mt-3 text-sm">
+                                  <p>
+                                    <span className="font-medium">E-Mail:</span>{' '}
+                                    {doc.parteien.belegarzt.kontakt.email}
+                                  </p>
+                                  <p>
+                                    <span className="font-medium">Telefon:</span>{' '}
+                                    {doc.parteien.belegarzt.kontakt.telefon}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Variables Section */}
+                        {doc.variablen && (
+                          <div className="mb-8 bg-blue-50 p-4 rounded-lg">
+                            <h3 className="font-semibold text-lg mb-3 text-gray-700">
+                              Vertragsdaten
+                            </h3>
+                            <div className="grid grid-cols-2 gap-3 text-sm">
+                              <div>
+                                <span className="font-medium">Standort:</span>{' '}
+                                {doc.variablen.standort}
+                              </div>
+                              <div>
+                                <span className="font-medium">Vertragsbeginn:</span>{' '}
+                                {doc.variablen.vertragsbeginn}
+                              </div>
+                              {doc.variablen.laufzeitMonate && (
+                                <div>
+                                  <span className="font-medium">Laufzeit:</span>{' '}
+                                  {doc.variablen.laufzeitMonate} Monate
+                                </div>
+                              )}
+                              {doc.variablen.kuendigungsfristMonate && (
+                                <div>
+                                  <span className="font-medium">Kündigungsfrist:</span>{' '}
+                                  {doc.variablen.kuendigungsfristMonate} Monate
+                                </div>
+                              )}
+                              <div>
+                                <span className="font-medium">Währung:</span>{' '}
+                                {doc.variablen.waehrung}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Preamble */}
+                        {doc.vertrag?.praeambel && (
+                          <div className="mb-8">
+                            <h2 className="text-2xl font-bold mb-4 text-gray-800">Präambel</h2>
+                            <p className="text-gray-700 leading-relaxed">{doc.vertrag.praeambel}</p>
+                          </div>
+                        )}
+
+                        {/* Definitions */}
+                        {doc.vertrag?.definitionen && doc.vertrag.definitionen.length > 0 && (
+                          <div className="mb-8">
+                            <h2 className="text-2xl font-bold mb-4 text-gray-800">Definitionen</h2>
+                            <div className="space-y-4">
+                              {doc.vertrag.definitionen.map(def => (
+                                <div key={def.id} className="bg-gray-50 p-4 rounded-lg">
+                                  <h4 className="font-semibold text-gray-800 mb-2">
+                                    {def.begriff}
+                                  </h4>
+                                  <p className="text-gray-700 text-sm">{def.text}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Contract Sections */}
+                        {doc.vertrag?.abschnitte && (
+                          <div className="mb-8">
+                            <h2 className="text-2xl font-bold mb-6 text-gray-800">
+                              Vertragsbestimmungen
+                            </h2>
+                            <div className="space-y-6">
+                              {doc.vertrag.abschnitte.map(abschnitt => (
+                                <div key={abschnitt.id} className="border-l-4 border-blue-500 pl-4">
+                                  <h3 className="text-xl font-semibold mb-3 text-gray-800">
+                                    {abschnitt.zeichen} {abschnitt.titel}
+                                  </h3>
+                                  <div className="space-y-3">
+                                    {abschnitt.klauseln.map(klausel => (
+                                      <div key={klausel.id} className="text-gray-700">
+                                        {klausel.absatz && (
+                                          <span className="font-medium mr-2">{klausel.absatz}</span>
+                                        )}
+                                        <span>{klausel.text}</span>
+                                        {klausel.unterpunkte && klausel.unterpunkte.length > 0 && (
+                                          <ul className="ml-8 mt-2 space-y-1">
+                                            {klausel.unterpunkte.map(punkt => (
+                                              <li key={punkt.id} className="list-disc">
+                                                {punkt.text}
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Annexes */}
+                        {doc.anlagen && doc.anlagen.length > 0 && (
+                          <div className="mb-8">
+                            <h2 className="text-2xl font-bold mb-4 text-gray-800">Anlagen</h2>
+                            <div className="space-y-4">
+                              {doc.anlagen.map(anlage => (
+                                <div key={anlage.id} className="bg-gray-50 p-4 rounded-lg">
+                                  <h4 className="font-semibold text-gray-800 mb-2">
+                                    {anlage.titel}
+                                  </h4>
+                                  {anlage.raeume && anlage.raeume.length > 0 && (
+                                    <div className="mt-3 mb-4">
+                                      <p className="text-sm font-medium mb-2">Raumaufteilung:</p>
+                                      <table className="w-full text-sm bg-white rounded border border-gray-200">
+                                        <thead className="bg-gray-100">
+                                          <tr>
+                                            <th className="text-left p-3 border-b font-semibold">
+                                              Raum
+                                            </th>
+                                            <th className="text-left p-3 border-b font-semibold">
+                                              Nutzung
+                                            </th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {anlage.raeume.map((raum, idx) => (
+                                            <tr
+                                              key={idx}
+                                              className="border-b last:border-b-0 hover:bg-gray-50"
+                                            >
+                                              <td className="p-3">{raum.bezeichnung}</td>
+                                              <td className="p-3">{raum.nutzung}</td>
+                                            </tr>
+                                          ))}
+                                        </tbody>
+                                      </table>
+                                    </div>
+                                  )}
+                                  {anlage.referenzDatei && (
+                                    <div className="mt-4">
+                                      <p className="text-sm font-medium mb-2">Grundriss:</p>
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img
+                                        src={`/contracts/${selectedContractId}/${anlage.referenzDatei}`}
+                                        alt={anlage.titel}
+                                        className="w-full max-w-4xl border border-gray-300 rounded-lg shadow-md"
+                                      />
+                                    </div>
                                   )}
                                 </div>
                               ))}
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    </div>
+                        )}
 
-                    {/* Annexes */}
-                    {doc.anlagen.length > 0 && (
-                      <div className="mb-8">
-                        <h2 className="text-2xl font-bold mb-4 text-gray-800">Anlagen</h2>
-                        <div className="space-y-4">
-                          {doc.anlagen.map(anlage => (
-                            <div key={anlage.id} className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-800 mb-2">{anlage.titel}</h4>
-                              {anlage.raeume && anlage.raeume.length > 0 && (
-                                <div className="mt-3 mb-4">
-                                  <p className="text-sm font-medium mb-2">Raumaufteilung:</p>
-                                  <table className="w-full text-sm bg-white rounded border border-gray-200">
-                                    <thead className="bg-gray-100">
-                                      <tr>
-                                        <th className="text-left p-3 border-b font-semibold">
-                                          Raum
-                                        </th>
-                                        <th className="text-left p-3 border-b font-semibold">
-                                          Nutzung
-                                        </th>
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      {anlage.raeume.map((raum, idx) => (
-                                        <tr
-                                          key={idx}
-                                          className="border-b last:border-b-0 hover:bg-gray-50"
-                                        >
-                                          <td className="p-3">{raum.bezeichnung}</td>
-                                          <td className="p-3">{raum.nutzung}</td>
-                                        </tr>
-                                      ))}
-                                    </tbody>
-                                  </table>
-                                </div>
-                              )}
-                              {anlage.referenzDatei && (
-                                <div className="mt-4">
-                                  <p className="text-sm font-medium mb-2">Grundriss:</p>
-                                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img
-                                    src={`/contracts/${selectedContractId}/${anlage.referenzDatei}`}
-                                    alt={anlage.titel}
-                                    className="w-full max-w-4xl border border-gray-300 rounded-lg shadow-md"
-                                  />
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                        {/* Attachments */}
+                        {doc.anhaenge && doc.anhaenge.length > 0 && (
+                          <div className="mb-8">
+                            <h2 className="text-2xl font-bold mb-4 text-gray-800">Anhänge</h2>
+                            <ul className="space-y-2">
+                              {doc.anhaenge.map(anhang => (
+                                <li
+                                  key={anhang.id}
+                                  className="bg-gray-50 p-3 rounded flex justify-between items-center"
+                                >
+                                  <span className="font-medium">{anhang.label}</span>
+                                  <span className="text-sm text-gray-600">{anhang.pfad}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
 
-                    {/* Attachments */}
-                    {doc.anhaenge.length > 0 && (
-                      <div className="mb-8">
-                        <h2 className="text-2xl font-bold mb-4 text-gray-800">Anhänge</h2>
-                        <ul className="space-y-2">
-                          {doc.anhaenge.map(anhang => (
-                            <li
-                              key={anhang.id}
-                              className="bg-gray-50 p-3 rounded flex justify-between items-center"
-                            >
-                              <span className="font-medium">{anhang.label}</span>
-                              <span className="text-sm text-gray-600">{anhang.pfad}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {/* Metadata */}
-                    <div className="mb-8 bg-yellow-50 p-4 rounded-lg">
-                      <h3 className="font-semibold text-lg mb-3 text-gray-700">
-                        Rechtliche Hinweise
-                      </h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                        <div>
-                          <span className="font-medium">Anwendbares Recht:</span>{' '}
-                          {doc.metadaten.anwendbaresRecht}
-                        </div>
-                        <div>
-                          <span className="font-medium">Gerichtsstand:</span>{' '}
-                          {doc.metadaten.gerichtsstand}
-                        </div>
-                        <div>
-                          <span className="font-medium">Unterzeichnungsort:</span>{' '}
-                          {doc.metadaten.unterzeichnungsort}
-                        </div>
-                        <div>
-                          <span className="font-medium">Unterzeichnungsdatum:</span>{' '}
-                          {doc.metadaten.unterzeichnungsdatum}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Signatures */}
-                    {doc.vertrag.unterschriften.length > 0 && (
-                      <div className="mt-12 pt-8 border-t-2 border-gray-300">
-                        <h2 className="text-2xl font-bold mb-6 text-gray-800">Unterschriften</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                          {doc.vertrag.unterschriften.map((unterschrift, idx) => (
-                            <div key={idx} className="text-center">
-                              <p className="font-semibold mb-2">{unterschrift.bezeichnung}</p>
-                              <div className="border-t-2 border-gray-400 mt-16 pt-2">
-                                <p className="font-medium">{unterschrift.name}</p>
-                                <p className="text-sm text-gray-600">
-                                  {unterschrift.ort}, {unterschrift.datum}
-                                </p>
+                        {/* Metadata */}
+                        {doc.metadaten && (
+                          <div className="mb-8 bg-yellow-50 p-4 rounded-lg">
+                            <h3 className="font-semibold text-lg mb-3 text-gray-700">
+                              Rechtliche Hinweise
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                              <div>
+                                <span className="font-medium">Anwendbares Recht:</span>{' '}
+                                {doc.metadaten.anwendbaresRecht}
                               </div>
-                              {unterschrift.signaturBild && (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={unterschrift.signaturBild}
-                                  alt={`Unterschrift ${unterschrift.name}`}
-                                  className="mx-auto mt-2 max-h-16"
-                                />
-                              )}
+                              <div>
+                                <span className="font-medium">Gerichtsstand:</span>{' '}
+                                {doc.metadaten.gerichtsstand}
+                              </div>
+                              <div>
+                                <span className="font-medium">Unterzeichnungsort:</span>{' '}
+                                {doc.metadaten.unterzeichnungsort}
+                              </div>
+                              <div>
+                                <span className="font-medium">Unterzeichnungsdatum:</span>{' '}
+                                {doc.metadaten.unterzeichnungsdatum}
+                              </div>
                             </div>
-                          ))}
-                        </div>
-                      </div>
+                          </div>
+                        )}
+
+                        {/* Signatures */}
+                        {doc.vertrag?.unterschriften && doc.vertrag.unterschriften.length > 0 && (
+                          <div className="mt-12 pt-8 border-t-2 border-gray-300">
+                            <h2 className="text-2xl font-bold mb-6 text-gray-800">
+                              Unterschriften
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                              {doc.vertrag.unterschriften.map((unterschrift, idx) => (
+                                <div key={idx} className="text-center">
+                                  <p className="font-semibold mb-2">{unterschrift.bezeichnung}</p>
+                                  <div className="border-t-2 border-gray-400 mt-16 pt-2">
+                                    <p className="font-medium">{unterschrift.name}</p>
+                                    <p className="text-sm text-gray-600">
+                                      {unterschrift.ort}, {unterschrift.datum}
+                                    </p>
+                                  </div>
+                                  {unterschrift.signaturBild && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img
+                                      src={unterschrift.signaturBild}
+                                      alt={`Unterschrift ${unterschrift.name}`}
+                                      className="mx-auto mt-2 max-h-16"
+                                    />
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
