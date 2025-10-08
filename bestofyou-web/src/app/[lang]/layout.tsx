@@ -87,7 +87,7 @@ export async function generateMetadata({
   // Define URLs and site information
   const baseUrl = 'https://bestofyou-aesthetic.de';
   const currentUrl = `${baseUrl}${url}`;
-  const imageUrl = `${baseUrl}/logoWithTitel.png`;
+  const imageUrl = `${baseUrl}/logos/logo_2_vertical_og.png`;
   const siteName = 'Best of You Ästhetik';
 
   return {
