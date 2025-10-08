@@ -4,31 +4,35 @@ import { Metadata } from 'next';
 
 // Default metadata for the root URL
 export const metadata: Metadata = {
-  title: 'Best of You - Kommt bald',
+  title: 'Best of You Ästhetik Bonn | Botox & Hyaluron',
   description:
-    'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung.',
+    'Best of You - Ästhetik in Bonn. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
   keywords: [
-    'Kommt bald',
+    'Ästhetik Bonn',
     'Best of You Bonn',
+    'Botox Bonn',
+    'Hyaluron Bonn',
+    'Medizinisch-ästhetische Behandlungen',
     'Ästhetische Medizin',
     'Approbierte Ärzte',
-    'Ärztliche Beratung',
-    'Ästhetisch-plastische Chirurgie',
-    'Medizinische Behandlungen',
+    'Botox® Behandlung',
+    'Hyaluronsäure',
+    'Faltenbehandlung Bonn',
   ],
   openGraph: {
-    title: 'Best of You - Kommt bald',
+    title: 'Best of You Ästhetik Bonn | Botox & Hyaluron',
     description:
-      'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn. Professionelle Behandlungen durch approbierte Ärzte mit persönlicher Beratung.',
+      'Best of You - Ästhetik in Bonn. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
     url: 'https://bestofyou-aesthetic.de',
-    siteName: 'Best of You - Kommt bald',
+    siteName: 'Best of You Ästhetik',
     locale: 'de_DE',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Best of You - Kommt bald',
-    description: 'Wir sind bald für Sie da! Best of You Ästhetik - Ästhetische Medizin in Bonn.',
+    title: 'Best of You Ästhetik Bonn | Botox & Hyaluron',
+    description:
+      'Best of You - Ästhetik in Bonn. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron.',
   },
 };
 
