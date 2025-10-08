@@ -17,9 +17,9 @@ export const generateStaticParams = async () => {
 // Metadata for each language
 const metadataByLang = {
   ar: {
-    title: 'Best of You - الطب التجميلي في بون | بوتوكس وحمض الهيالورونيك',
+    title: 'الطب التجميلي بون - بوتوكس وحمض الهيالورونيك | Best of You',
     description:
-      'Best of You - الطب التجميلي في بون. علاجات طبية تجميلية احترافية بالبوتوكس® وحمض الهيالورونيك. نتائج طبيعية من أطباء ذوي خبرة.',
+      'الطب التجميلي في بون - Best of You. علاجات طبية تجميلية احترافية بالبوتوكس® وحمض الهيالورونيك. نتائج طبيعية من أطباء ذوي خبرة.',
     keywords: [
       'الطب التجميلي بون',
       'Best of You بون',
@@ -35,9 +35,9 @@ const metadataByLang = {
     locale: 'ar_SA',
   },
   de: {
-    title: 'Best of You Ästhetik Bonn | Botox® & Hyaluron',
+    title: 'Ästhetik Bonn - Botox® & Hyaluron | Best of You',
     description:
-      'Best of You - Ästhetik in Bonn. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
+      'Ästhetik in Bonn - Best of You. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
     keywords: [
       'Botox Bonn',
       'Botox® Bonn',
@@ -61,9 +61,9 @@ const metadataByLang = {
     locale: 'de_DE',
   },
   en: {
-    title: 'Best of You Aesthetics Bonn | Botox & Hyaluronic Acid',
+    title: 'Aesthetics Bonn - Botox® & Hyaluronic Acid | Best of You',
     description:
-      'Best of You - Aesthetics in Bonn. Professional medical-aesthetic treatments with Botox® and hyaluronic acid. Natural results by experienced physicians.',
+      'Aesthetics in Bonn - Best of You. Professional medical-aesthetic treatments with Botox® and hyaluronic acid. Natural results by experienced physicians.',
     keywords: [
       'Aesthetics Bonn',
       'Best of You Bonn',
