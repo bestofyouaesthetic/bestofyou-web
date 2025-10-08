@@ -72,7 +72,7 @@ export default function Footer() {
   const lang: Lang = (langMatch ? langMatch[1] : 'de') as Lang;
 
   return (
-    <footer className="bg-[#2C2C2C] text-white pb-20 md:pb-0">
+    <footer className="bg-[#2C2C2C] text-white pb-20 lg:pb-0">
       {/* Main Footer Content */}
       <div className="container-content py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -138,7 +138,9 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <BookAppointmentButton variant="footer" />
+              <div className="max-w-fit">
+                <BookAppointmentButton variant="footer" />
+              </div>
             </div>
           </div>
 
