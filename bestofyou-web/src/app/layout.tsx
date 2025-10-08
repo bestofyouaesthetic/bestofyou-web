@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 
 // Default metadata for the root URL
 export const metadata: Metadata = {
-  title: 'Ästhetik Bonn - Botox® & Hyaluron | Best of You',
+  title: 'Ästhetik in Bonn - Botox®, Hyaluron - Medizinisch-ästhetisch | Best of You',
   description:
     'Ästhetik in Bonn - Best of You. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'Faltenbehandlung Bonn',
   ],
   openGraph: {
-    title: 'Ästhetik Bonn - Botox® & Hyaluron | Best of You',
+    title: 'Ästhetik in Bonn - Botox®, Hyaluron - Medizinisch-ästhetisch | Best of You',
     description:
       'Ästhetik in Bonn - Best of You. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
     url: 'https://bestofyou-aesthetic.de',
@@ -30,9 +30,24 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ästhetik Bonn - Botox® & Hyaluron | Best of You',
+    title: 'Ästhetik in Bonn - Botox®, Hyaluron - Medizinisch-ästhetisch | Best of You',
     description:
       'Ästhetik in Bonn - Best of You. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron.',
+  },
+  icons: {
+    icon: [
+      { url: '/favicon/favicon.ico', sizes: 'any' },
+      { url: '/favicon/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+    ],
+    shortcut: '/favicon/favicon.ico',
+    apple: [{ url: '/favicon/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/favicon/site.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Best of You',
   },
 };
 
