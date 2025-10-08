@@ -35,7 +35,7 @@ const metadataByLang = {
   de: {
     title: 'Botox Bonn - Best of You Ästhetik | Professionelle Botox® Behandlungen',
     description:
-      'Botox® Behandlungen in Bonn bei Best of You Ästhetik. Professionelle Faltenbehandlung durch erfahrene Ärzte. Natürliche Ergebnisse, persönliche Beratung. Jetzt Termin vereinbaren!',
+      'Best of You - Ästhetik in Bonn. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
     keywords: [
       'Botox Bonn',
       'Botox® Bonn',
