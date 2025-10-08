@@ -21,6 +21,23 @@
   display: block !important;
 }
 
+/* Compact header slide down animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Reduce gaps in compact menu */
+.compact-menu > div {
+  gap: 0.75rem !important; /* Reduced from 1.5rem (gap-6) to 0.75rem */
+}
+
 /* Full viewport height support for mobile Safari and all devices */
 html {
   height: 100%;
@@ -33,8 +50,6 @@ body {
   min-height: 100%;
   min-height: 100dvh;
   min-height: 100vh;
-  height: 100%;
-  height: 100dvh;
   overflow-x: hidden;
   /* Ensure background covers the entire viewport */
   background-attachment: fixed;
