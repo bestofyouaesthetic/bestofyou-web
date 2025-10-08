@@ -35,7 +35,7 @@ const metadataByLang = {
     locale: 'ar_SA',
   },
   de: {
-    title: 'Botox Bonn - Best of You Ästhetik | Professionelle Botox® Behandlungen',
+    title: 'Best of You Ästhetik Bonn | Botox® & Hyaluron',
     description:
       'Best of You - Ästhetik in Bonn. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
     keywords: [
@@ -54,8 +54,10 @@ const metadataByLang = {
       'Botox Zornesfalte',
       'Botox Migräne',
       'Botox Hyperhidrose',
+      'Hyaluron Bonn',
+      'Ästhetik Bonn',
     ],
-    siteName: 'Best of You Ästhetik - Botox Bonn',
+    siteName: 'Best of You Ästhetik',
     locale: 'de_DE',
   },
   en: {
@@ -92,7 +94,7 @@ export async function generateMetadata({
   // Define URLs and site information
   const baseUrl = 'https://bestofyou-aesthetic.de';
   const currentUrl = `${baseUrl}${url}`;
-  const imageUrl = `${baseUrl}/logos/logo_2_vertical_og.png`;
+  const imageUrl = `${baseUrl}/logos/logo_2_vertical_og.png?v=2`;
   const siteName = 'Best of You Ästhetik';
 
   return {
