@@ -17,7 +17,7 @@ export const generateStaticParams = async () => {
 // Metadata for each language
 const metadataByLang = {
   ar: {
-    title: 'الطب التجميلي بون - بوتوكس وحمض الهيالورونيك | Best of You',
+    title: 'الطب التجميلي في بون - بوتوكس®، حمض الهيالورونيك - طبي تجميلي | Best of You',
     description:
       'الطب التجميلي في بون - Best of You. علاجات طبية تجميلية احترافية بالبوتوكس® وحمض الهيالورونيك. نتائج طبيعية من أطباء ذوي خبرة.',
     keywords: [
@@ -35,7 +35,7 @@ const metadataByLang = {
     locale: 'ar_SA',
   },
   de: {
-    title: 'Ästhetik Bonn - Botox® & Hyaluron | Best of You',
+    title: 'Ästhetik in Bonn Botox®, Hyaluron Medizinisch-ästhetisch | Best of You',
     description:
       'Ästhetik in Bonn - Best of You. Professionelle medizinisch-ästhetische Behandlungen mit Botox® und Hyaluron. Natürliche Ergebnisse durch erfahrene Ärzte.',
     keywords: [
@@ -61,7 +61,7 @@ const metadataByLang = {
     locale: 'de_DE',
   },
   en: {
-    title: 'Aesthetics Bonn - Botox® & Hyaluronic Acid | Best of You',
+    title: 'Aesthetics in Bonn - Botox®, Hyaluronic Acid - Medical-Aesthetic | Best of You',
     description:
       'Aesthetics in Bonn - Best of You. Professional medical-aesthetic treatments with Botox® and hyaluronic acid. Natural results by experienced physicians.',
     keywords: [
@@ -146,18 +146,15 @@ export async function generateMetadata({
       'mobile-web-app-capable': 'yes',
     },
     icons: {
-      // Main favicon
       icon: [
-        { url: '/favicon.ico', sizes: 'any' },
-        { url: '/icon0.svg', type: 'image/svg+xml' },
+        { url: '/favicon/favicon.ico', sizes: 'any' },
+        { url: '/favicon/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
       ],
-      // Apple touch icon for iOS devices
-      apple: [{ url: '/logoWithTitel.png', sizes: '1024x1024', type: 'image/png' }],
+      shortcut: '/favicon/favicon.ico',
+      apple: [{ url: '/favicon/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
-    // PWA manifest
-    manifest: '/manifest.json',
-
-    // PWA settings
+    manifest: '/favicon/site.webmanifest',
     appleWebApp: {
       capable: true,
       statusBarStyle: 'black-translucent',
