@@ -220,7 +220,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
   heroSection: {
     image: {
       src: '/behandlungen/botox/botox.webp',
-      alt: 'Botox treatment in Bonn - Best of You Ästhetik',
+      alt: 'Botox treatment in Bonn - Best of You',
     },
     categoryBadge: 'Botox ®',
     title: 'Botox® Behandlungen in Bonn',
@@ -241,7 +241,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
   },
   introduction: {
     title: 'Über Botox® Behandlungen',
-    text: 'Sie wünschen sich glatte und frische Haut, die nicht durch mimikbedingte Falten geprägt ist? Wir von Best of You Ästhetik können Ihnen diesen Wunsch mittels einer professionellen Botox® Faltenbehandlung erfüllen! Bei Best of You Ästhetik stehen Ihnen erfahrene Ärzte mit langjähriger Expertise zur Seite und verhelfen Ihnen zu einem jüngeren und frischeren Aussehen.',
+    text: 'Sie wünschen sich glatte und frische Haut, die nicht durch mimikbedingte Falten geprägt ist? Wir von Best of You können Ihnen diesen Wunsch mittels einer professionellen Botox® Faltenbehandlung erfüllen! Bei Best of You stehen Ihnen erfahrene Ärzte mit langjähriger Expertise zur Seite und verhelfen Ihnen zu einem jüngeren und frischeren Aussehen.',
   },
   infoSections: [
     {
@@ -252,7 +252,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Welche Falten können behandelt werden?',
       content:
-        'Botox® eignet sich hervorragend für die Behandlung verschiedener Falten und Gesichtsbereiche. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
+        'Botox® eignet sich hervorragend für die Behandlung verschiedener Falten und Gesichtsbereiche. Bei Best of You beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
       botoxTreatments: [
         {
           key: 'stirnfalten',
@@ -352,7 +352,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für eine Botox®-Behandlung beginnen bei 120 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für eine Botox®-Behandlung beginnen bei 120 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -362,7 +362,7 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
   heroSection: {
     image: {
       src: '/behandlungen/hyaluron/hyaluron.webp',
-      alt: 'Hyaluron treatment in Bonn - Best of You Ästhetik',
+      alt: 'Hyaluron treatment in Bonn - Best of You',
     },
     categoryBadge: 'Hyaluron',
     title: 'Hyaluron Behandlungen in Bonn',
@@ -387,7 +387,7 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
   },
   introduction: {
     title: 'Über Hyaluron Behandlungen',
-    text: 'Sie wünschen sich natürlich volle Lippen, definierte Gesichtskonturen oder eine sanfte Verjüngung? Hyaluronsäure ist der Goldstandard für natürliche Volumenaufbau und Gesichtsverjüngung. Bei Best of You Ästhetik verwenden wir ausschließlich hochwertige, zertifizierte Hyaluronsäure-Präparate für optimale und natürliche Ergebnisse.',
+    text: 'Sie wünschen sich natürlich volle Lippen, definierte Gesichtskonturen oder eine sanfte Verjüngung? Hyaluronsäure ist der Goldstandard für natürliche Volumenaufbau und Gesichtsverjüngung. Bei Best of You verwenden wir ausschließlich hochwertige, zertifizierte Hyaluronsäure-Präparate für optimale und natürliche Ergebnisse.',
   },
   infoSections: [
     {
@@ -398,7 +398,7 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Welche Behandlungen sind möglich?',
       content:
-        'Hyaluronsäure eignet sich für vielfältige Behandlungen im Gesichtsbereich. Bei Best of You Ästhetik beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
+        'Hyaluronsäure eignet sich für vielfältige Behandlungen im Gesichtsbereich. Bei Best of You beraten wir Sie individuell zu den für Sie geeigneten Behandlungsmöglichkeiten.',
       botoxTreatments: [
         {
           key: 'lippenaufspritzen',
@@ -468,12 +468,12 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Sicherheit und Qualität',
       content:
-        'Bei Best of You Ästhetik verwenden wir ausschließlich zertifizierte, hochwertige Hyaluronsäure-Präparate. Unsere erfahrenen Ärzte führen alle Behandlungen mit höchster Präzision und Sicherheit durch. Mögliche Nebenwirkungen sind minimal und klingen schnell ab.',
+        'Bei Best of You verwenden wir ausschließlich zertifizierte, hochwertige Hyaluronsäure-Präparate. Unsere erfahrenen Ärzte führen alle Behandlungen mit höchster Präzision und Sicherheit durch. Mögliche Nebenwirkungen sind minimal und klingen schnell ab.',
     },
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für eine Hyaluron-Behandlung beginnen bei 180 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für eine Hyaluron-Behandlung beginnen bei 180 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -483,7 +483,7 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
   heroSection: {
     image: {
       src: '/behandlungen/anti-aging/anti-aging.webp',
-      alt: 'Anti-Aging treatment in Bonn - Best of You Ästhetik',
+      alt: 'Anti-Aging treatment in Bonn - Best of You',
     },
     categoryBadge: 'Anti-Aging',
     title: 'Anti-Aging Behandlungen in Bonn',
@@ -501,7 +501,7 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
   },
   introduction: {
     title: 'Über Anti-Aging Behandlungen',
-    text: 'Zeitlos schön und natürlich verjüngt – das ist Ihr Wunsch? Unsere ganzheitlichen Anti-Aging Behandlungen bei Best of You Ästhetik kombinieren bewährte Methoden mit modernster Technologie. Wir behandeln nicht nur Symptome, sondern arbeiten an der Ursache des Alterungsprozesses für nachhaltige, natürliche Ergebnisse.',
+    text: 'Zeitlos schön und natürlich verjüngt – das ist Ihr Wunsch? Unsere ganzheitlichen Anti-Aging Behandlungen bei Best of You kombinieren bewährte Methoden mit modernster Technologie. Wir behandeln nicht nur Symptome, sondern arbeiten an der Ursache des Alterungsprozesses für nachhaltige, natürliche Ergebnisse.',
   },
   infoSections: [
     {
@@ -512,7 +512,7 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Welche Behandlungen bieten wir an?',
       content:
-        'Unser umfassendes Anti-Aging Programm bei Best of You Ästhetik umfasst verschiedene Behandlungsansätze, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
+        'Unser umfassendes Anti-Aging Programm bei Best of You umfasst verschiedene Behandlungsansätze, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
       botoxTreatments: [
         {
           key: 'dekolleteverjuengung',
@@ -555,12 +555,12 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Ganzheitlicher Ansatz',
       content:
-        'Bei Best of You Ästhetik verfolgen wir einen ganzheitlichen Anti-Aging Ansatz. Neben ästhetischen Behandlungen beraten wir Sie auch zu Lebensstil, Ernährung und Hautpflege für optimale und nachhaltige Ergebnisse.',
+        'Bei Best of You verfolgen wir einen ganzheitlichen Anti-Aging Ansatz. Neben ästhetischen Behandlungen beraten wir Sie auch zu Lebensstil, Ernährung und Hautpflege für optimale und nachhaltige Ergebnisse.',
     },
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für Anti-Aging Behandlungen beginnen bei 150 € und richten sich nach dem individuellen Behandlungsplan. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für Anti-Aging Behandlungen beginnen bei 150 € und richten sich nach dem individuellen Behandlungsplan. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -570,7 +570,7 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
   heroSection: {
     image: {
       src: '/behandlungen/biostimulatoren/biostimulatoren.webp',
-      alt: 'Biostimulatoren treatment in Bonn - Best of You Ästhetik',
+      alt: 'Biostimulatoren treatment in Bonn - Best of You',
     },
     categoryBadge: 'Biostimulatoren',
     title: 'Biostimulatoren Behandlungen in Bonn',
@@ -588,7 +588,7 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
   },
   introduction: {
     title: 'Über Biostimulatoren Behandlungen',
-    text: 'Natürliche Verjüngung durch körpereigene Prozesse – das ist das Prinzip der Biostimulatoren. Diese innovativen Präparate aktivieren die natürliche Kollagenproduktion und sorgen für nachhaltige, natürliche Ergebnisse. Bei Best of You Ästhetik setzen wir auf bewährte und moderne Biostimulatoren für optimale Hautverjüngung.',
+    text: 'Natürliche Verjüngung durch körpereigene Prozesse – das ist das Prinzip der Biostimulatoren. Diese innovativen Präparate aktivieren die natürliche Kollagenproduktion und sorgen für nachhaltige, natürliche Ergebnisse. Bei Best of You setzen wir auf bewährte und moderne Biostimulatoren für optimale Hautverjüngung.',
   },
   infoSections: [
     {
@@ -599,7 +599,7 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Welche Biostimulatoren bieten wir an?',
       content:
-        'Bei Best of You Ästhetik verwenden wir verschiedene bewährte Biostimulatoren, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
+        'Bei Best of You verwenden wir verschiedene bewährte Biostimulatoren, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
       botoxTreatments: [
         {
           key: 'polynukleotide',
@@ -636,12 +636,12 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Vorteile der Biostimulatoren',
       content:
-        'Biostimulatoren bieten den Vorteil einer natürlichen, nachhaltigen Verjüngung ohne Fremdkörper. Die Ergebnisse entwickeln sich allmählich und wirken natürlich. Bei Best of You Ästhetik beraten wir Sie umfassend über die für Sie geeigneten Biostimulatoren.',
+        'Biostimulatoren bieten den Vorteil einer natürlichen, nachhaltigen Verjüngung ohne Fremdkörper. Die Ergebnisse entwickeln sich allmählich und wirken natürlich. Bei Best of You beraten wir Sie umfassend über die für Sie geeigneten Biostimulatoren.',
     },
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für Biostimulatoren-Behandlungen beginnen bei 200 € und richten sich nach dem gewählten Präparat und Behandlungsbereich. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für Biostimulatoren-Behandlungen beginnen bei 200 € und richten sich nach dem gewählten Präparat und Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -651,7 +651,7 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
   heroSection: {
     image: {
       src: '/behandlungen/bodyshaping/bodyshaping.webp',
-      alt: 'Bodyshaping treatment in Bonn - Best of You Ästhetik',
+      alt: 'Bodyshaping treatment in Bonn - Best of You',
     },
     categoryBadge: 'Bodyshaping',
     title: 'Bodyshaping Behandlungen in Bonn',
@@ -669,7 +669,7 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
   },
   introduction: {
     title: 'Über Bodyshaping Behandlungen',
-    text: 'Ihr Traumkörper ohne Operation – das ist möglich! Unsere innovativen Bodyshaping Behandlungen bei Best of You Ästhetik helfen Ihnen dabei, Problemzonen zu reduzieren und Ihre natürliche Silhouette zu optimieren. Mit modernsten, schonenden Methoden erreichen Sie nachhaltige Ergebnisse für mehr Selbstvertrauen und Wohlbefinden.',
+    text: 'Ihr Traumkörper ohne Operation – das ist möglich! Unsere innovativen Bodyshaping Behandlungen bei Best of You helfen Ihnen dabei, Problemzonen zu reduzieren und Ihre natürliche Silhouette zu optimieren. Mit modernsten, schonenden Methoden erreichen Sie nachhaltige Ergebnisse für mehr Selbstvertrauen und Wohlbefinden.',
   },
   infoSections: [
     {
@@ -680,7 +680,7 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Welche Bodyshaping Behandlungen bieten wir an?',
       content:
-        'Bei Best of You Ästhetik bieten wir verschiedene bewährte Bodyshaping Methoden, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
+        'Bei Best of You bieten wir verschiedene bewährte Bodyshaping Methoden, die individuell auf Ihre Bedürfnisse abgestimmt werden.',
       botoxTreatments: [
         {
           key: 'abnehmespritze',
@@ -702,12 +702,12 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Individuelle Beratung und Behandlung',
       content:
-        'Jeder Körper ist einzigartig. Bei Best of You Ästhetik erstellen wir für Sie einen individuellen Behandlungsplan, der optimal auf Ihre Bedürfnisse und Ziele abgestimmt ist. Wir beraten Sie umfassend über alle Möglichkeiten und begleiten Sie auf Ihrem Weg zu mehr Wohlbefinden.',
+        'Jeder Körper ist einzigartig. Bei Best of You erstellen wir für Sie einen individuellen Behandlungsplan, der optimal auf Ihre Bedürfnisse und Ziele abgestimmt ist. Wir beraten Sie umfassend über alle Möglichkeiten und begleiten Sie auf Ihrem Weg zu mehr Wohlbefinden.',
     },
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für Bodyshaping Behandlungen beginnen bei 250 € und richten sich nach der gewählten Methode und dem Behandlungsbereich. Bei Best of You Ästhetik erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für Bodyshaping Behandlungen beginnen bei 250 € und richten sich nach der gewählten Methode und dem Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -756,7 +756,7 @@ export const behandlungenPageData: BehandlungenPageData = {
       imagePosition: 'right',
       title: 'Körperbehandlungen',
       description:
-        'Jeder kennt Problemzonen am Körper. Kleine Fettansammlungen und nachlassende Hautspannung können zu einer emotionalen Belastung werden, wenn Betroffene sich nicht mehr wohl in ihrer Haut fühlen und an Selbstvertrauen verlieren. Besonders belastend kann auch übermäßiges Schwitzen sein – unangenehme Gerüche und durchgeschwitzte Kleidung führen oft zu sozialem Rückzug. Bei Best of You Ästhetik eliminieren wir mit der Fett-weg-Spritze Ihre Problemzonen und behandeln überaktive Schweißdrüsen mit Botox® – für ein völlig neues Körpergefühl und mehr Lebensqualität.',
+        'Jeder kennt Problemzonen am Körper. Kleine Fettansammlungen und nachlassende Hautspannung können zu einer emotionalen Belastung werden, wenn Betroffene sich nicht mehr wohl in ihrer Haut fühlen und an Selbstvertrauen verlieren. Besonders belastend kann auch übermäßiges Schwitzen sein – unangenehme Gerüche und durchgeschwitzte Kleidung führen oft zu sozialem Rückzug. Bei Best of You eliminieren wir mit der Fett-weg-Spritze Ihre Problemzonen und behandeln überaktive Schweißdrüsen mit Botox® – für ein völlig neues Körpergefühl und mehr Lebensqualität.',
       button: {
         text: 'KÖRPERBEHANDLUNGEN',
         href: '/{lang}/behandlungen/koerperbehandlungen',
@@ -770,7 +770,7 @@ export const behandlungenPageData: BehandlungenPageData = {
       imagePosition: 'left',
       title: 'Beratung',
       description:
-        'Sie interessieren sich für eine unserer Behandlungen? Unsere erfahrenen Fachärzte nehmen sich gerne Zeit für Ihre persönlichen Anliegen und beantworten alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre Zufriedenheit steht für uns an oberster Stelle, weshalb unsere Spezialisten individuell auf Ihre Wünsche und Bedürfnisse eingehen. Vereinbaren Sie noch heute einen Beratungstermin in unserer Praxis – wir freuen uns darauf, Sie kennenzulernen und gemeinsam den besten Weg für Sie zu finden.',
+        'Sie interessieren sich für eine unserer Behandlungen? Unsere erfahrenen ÄrztenInnen nehmen sich gerne Zeit für Ihre persönlichen Anliegen und beantworten alle Fragen zu unseren Behandlungsmöglichkeiten. Ihre Zufriedenheit steht für uns an oberster Stelle, weshalb unsere Spezialisten individuell auf Ihre Wünsche und Bedürfnisse eingehen. Vereinbaren Sie noch heute einen Beratungstermin in unserer Praxis für ästhetische Medizin – wir freuen uns darauf, Sie kennenzulernen und gemeinsam den besten Weg für Sie zu finden.',
       button: {
         text: 'BERATUNG ANFRAGEN',
         href: '/{lang}/kontakt?source=behandlungen',
