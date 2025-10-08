@@ -209,7 +209,7 @@ export const homePageData: HomePageData = {
     title: 'Persönliche Beratung',
     description:
       'Haben Sie Fragen zu unseren Behandlungen? Wir beraten Sie gerne persönlich und individuell. Unsere unverbindliche Beratung gibt Ihnen die Möglichkeit, sich umfassend zu informieren, ohne sich festlegen zu müssen.',
-    ctaText: 'Beratung anfragen - Bald auch Online-Terminbuchung',
+    ctaText: 'Beratung anfragen',
     ctaHref: '/kontakt?source=home',
   },
 };
