@@ -168,6 +168,7 @@ export default function ContactForm({ lang, title, id }: ContactFormProps) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          formType: 'contact',
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),

@@ -280,6 +280,7 @@ export default function VipSubscribeForm({
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          formType: 'vip',
           name: name.trim(),
           email: email.trim(),
           comment: comment ? comment.trim() : '',

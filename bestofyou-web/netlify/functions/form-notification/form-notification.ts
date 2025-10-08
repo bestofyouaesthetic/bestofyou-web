@@ -16,7 +16,19 @@ export const handler: Handler = async event => {
   try {
     // Parse the form data
     const formData = JSON.parse(event.body || '{}');
-    const { name, email, comment = '', lang = 'de', sourcePath = '' } = formData;
+    const {
+      formType = 'vip',
+      name,
+      email,
+      comment = '',
+      phone = '',
+      message = '',
+      lang = 'de',
+      sourcePath = '',
+      sourceButton = '',
+      referrer = '',
+      timestamp = '',
+    } = formData;
 
     // Ensure we have required data
     if (!email || !name) {
@@ -29,10 +41,46 @@ export const handler: Handler = async event => {
     // Get the GbR notification email from environment variables
     const notificationEmail = process.env.GBR_NOTIFICATION_EMAIL || 'info@bestofyou-aesthetic.de';
 
-    // Create notification email content
-    const notificationSubject = `New VIP Subscription - ${name}`;
+    // Create different email content based on form type
+    const isContactForm = formType === 'contact';
+    const notificationSubject = isContactForm
+      ? `New Contact Form Message - ${name}`
+      : `New VIP Subscription - ${name}`;
 
-    const notificationHtml = `
+    const notificationHtml = isContactForm
+      ? `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2 style="color: #333;">New Contact Form Message</h2>
+        
+        <div style="background: #f8f8f8; padding: 20px; border-radius: 5px; margin: 20px 0;">
+          <h3 style="color: #555; margin-top: 0;">Contact Details:</h3>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
+          <p><strong>Language:</strong> ${lang.toUpperCase()}</p>
+          ${sourcePath ? `<p><strong>Source Page:</strong> ${sourcePath}</p>` : ''}
+          ${sourceButton ? `<p><strong>Source Button:</strong> ${sourceButton}</p>` : ''}
+          ${referrer ? `<p><strong>Referrer:</strong> ${referrer}</p>` : ''}
+          <p><strong>Submission Time:</strong> ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}</p>
+        </div>
+        
+        ${
+          message
+            ? `
+          <div style="background: #fff; border-left: 4px solid #C7B78B; padding: 15px; margin: 20px 0;">
+            <h3 style="color: #555; margin-top: 0;">Message:</h3>
+            <p style="white-space: pre-wrap;">${message}</p>
+          </div>
+        `
+            : ''
+        }
+        
+        <p style="font-size: 12px; color: #777;">
+          This is an automated notification from the Best of You website contact form.
+        </p>
+      </div>
+    `
+      : `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #333;">New VIP Subscription Received</h2>
         
@@ -54,7 +102,28 @@ export const handler: Handler = async event => {
       </div>
     `;
 
-    const notificationText = `
+    const notificationText = isContactForm
+      ? `
+      NEW CONTACT FORM MESSAGE
+      ========================
+
+      Contact Details:
+      ----------------
+      Name: ${name}
+      Email: ${email}
+      ${phone ? `Phone: ${phone}` : ''}
+      Language: ${lang.toUpperCase()}
+      ${sourcePath ? `Source Page: ${sourcePath}` : ''}
+      ${sourceButton ? `Source Button: ${sourceButton}` : ''}
+      ${referrer ? `Referrer: ${referrer}` : ''}
+      Submission Time: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}
+
+      ${message ? `Message:\n${message}\n` : ''}
+
+      ---
+      This is an automated notification from the Best of You website contact form.
+    `
+      : `
       NEW VIP SUBSCRIPTION RECEIVED
       =============================
 
@@ -73,7 +142,7 @@ export const handler: Handler = async event => {
       This is an automated notification from the Best of You website.
     `;
 
-    console.log('Sending notification email with data:', { name, email, lang, sourcePath });
+    console.log('Sending notification email:', { formType, name, email, lang, sourcePath });
 
     // Send notification email to GbR team
     const response = await resend.emails.send({
