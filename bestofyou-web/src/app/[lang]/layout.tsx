@@ -17,19 +17,21 @@ export const generateStaticParams = async () => {
 // Metadata for each language
 const metadataByLang = {
   ar: {
-    title: 'Best of You - قريباً',
+    title: 'Best of You - الطب التجميلي في بون | بوتوكس وحمض الهيالورونيك',
     description:
-      'نحن قريباً! Best of You للتجميل - الطب التجميلي في بون. خدمات طبية تجميلية مقدمة من أطباء تجميل مع استشارة مسبقة. تابعونا لمعرفة المزيد عن خدماتنا القادمة.',
+      'Best of You - الطب التجميلي في بون. علاجات طبية تجميلية احترافية بالبوتوكس® وحمض الهيالورونيك. نتائج طبيعية من أطباء ذوي خبرة.',
     keywords: [
-      'قريباً',
+      'الطب التجميلي بون',
       'Best of You بون',
-      'الطب التجميلي',
+      'بوتوكس بون',
+      'حمض الهيالورونيك بون',
+      'علاجات طبية تجميلية',
       'أطباء تجميل',
-      'استشارة طبية',
-      'طب التجميل الترميمي',
-      'علاجات تجميلية',
+      'بوتوكس®',
+      'علاج التجاعيد',
+      'طب التجميل',
     ],
-    siteName: 'Best of You - قريباً',
+    siteName: 'Best of You - الطب التجميلي',
     locale: 'ar_SA',
   },
   de: {
@@ -57,19 +59,22 @@ const metadataByLang = {
     locale: 'de_DE',
   },
   en: {
-    title: 'Best of You - Coming Soon',
+    title: 'Best of You Aesthetics Bonn | Botox & Hyaluronic Acid',
     description:
-      'Coming soon! Best of You Aesthetics - Aesthetics Medicine in Bonn. Professional treatments by licensed physicians with prior consultation. Stay tuned for more information about our upcoming services.',
+      'Best of You - Aesthetics in Bonn. Professional medical-aesthetic treatments with Botox® and hyaluronic acid. Natural results by experienced physicians.',
     keywords: [
-      'Coming Soon',
+      'Aesthetics Bonn',
       'Best of You Bonn',
-      'Aesthetics Medicine',
+      'Botox Bonn',
+      'Hyaluronic Acid Bonn',
+      'Medical-Aesthetic Treatments',
+      'Aesthetic Medicine',
       'Licensed Physicians',
-      'Medical Consultation',
-      'Aesthetics Treatments',
-      'Medical Aesthetics',
+      'Botox® Treatment',
+      'Wrinkle Treatment',
+      'Dermal Fillers',
     ],
-    siteName: 'Best of You - Coming Soon',
+    siteName: 'Best of You Aesthetics',
     locale: 'en_US',
   },
 } as const;
@@ -137,16 +142,6 @@ export async function generateMetadata({
     other: {
       'application-name': siteName,
       'mobile-web-app-capable': 'yes',
-      // Additional Open Graph tags
-      'og:image:width': '1200',
-      'og:image:height': '630',
-      'og:image:alt': meta.title,
-      // WhatsApp specific
-      'og:image:secure_url': imageUrl,
-      'og:image:type': 'image/png',
-      'og:image': imageUrl, // Some platforms need this duplicate
-      // Twitter Card alt text
-      'twitter:image:alt': meta.title,
     },
     icons: {
       // Main favicon
