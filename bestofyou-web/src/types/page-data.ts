@@ -728,7 +728,7 @@ export const behandlungenPageData: BehandlungenPageData = {
       imagePosition: 'right',
       title: 'Faltenbehandlungen',
       description:
-        'Unsere Haut durchläuft im Laufe des Lebens natürliche Veränderungen. Mit zunehmendem Alter entstehen Falten durch Gesichtsmimik, nachlassende Hautfeuchtigkeit oder äußere Umwelteinflüsse. Bei Best of You Ästhetik behandeln wir Zornesfalten, Krähenfüße, Stirnfalten und Augenringe mit modernsten Methoden. Wir bieten Ihnen umfassende Lösungen, um Ihre Gesichtshaut und das Dekolleté wieder straff und jugendlich wirken zu lassen.',
+        'Unsere Haut durchläuft im Laufe des Lebens natürliche Veränderungen. Mit zunehmendem Alter entstehen Falten durch Gesichtsmimik, nachlassende Hautfeuchtigkeit oder äußere Umwelteinflüsse. Bei Best of You behandeln wir Zornesfalten, Krähenfüße, Stirnfalten und Augenringe mit modernsten Methoden. Wir bieten Ihnen umfassende Lösungen, um Ihre Gesichtshaut und das Dekolleté wieder straff und jugendlich wirken zu lassen.',
       button: {
         text: 'FALTENBEHANDLUNGEN',
         href: '/{lang}/behandlungen/faltenbehandlungen',
