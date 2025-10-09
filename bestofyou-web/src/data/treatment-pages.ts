@@ -1097,9 +1097,9 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Botox®-Behandlung',
       items: [
         {
-          title: 'Wie lange hält die Wirkung an?',
+          title: 'Wie oft muss die Behandlung wiederholt werden?',
           content:
-            'Die Wirkung von Botox® bei der Migräne-Behandlung hält in der Regel 12 Wochen an. Die Behandlung wird alle 12 Wochen wiederholt, um die optimale Wirkung zu erhalten.',
+            'Die Behandlungssitzungen sollten anfangs der Therapie 2-3 Mal wiederholt werden, dann können sie nach Bedarf erneuert werden.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
@@ -1166,21 +1166,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     benefits: {
       title: 'Vorteile unserer professionellen Migränebehandlung',
-      text: 'Unsere professionelle Migränebehandlung bietet zahlreiche Vorteile: Sie reduziert die Migräneanfälle um bis zu 50% und verbessert die Lebensqualität erheblich. Die Behandlung erfolgt nach evidenzbasierten Protokollen und ist von den Krankenkassen anerkannt. Sie ist minimal-invasiv und erfordert keine Ausfallzeit.',
+      text: 'Unsere professionelle Migränebehandlung bietet zahlreiche Vorteile: Sie reduziert die Migräneanfälle um bis zu 50% und verbessert die Lebensqualität erheblich. Die Behandlung erfolgt nach evidenzbasierten Protokollen. Sie ist minimal-invasiv und erfordert keine Ausfallzeit.',
     },
     faq: {
       title: 'Häufige Fragen zur professionellen Migränebehandlung',
       subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Botox®-Behandlung',
       items: [
         {
-          title: 'Wird die Behandlung von der Krankenkasse übernommen?',
-          content:
-            'Ja, bei chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) wird die Behandlung von den meisten Krankenkassen übernommen. Wir beraten Sie gerne über die Kostenübernahme.',
-        },
-        {
           title: 'Wie oft muss die Behandlung wiederholt werden?',
           content:
-            'Die Behandlung wird alle 12 Wochen wiederholt, um die optimale Wirkung zu erhalten. Die meisten Patienten benötigen 2-3 Behandlungen, bevor die volle Wirkung eintritt.',
+            'Die Behandlungssitzungen sollten anfangs der Therapie 2-3 Mal wiederholt werden, dann können sie nach Bedarf erneuert werden.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
