@@ -234,7 +234,11 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
       },
       { label: 'Behandlungsdauer', value: 'circa 10 bis 20 Minuten' },
       { label: 'Betäubung', value: 'keine oder lokale Betäubungscreme' },
-      { label: 'Nachsorge', value: 'kein Sonnenbaden, Solarium oder Sauna direkt danach · erste 24h keinen Sport oder starke Anstrengung' },
+      {
+        label: 'Nachsorge',
+        value:
+          'kein Sonnenbaden, Solarium oder Sauna direkt danach · erste 24h keinen Sport oder starke Anstrengung',
+      },
       { label: 'Gesellschaftsfähigkeit', value: 'meist direkt wieder gegeben' },
       { label: 'Kosten', value: 'ab 120 € / Zone' },
     ],
