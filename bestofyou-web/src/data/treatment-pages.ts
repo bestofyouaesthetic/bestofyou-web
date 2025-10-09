@@ -88,7 +88,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     benefits: {
       title: 'Vorteile der Botox® Stirnfalten-Behandlung',
-      text: 'Die Botox®-Behandlung bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung ist sehr präzise und zielgerichtet, sodass nur die gewünschten Muskeln entspannt werden. Die Ergebnisse sind natürlich und harmonisch, ohne das typische "gefrorene" Aussehen. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
+      text: 'Die Botox®-Behandlung bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung ist sehr präzise und zielgerichtet, sodass nur die gewünschten Muskeln entspannt werden. Die Ergebnisse sind natürlich und harmonisch, ohne das typische "gefrorene" Aussehen. Außerdem können durch diese Behandlung unspezifische frontale Kopfspannungen/Kopfschmerzen reduziert werden. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
     },
     faq: {
       title: 'Häufige Fragen zur Stirnfalten-Behandlung',
@@ -112,7 +112,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Kopfschmerzen kommen. Wir beraten Sie ausführlich über alle möglichen Risiken.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. Wir beraten Sie ausführlich über alle möglichen Risiken.',
         },
         {
           title: 'Kann ich nach der Behandlung normal arbeiten?',
@@ -198,7 +198,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Kopfschmerzen kommen. Bei der Augenpartie ist besondere Vorsicht geboten - wir beraten Sie ausführlich über alle möglichen Risiken.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. Bei der Augenpartie ist besondere Vorsicht geboten - wir beraten Sie ausführlich über alle möglichen Risiken.',
         },
         {
           title: 'Kann ich nach der Behandlung normal arbeiten?',
@@ -339,7 +339,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     benefits: {
       title: 'Vorteile der Botox® Zornesfalten-Behandlung',
-      text: 'Die Botox®-Behandlung bei Zornesfalten bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen freundlicheren, entspannteren Gesichtsausdruck ohne das typische "gefrorene" Aussehen. Die Ergebnisse sind natürlich und harmonisch. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
+      text: 'Die Botox®-Behandlung bei Zornesfalten bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen freundlicheren, entspannteren Gesichtsausdruck ohne das typische "gefrorene" Aussehen. Außerdem können durch diese Behandlung unspezifische frontale Kopfspannungen/Kopfschmerzen reduziert werden. Die Ergebnisse sind natürlich und harmonisch. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
     },
     faq: {
       title: 'Häufige Fragen zur Zornesfalten-Behandlung',
@@ -368,7 +368,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Kopfschmerzen kommen. Wir beraten Sie ausführlich über alle möglichen Risiken.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse an der Einstichstelle, die jedoch schnell abklingen. Wir beraten Sie ausführlich über alle möglichen Risiken.',
         },
       ],
     },
@@ -551,7 +551,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox® Gesichtsverschmälerung?',
-      text: 'Bei der Gesichtsverschmälerung wird Botox® gezielt in die Kaumuskulatur (Masseter) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch sie sich allmählich zurückbilden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar, die volle Wirkung entfaltet sich nach 2-3 Monaten.',
+      text: 'Bei der Gesichtsverschmälerung wird Botox® gezielt in die Kaumuskulatur (Masseter/Temporalregion) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch sie sich allmählich zurückbilden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -818,7 +818,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen.',
         },
       ],
     },
@@ -925,7 +925,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox® Masseter-Behandlung?',
-      text: 'Bei der Masseter-Behandlung wird Botox® gezielt in die Kaumuskulatur (Masseter) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch sie sich allmählich zurückbilden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 4-6 Wochen sichtbar, die volle Wirkung entfaltet sich nach 2-3 Monaten.',
+      text: 'Bei der Masseter-Behandlung wird Botox® gezielt in die Kaumuskulatur (Masseter/Temporalregion) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch sie sich allmählich zurückbilden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -1072,7 +1072,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was ist eine Migräne-Behandlung?',
-      text: 'Die Botox®-Behandlung bei Migräne ist eine bewährte Methode zur Vorbeugung von chronischen Migräneanfällen. Diese Behandlung wird bei Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) angewendet und kann die Häufigkeit und Intensität der Anfälle erheblich reduzieren. Das Ergebnis ist eine deutliche Verbesserung der Lebensqualität.',
+      text: 'Die Botox®-Behandlung bei Migräne ist eine bewährte Methode zur Vorbeugung von chronischen Migräneanfällen und chronischen Spannungskopfschmerzen. Die Behandlung kann die Häufigkeit und Intensität der Anfälle erheblich reduzieren und verbessert die Lebensqualität deutlich.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox® Migräne-Behandlung?',
@@ -1109,12 +1109,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Für wen eignet sich die Behandlung?',
           content:
-            'Die Behandlung eignet sich für Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat). Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
+            'Die Behandlung eignet sich für Patienten mit chronischer Migräne und chronischen Spannungskopfschmerzen. Wir beraten Sie individuell über die besten Behandlungsmöglichkeiten.',
         },
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Rötungen oder Schwellungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
+            'Mögliche Nebenwirkungen sind leichte Rötungen oder Schwellungen an der Einstichstelle, die jedoch schnell abklingen.',
         },
       ],
     },
@@ -1185,7 +1185,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Für wen eignet sich die Behandlung?',
           content:
-            'Die Behandlung eignet sich für Patienten mit chronischer Migräne (15 oder mehr Kopfschmerztage pro Monat) und chronischen Spannungskopfschmerzen. Wir führen eine ausführliche Anamnese durch.',
+            'Die Behandlung eignet sich für Patienten mit chronischer Migräne und chronischen Spannungskopfschmerzen. Wir führen eine ausführliche Anamnese durch.',
         },
       ],
     },
@@ -1337,7 +1337,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie stark kann die Nasenspitze angehoben werden?',
           content:
-            'Die Anhebung ist subtil und natürlich. Wir können die Nasenspitze um 2-4mm anheben, was für ein harmonischeres Profil sorgt, ohne unnatürlich zu wirken.',
+            'Die Anhebung ist subtil und natürlich. Wir können die Nasenspitze um wenige Millimeter anheben, was für ein harmonischeres Profil sorgt, ohne unnatürlich zu wirken.',
         },
       ],
     },
@@ -1358,7 +1358,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
 
   'botox-schwitzenbehandlung': {
     hero: {
-      title: 'Schwitzenbehandlung mit Botox®',
+      title: 'Schwitzenbehandlung (Hyperhidrose-Behandlung) mit Botox®',
       description: 'Effektive Behandlung von übermäßigem Schwitzen für mehr Komfort in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
@@ -1369,12 +1369,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
     overview: {
-      title: 'Was ist eine Schwitzenbehandlung?',
+      title: 'Was ist eine Schwitzenbehandlung (Hyperhidrose-Behandlung)?',
       text: 'Botox® ist eine wirksame Methode zur Behandlung von übermäßigem Schwitzen (Hyperhidrose). Durch die gezielte Blockierung der Schweißdrüsen in den betroffenen Bereichen – z. B. Achseln, Händen oder Füßen – wird die Schweißproduktion deutlich reduziert. Die Behandlung ist schnell, effektiv und sorgt für ein langanhaltendes Gefühl von Frische und Sicherheit im Alltag.',
     },
     howItWorks: {
-      title: 'Wie funktioniert die Botox® Schwitzenbehandlung?',
-      text: 'Bei der Schwitzenbehandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
+      title: 'Wie funktioniert die Botox® Schwitzenbehandlung (Hyperhidrose-Behandlung)?',
+      text: 'Bei der Schwitzenbehandlung (Hyperhidrose-Behandlung) wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -1388,17 +1388,17 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       kosten: 'ab 350 €',
     },
     benefits: {
-      title: 'Vorteile der Botox® Schwitzenbehandlung',
-      text: 'Die Botox® Schwitzenbehandlung bietet zahlreiche Vorteile: Sie reduziert die Schweißproduktion um bis zu 90% und verbessert die Lebensqualität erheblich. Die Behandlung ist minimal-invasiv und erfordert keine Ausfallzeit. Sie ist besonders effektiv bei verschiedenen Körperbereichen. Die Wirkung hält 6-12 Monate an und kann bei Bedarf wiederholt werden.',
+      title: 'Vorteile der Botox® Schwitzenbehandlung (Hyperhidrose-Behandlung)',
+      text: 'Die Botox® Schwitzenbehandlung (Hyperhidrose-Behandlung) bietet zahlreiche Vorteile: Sie reduziert die Schweißproduktion um bis zu 90% und verbessert die Lebensqualität erheblich. Die Behandlung ist minimal-invasiv und erfordert keine Ausfallzeit. Sie ist besonders effektiv bei verschiedenen Körperbereichen. Die Wirkung hält 6-12 Monate an und kann bei Bedarf wiederholt werden.',
     },
     faq: {
-      title: 'Häufige Fragen zur Schwitzenbehandlung',
+      title: 'Häufige Fragen zur Schwitzenbehandlung (Hyperhidrose-Behandlung)',
       subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Botox®-Behandlung',
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
           content:
-            'Die Wirkung von Botox® bei der Schwitzenbehandlung hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Lebensstil ab.',
+            'Die Wirkung von Botox® bei der Schwitzenbehandlung (Hyperhidrose-Behandlung) hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Stoffwechsel und Lebensstil ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
@@ -1413,12 +1413,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. In seltenen Fällen kann es zu temporären Muskelschwächen kommen.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen.',
         },
       ],
     },
     cta: {
-      title: 'Bereit für Ihre Schwitzenbehandlung?',
+      title: 'Bereit für Ihre Schwitzenbehandlung (Hyperhidrose-Behandlung)?',
       description:
         'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für mehr Komfort.',
       primaryButton: {
@@ -1434,7 +1434,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
 
   'botox-zaehneknirschenbehandlung': {
     hero: {
-      title: 'Zähneknirschen mit Botox® behandeln',
+      title: 'Zähneknirschen (Bruxismus) mit Botox® behandeln',
       description:
         'Effektive Behandlung von Zähneknirschen für gesunde Zähne und entspannte Kiefermuskulatur in Bonn',
       categoryBadge: 'botox',
@@ -1446,12 +1446,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
     overview: {
-      title: 'Was ist Zähneknirschen?',
-      text: 'Zähneknirschen (Bruxismus) ist ein unbewusster Vorgang, bei dem die Zähne aufeinander gepresst oder gerieben werden. Dies kann zu Zahnschäden, Kopfschmerzen und Kiefergelenksbeschwerden führen. Eine gezielte Botox®-Behandlung kann die Kaumuskulatur entspannen und die Symptome des Zähneknirschens deutlich reduzieren.',
+      title: 'Was ist Zähneknirschen (Bruxismus)?',
+      text: 'Zähneknirschen (Bruxismus) ist ein unbewusster Vorgang, bei dem die Zähne aufeinander gepresst oder gerieben werden. Vielen Menschen ist dies nicht bewusst oder sie nehmen es gar nicht wahr, weil es meistens nachts während des Schlafens auftritt. Dies kann zu Zahnschäden, Kopfschmerzen und Kiefergelenksbeschwerden führen. Eine gezielte Botox®-Behandlung kann die Kaumuskulatur entspannen und die Symptome des Zähneknirschens deutlich reduzieren.',
     },
     howItWorks: {
-      title: 'Wie funktioniert die Botox® Zähneknirschen-Behandlung?',
-      text: 'Bei der Zähneknirschen-Behandlung wird Botox® gezielt in die Kaumuskulatur (Masseter) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch die Kraft beim Zähneknirschen reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar, die volle Wirkung entfaltet sich nach 4-6 Wochen.',
+      title: 'Wie funktioniert die Botox® Zähneknirschen-Behandlung (Bruxismus-Behandlung)?',
+      text: 'Bei der Zähneknirschen-Behandlung (Bruxismus-Behandlung) wird Botox® gezielt in die Kaumuskulatur (Masseter/Temporalregion) injiziert. Das Botulinumtoxin entspannt diese Muskeln, wodurch die Kraft beim Zähneknirschen reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -1465,17 +1465,17 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       kosten: 'ab 350 €',
     },
     benefits: {
-      title: 'Vorteile der Botox® Zähneknirschen-Behandlung',
-      text: 'Die Botox® Zähneknirschen-Behandlung bietet zahlreiche Vorteile: Sie reduziert die Kraft beim Zähneknirschen erheblich und schützt die Zähne vor weiteren Schäden. Die Behandlung lindert Kieferverspannungen und Kopfschmerzen. Sie ist minimal-invasiv und erfordert keine Ausfallzeit. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
+      title: 'Vorteile der Botox® Zähneknirschen-Behandlung (Bruxismus-Behandlung)',
+      text: 'Die Botox® Zähneknirschen-Behandlung (Bruxismus-Behandlung) bietet zahlreiche Vorteile: Sie reduziert die Kraft beim Zähneknirschen erheblich und schützt die Zähne vor weiteren Schäden. Die Behandlung lindert Kieferverspannungen und Kopfschmerzen. Sie ist minimal-invasiv und erfordert keine Ausfallzeit. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
     },
     faq: {
-      title: 'Häufige Fragen zur Zähneknirschen-Behandlung',
+      title: 'Häufige Fragen zur Zähneknirschen-Behandlung (Bruxismus-Behandlung)',
       subtitle: 'Antworten auf die wichtigsten Fragen rund um Ihre Botox®-Behandlung',
       items: [
         {
           title: 'Wie lange hält die Wirkung an?',
           content:
-            'Die Wirkung von Botox® bei der Zähneknirschen-Behandlung hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Muskelstärke und Lebensstil ab.',
+            'Die Wirkung von Botox® bei der Zähneknirschen-Behandlung (Bruxismus-Behandlung) hält in der Regel 3-6 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren wie Muskelstärke und Lebensstil ab.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
@@ -1489,13 +1489,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         },
         {
           title: 'Wann sind die ersten Ergebnisse sichtbar?',
-          content:
-            'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 4-6 Wochen, wenn sich die Muskeln vollständig entspannt haben.',
+          content: 'Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
         },
       ],
     },
     cta: {
-      title: 'Bereit für Ihre Zähneknirschen-Behandlung?',
+      title: 'Bereit für Ihre Zähneknirschen-Behandlung (Bruxismus-Behandlung)?',
       description:
         'Vereinbaren Sie jetzt Ihren unverbindlichen Beratungstermin. Unsere erfahrenen Ärzte beraten Sie individuell und erstellen ein maßgeschneidertes Behandlungskonzept für gesunde Zähne und entspannte Kiefermuskulatur.',
       primaryButton: {
