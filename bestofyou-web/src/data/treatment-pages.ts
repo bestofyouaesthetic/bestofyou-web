@@ -70,7 +70,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was sind Stirnfalten?',
-      text: 'Stirnfalten entstehen durch die wiederholte Aktivität der Muskulatur beim Stirnrunzeln und Heben der Augenbrauen. Mit zunehmendem Alter verlieren die Muskeln ihre Elastizität und die Haut bildet dauerhafte Falten. Eine Botox®-Behandlung entspannt gezielt die Muskulatur und reduziert so die Bildung neuer Falten.',
+      text: 'Stirnfalten entstehen durch die wiederholte Aktivität der Muskulatur beim Stirnrunzeln und Heben der Augenbrauen. Mit zunehmendem Alter verliert die Haut ihre Elastizität und bildet dauerhafte Falten. Eine Botox®-Behandlung entspannt gezielt die Muskulatur und reduziert so die Bildung neuer Falten.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung?',
@@ -84,7 +84,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 180€',
+      kosten: 'ab 150 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Stirnfalten-Behandlung',
@@ -151,11 +151,11 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was sind Krähenfüße?',
-      text: 'Krähenfüße sind feine Fältchen, die sich von den äußeren Augenwinkeln ausstrahlen. Sie entstehen durch die wiederholte Aktivität der Augenmuskulatur beim Lachen, Zusammenkneifen der Augen oder bei starker Sonneneinstrahlung. Mit zunehmendem Alter verlieren die Muskeln ihre Elastizität und die Haut bildet dauerhafte Falten. Eine gezielte Botox®-Behandlung entspannt die Muskulatur und reduziert so die Bildung neuer Krähenfüße.',
+      text: 'Krähenfüße sind feine Fältchen, die sich von den äußeren Augenwinkeln ausstrahlen. Sie entstehen durch die wiederholte Aktivität der Augenmuskulatur beim Lachen, Zusammenkneifen der Augen oder bei starker Sonneneinstrahlung. Mit zunehmendem Alter verliert die Haut ihre Elastizität und bildet dauerhafte Falten. Eine gezielte Botox®-Behandlung entspannt die Muskulatur und reduziert so die Bildung neuer Krähenfüße.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung bei Krähenfüßen?',
-      text: 'Bei der Krähenfüße-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur um die Augen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Besonders wichtig ist hier die präzise Dosierung, um ein natürliches Lächeln zu erhalten. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
+      text: 'Bei der Krähenfüße-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur im Bereich der Falten injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Besonders wichtig ist hier die präzise Dosierung, um ein natürliches Lächeln zu erhalten. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Krähenfüße, Lachfalten, Augenwinkelfalten, Frischer Blick',
@@ -165,7 +165,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 160€',
+      kosten: 'ab 120 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Krähenfüße-Behandlung',
@@ -335,7 +335,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 180€',
+      kosten: 'ab 190 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Zornesfalten-Behandlung',
@@ -415,7 +415,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 200€',
+      kosten: 'ab 150 €',
     },
     benefits: {
       title: 'Vorteile des Botox® Augenbrauenliftings',
@@ -490,7 +490,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 150€',
+      kosten: 'ab 120 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Bunny Lines-Behandlung',
@@ -558,14 +558,14 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Gesichtsverschmälerung, Masseter-Reduktion, elegante Gesichtsform, Kieferformung',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
+      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 320€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Gesichtsverschmälerung',
-      text: 'Die Botox® Gesichtsverschmälerung bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung schafft eine natürliche, elegante Gesichtsform ohne chirurgischen Eingriff. Die Ergebnisse sind dauerhaft und natürlich. Die Wirkung hält 6-12 Monate an und kann bei Bedarf wiederholt werden.',
+      text: 'Die Botox® Gesichtsverschmälerung bietet zahlreiche Vorteile: Sie ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung schafft eine natürliche, elegante Gesichtsform ohne chirurgischen Eingriff. Die Ergebnisse sind dauerhaft und natürlich. Die Wirkung hält 6-12 Monate an und kann bei Bedarf wiederholt werden. Ein weiterer wesentlicher Nebeneffekt dieser Behandlung ist die Reduktion der Spannungen in der craniomandibulären Einheit (Reduktion von Symptomen der craniomandibulären Dysfunktion CMD). Dabei werden Kiefergelenkbeschwerden und Bruxismus (Zähneknirschen) im Verlauf erheblich reduziert.',
     },
     faq: {
       title: 'Häufige Fragen zur Gesichtsverschmälerung',
@@ -626,18 +626,18 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung beim Gummy Smile?',
-      text: 'Bei der Gummy Smile-Behandlung wird Botox® gezielt in die Oberlippenmuskulatur injiziert. Das Botulinumtoxin entspannt die Muskeln, die die Oberlippe nach oben ziehen, wodurch weniger Zahnfleisch beim Lächeln sichtbar wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
+      text: 'Bei der Gummy Smile-Behandlung wird Botox® gezielt oberhalb der Oberlippenmuskulatur injiziert. Das Botulinumtoxin entspannt die Muskeln, die die Oberlippe nach oben ziehen, wodurch weniger Zahnfleisch beim Lächeln sichtbar wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
-        'Gummy Smile, Oberlippenkorrektur, harmonisches Lächeln, Selbstbewusstsein',
+        'Gummy Smile, Oberlippenkorrektur, harmonisches Lächeln, selbstbewusstes Lächeln',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 200€',
+      kosten: 'ab 200 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Gummy Smile-Behandlung',
@@ -788,7 +788,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 400€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Hyperhidrose-Behandlung',
@@ -863,7 +863,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 180€',
+      kosten: 'ab 200 €',
     },
     benefits: {
       title: 'Vorteile des Botox® Lip Flips',
@@ -930,10 +930,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Masseter-Reduktion, Gesichtsverschmälerung, elegante Gesichtsform, Kieferformung',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
+      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 320€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Masseter-Behandlung',
@@ -1007,7 +1007,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge: 'Kühlen, keine Hitze, Sonnenschutz, milde Pflegeprodukte',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 350€',
+      kosten: 'ab 200 €',
     },
     benefits: {
       title: 'Vorteile der Micro Botox®-Behandlung',
@@ -1081,7 +1081,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 450€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Migräne-Behandlung',
@@ -1156,7 +1156,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten, Kopfschmerztagebuch führen',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 500€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile unserer professionellen Migränebehandlung',
@@ -1233,7 +1233,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 180€',
+      kosten: 'ab 200 €',
     },
     benefits: {
       title: 'Vorteile des Botox® Mundwinkelanhebens',
@@ -1308,7 +1308,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 200€',
+      kosten: 'ab 150 €',
     },
     benefits: {
       title: 'Vorteile des Botox® Nasenspitzeanhebens',
@@ -1383,7 +1383,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 400€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Schwitzenbehandlung',
@@ -1456,10 +1456,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Zähneknirschen, Bruxismus, Kieferverspannungen, Zahnschäden, Kopfschmerzen',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
+      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
-      kosten: 'ab 350€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Zähneknirschen-Behandlung',
