@@ -4,6 +4,8 @@ import GenericHeader from '@/components/GenericHeader';
 import FullWidthSection from '@/components/FullWidthSection';
 import BookAppointmentButton from '@/components/BookAppointmentButton';
 import StructuredData from '@/components/StructuredData';
+import PricingAccordion from '@/components/PricingAccordion';
+import { pricingData } from '@/data/pricing';
 
 interface PricingPageProps {
   params: Promise<{
@@ -24,121 +26,6 @@ export async function generateMetadata({ params }: PricingPageProps) {
         'Transparente Preise für ästhetische Behandlungen. Beste Qualität zu fairen Preisen.',
     },
   };
-}
-
-interface PricingCategory {
-  title: string;
-  description: string;
-  treatments: {
-    name: string;
-    price: string;
-    description?: string;
-  }[];
-}
-
-const pricingData: PricingCategory[] = [
-  {
-    title: 'Botox® Behandlungen',
-    description:
-      'Professionelle Faltenbehandlung mit Botox® für natürliche, strahlende Ergebnisse',
-    treatments: [
-      { name: 'Stirnfalten', price: 'ab 120 €' },
-      { name: 'Zornesfalte', price: 'ab 120 €' },
-      { name: 'Krähenfüße', price: 'ab 120 €' },
-      { name: 'Augenbrauenlifting', price: 'ab 150 €' },
-      { name: 'Mundwinkel anheben', price: 'ab 120 €' },
-      { name: 'Nasenspitze anheben', price: 'ab 120 €' },
-      { name: 'Bunny Lines', price: 'ab 120 €' },
-      { name: 'Lip Flip', price: 'ab 120 €' },
-      { name: 'Micro-Botox®', price: 'ab 150 €' },
-      { name: 'Migräne Behandlung', price: 'ab 280 €' },
-      { name: 'Zähneknirschen Behandlung', price: 'ab 250 €' },
-      { name: 'Gesichtsverschmälerung', price: 'ab 250 €' },
-      { name: 'Gummy Smile', price: 'ab 120 €' },
-      { name: 'Schwitzen Behandlung', price: 'ab 350 €' },
-    ],
-  },
-  {
-    title: 'Hyaluron Behandlungen',
-    description: 'Volumengebung und Konturierung mit hochwertiger Hyaluronsäure',
-    treatments: [
-      { name: 'Lippenvergrößerung', price: 'ab 180 €' },
-      { name: 'Russian Lipps', price: 'ab 200 €' },
-      { name: 'Nasolabialfalten', price: 'ab 180 €' },
-      { name: 'Marionettenfalten', price: 'ab 180 €' },
-      { name: 'Augenringe/Tränenrinne', price: 'ab 200 €' },
-      { name: 'Wangenvolumen', price: 'ab 220 €' },
-      { name: 'Hyaluronidase', price: 'ab 150 €' },
-      { name: 'Jawline Contouring', price: 'ab 250 €' },
-      { name: 'Kinnaufbau', price: 'ab 200 €' },
-      { name: 'Mundfalten/Raucherfalten', price: 'ab 180 €' },
-      { name: 'Nasenkorrektur', price: 'ab 300 €' },
-      { name: 'V-Lift – Facelifting ohne OP', price: 'ab 400 €' },
-    ],
-  },
-  {
-    title: 'Biostimulatoren & Skinbooster',
-    description: 'Natürliche Hautverjüngung durch körpereigene Prozesse',
-    treatments: [
-      { name: 'Polynukleotide', price: 'ab 200 €' },
-      { name: 'Profhilo®', price: 'ab 250 €' },
-      { name: 'PRP-Behandlung', price: 'ab 280 €' },
-      { name: 'Radiesse®', price: 'ab 300 €' },
-      { name: 'Sculptra®', price: 'ab 350 €' },
-      { name: 'Skinbooster', price: 'ab 200 €' },
-    ],
-  },
-  {
-    title: 'Anti-Aging Behandlungen',
-    description: 'Ganzheitliche Anti-Aging-Behandlungen für jugendliche, strahlende Haut',
-    treatments: [
-      { name: 'Dekolletéverjüngung', price: 'ab 250 €' },
-      { name: 'Fadenlifting', price: 'ab 400 €' },
-      { name: 'Halsstraffung', price: 'ab 300 €' },
-      { name: 'Handverjüngung', price: 'ab 250 €' },
-      { name: 'Mesotherapie', price: 'ab 200 €' },
-      { name: 'PRP-Behandlung (Anti-Aging)', price: 'ab 280 €' },
-      { name: 'Sonnengeschädigte Haut', price: 'ab 200 €' },
-    ],
-  },
-  {
-    title: 'Bodyshaping',
-    description: 'Gezielte Körperformung ohne Operation für eine definierte, natürliche Silhouette',
-    treatments: [
-      { name: 'Abnehmespritze', price: 'ab 250 €' },
-      { name: 'Lipolyse (Fett-weg-Spritze)', price: 'ab 300 €' },
-      { name: 'Sculptra® Body', price: 'ab 400 €' },
-    ],
-  },
-];
-
-function PricingTable({ category }: { category: PricingCategory }) {
-  return (
-    <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-      <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
-        <h3 className="text-xl font-semibold text-gray-800">{category.title}</h3>
-        <p className="text-gray-600 text-sm mt-1">{category.description}</p>
-      </div>
-      <div className="divide-y divide-gray-200">
-        {category.treatments.map((treatment, index) => (
-          <div
-            key={index}
-            className="px-6 py-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
-          >
-            <div>
-              <h4 className="font-medium text-gray-900">{treatment.name}</h4>
-              {treatment.description && (
-                <p className="text-sm text-gray-600 mt-1">{treatment.description}</p>
-              )}
-            </div>
-            <div className="text-right">
-              <span className="text-lg font-semibold text-[#c7a97c]">{treatment.price}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
 }
 
 export default async function PricingPage({ params }: PricingPageProps) {
@@ -165,25 +52,32 @@ export default async function PricingPage({ params }: PricingPageProps) {
               Bei Best of You Ästhetik setzen wir auf Transparenz und faire Preise. Unsere
               erfahrenen Ärzte bieten höchste Qualität zu unschlagbaren Preisen. Alle Preise
               verstehen sich als &ldquo;ab&rdquo; Preise - in einem persönlichen Beratungsgespräch
-              erstellen wir Ihnen gerne ein individuelles, maßgeschneidertes Angebot.
+              erstellen wir Ihnen gerne ein individuelles, maßgeschneidertes Angebot. Unsere Preise
+              werden gemäß GÖZ angesetzt.
             </p>
-            <div className="bg-[#c7a97c] bg-opacity-10 rounded-lg p-6 mb-6">
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">💡 Unser Versprechen</h3>
-              <p className="text-gray-700">
-                <strong>Keine versteckten Kosten</strong> - Alle Preise sind transparent und
-                verständlich. Ihre Beratung und Nachsorge sind bereits inklusive.
-              </p>
-            </div>
           </div>
         </div>
       </FullWidthSection>
 
       {/* Pricing Tables */}
       <FullWidthSection>
-        <div className="space-y-8">
-          {pricingData.map((category, index) => (
-            <PricingTable key={index} category={category} />
-          ))}
+        <PricingAccordion categories={pricingData} />
+      </FullWidthSection>
+
+      {/* Quality Statement and Package Info */}
+      <FullWidthSection>
+        <div className="bg-[#c7a97c] bg-opacity-10 rounded-lg p-8">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-gray-700 leading-relaxed mb-4 text-center">
+              Unsere Preise spiegeln den Anspruch an höchste Qualität, Sicherheit und persönliche
+              Betreuung wider. Alle Behandlungen erfolgen durch approbierte Ärzt:innen mit
+              langjähriger Erfahrung und mit zertifizierten Premium-Produkten.
+            </p>
+            <p className="text-gray-700 leading-relaxed text-center">
+              💡 Bei Kombinationsbehandlungen oder mehreren Zonen bieten wir vergünstigte
+              Paketpreise oder Rabatte – individuell abgestimmt auf Ihre Wünsche.
+            </p>
+          </div>
         </div>
       </FullWidthSection>
 
@@ -241,8 +135,9 @@ export default async function PricingPage({ params }: PricingPageProps) {
                 <div>
                   <strong className="text-gray-800">Ist eine Beratung kostenpflichtig?</strong>
                   <p className="text-sm mt-1">
-                    Die Beratung ist kostenlos und unverbindlich. Wir informieren Sie gerne über
-                    alle Behandlungsmöglichkeiten.
+                    Beratungen im Rahmen der Behandlung sind kostenfrei. Für eine Beratung ohne
+                    Behandlung entstehen Kosten je nach Beratungsaufwand zwischen 30-50 Euro, diese
+                    können dann auch später von den Behandlungskosten abgezogen werden.
                   </p>
                 </div>
               </div>
