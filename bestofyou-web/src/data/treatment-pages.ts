@@ -1635,9 +1635,9 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
             'Die Behandlung ist nahezu schmerzfrei. Wir verwenden eine lokale Betäubung oder Oberflächenanästhesie, sodass Sie während der Behandlung maximal ein leichtes Druckgefühl verspüren.',
         },
         {
-          title: 'Wie lange dauert die Heilung?',
+          title: 'Kann ich nach der Behandlung normal arbeiten?',
           content:
-            'Die Heilung ist sehr schnell. Leichte Schwellungen und Rötungen klingen innerhalb von 24-48 Stunden ab. Das finale Ergebnis ist nach 1-2 Wochen erreicht. Sie können sofort nach der Behandlung wieder Ihren normalen Tätigkeiten nachgehen.',
+            'Sie können sofort nach der Behandlung wieder Ihren normalen Tätigkeiten nachgehen. Wir empfehlen jedoch manchmal, die Behandlung nach der Arbeit oder an einem freien Tag durchzuführen, da es manchmal zu Schwellungen nach der Behandlung kommen kann. Das finale Ergebnis ist nach 1-2 Tagen erreicht.',
         },
         {
           title: 'Kann das Ergebnis korrigiert werden?',

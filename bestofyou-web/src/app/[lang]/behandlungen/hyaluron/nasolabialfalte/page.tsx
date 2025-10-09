@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,25 +11,19 @@ interface TreatmentPageProps {
 
 export default async function nasolabialfaltePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('hyaluron-nasolabialfalte');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: '/webp-gen/downloaded/nasolabialfalte_2.webp',
-          alt: 'Nasolabialfalte mit Hyaluron',
-        }}
-        categoryBadge="hyaluron"
-        title={<>Nasolabialfalte mit Hyaluron</>}
-        description="Nasolabialfalte Behandlung in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=nasolabialfalte`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/downloaded/nasolabialfalte_2.webp"
+      imageAlt="Nasolabialfalten mit Hyaluron behandeln"
+    />
   );
 }
 
