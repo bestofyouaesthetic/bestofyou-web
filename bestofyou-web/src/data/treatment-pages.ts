@@ -81,7 +81,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
@@ -162,7 +162,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 160€',
@@ -332,7 +332,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
@@ -412,7 +412,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200€',
@@ -487,7 +487,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 150€',
@@ -634,7 +634,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200€',
@@ -710,7 +710,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 250€',
@@ -860,7 +860,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
@@ -1230,7 +1230,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
@@ -1305,7 +1305,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge:
-        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200€',
