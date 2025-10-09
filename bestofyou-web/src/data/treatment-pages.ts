@@ -419,7 +419,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     benefits: {
       title: 'Vorteile des Botox® Augenbrauenliftings',
-      text: 'Das Botox® Augenbrauenlifting bietet zahlreiche Vorteile: Es ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen natürlichen, wachen Blick ohne das typische "gefrorene" Aussehen. Die Ergebnisse sind harmonisch und natürlich. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden.',
+      text: 'Das Botox® Augenbrauenlifting bietet zahlreiche Vorteile: Es ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen natürlichen, wachen Blick ohne das typische "gefrorene" Aussehen. Die Ergebnisse sind harmonisch und natürlich. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden. Diese Behandlung lässt sich sehr gut mit einer 2- oder 3-Zonen-Botox®-Behandlung kombinieren – sprechen Sie Ihre behandelnden Ärzt:innen an.',
     },
     faq: {
       title: 'Häufige Fragen zum Augenbrauenlifting',
