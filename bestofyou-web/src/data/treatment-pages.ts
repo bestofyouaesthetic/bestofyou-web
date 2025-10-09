@@ -786,7 +786,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Hyperhidrose, übermäßiges Schwitzen, Achseln, Hände, Füße, Lebensqualität',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
-      nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
+      nachsorge:
+        'Kühlen, keine Massage, normale Hygiene, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350 €',
@@ -1075,20 +1076,21 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox® Migräne-Behandlung?',
-      text: 'Bei der Migräne-Behandlung wird Botox® gezielt an spezifischen Punkten im Kopf- und Nackenbereich injiziert. Das Botulinumtoxin blockiert die Freisetzung von schmerzauslösenden Botenstoffen und entspannt die Muskulatur. Die Behandlung erfolgt alle 12 Wochen mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar.',
+      text: 'Bei der Migräne-Behandlung wird Botox® gezielt an präzise definierten Punkten im Kopf- und Nackenbereich injiziert. Das Botulinumtoxin blockiert die Freisetzung von schmerzauslösenden Botenstoffen und entspannt die Muskulatur. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei.',
     },
     keyInfo: {
       anwendungsgebiete: 'Chronische Migräne, Kopfschmerzen, Lebensqualität, Schmerzreduktion',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten',
+      nachsorge:
+        'Kühlen, normale Aktivitäten, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Botox® Migräne-Behandlung',
-      text: 'Die Botox® Migräne-Behandlung bietet zahlreiche Vorteile: Sie reduziert die Häufigkeit und Intensität von Migräneanfällen erheblich. Die Behandlung ist minimal-invasiv und erfordert keine Ausfallzeit. Sie verbessert die Lebensqualität deutlich und ist bei chronischer Migräne sehr effektiv. Die Wirkung hält 12 Wochen an und wird regelmäßig wiederholt.',
+      text: 'Die Botox® Migräne-Behandlung bietet zahlreiche Vorteile: Sie reduziert die Häufigkeit und Intensität von Migräneanfällen erheblich. Die Behandlung ist minimal-invasiv und erfordert keine Ausfallzeit. Sie verbessert die Lebensqualität deutlich und ist bei chronischer Migräne sehr effektiv.',
     },
     faq: {
       title: 'Häufige Fragen zur Migräne-Behandlung',
@@ -1149,21 +1151,22 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert unsere professionelle Migränebehandlung?',
-      text: 'Bei unserer professionellen Migränebehandlung wird Botox® nach einem speziellen Protokoll an 31-39 präzise definierten Punkten im Kopf- und Nackenbereich injiziert. Das Botulinumtoxin blockiert die schmerzauslösenden Nervenimpulse und entspannt die Muskulatur. Die Behandlung erfolgt alle 12 Wochen mit sehr feinen Nadeln und ist nahezu schmerzfrei.',
+      text: 'Bei unserer professionellen Migränebehandlung wird Botox® nach einem speziellen Protokoll an präzise definierten Punkten im Kopf- und Nackenbereich injiziert. Das Botulinumtoxin blockiert die schmerzauslösenden Nervenimpulse und entspannt die Muskulatur. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei.',
     },
     keyInfo: {
       anwendungsgebiete:
         'Chronische Migräne, chronische Kopfschmerzen, Lebensqualität, Schmerzmanagement',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten, Kopfschmerztagebuch führen',
+      nachsorge:
+        'Kühlen, normale Aktivitäten, Kopfschmerztagebuch führen, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile unserer professionellen Migränebehandlung',
-      text: 'Unsere professionelle Migränebehandlung bietet zahlreiche Vorteile: Sie reduziert die Migräneanfälle um bis zu 50% und verbessert die Lebensqualität erheblich. Die Behandlung erfolgt nach evidenzbasierten Protokollen und ist von den Krankenkassen anerkannt. Sie ist minimal-invasiv und erfordert keine Ausfallzeit. Die Wirkung hält 12 Wochen an.',
+      text: 'Unsere professionelle Migränebehandlung bietet zahlreiche Vorteile: Sie reduziert die Migräneanfälle um bis zu 50% und verbessert die Lebensqualität erheblich. Die Behandlung erfolgt nach evidenzbasierten Protokollen und ist von den Krankenkassen anerkannt. Sie ist minimal-invasiv und erfordert keine Ausfallzeit.',
     },
     faq: {
       title: 'Häufige Fragen zur professionellen Migränebehandlung',
@@ -1383,7 +1386,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Übermäßiges Schwitzen, Hyperhidrose, Achseln, Hände, Füße, Lebensqualität',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
-      nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
+      nachsorge:
+        'Kühlen, keine Massage, normale Hygiene, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350 €',
