@@ -9,6 +9,7 @@ interface TreatmentCategoryShortInfoProps {
     betäubung: string;
     nachsorge: string;
     gesellschaftsfähigkeit?: string;
+    wirkung?: string;
     kosten: string;
     // Legacy fields for backward compatibility
     behandlungsDauer?: string;
@@ -36,6 +37,7 @@ export default function TreatmentCategoryShortInfo({
       label: 'Gesellschaftsfähigkeit',
       value: data.gesellschaftsfähigkeit || data.arbeitsfähig || '',
     },
+    ...(data.wirkung ? [{ label: 'Wirkung', value: data.wirkung }] : []),
     { label: 'Kosten', value: data.kosten },
   ];
 

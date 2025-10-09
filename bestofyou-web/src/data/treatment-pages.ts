@@ -24,6 +24,7 @@ export interface TreatmentPageContent {
     betäubung: string;
     nachsorge: string;
     gesellschaftsfähigkeit: string;
+    wirkung?: string;
     kosten: string;
   };
   benefits: {
@@ -73,14 +74,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung?',
-      text: 'Bei der Stirnfalten-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur der Stirn injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Stirnfalten-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur der Stirn injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Stirnfalten, Zornesfalten, Entspannung der Stirnmuskulatur',
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
     },
     benefits: {
@@ -152,14 +155,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung bei Krähenfüßen?',
-      text: 'Bei der Krähenfüße-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur um die Augen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Besonders wichtig ist hier die präzise Dosierung, um ein natürliches Lächeln zu erhalten. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Krähenfüße-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur um die Augen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Besonders wichtig ist hier die präzise Dosierung, um ein natürliches Lächeln zu erhalten. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Krähenfüße, Lachfalten, Augenwinkelfalten, Frischer Blick',
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 160€',
     },
     benefits: {
@@ -320,14 +325,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung bei Zornesfalten?',
-      text: 'Bei der Zornesfalten-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur zwischen den Augenbrauen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden und die Falte geglättet wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Zornesfalten-Behandlung mit Botox® wird das Präparat gezielt in die Muskulatur zwischen den Augenbrauen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Muskeln, wodurch diese entspannt werden und die Falte geglättet wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Zornesfalte, Glabellafalte, Stirnrunzeln, Entspannung',
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
     },
     benefits: {
@@ -398,14 +405,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert das Botox® Augenbrauenlifting?',
-      text: 'Beim Augenbrauenlifting wird Botox® gezielt in die Muskulatur unterhalb der Augenbrauen injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Augenbrauen anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Beim Augenbrauenlifting wird Botox® gezielt in die Muskulatur unterhalb der Augenbrauen injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Augenbrauen anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Augenbrauenlifting, wacher Blick, Gesichtsverjüngung, müder Ausdruck',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200€',
     },
     benefits: {
@@ -471,14 +480,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung bei Bunny Lines?',
-      text: 'Bei der Bunny Lines-Behandlung wird Botox® gezielt in die Muskulatur der Nase injiziert. Das Botulinumtoxin entspannt die Muskulatur, wodurch die Falten reduziert werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Besonders wichtig ist hier die präzise Dosierung, um das natürliche Lächeln zu erhalten. Nach 3-7 Tagen werden erste Ergebnisse sichtbar.',
+      text: 'Bei der Bunny Lines-Behandlung wird Botox® gezielt in die Muskulatur der Nase injiziert. Das Botulinumtoxin entspannt die Muskulatur, wodurch die Falten reduziert werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Besonders wichtig ist hier die präzise Dosierung, um das natürliche Lächeln zu erhalten. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Bunny Lines, Nasenfalten, harmonisches Lächeln, Gesichtsverjüngung',
       behandlungsdauer: '10-15 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 150€',
     },
     benefits: {
@@ -548,7 +559,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 4-6 Wochen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 320€',
     },
     benefits: {
@@ -614,15 +626,17 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung beim Gummy Smile?',
-      text: 'Bei der Gummy Smile-Behandlung wird Botox® gezielt in die Oberlippenmuskulatur injiziert. Das Botulinumtoxin entspannt die Muskeln, die die Oberlippe nach oben ziehen, wodurch weniger Zahnfleisch beim Lächeln sichtbar wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Gummy Smile-Behandlung wird Botox® gezielt in die Oberlippenmuskulatur injiziert. Das Botulinumtoxin entspannt die Muskeln, die die Oberlippe nach oben ziehen, wodurch weniger Zahnfleisch beim Lächeln sichtbar wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
         'Gummy Smile, Oberlippenkorrektur, harmonisches Lächeln, Selbstbewusstsein',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200€',
     },
     benefits: {
@@ -689,14 +703,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung bei Halsfalten?',
-      text: 'Bei der Halsfalten-Behandlung wird Botox® gezielt in die Muskulatur des Halses injiziert. Das Botulinumtoxin entspannt die Muskeln, wodurch die Haut geglättet wird und die Falten reduziert werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Halsfalten-Behandlung wird Botox® gezielt in die Muskulatur des Halses injiziert. Das Botulinumtoxin entspannt die Muskeln, wodurch die Haut geglättet wird und die Falten reduziert werden. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Halsfalten, Halsverjüngung, glatte Haut, jugendliches Aussehen',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 250€',
     },
     benefits: {
@@ -762,7 +778,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox®-Behandlung bei Hyperhidrose?',
-      text: 'Bei der Hyperhidrose-Behandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Hyperhidrose-Behandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -770,7 +786,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 400€',
     },
     benefits: {
@@ -836,14 +853,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert der Botox® Lip Flip?',
-      text: 'Beim Lip Flip wird Botox® gezielt in die Muskulatur um die Oberlippe injiziert. Das Botulinumtoxin entspannt die Muskeln, wodurch sich die Oberlippe nach außen dreht und voller erscheint. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Beim Lip Flip wird Botox® gezielt in die Muskulatur um die Oberlippe injiziert. Das Botulinumtoxin entspannt die Muskeln, wodurch sich die Oberlippe nach außen dreht und voller erscheint. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Lip Flip, Lippenvergrößerung, Lippenformung, natürliche Volumierung',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
     },
     benefits: {
@@ -912,7 +931,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 4-6 Wochen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 320€',
     },
     benefits: {
@@ -985,7 +1005,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Oberflächenanästhesie oder Kühlung',
       nachsorge: 'Kühlen, keine Hitze, Sonnenschutz, milde Pflegeprodukte',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350€',
     },
     benefits: {
@@ -1058,7 +1079,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 2-4 Wochen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 450€',
     },
     benefits: {
@@ -1132,7 +1154,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: 'Kühlen, keine Hitze, normale Aktivitäten, Kopfschmerztagebuch führen',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 2-4 Wochen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 500€',
     },
     benefits: {
@@ -1199,15 +1222,17 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert das Botox® Mundwinkelanheben?',
-      text: 'Beim Mundwinkelanheben wird Botox® gezielt in die Muskulatur um die Mundwinkel injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Mundwinkel sanft anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Beim Mundwinkelanheben wird Botox® gezielt in die Muskulatur um die Mundwinkel injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Mundwinkel sanft anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
         'Mundwinkelanheben, positiver Gesichtsausdruck, trauriger Ausdruck, harmonisches Lächeln',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 180€',
     },
     benefits: {
@@ -1273,14 +1298,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert das Botox® Nasenspitzeanheben?',
-      text: 'Beim Nasenspitzeanheben wird Botox® gezielt in die Muskulatur der Nasenspitze injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Nasenspitze sanft anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Beim Nasenspitzeanheben wird Botox® gezielt in die Muskulatur der Nasenspitze injiziert. Das Botulinumtoxin entspannt die Senker-Muskulatur, wodurch die natürlichen Hebemuskeln die Nasenspitze sanft anheben können. Die Behandlung erfolgt mit sehr feinen Nadeln und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Nasenspitzeanheben, Nasenprofil, harmonisches Gesicht, subtile Korrektur',
       behandlungsdauer: '15-20 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Massieren, keine Sauna, keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200€',
     },
     benefits: {
@@ -1346,7 +1373,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox® Schwitzenbehandlung?',
-      text: 'Bei der Schwitzenbehandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Nach 3-7 Tagen werden erste Ergebnisse sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Schwitzenbehandlung wird Botox® gezielt in die Schweißdrüsen injiziert. Das Botulinumtoxin blockiert die Nervenimpulse zu den Schweißdrüsen, wodurch die Schweißproduktion reduziert wird. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -1354,7 +1381,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge: 'Kühlen, keine Hitze, keine Massage, normale Hygiene',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 3-7 Tagen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 400€',
     },
     benefits: {
@@ -1429,7 +1457,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
       nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung',
-      gesellschaftsfähigkeit: 'Sofort, erste Ergebnisse nach 2-4 Wochen',
+      gesellschaftsfähigkeit: 'Sofort',
+      wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350€',
     },
     benefits: {
