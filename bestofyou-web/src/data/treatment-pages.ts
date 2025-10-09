@@ -419,7 +419,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     benefits: {
       title: 'Vorteile des Botox® Augenbrauenliftings',
-      text: 'Das Botox® Augenbrauenlifting bietet zahlreiche Vorteile: Es ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen natürlichen, wachen Blick ohne das typische "gefrorene" Aussehen. Die Ergebnisse sind harmonisch und natürlich. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden. Diese Behandlung lässt sich sehr gut mit einer 2- oder 3-Zonen-Botox®-Behandlung kombinieren – sprechen Sie Ihre behandelnden Ärzt:innen an.',
+      text: 'Das Botox® Augenbrauenlifting bietet zahlreiche Vorteile: Es ist minimal-invasiv, nahezu schmerzfrei und erfordert keine Ausfallzeit. Die Behandlung sorgt für einen natürlichen, wachen Blick ohne das typische "gefrorene" Aussehen. Die Ergebnisse sind harmonisch und natürlich. Sie sehen nach der Behandlung wacher, erholter und frischer aus. Die Wirkung hält 3-6 Monate an und kann bei Bedarf wiederholt werden. Diese Behandlung lässt sich mit anderen Botox®-Behandlungen gut kombinieren – sprechen Sie Ihre behandelnden Ärzt:innen an.',
     },
     faq: {
       title: 'Häufige Fragen zum Augenbrauenlifting',
@@ -1000,13 +1000,14 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Micro Botox®-Behandlung?',
-      text: 'Bei der Micro Botox®-Behandlung wird eine sehr verdünnte Botox®-Lösung in die oberflächlichen Hautschichten injiziert. Die Behandlung erfolgt mit sehr feinen Nadeln in einem engmaschigen Raster. Das Botulinumtoxin reduziert die Aktivität der Schweiß- und Talgdrüsen und sorgt für eine glattere Hauttextur. Die ersten Ergebnisse sind nach 3-7 Tagen sichtbar, die volle Wirkung entfaltet sich nach etwa 2 Wochen.',
+      text: 'Bei der Micro Botox®-Behandlung wird eine sehr verdünnte Botox®-Lösung in die oberflächlichen Hautschichten injiziert. Die Behandlung erfolgt mit sehr feinen Nadeln in einem engmaschigen Raster. Das Botulinumtoxin reduziert die Aktivität der Schweiß- und Talgdrüsen und sorgt für eine glattere Hauttextur. Die volle Wirkung entfaltet sich nach 7-14 Tagen.',
     },
     keyInfo: {
       anwendungsgebiete: 'Hautverjüngung, Porenreduktion, Hauttextur, Strahlkraft, feine Linien',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Oberflächenanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, keine Hitze, Sonnenschutz, milde Pflegeprodukte',
+      nachsorge:
+        'Kühlen, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung, milde Pflegeprodukte',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 200 €',
