@@ -27,21 +27,21 @@ const InfoSectionsWithNavigator: React.FC<InfoSectionsWithNavigatorProps> = ({
   className = '',
 }) => {
   return (
-    <section className={`bg-gray-50 relative pt-8 ${className}`}>
+    <div className={`bg-gray-50 ${className}`}>
       <SectionNavigator
         sections={sections.map((section, index) => ({
           id: `section-${index}`,
           title: section.title,
         }))}
       />
-      <div className="pt-4 pb-16">
+      <section className="pt-4 pb-16">
         <div className="lg:container-content">
           <div className="space-y-12">
             {sections.map((section, index) => (
               <div
                 key={index}
                 id={`section-${index}`}
-                className="bg-white rounded-lg p-8 shadow-sm scroll-mt-[220px]"
+                className="bg-white rounded-lg p-8 shadow-sm scroll-mt-20"
               >
                 <h3 className="text-xl font-semibold text-gray-800 mb-4">{section.title}</h3>
                 {section.botoxTreatments ? (
@@ -57,8 +57,8 @@ const InfoSectionsWithNavigator: React.FC<InfoSectionsWithNavigatorProps> = ({
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 
