@@ -2312,13 +2312,14 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Hautverjüngung, Faltenreduktion, Hautstraffung, Regeneration, Anti-Aging',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 280€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Polynukleotide-Behandlung',
-      text: 'Die Polynukleotide-Behandlung bietet eine natürliche und nachhaltige Verjüngung der Haut. Sie stimuliert die körpereigene Regeneration, verbessert die Hautqualität und sorgt für ein frisches, jugendliches Aussehen. Die Ergebnisse entwickeln sich über mehrere Wochen und halten bis zu 12 Monate an.',
+      text: 'Die Polynukleotide-Behandlung bietet eine natürliche und nachhaltige Verjüngung der Haut. Sie stimuliert die körpereigene Regeneration, verbessert die Hautqualität und sorgt für ein frisches, jugendliches Aussehen. Die Ergebnisse entwickeln sich über mehrere Wochen und halten bis zu 18 Monate an.',
     },
     faq: {
       title: 'Häufige Fragen zu Polynukleotiden',
@@ -2381,9 +2382,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Hautverjüngung, Faltenreduktion, Narbenbehandlung, Haarausfall, Anti-Aging',
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 320€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der PRP-Behandlung',
@@ -2450,9 +2452,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Faltenbehandlung, Hautstraffung, Volumenaufbau, Kollagenstimulation, Anti-Aging',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 350€',
+      kosten: 'ab 550 €',
     },
     benefits: {
       title: 'Vorteile der Radiesse®-Behandlung',
@@ -2519,9 +2522,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Hautstraffung, Faltenreduktion, Gesichtskonturierung, Kollagenstimulation, Anti-Aging',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 450€',
+      kosten: 'ab 500 €',
     },
     benefits: {
       title: 'Vorteile der Sculptra®-Behandlung',
@@ -2587,9 +2591,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Hautfeuchtigkeit, Hautverjüngung, Strahlkraft, Hydratation, Anti-Aging',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 250€',
+      kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile der Skinbooster-Behandlung',
@@ -2656,9 +2661,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Hautverjüngung, Faltenreduktion, Hautqualitätsverbesserung, Strahlkraft',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie',
-      nachsorge: 'Kühlen, keine Hitze, keine Massage, Sonnenschutz',
-      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 2-3 Monaten',
-      kosten: 'ab 450€',
+      nachsorge:
+        'Kühlen, keine Massage, Sonnenschutz, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Profhilo®-Behandlung',
@@ -2671,7 +2677,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie lange hält die Wirkung an?',
           content:
-            'Die Wirkung von Profhilo® hält in der Regel 6-12 Monate an. Die genaue Dauer hängt von verschiedenen Faktoren ab, wie Stoffwechsel, Lebensstil und Hauttyp.',
+            'Die Wirkung von Profhilo® ist stimulierend und hält in der Regel ca. 12 Monate an. Langfristig verbessert Profhilo® die Hautqualität. Die genaue Dauer und Wirkweise hängt von verschiedenen Faktoren ab, wie Stoffwechsel, Lebensstil und Hauttyp.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
@@ -2949,7 +2955,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Halsstraffung, Hautstraffung, Faltenreduktion, Gewebestraffung, Anti-Aging',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 380€',
     },
@@ -3156,7 +3163,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Hautverjüngung, Faltenreduktion, Hautregeneration, Anti-Aging, Kollagenstimulation',
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 350€',
     },
