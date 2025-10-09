@@ -41,7 +41,7 @@ const InfoSectionsWithNavigator: React.FC<InfoSectionsWithNavigatorProps> = ({
               <div
                 key={index}
                 id={`section-${index}`}
-                className="bg-white rounded-lg p-8 shadow-sm scroll-mt-80"
+                className="bg-white rounded-lg p-8 shadow-sm scroll-mt-[220px]"
               >
                 <h3 className="text-xl font-semibold text-gray-800 mb-4">{section.title}</h3>
                 {section.botoxTreatments ? (
