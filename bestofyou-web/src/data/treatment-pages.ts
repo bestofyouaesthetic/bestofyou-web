@@ -1342,7 +1342,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was ist eine Schwitzenbehandlung?',
-      text: 'Die Schwitzenbehandlung mit Botox® ist eine bewährte Methode zur Behandlung von übermäßigem Schwitzen (Hyperhidrose). Diese Behandlung reduziert die Schweißproduktion erheblich und verbessert die Lebensqualität deutlich. Die Behandlung eignet sich für verschiedene Körperbereiche und ist besonders effektiv bei Achseln, Händen und Füßen.',
+      text: 'Botox® ist eine wirksame Methode zur Behandlung von übermäßigem Schwitzen (Hyperhidrose). Durch die gezielte Blockierung der Schweißdrüsen in den betroffenen Bereichen – z. B. Achseln, Händen oder Füßen – wird die Schweißproduktion deutlich reduziert. Die Behandlung ist schnell, effektiv und sorgt für ein langanhaltendes Gefühl von Frische und Sicherheit im Alltag.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Botox® Schwitzenbehandlung?',

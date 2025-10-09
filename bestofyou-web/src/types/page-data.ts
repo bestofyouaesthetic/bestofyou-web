@@ -234,20 +234,20 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
       },
       { label: 'Behandlungsdauer', value: 'circa 10 bis 20 Minuten' },
       { label: 'Betäubung', value: 'keine oder lokale Betäubungscreme' },
-      { label: 'Nachsorge', value: 'Hitze, Solarium und Sauna für 3-5 Tage vermeiden' },
+      { label: 'Nachsorge', value: 'kein Sonnenbaden, Solarium oder Sauna direkt danach · erste 24h keinen Sport oder starke Anstrengung' },
       { label: 'Gesellschaftsfähigkeit', value: 'meist direkt wieder gegeben' },
-      { label: 'Kosten', value: 'ab 120 €' },
+      { label: 'Kosten', value: 'ab 120 € / Zone' },
     ],
   },
   introduction: {
     title: 'Über Botox® Behandlungen',
-    text: 'Sie wünschen sich glatte und frische Haut, die nicht durch mimikbedingte Falten geprägt ist? Wir von Best of You können Ihnen diesen Wunsch mittels einer professionellen Botox® Faltenbehandlung erfüllen! Bei Best of You stehen Ihnen erfahrene Ärzte mit langjähriger Expertise zur Seite und verhelfen Ihnen zu einem jüngeren und frischeren Aussehen.',
+    text: 'Sie wünschen sich glatte und frische Haut, die nicht durch mimikbedingte Falten geprägt ist? Wir von Best of You können Ihnen diesen Wunsch mittels einer professionellen Botox® Behandlung erfüllen! Bei Best of You stehen Ihnen erfahrene Ärzte mit langjähriger Expertise zur Seite und verhelfen Ihnen zu einem jüngeren und frischeren Aussehen.',
   },
   infoSections: [
     {
       title: 'Was ist Botox® und wie wirkt es?',
       content:
-        'Botox® ist ein bewährtes Präparat, das die Kommunikation zwischen Nerven und Muskeln gezielt beeinflusst. In der ästhetischen Medizin wird es zur Entspannung der Gesichtsmuskulatur eingesetzt, wodurch Falten und Krähenfüße deutlich reduziert werden. Die Wirkung setzt bereits nach wenigen Tagen ein und hält etwa 3-6 Monate an.',
+        'Botox® ist ein bewährtes Präparat, das die Kommunikation zwischen Nerven und Muskeln gezielt beeinflusst. In der ästhetischen Medizin wird es zur Entspannung der Gesichtsmuskulatur eingesetzt, wodurch Falten deutlich reduziert werden. Die Wirkung setzt bereits nach wenigen Tagen ein und hält etwa 3-6 Monate an.',
     },
     {
       title: 'Welche Falten können behandelt werden?',
