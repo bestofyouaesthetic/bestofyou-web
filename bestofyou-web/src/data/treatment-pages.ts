@@ -237,19 +237,20 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was ist Hyaluron Lippenaufbau?',
-      text: 'Hyaluron ist eine natürliche Substanz, die bereits in unserem Körper vorkommt und für die Feuchtigkeit und Elastizität der Haut verantwortlich ist. Beim Lippenaufbau wird hochwertiges Hyaluronsäure-Gel gezielt in die Lippen injiziert, um Volumen zu schaffen und die Form zu definieren. Das Ergebnis sind natürlich aussehende, vollere Lippen, die perfekt zu Ihrem Gesicht passen.',
+      text: 'Hyaluron ist eine natürliche Substanz, die bereits in unserem Körper vorkommt und für die Feuchtigkeit und Elastizität der Haut verantwortlich ist. Beim Lippenaufbau wird hochwertige Hyaluronsäure gezielt in die Lippen injiziert, um Volumen zu schaffen und die Form zu definieren. Das Ergebnis sind natürlich aussehende, vollere Lippen, die perfekt zu Ihrem Gesicht passen.',
     },
     howItWorks: {
       title: 'Wie funktioniert der Hyaluron Lippenaufbau?',
-      text: 'Bei der Hyaluron-Behandlung werden sehr feine Nadeln verwendet, um das Hyaluronsäure-Gel präzise in die gewünschten Bereiche der Lippen zu injizieren. Der Arzt arbeitet schrittweise und formt die Lippen nach Ihren Wünschen. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen. Die Behandlung erfolgt unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
+      text: 'Bei der Hyaluron-Behandlung werden sehr feine Nadeln verwendet, um die Hyaluronsäure präzise in die gewünschten Bereiche der Lippen zu injizieren. Der Arzt arbeitet schrittweise und formt die Lippen nach Ihren Wünschen. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen. Die Behandlung erfolgt unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
     },
     keyInfo: {
       anwendungsgebiete: 'Lippenaufbau, Volumenvergrößerung, Lippenformung, Lippenkontur',
-      behandlungsdauer: '20-30 Minuten',
+      behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
-      nachsorge: 'Kühlen, keine Hitze, kein Massieren, Lippenpflege',
+      nachsorge:
+        'Kühlen, kein Massieren, Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
-      kosten: 'ab 280€',
+      kosten: 'ab 280 €',
     },
     benefits: {
       title: 'Vorteile des Hyaluron Lippenaufbaus',
@@ -282,7 +283,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Risiken oder Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse, die jedoch schnell abklingen. In seltenen Fällen können allergische Reaktionen auftreten. Wir verwenden nur hochwertige, zertifizierte Hyaluronsäure-Produkte.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen, Rötungen oder Blutergüsse, die jedoch schnell abklingen. Wir verwenden nur hochwertige, zertifizierte Hyaluronsäure-Produkte.',
         },
         {
           title: 'Wie viel Volumen ist möglich?',
@@ -1511,7 +1512,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   // Additional Hyaluron Treatments
   'hyaluron-marionettenfalten': {
     hero: {
-      title: 'Marionettenfalten mit Hyaluron behandeln',
+      title: 'Marionettenfalten (Merkelfalten) mit Hyaluron behandeln',
       description:
         'Sanfte Behandlung der Marionettenfalten für einen positiveren, jugendlicheren Gesichtsausdruck in Bonn',
       categoryBadge: 'hyaluron',
@@ -1523,20 +1524,22 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
     overview: {
-      title: 'Was sind Marionettenfalten?',
-      text: 'Marionettenfalten entstehen von den Mundwinkeln nach unten und können einen traurigen oder müden Gesichtsausdruck verursachen. Sie entwickeln sich durch den natürlichen Alterungsprozess, bei dem die Haut an Elastizität verliert und das Volumen abnimmt. Eine gezielte Hyaluron-Behandlung kann diese Falten sanft auffüllen und für einen positiveren, jugendlicheren Gesichtsausdruck sorgen.',
+      title: 'Was sind Marionettenfalten (Merkelfalten)?',
+      text: 'Marionettenfalten (Merkelfalten) entstehen von den Mundwinkeln nach unten und können einen traurigen oder müden Gesichtsausdruck verursachen. Sie entwickeln sich durch den natürlichen Alterungsprozess, bei dem die Haut an Elastizität verliert und das Volumen abnimmt. Eine gezielte Hyaluron-Behandlung kann diese Falten sanft auffüllen und für einen positiveren, jugendlicheren Gesichtsausdruck sorgen.',
     },
     howItWorks: {
-      title: 'Wie funktioniert die Hyaluron-Behandlung bei Marionettenfalten?',
-      text: 'Bei der Marionettenfalten-Behandlung wird hochwertiges Hyaluronsäure-Gel gezielt in die Faltenbereiche injiziert. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen und Glättung der Falten. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
+      title: 'Wie funktioniert die Hyaluron-Behandlung bei Marionettenfalten (Merkelfalten)?',
+      text: 'Bei der Marionettenfalten-Behandlung (Merkelfalten-Behandlung) wird hochwertige Hyaluronsäure gezielt in die Faltenbereiche injiziert. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen und Glättung der Falten. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Marionettenfalten, Mundwinkelfalten, Gesichtsverjüngung, Volumenaufbau',
+      anwendungsgebiete:
+        'Marionettenfalten, Merkelfalten, Mundwinkelfalten, Gesichtsverjüngung, Volumenaufbau',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
-      nachsorge: 'Kühlen, keine Hitze, kein Massieren, Lippenpflege',
+      nachsorge:
+        'Kühlen, kein Massieren, Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
-      kosten: 'ab 320€',
+      kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile der Hyaluron Marionettenfalten-Behandlung',
@@ -1608,9 +1611,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Nasolabialfalten, Lachfalten, Gesichtsverjüngung, Volumenaufbau',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
-      nachsorge: 'Kühlen, keine Hitze, kein Massieren, Lippenpflege',
+      nachsorge:
+        'Kühlen, kein Massieren, Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
-      kosten: 'ab 350€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Hyaluron Nasolabialfalten-Behandlung',
@@ -1659,7 +1663,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
 
   'hyaluron-hyaluronidase': {
     hero: {
-      title: 'Hyaluronidase Behandlung',
+      title: 'Hyaluronidase (Hylase) Behandlung',
       description: 'Schnelle und effektive Auflösung von Hyaluron für optimale Ergebnisse in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
@@ -1670,28 +1674,29 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
     overview: {
-      title: 'Was ist Hyaluronidase?',
-      text: 'Hyaluronidase ist ein Enzym, das Hyaluronsäure schnell und effektiv auflösen kann. Diese Behandlung wird eingesetzt, wenn eine Korrektur oder vollständige Entfernung von Hyaluron erforderlich ist. Unsere erfahrenen Ärzte verwenden Hyaluronidase präzise und sicher, um optimale Ergebnisse zu erzielen.',
+      title: 'Was ist Hyaluronidase (Hylase)?',
+      text: 'Hyaluronidase (Hylase) ist ein Enzym, das Hyaluronsäure schnell und effektiv auflösen kann. Diese Behandlung wird eingesetzt, wenn eine Korrektur oder vollständige Entfernung von Hyaluron erforderlich ist. Unsere erfahrenen Ärzte verwenden Hyaluronidase präzise und sicher, um optimale Ergebnisse zu erzielen.',
     },
     howItWorks: {
-      title: 'Wie funktioniert die Hyaluronidase-Behandlung?',
-      text: 'Hyaluronidase wird direkt in die behandelte Region injiziert und beginnt sofort, die Hyaluronsäure aufzulösen. Das Enzym baut die Hyaluronsäure-Moleküle ab, wodurch das Volumen reduziert wird. Die Wirkung ist bereits nach wenigen Stunden sichtbar und vollständig nach 24-48 Stunden.',
+      title: 'Wie funktioniert die Hyaluronidase-Behandlung (Hylase-Behandlung)?',
+      text: 'Hyaluronidase (Hylase) wird direkt in die behandelte Region injiziert und beginnt sofort, die Hyaluronsäure aufzulösen. Das Enzym baut die Hyaluronsäure-Moleküle ab, wodurch das Volumen reduziert wird. Die Wirkung ist bereits nach wenigen Stunden sichtbar und vollständig nach 24-48 Stunden.',
     },
     keyInfo: {
       anwendungsgebiete:
         'Hyaluron-Korrektur, Überkorrektur-Ausgleich, Volumen-Reduktion, Asymmetrie-Korrektur',
       behandlungsdauer: '15-30 Minuten',
       betäubung: 'Lokalanästhesie möglich',
-      nachsorge: 'Kühlen der behandelten Stelle, 24 Stunden kein Sport',
+      nachsorge:
+        'Kühlen der behandelten Stelle, 24 Stunden kein Sport, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
-      kosten: 'ab 150€',
+      kosten: 'ab 200 €',
     },
     benefits: {
-      title: 'Vorteile der Hyaluronidase-Behandlung',
+      title: 'Vorteile der Hyaluronidase-Behandlung (Hylase-Behandlung)',
       text: 'Die Hyaluronidase-Behandlung bietet schnelle und präzise Korrekturmöglichkeiten. Sie ermöglicht es, unerwünschte Ergebnisse zu korrigieren und die gewünschte Ästhetik zu erreichen. Die Behandlung ist sicher, effektiv und bietet sofortige Verbesserungen.',
     },
     faq: {
-      title: 'Häufige Fragen zur Hyaluronidase',
+      title: 'Häufige Fragen zur Hyaluronidase (Hylase)',
       subtitle: 'Alles was Sie über die Hyaluronidase-Behandlung wissen müssen',
       items: [
         {
@@ -1707,7 +1712,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Kann ich nach der Behandlung normal arbeiten?',
           content:
-            'Ja, Sie können sofort nach der Behandlung Ihren normalen Aktivitäten nachgehen. Es gibt keine Ausfallzeit.',
+            'Ja, Sie können sofort nach der Behandlung Ihren normalen Aktivitäten nachgehen. Wir empfehlen jedoch manchmal, die Behandlung nach der Arbeit oder an einem freien Tag durchzuführen, da es manchmal zu Schwellungen nach der Behandlung kommen kann.',
         },
       ],
     },
@@ -1751,9 +1756,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Kieferlinie-Definition, Profil-Verschönerung, Gesichtsstruktur, Konturierung',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 450€',
+      kosten: 'ab 400 €',
     },
     benefits: {
       title: 'Vorteile des Jawline Contourings',
@@ -1820,9 +1826,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Kinn-Definition, Profil-Harmonisierung, Kinn-Verlängerung, Gesichtsbalance',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 350€',
+      kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile des Kinnaufbaus',
@@ -1877,8 +1884,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       },
     },
     overview: {
-      title: 'Was sind Mundfalten?',
-      text: 'Mundfalten, auch als Marionettenfalten oder Nasolabialfalten bekannt, entstehen durch den natürlichen Alterungsprozess und Mimik. Diese Falten verlaufen von den Nasenflügeln zu den Mundwinkeln und können das Gesicht älter wirken lassen. Eine Behandlung mit Hyaluron kann diese Falten effektiv glätten und ein verjüngtes Aussehen schaffen.',
+      title: 'Was sind Mundfalten (Raucherfalten)?',
+      text: 'Raucherfalten, auch als Lippenfältchen oder Mimikfalten bezeichnet, sind feine Linien, die sich um die Lippen herum bilden. Sie entstehen vor allem durch den natürlichen Alterungsprozess, die Auswirkungen des Rauchens, Sonneneinstrahlung und wiederholte Mimik, wie zum Beispiel Lippen bewegen oder Lachen. Diese Falten können das Gesicht müde oder älter erscheinen lassen und können durch das Rauchen verstärkt werden. Eine Behandlung mit Hyaluronsäure kann helfen, diese Falten zu reduzieren und das Hautbild zu verbessern.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Mundfalten-Behandlung?',
@@ -1888,12 +1895,13 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Mundfalten-Glättung, Marionettenfalten, Nasolabialfalten, Verjüngung',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 280€',
+      kosten: 'ab 250 €',
     },
     benefits: {
-      title: 'Vorteile der Mundfalten-Behandlung',
+      title: 'Vorteile der Mundfalten-Behandlung (Raucherfalten-Behandlung)',
       text: 'Die Hyaluron-Behandlung der Mundfalten bietet eine natürliche und effektive Verjüngung. Sie glättet die Falten, schafft mehr Volumen im Gesicht und sorgt für ein frisches, jugendliches Aussehen. Die Behandlung ist sicher, hat keine Ausfallzeit und bietet lang anhaltende Ergebnisse.',
     },
     faq: {
@@ -1957,9 +1965,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Nasenform-Korrektur, Nasenrücken-Glättung, Nasenspitze-Formung, Harmonisierung',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, vorsichtige Berührung',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, vorsichtige Berührung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 450€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Hyaluron-Nasenkorrektur',
@@ -2025,9 +2034,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Lippenvergrößerung, Lippenkontur, natürliche Lippenform, Harmonisierung',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Lippenpflege',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 320€',
+      kosten: 'ab 280 €',
     },
     benefits: {
       title: 'Vorteile der Russian Lipps Behandlung',
@@ -2094,9 +2104,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Tränenrinne-Glättung, Augenringe-Behandlung, Verjüngung, Frisches Aussehen',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 320€',
+      kosten: 'ab 350 €',
     },
     benefits: {
       title: 'Vorteile der Tränenrinne-Behandlung',
@@ -2162,9 +2173,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       anwendungsgebiete: 'Gesichtslifting, V-Form-Profil, Straffung, Verjüngung, Definition',
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 650€',
+      kosten: 'ab 400 €',
     },
     benefits: {
       title: 'Vorteile des V-Lifts',
@@ -2231,9 +2243,10 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Wangenaufbau, Gesichtskontur, Volumen-Restaurierung, Verjüngung, Definition',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
-      kosten: 'ab 380€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile des Wangenaufbaus',
@@ -2674,7 +2687,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Gibt es Nebenwirkungen?',
           content:
-            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen. Da es sich um eine natürliche Substanz handelt, sind allergische Reaktionen sehr selten.',
+            'Mögliche Nebenwirkungen sind leichte Schwellungen oder Rötungen an der Einstichstelle, die jedoch schnell abklingen.',
         },
       ],
     },
