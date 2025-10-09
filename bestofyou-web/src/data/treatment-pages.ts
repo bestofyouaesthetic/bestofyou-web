@@ -249,12 +249,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge:
         'Kühlen, kein Massieren, Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 280 €',
     },
     benefits: {
       title: 'Vorteile des Hyaluron Lippenaufbaus',
-      text: 'Der Hyaluron Lippenaufbau bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung ist reversibel und kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Lippen. Die Wirkung hält 6-12 Monate an und kann bei Bedarf aufgefrischt werden.',
+      text: 'Der Hyaluron Lippenaufbau bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Lippen. Die Wirkung hält 6-12 Monate an und kann bei Bedarf aufgefrischt werden.',
     },
     faq: {
       title: 'Häufige Fragen zum Lippenaufbau',
@@ -278,7 +278,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Kann das Ergebnis korrigiert werden?',
           content:
-            'Ja, Hyaluron ist reversibel. Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
+            'Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
         },
         {
           title: 'Gibt es Risiken oder Nebenwirkungen?',
@@ -1538,12 +1538,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge:
         'Kühlen, kein Massieren, Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile der Hyaluron Marionettenfalten-Behandlung',
-      text: 'Die Hyaluron-Behandlung bei Marionettenfalten bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung ist reversibel und kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Haut.',
+      text: 'Die Hyaluron-Behandlung bei Marionettenfalten bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Haut.',
     },
     faq: {
       title: 'Häufige Fragen zur Marionettenfalten-Behandlung',
@@ -1567,7 +1567,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Kann das Ergebnis korrigiert werden?',
           content:
-            'Ja, Hyaluron ist reversibel. Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
+            'Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
         },
       ],
     },
@@ -1605,7 +1605,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Hyaluron-Behandlung bei Nasolabialfalten?',
-      text: 'Bei der Nasolabialfalten-Behandlung wird hochwertiges Hyaluronsäure-Gel gezielt in die Faltenbereiche injiziert. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen und Glättung der Falten. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
+      text: 'Bei der Nasolabialfalten-Behandlung wird hochwertige Hyaluronsäure gezielt in die Faltenbereiche injiziert. Das Hyaluron bindet Wasser und sorgt für sofortiges Volumen und Glättung der Falten. Die Behandlung erfolgt mit sehr feinen Nadeln unter lokaler Betäubung und ist nahezu schmerzfrei. Das Ergebnis ist sofort sichtbar und wird in den ersten Tagen noch harmonischer.',
     },
     keyInfo: {
       anwendungsgebiete: 'Nasolabialfalten, Lachfalten, Gesichtsverjüngung, Volumenaufbau',
@@ -1613,12 +1613,12 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Oberflächenanästhesie',
       nachsorge:
         'Kühlen, kein Massieren, Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, optimale Ergebnisse nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Hyaluron Nasolabialfalten-Behandlung',
-      text: 'Die Hyaluron-Behandlung bei Nasolabialfalten bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung ist reversibel und kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Haut.',
+      text: 'Die Hyaluron-Behandlung bei Nasolabialfalten bietet zahlreiche Vorteile: Das Ergebnis ist sofort sichtbar und natürlich aussehend. Hyaluron ist biokompatibel und wird vom Körper abgebaut, wodurch es sehr sicher ist. Die Behandlung kann bei Bedarf korrigiert werden. Das Hyaluron sorgt nicht nur für Volumen, sondern auch für mehr Feuchtigkeit und Geschmeidigkeit der Haut.',
     },
     faq: {
       title: 'Häufige Fragen zur Nasolabialfalten-Behandlung',
@@ -1642,7 +1642,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Kann das Ergebnis korrigiert werden?',
           content:
-            'Ja, Hyaluron ist reversibel. Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
+            'Falls Sie mit dem Ergebnis nicht zufrieden sind, kann das Hyaluron mit einem speziellen Enzym (Hyaluronidase) aufgelöst werden. Dies ist jedoch sehr selten notwendig.',
         },
       ],
     },
@@ -1758,7 +1758,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 400 €',
     },
     benefits: {
@@ -1828,7 +1828,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250 €',
     },
     benefits: {
@@ -1897,7 +1897,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250 €',
     },
     benefits: {
@@ -1954,7 +1954,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was ist eine Hyaluron-Nasenkorrektur?',
-      text: 'Die Nasenkorrektur mit Hyaluron ist eine innovative, non-invasive Alternative zur chirurgischen Nasenkorrektur. Durch präzise Injektionen von Hyaluronsäure können Nasenform, Nasenrücken und Nasenspitze harmonisiert und korrigiert werden. Diese Behandlung ist sicher, reversibel und bietet sofortige Ergebnisse.',
+      text: 'Die Nasenkorrektur mit Hyaluron ist eine innovative, non-invasive Alternative zur chirurgischen Nasenkorrektur. Durch präzise Injektionen von Hyaluronsäure können Nasenform, Nasenrücken und Nasenspitze harmonisiert und korrigiert werden. Diese Behandlung ist sicher und bietet sofortige Ergebnisse.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Hyaluron-Nasenkorrektur?',
@@ -1963,16 +1963,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     keyInfo: {
       anwendungsgebiete:
         'Nasenform-Korrektur, Nasenrücken-Glättung, Nasenspitze-Formung, Harmonisierung',
-      behandlungsdauer: '45-60 Minuten',
+      behandlungsdauer: '30-60 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, vorsichtige Berührung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Hyaluron-Nasenkorrektur',
-      text: 'Die Hyaluron-Nasenkorrektur bietet eine sichere und effektive Alternative zur chirurgischen Nasenkorrektur. Sie ist reversibel, hat keine Ausfallzeit und bietet sofortige Ergebnisse. Die Behandlung kann bei Bedarf korrigiert oder angepasst werden.',
+      text: 'Die Hyaluron-Nasenkorrektur bietet eine sichere und effektive Alternative zur chirurgischen Nasenkorrektur. Sie hat keine Ausfallzeit und bietet sofortige Ergebnisse. Die Behandlung kann bei Bedarf korrigiert oder angepasst werden.',
     },
     faq: {
       title: 'Häufige Fragen zur Hyaluron-Nasenkorrektur',
@@ -1990,8 +1990,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         },
         {
           title: 'Kann die Behandlung korrigiert werden?',
-          content:
-            'Ja, die Hyaluron-Nasenkorrektur ist reversibel. Bei Bedarf kann das Hyaluron mit Hyaluronidase aufgelöst werden.',
+          content: 'Bei Bedarf kann das Hyaluron mit Hyaluronidase aufgelöst werden.',
         },
       ],
     },
@@ -2036,7 +2035,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Lippenpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 280 €',
     },
     benefits: {
@@ -2106,7 +2105,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 350 €',
     },
     benefits: {
@@ -2171,16 +2170,16 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     keyInfo: {
       anwendungsgebiete: 'Gesichtslifting, V-Form-Profil, Straffung, Verjüngung, Definition',
-      behandlungsdauer: '60-90 Minuten',
+      behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 400 €',
     },
     benefits: {
       title: 'Vorteile des V-Lifts',
-      text: 'Der V-Lift mit Hyaluron bietet eine natürliche Alternative zur chirurgischen Gesichtsstraffung. Er schafft ein jugendliches, definiertes Gesichtsprofil, strafft das Gewebe und sorgt für mehr Ausstrahlung. Die Behandlung ist sicher, reversibel und bietet sofortige Ergebnisse.',
+      text: 'Der V-Lift mit Hyaluron bietet eine natürliche Alternative zur chirurgischen Gesichtsstraffung. Er schafft ein jugendliches, definiertes Gesichtsprofil, strafft das Gewebe und sorgt für mehr Ausstrahlung. Die Behandlung ist sicher und bietet sofortige Ergebnisse.',
     },
     faq: {
       title: 'Häufige Fragen zum V-Lift',
@@ -2245,7 +2244,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 300 €',
     },
     benefits: {
@@ -2314,7 +2313,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 280€',
     },
     benefits: {
@@ -2383,7 +2382,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 320€',
     },
     benefits: {
@@ -2452,7 +2451,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 350€',
     },
     benefits: {
@@ -2521,7 +2520,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Massage möglich',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 450€',
     },
     benefits: {
@@ -2589,7 +2588,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250€',
     },
     benefits: {
@@ -2813,7 +2812,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 320€',
     },
     benefits: {
@@ -2951,7 +2950,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 380€',
     },
     benefits: {
@@ -3020,7 +3019,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Handpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 280€',
     },
     benefits: {
@@ -3158,7 +3157,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 350€',
     },
     benefits: {
@@ -3227,7 +3226,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
       nachsorge: 'Sonnenschutz, 24 Stunden kein Sport, intensive Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Wochen',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 320€',
     },
     benefits: {
