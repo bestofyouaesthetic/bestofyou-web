@@ -558,7 +558,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Gesichtsverschmälerung, Masseter-Reduktion, elegante Gesichtsform, Kieferformung',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350 €',
@@ -930,7 +931,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Masseter-Reduktion, Gesichtsverschmälerung, elegante Gesichtsform, Kieferformung',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350 €',
@@ -1456,7 +1458,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Zähneknirschen, Bruxismus, Kieferverspannungen, Zahnschäden, Kopfschmerzen',
       behandlungsdauer: '20-30 Minuten',
       betäubung: 'Kühlung oder Oberflächenanästhesie möglich',
-      nachsorge: '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        '4 Stunden nicht hinlegen, 24 Stunden kein Sport, kein Kauen von harter Nahrung, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort',
       wirkung: 'Nach 7-14 Tagen',
       kosten: 'ab 350 €',
