@@ -2338,7 +2338,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
@@ -2375,7 +2375,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die PRP-Behandlung?',
-      text: 'Bei der Behandlung wird zunächst Blut entnommen und in einer Zentrifuge aufbereitet, um das plättchenreiche Plasma zu gewinnen. Dieses wird dann in die behandelten Hautbereiche injiziert, wo die Wachstumsfaktoren die Produktion von Kollagen und neuen Hautzellen anregen.',
+      text: 'Bei der Behandlung wird zunächst Blut entnommen und in einer Zentrifuge aufbereitet, um das plättchenreiche Plasma zu gewinnen. Dieses wird dann in die behandelten Hautbereiche injiziert, wo die Wachstumsfaktoren die Produktion von Kollagen, Elastin und neuen Fibroblasten der Haut anregen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -2408,7 +2408,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
@@ -2478,7 +2478,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wann sehe ich die ersten Ergebnisse?',
           content:
-            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung durch Kollagenstimulation entfaltet sich über 6-8 Wochen.',
+            'Die ersten Ergebnisse sind sofort nach der Behandlung sichtbar. Die volle Wirkung durch Kollagenstimulation entfaltet sich über 6-8 Wochen. Die Wirkung hält lange, da Radiesse® zur Bildung von körpereigenem frischen Kollagen stimuliert.',
         },
       ],
     },
@@ -2548,7 +2548,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen. Die Ergebnisse halten bis zu 2 Jahre an.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 6-8 Wochen. Die Ergebnisse halten bis zu 2 Jahre an. Langfristig kommt es zu einer Straffung durch Bildung neuer Kollagenfasern in der Haut.',
         },
       ],
     },
@@ -2585,7 +2585,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die Skinbooster-Behandlung?',
-      text: 'Bei der Behandlung wird Hyaluronsäure in sehr feinen Injektionen gleichmäßig in die Haut eingebracht. Das Hyaluron bindet Wasser und sorgt für eine intensive Hydratation, was zu strahlender, verjüngter Haut führt.',
+      text: 'Bei der Behandlung wird spezielle Hyaluronsäure in sehr feinen Injektionen gleichmäßig in die Haut eingebracht. Es gibt verschiedene Präparate auch mit Zusatzstoffen wie Vitamine, Antioxidantien, Aminosäuren etc. Das Hyaluron bindet Wasser und sorgt für eine intensive Hydratation, was zu strahlender, verjüngter Haut führt.',
     },
     keyInfo: {
       anwendungsgebiete: 'Hautfeuchtigkeit, Hautverjüngung, Strahlkraft, Hydratation, Anti-Aging',
@@ -2617,7 +2617,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
@@ -2817,9 +2817,9 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Dekolleté-Verjüngung, Faltenreduktion, Pigmentflecken, Hautstraffung, Anti-Aging',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 320€',
+      kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile der Décolletéverjüngung',
@@ -2842,7 +2842,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
@@ -2886,9 +2886,9 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Gesichtslifting, Hautstraffung, Faltenreduktion, Gewebehebung, Anti-Aging',
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
-      nachsorge: 'Kühlen, 48 Stunden kein Sport, sanfte Gesichtspflege',
+      nachsorge: 'Kühlen, 48 Stunden kein Sport, sanfte Gesichtspflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 3-5 Tagen',
-      kosten: 'ab 650€',
+      kosten: 'ab 400 €',
     },
     benefits: {
       title: 'Vorteile des Fadenliftings',
@@ -2901,7 +2901,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie lange halten die Ergebnisse?',
           content:
-            'Die Ergebnisse des Fadenliftings halten in der Regel 12-18 Monate an. Die Fäden lösen sich auf, aber das neu gebildete Kollagen sorgt für langfristige Verbesserungen.',
+            'Die Ergebnisse des Fadenliftings halten in der Regel 18-24 Monate an. Die Fäden lösen sich auf, aber das neu gebildete Kollagen sorgt für langfristige Verbesserungen.',
         },
         {
           title: 'Ist die Behandlung schmerzhaft?',
@@ -2958,7 +2958,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 380€',
+      kosten: 'ab 300 €',
     },
     benefits: {
       title: 'Vorteile der Halsstraffung',
@@ -2981,7 +2981,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 3-4 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
@@ -3025,9 +3025,9 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Handverjüngung, Volumenaufbau, Faltenreduktion, Pigmentbehandlung, Anti-Aging',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Handpflege',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Handpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 280€',
+      kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile der Handverjüngung',
@@ -3050,7 +3050,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
@@ -3094,9 +3094,9 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Hautverjüngung, Nährstoffversorgung, Regeneration, Anti-Aging, Hautqualität',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Tagen',
-      kosten: 'ab 180€',
+      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
+      kosten: 'ab 250 €',
     },
     benefits: {
       title: 'Vorteile der Mesotherapie',
@@ -3156,7 +3156,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     howItWorks: {
       title: 'Wie funktioniert die PRP-Behandlung Anti-Aging?',
-      text: 'Bei der Behandlung wird zunächst Blut entnommen und in einer Zentrifuge aufbereitet, um das plättchenreiche Plasma zu gewinnen. Dieses wird dann in die behandelten Hautbereiche injiziert, wo die Wachstumsfaktoren die Produktion von Kollagen und neuen Hautzellen anregen.',
+      text: 'Bei der Behandlung wird zunächst Blut entnommen und in einer Zentrifuge aufbereitet, um das plättchenreiche Plasma zu gewinnen. Dieses wird dann in die behandelten Hautbereiche injiziert, wo die Wachstumsfaktoren die Produktion von Kollagen, Elastin und neuen Fibroblasten der Haut anregen.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -3166,7 +3166,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       nachsorge:
         'Kühlen, 24 Stunden kein Sport, sanfte Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
-      kosten: 'ab 350€',
+      kosten: 'ab 280 €',
     },
     benefits: {
       title: 'Vorteile der PRP-Behandlung Anti-Aging',
@@ -3189,7 +3189,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         {
           title: 'Wie oft sollte die Behandlung wiederholt werden?',
           content:
-            'Für optimale Ergebnisse empfehlen wir 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
+            'Abhängig von Ihrer Haut wird die Behandlungsreihe von Ihren behandelnden Ärzt:innen für Sie abgestimmt. Durchschnittlich empfehlen wir für optimale Ergebnisse 2-3 Behandlungen im Abstand von 4-6 Wochen, gefolgt von jährlichen Auffrischungen.',
         },
       ],
     },
