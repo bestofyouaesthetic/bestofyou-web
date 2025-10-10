@@ -2817,7 +2817,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Dekolleté-Verjüngung, Faltenreduktion, Pigmentflecken, Hautstraffung, Anti-Aging',
       behandlungsdauer: '45-60 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250 €',
     },
@@ -2886,7 +2887,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Gesichtslifting, Hautstraffung, Faltenreduktion, Gewebehebung, Anti-Aging',
       behandlungsdauer: '60-90 Minuten',
       betäubung: 'Lokalanästhesie empfohlen',
-      nachsorge: 'Kühlen, 48 Stunden kein Sport, sanfte Gesichtspflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        'Kühlen, 48 Stunden kein Sport, sanfte Gesichtspflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort, vollständig nach 3-5 Tagen',
       kosten: 'ab 400 €',
     },
@@ -3025,7 +3027,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Handverjüngung, Volumenaufbau, Faltenreduktion, Pigmentbehandlung, Anti-Aging',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Handpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, intensive Handpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250 €',
     },
@@ -3094,7 +3097,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
         'Hautverjüngung, Nährstoffversorgung, Regeneration, Anti-Aging, Hautqualität',
       behandlungsdauer: '30-45 Minuten',
       betäubung: 'Lokalanästhesie oder Kühlung',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
+      nachsorge:
+        'Kühlen, 24 Stunden kein Sport, intensive Hautpflege, 48 Stunden keine Sauna, 48 Stunden keine direkte Sonneneinstrahlung',
       gesellschaftsfähigkeit: 'Sofort / nach 1-2 Tagen',
       kosten: 'ab 250 €',
     },
@@ -3299,7 +3303,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
       text: 'Die Abnehmespritze enthält GLP-1-Agonisten oder GIP/GLP-1-Agonisten, die das natürliche Hormon GLP-1 nachahmen. Diese Wirkstoffe regulieren den Appetit, erhöhen das Sättigungsgefühl und verlangsamen die Magenentleerung. Das Medikament wird einmal wöchentlich subkutan injiziert (meist am Bauch oder Oberschenkel). Die Therapie wird ärztlich begleitet und individuell dosiert.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Gewichtsreduktion, Adipositas-Therapie, medizinisches Abnehmen, Stoffwechselregulation',
+      anwendungsgebiete:
+        'Gewichtsreduktion, Adipositas-Therapie, medizinisches Abnehmen, Stoffwechselregulation',
       behandlungsdauer: 'Einmalige Injektion pro Woche (Selbstinjektion)',
       betäubung: 'Nicht erforderlich',
       nachsorge: 'Regelmäßige ärztliche Kontrollen, gesunde Ernährung, Bewegung',
