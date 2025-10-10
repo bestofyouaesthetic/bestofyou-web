@@ -3083,11 +3083,11 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     },
     overview: {
       title: 'Was ist Mesotherapie?',
-      text: 'Die Mesotherapie ist eine innovative Behandlungsmethode, bei der spezielle Wirkstoff-Cocktails direkt in die Haut injiziert werden. Diese Behandlung versorgt die Haut mit essentiellen Nährstoffen und stimuliert die natürlichen Regenerationsprozesse für strahlende, verjüngte Haut.',
+      text: 'Die Mesotherapie ist eine innovative Behandlungsmethode, bei der spezielle Wirkstoffe wie PRP, HA (Hyaluronsäure) und Vitamine direkt in die Haut injiziert werden. Diese Behandlung versorgt die Haut mit essentiellen Nährstoffen und stimuliert die natürlichen Regenerationsprozesse für strahlende, verjüngte Haut.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Mesotherapie?',
-      text: 'Bei der Behandlung werden kleine Mengen von Wirkstoff-Cocktails mit sehr feinen Nadeln direkt in die Haut injiziert. Diese Cocktails enthalten Vitamine, Mineralien und andere Wirkstoffe, die die Hautregeneration stimulieren und die Hautqualität von innen heraus verbessern.',
+      text: 'Bei der Behandlung werden kleine Mengen spezieller Wirkstoffe wie PRP, HA (Hyaluronsäure) und Vitamine mit sehr feinen Nadeln direkt in die Haut injiziert. Diese Wirkstoffe enthalten essenzielle Nährstoffe und Mineralien, die die Hautregeneration stimulieren und die Hautqualität von innen heraus verbessern.',
     },
     keyInfo: {
       anwendungsgebiete:
@@ -3281,62 +3281,67 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'bodyshaping-abnehmespritze': {
     hero: {
       title: 'Abnehmespritze',
-      description: 'Effektive Fettreduktion mit der Abnehmespritze in Bonn',
+      description: 'Medizinisch begleitetes Abnehmen mit modernen GLP-1-Präparaten in Bonn',
       categoryBadge: 'bodyshaping',
       bgColor: 'bg-gray-50',
       cta: {
-        text: 'Termin vereinbaren',
+        text: 'Beratung vereinbaren',
         icon: 'CALENDAR',
         href: 'kontakt?treatment=abnehmespritze',
       },
     },
     overview: {
       title: 'Was ist die Abnehmespritze?',
-      text: 'Die Abnehmespritze ist eine innovative Behandlungsmethode zur gezielten Fettreduktion. Dabei wird ein spezieller Wirkstoff direkt in die Problemzonen injiziert, um Fettzellen aufzulösen und den Stoffwechsel zu aktivieren. Diese Behandlung ist besonders effektiv für kleinere Problemzonen.',
+      text: 'Die Abnehmespritze bezeichnet moderne Medikamente wie Wegovy®, Saxenda® und Mounjaro®, die zur medizinisch begleiteten Gewichtsreduktion eingesetzt werden. Diese Präparate enthalten Wirkstoffe wie Semaglutid, Liraglutid oder Tirzepatid, die das Sättigungsgefühl erhöhen, den Appetit reduzieren und den Blutzuckerspiegel regulieren. Die Behandlung erfolgt durch regelmäßige Selbstinjektionen unter ärztlicher Begleitung.',
     },
     howItWorks: {
       title: 'Wie funktioniert die Abnehmespritze?',
-      text: 'Bei der Behandlung wird ein spezieller Wirkstoff mit sehr feinen Nadeln direkt in die Fettschicht der Problemzone injiziert. Dieser Wirkstoff aktiviert den natürlichen Fettabbau und sorgt dafür, dass die Fettzellen aufgelöst und über das Lymphsystem abtransportiert werden.',
+      text: 'Die Abnehmespritze enthält GLP-1-Agonisten oder GIP/GLP-1-Agonisten, die das natürliche Hormon GLP-1 nachahmen. Diese Wirkstoffe regulieren den Appetit, erhöhen das Sättigungsgefühl und verlangsamen die Magenentleerung. Das Medikament wird einmal wöchentlich subkutan injiziert (meist am Bauch oder Oberschenkel). Die Therapie wird ärztlich begleitet und individuell dosiert.',
     },
     keyInfo: {
-      anwendungsgebiete: 'Fettreduktion, Problemzonen, Bauch, Hüften, Oberschenkel, Arme',
-      behandlungsdauer: '30-45 Minuten',
-      betäubung: 'Lokalanästhesie empfohlen',
-      nachsorge: 'Kühlen, 24 Stunden kein Sport, Lymphdrainage empfohlen',
-      gesellschaftsfähigkeit: 'Sofort, vollständig nach 1-2 Tagen',
-      kosten: 'ab 180€',
+      anwendungsgebiete: 'Gewichtsreduktion, Adipositas-Therapie, medizinisches Abnehmen, Stoffwechselregulation',
+      behandlungsdauer: 'Einmalige Injektion pro Woche (Selbstinjektion)',
+      betäubung: 'Nicht erforderlich',
+      nachsorge: 'Regelmäßige ärztliche Kontrollen, gesunde Ernährung, Bewegung',
+      gesellschaftsfähigkeit: 'Sofort',
+      kosten: 'ab 450 €',
     },
     benefits: {
       title: 'Vorteile der Abnehmespritze',
-      text: 'Die Abnehmespritze bietet eine natürliche und effektive Methode zur Fettreduktion. Sie ist minimalinvasiv, hat kurze Ausfallzeiten und ermöglicht eine gezielte Behandlung kleinerer Problemzonen. Die Behandlung ist sicher und hat keine chirurgischen Risiken.',
+      text: 'Die Abnehmespritze bietet eine medizinisch fundierte Methode zur nachhaltigen Gewichtsreduktion. Sie reduziert den Appetit auf natürliche Weise, unterstützt die Blutzuckerregulation und ermöglicht eine kontrollierte Gewichtsabnahme unter ärztlicher Begleitung. Die Behandlung ist sicher, effektiv und wird durch eine individuelle Ernährungs- und Bewegungsberatung ergänzt.',
     },
     faq: {
       title: 'Häufige Fragen zur Abnehmespritze',
       subtitle: 'Alles was Sie über die Abnehmespritze wissen müssen',
       items: [
         {
-          title: 'Wie lange dauert es, bis ich Ergebnisse sehe?',
+          title: 'Welche Medikamente werden verwendet?',
           content:
-            'Die ersten Ergebnisse sind nach 2-4 Wochen sichtbar. Die volle Wirkung entfaltet sich nach 6-8 Wochen, wenn der Körper die aufgelösten Fettzellen vollständig abgebaut hat.',
+            'Wir verwenden zugelassene Präparate wie Wegovy® (Semaglutid), Saxenda® (Liraglutid) oder Mounjaro® (Tirzepatid). Die Auswahl des geeigneten Medikaments erfolgt individuell nach ausführlicher ärztlicher Beratung.',
         },
         {
-          title: 'Ist die Behandlung schmerzhaft?',
+          title: 'Wie lange dauert die Behandlung?',
           content:
-            'Die Behandlung ist in der Regel gut tolerierbar. Wir verwenden Lokalanästhesie, um das Wohlbefinden zu maximieren.',
+            'Die Behandlung erfolgt über mehrere Monate. Die genaue Dauer wird individuell festgelegt und hängt von Ihren Zielen und dem Behandlungserfolg ab. Regelmäßige ärztliche Kontrollen begleiten die Therapie.',
         },
         {
-          title: 'Für welche Bereiche eignet sich die Behandlung?',
+          title: 'Für wen eignet sich die Behandlung?',
           content:
-            'Die Abnehmespritze eignet sich besonders für kleinere Problemzonen wie Bauch, Hüften, Oberschenkel, Arme oder Doppelkinn.',
+            'Die Behandlung eignet sich für Personen mit Übergewicht oder Adipositas, die unter ärztlicher Begleitung abnehmen möchten. Eine ausführliche Anamnese und Beratung ist erforderlich, um die Eignung zu prüfen.',
+        },
+        {
+          title: 'Gibt es Nebenwirkungen?',
+          content:
+            'Mögliche Nebenwirkungen können Übelkeit, Verdauungsbeschwerden oder Appetitlosigkeit sein, besonders zu Beginn der Therapie. Diese klingen in der Regel nach kurzer Zeit ab. Wir begleiten Sie engmaschig und passen die Dosierung individuell an.',
         },
       ],
     },
     cta: {
-      title: 'Abnehmespritze vereinbaren',
+      title: 'Beratung zur Abnehmespritze vereinbaren',
       description:
-        'Lassen Sie sich von unseren Experten beraten und vereinbaren Sie Ihren Termin für eine Abnehmespritze-Behandlung.',
+        'Lassen Sie sich von unseren erfahrenen Ärzten ausführlich beraten. Wir erstellen einen individuellen Behandlungsplan für Ihre Gewichtsreduktion.',
       primaryButton: {
-        text: 'Termin vereinbaren',
+        text: 'Beratungstermin vereinbaren',
         href: 'kontakt?treatment=abnehmespritze',
       },
       secondaryButton: {
