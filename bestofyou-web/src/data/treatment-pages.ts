@@ -59,7 +59,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Stirnfalten unterspritzen mit Botox®',
       description:
-        'Professionelle Stirnfalten-Behandlung für einen entspannten, jugendlichen Ausdruck in Bonn',
+        'Professionelle Stirnfalten-Behandlung für einen entspannten, jugendlichen Ausdruck bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -140,7 +140,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Krähenfüße unterspritzen mit Botox®',
       description:
-        'Sanfte Behandlung der Lachfalten um die Augen für einen frischen, jugendlichen Ausdruck in Bonn',
+        'Sanfte Behandlung der Lachfalten um die Augen für einen frischen, jugendlichen Ausdruck bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -226,7 +226,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-lippenaufspritzen': {
     hero: {
       title: 'Lippen aufspritzen mit Hyaluron',
-      description: 'Natürlicher Lippenaufbau für vollere, definierte Lippen in Bonn',
+      description:
+        'Natürlicher Lippenaufbau für vollere, definierte Lippen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -311,7 +312,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Zornesfalte behandeln mit Botox®',
       description:
-        'Professionelle Behandlung der Zornesfalte für einen entspannten, freundlichen Gesichtsausdruck in Bonn',
+        'Professionelle Behandlung der Zornesfalte für einen entspannten, freundlichen Gesichtsausdruck bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -391,7 +392,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-augenbrauenlifting': {
     hero: {
       title: 'Augenbrauenlifting mit Botox®',
-      description: 'Professionelles Augenbrauenlifting für einen wachen, frischen Blick in Bonn',
+      description:
+        'Professionelles Augenbrauenlifting für einen wachen, frischen Blick bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -466,7 +468,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-bunnylines': {
     hero: {
       title: 'Bunny Lines mit Botox® behandeln',
-      description: 'Sanfte Behandlung der Nasenfalten für ein harmonisches Lächeln in Bonn',
+      description:
+        'Sanfte Behandlung der Nasenfalten für ein harmonisches Lächeln bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -537,7 +540,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Gesichtsverschmälerung mit Botox®',
       description:
-        'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform in Bonn',
+        'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -613,7 +616,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-gummysmile': {
     hero: {
       title: 'Gummy Smile mit Botox® behandeln',
-      description: 'Harmonische Korrektur des Gummy Smile für ein selbstbewusstes Lächeln in Bonn',
+      description:
+        'Harmonische Korrektur des Gummy Smile für ein selbstbewusstes Lächeln bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -690,7 +694,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Halsfalten mit Botox® behandeln',
       description:
-        'Professionelle Behandlung von Halsfalten für eine glatte, jugendliche Halspartie in Bonn',
+        'Professionelle Behandlung von Halsfalten für eine glatte, jugendliche Halspartie bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -765,7 +769,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-hyperhidrose': {
     hero: {
       title: 'Hyperhidrose mit Botox® behandeln',
-      description: 'Effektive Behandlung von übermäßigem Schwitzen für mehr Lebensqualität in Bonn',
+      description:
+        'Effektive Behandlung von übermäßigem Schwitzen für mehr Lebensqualität bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -841,7 +846,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-lipflip': {
     hero: {
       title: 'Lip Flip mit Botox®',
-      description: 'Subtile Lippenkorrektur für natürlich vollere Lippen in Bonn',
+      description:
+        'Subtile Lippenkorrektur für natürlich vollere Lippen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -911,7 +917,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-masseter': {
     hero: {
       title: 'Masseter mit Botox® behandeln',
-      description: 'Gezielte Masseter-Behandlung für eine elegante Gesichtsform in Bonn',
+      description:
+        'Gezielte Masseter-Behandlung für eine elegante Gesichtsform bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -987,7 +994,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-microbotox': {
     hero: {
       title: 'Micro Botox® Behandlung',
-      description: 'Revolutionäre Mikro-Botox-Behandlung für natürlich strahlende Haut in Bonn',
+      description:
+        'Revolutionäre Mikro-Botox-Behandlung für natürlich strahlende Haut bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1062,7 +1070,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-migraene': {
     hero: {
       title: 'Migräne mit Botox® behandeln',
-      description: 'Effektive Migränebehandlung für mehr Lebensqualität in Bonn',
+      description:
+        'Effektive Migränebehandlung für mehr Lebensqualität bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1137,7 +1146,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-migraenebehandlung': {
     hero: {
       title: 'Migränebehandlung mit Botox®',
-      description: 'Professionelle Migränebehandlung für eine bessere Lebensqualität in Bonn',
+      description:
+        'Professionelle Migränebehandlung für eine bessere Lebensqualität bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1209,7 +1219,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Mundwinkel anheben mit Botox®',
       description:
-        'Harmonische Korrektur der Mundwinkel für einen positiven Gesichtsausdruck in Bonn',
+        'Harmonische Korrektur der Mundwinkel für einen positiven Gesichtsausdruck bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1285,7 +1295,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-nasenspitzeanheben': {
     hero: {
       title: 'Nasenspitze anheben mit Botox®',
-      description: 'Subtile Nasenkorrektur für ein harmonischeres Profil in Bonn',
+      description:
+        'Subtile Nasenkorrektur für ein harmonischeres Profil bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1360,7 +1371,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'botox-schwitzenbehandlung': {
     hero: {
       title: 'Schwitzenbehandlung (Hyperhidrose-Behandlung) mit Botox®',
-      description: 'Effektive Behandlung von übermäßigem Schwitzen für mehr Komfort in Bonn',
+      description:
+        'Effektive Behandlung von übermäßigem Schwitzen für mehr Komfort bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1437,7 +1449,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Zähneknirschen (Bruxismus) mit Botox® behandeln',
       description:
-        'Effektive Behandlung von Zähneknirschen für gesunde Zähne und entspannte Kiefermuskulatur in Bonn',
+        'Effektive Behandlung von Zähneknirschen für gesunde Zähne und entspannte Kiefermuskulatur bei Best of You Aesthetics in Bonn',
       categoryBadge: 'botox',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1514,7 +1526,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Marionettenfalten (Merkelfalten) mit Hyaluron behandeln',
       description:
-        'Sanfte Behandlung der Marionettenfalten für einen positiveren, jugendlicheren Gesichtsausdruck in Bonn',
+        'Sanfte Behandlung der Marionettenfalten für einen positiveren, jugendlicheren Gesichtsausdruck bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1590,7 +1602,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Nasolabialfalten mit Hyaluron behandeln',
       description:
-        'Professionelle Behandlung der Nasolabialfalten für eine harmonische Gesichtsform in Bonn',
+        'Professionelle Behandlung der Nasolabialfalten für eine harmonische Gesichtsform bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1664,7 +1676,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-hyaluronidase': {
     hero: {
       title: 'Hyaluronidase (Hylase) Behandlung',
-      description: 'Schnelle und effektive Auflösung von Hyaluron für optimale Ergebnisse in Bonn',
+      description:
+        'Schnelle und effektive Auflösung von Hyaluron für optimale Ergebnisse bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1734,7 +1747,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-jawlinecontouring': {
     hero: {
       title: 'Jawline Contouring mit Hyaluron',
-      description: 'Definierte und strukturierte Kieferlinie für ein elegantes Profil in Bonn',
+      description:
+        'Definierte und strukturierte Kieferlinie für ein elegantes Profil bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1804,7 +1818,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-kinnaufbau': {
     hero: {
       title: 'Kinnaufbau mit Hyaluron',
-      description: 'Definiertes und harmonisches Kinn für ein ausgewogenes Profil in Bonn',
+      description:
+        'Definiertes und harmonisches Kinn für ein ausgewogenes Profil bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1874,7 +1889,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-mundfalten': {
     hero: {
       title: 'Mundfalten mit Hyaluron behandeln',
-      description: 'Natürliche Glättung der Mundfalten für ein verjüngtes Aussehen in Bonn',
+      description:
+        'Natürliche Glättung der Mundfalten für ein verjüngtes Aussehen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -1943,7 +1959,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-nasenkorrektur': {
     hero: {
       title: 'Nasenkorrektur mit Hyaluron',
-      description: 'Non-invasive Nasenkorrektur für eine harmonische Nasenform in Bonn',
+      description:
+        'Non-invasive Nasenkorrektur für eine harmonische Nasenform bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2012,7 +2029,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-russianlipps': {
     hero: {
       title: 'Russian Lipps mit Hyaluron',
-      description: 'Natürliche und elegante Lippenvergrößerung im Russian Lipps Stil in Bonn',
+      description:
+        'Natürliche und elegante Lippenvergrößerung im Russian Lipps Stil bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2081,7 +2099,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-traenenrinne': {
     hero: {
       title: 'Tränenrinne mit Hyaluron behandeln',
-      description: 'Natürliche Glättung der Tränenrinne für ein verjüngtes Aussehen in Bonn',
+      description:
+        'Natürliche Glättung der Tränenrinne für ein verjüngtes Aussehen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2151,7 +2170,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-vlift': {
     hero: {
       title: 'V-Lift mit Hyaluron',
-      description: 'Natürliches Gesichtslifting für ein verjüngtes und straffes Aussehen in Bonn',
+      description:
+        'Natürliches Gesichtslifting für ein verjüngtes und straffes Aussehen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2220,7 +2240,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'hyaluron-wangenaufbau': {
     hero: {
       title: 'Wangenaufbau mit Hyaluron',
-      description: 'Natürlicher Wangenaufbau für ein jugendliches und definiertes Gesicht in Bonn',
+      description:
+        'Natürlicher Wangenaufbau für ein jugendliches und definiertes Gesicht bei Best of You Aesthetics in Bonn',
       categoryBadge: 'hyaluron',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2291,7 +2312,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'biostimulatoren-polynukleotide': {
     hero: {
       title: 'Polynukleotide Behandlung',
-      description: 'Innovative Biostimulatoren-Therapie für natürlich verjüngte Haut in Bonn',
+      description:
+        'Innovative Biostimulatoren-Therapie für natürlich verjüngte Haut bei Best of You Aesthetics in Bonn',
       categoryBadge: 'biostimulatoren',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2360,7 +2382,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'biostimulatoren-prpbehandlung': {
     hero: {
       title: 'PRP-Behandlung (Platelet Rich Plasma)',
-      description: 'Natürliche Verjüngung mit körpereigenen Wachstumsfaktoren in Bonn',
+      description:
+        'Natürliche Verjüngung mit körpereigenen Wachstumsfaktoren bei Best of You Aesthetics in Bonn',
       categoryBadge: 'biostimulatoren',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2430,7 +2453,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'biostimulatoren-radiesse': {
     hero: {
       title: 'Radiesse® Behandlung',
-      description: 'Langanhaltende Hautstraffung und Faltenbehandlung in Bonn',
+      description:
+        'Langanhaltende Hautstraffung und Faltenbehandlung bei Best of You Aesthetics in Bonn',
       categoryBadge: 'biostimulatoren',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2500,7 +2524,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'biostimulatoren-sculptra': {
     hero: {
       title: 'Sculptra® Behandlung',
-      description: 'Natürliche Hautstraffung durch Kollagenstimulation in Bonn',
+      description:
+        'Natürliche Hautstraffung durch Kollagenstimulation bei Best of You Aesthetics in Bonn',
       categoryBadge: 'biostimulatoren',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2570,7 +2595,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'biostimulatoren-skinbooster': {
     hero: {
       title: 'Skinbooster Behandlung',
-      description: 'Intensive Hautfeuchtigkeit und natürliche Verjüngung in Bonn',
+      description:
+        'Intensive Hautfeuchtigkeit und natürliche Verjüngung bei Best of You Aesthetics in Bonn',
       categoryBadge: 'biostimulatoren',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2640,7 +2666,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Profhilo® Behandlung',
       description:
-        'Revolutionäre Biostimulatoren-Behandlung für natürlich strahlende, verjüngte Haut in Bonn',
+        'Revolutionäre Biostimulatoren-Behandlung für natürlich strahlende, verjüngte Haut bei Best of You Aesthetics in Bonn',
       categoryBadge: 'biostimulatoren',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2716,7 +2742,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
     hero: {
       title: 'Lipolyse Behandlung',
       description:
-        'Effektive Fettreduktion durch Injektionslipolyse für eine schlankere, definierte Silhouette in Bonn',
+        'Effektive Fettreduktion durch Injektionslipolyse für eine schlankere, definierte Silhouette bei Best of You Aesthetics in Bonn',
       categoryBadge: 'bodyshaping',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2795,7 +2821,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-dekolleteverjuengung': {
     hero: {
       title: 'Décolletéverjüngung',
-      description: 'Natürliche Verjüngung des Dekolletés für strahlende Haut in Bonn',
+      description:
+        'Natürliche Verjüngung des Dekolletés für strahlende Haut bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2865,7 +2892,7 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-fadenlifting': {
     hero: {
       title: 'Fadenlifting',
-      description: 'Natürliches Gesichtslifting ohne Operation in Bonn',
+      description: 'Natürliches Gesichtslifting ohne Operation bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -2935,7 +2962,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-halsstraffung': {
     hero: {
       title: 'Halsstraffung',
-      description: 'Natürliche Straffung des Halses für ein verjüngtes Aussehen in Bonn',
+      description:
+        'Natürliche Straffung des Halses für ein verjüngtes Aussehen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -3005,7 +3033,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-handverjuengung': {
     hero: {
       title: 'Handverjüngung',
-      description: 'Natürliche Verjüngung der Hände für strahlende Haut in Bonn',
+      description:
+        'Natürliche Verjüngung der Hände für strahlende Haut bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -3075,7 +3104,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-mesotherapie': {
     hero: {
       title: 'Mesotherapie',
-      description: 'Intensive Hautbehandlung mit Mikroinjektionen in Bonn',
+      description:
+        'Intensive Hautbehandlung mit Mikroinjektionen bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -3145,7 +3175,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-prpbehandlungantiaging': {
     hero: {
       title: 'PRP-Behandlung Anti-Aging',
-      description: 'Natürliche Verjüngung mit körpereigenen Wachstumsfaktoren in Bonn',
+      description:
+        'Natürliche Verjüngung mit körpereigenen Wachstumsfaktoren bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -3215,7 +3246,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'anti-aging-sonnengeschaedigtehaut': {
     hero: {
       title: 'Sonnengeschädigte Haut Behandlung',
-      description: 'Reparatur und Verjüngung sonnengeschädigter Haut in Bonn',
+      description:
+        'Reparatur und Verjüngung sonnengeschädigter Haut bei Best of You Aesthetics in Bonn',
       categoryBadge: 'anti-aging',
       bgColor: 'bg-gray-50',
       cta: {
@@ -3285,7 +3317,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'bodyshaping-abnehmespritze': {
     hero: {
       title: 'Abnehmespritze',
-      description: 'Medizinisch begleitetes Abnehmen mit modernen GLP-1-Präparaten in Bonn',
+      description:
+        'Medizinisch begleitetes Abnehmen mit modernen GLP-1-Präparaten bei Best of You Aesthetics in Bonn',
       categoryBadge: 'bodyshaping',
       bgColor: 'bg-gray-50',
       cta: {
@@ -3359,7 +3392,8 @@ export const treatmentPagesData: Record<string, TreatmentPageContent> = {
   'bodyshaping-sculptrabody': {
     hero: {
       title: 'Sculptra Body',
-      description: 'Körpershaping und Hautstraffung mit Sculptra in Bonn',
+      description:
+        'Körpershaping und Hautstraffung mit Sculptra bei Best of You Aesthetics in Bonn',
       categoryBadge: 'bodyshaping',
       bgColor: 'bg-gray-50',
       cta: {
