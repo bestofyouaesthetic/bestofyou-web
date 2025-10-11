@@ -782,7 +782,7 @@ export const behandlungenPageData: BehandlungenPageData = {
     },
     {
       image: {
-        src: '/webp-gen/downloaded/migraene_2.webp',
+        src: '/webp-gen/medizinische-behandlungen.webp',
         alt: 'Medizinische Botox Behandlungen für Migräne und Kiefergelenkbeschwerden',
       },
       imagePosition: 'left',

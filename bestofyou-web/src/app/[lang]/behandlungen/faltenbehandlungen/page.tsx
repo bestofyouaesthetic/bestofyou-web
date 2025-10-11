@@ -18,13 +18,13 @@ const faltenbehandlungenPageData = {
   introduction: {
     title: 'Moderne medizinische Faltenbehandlungen für natürliche Verjüngung',
     description:
-      'Unsere Haut durchläuft im Laufe des Lebens natürliche Veränderungen. Mit zunehmendem Alter entstehen Falten durch Gesichtsmimik, nachlassende Hautfeuchtigkeit oder äußere Umwelteinflüsse. Bei Best of You Ästhetik behandeln unsere approbierten Ärzte Zornesfalten, Krähenfüße, Stirnfalten und Augenringe mit modernsten medizinischen Methoden. Vereinbaren Sie eine unverbindliche Beratung.',
+      'Unsere Haut durchläuft im Laufe des Lebens natürliche Veränderungen. Mit zunehmendem Alter entstehen Falten durch Gesichtsmimik, nachlassende Hautfeuchtigkeit oder äußere Umwelteinflüsse. Bei Best of You Ästhetik behandeln unsere approbierten Ärzte Gesichtsfalten wie Zornesfalten, Krähenfüße, Stirnfalten und Augenringe mit modernsten medizinischen Methoden. Vereinbaren Sie eine unverbindliche Beratung.',
   },
   treatmentCategories: [
     {
       title: 'Botox® Behandlungen',
       description:
-        'Botox® ist eine bewährte medizinische Methode zur Behandlung von Mimikfalten. Unsere approbierten Ärzte entspannen gezielt die Muskulatur und reduzieren so die Bildung von Falten.',
+        'Botox® ist eine bewährte medizinische Methode zur Behandlung von Mimikfalten. Unsere approbierten Ärzte behandeln gezielt die Muskulatur mit Botox® und reduzieren so die Bildung von Falten.',
       cards: [
         {
           key: 'botox-stirnfalten',
