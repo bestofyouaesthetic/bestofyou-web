@@ -232,7 +232,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
         label: 'Anwendungsgebiete',
         value: 'Stirn-, Krähenfüße, Zornesfalten und weitere Mimikfalten',
       },
-      { label: 'Behandlungsdauer', value: 'circa 10 bis 20 Minuten' },
+      { label: 'Behandlungsdauer', value: '20-30 Minuten' },
       { label: 'Betäubung', value: 'keine oder lokale Betäubungscreme' },
       {
         label: 'Nachsorge',
