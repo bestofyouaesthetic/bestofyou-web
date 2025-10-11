@@ -223,8 +223,8 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
       alt: 'Botox treatment in Bonn - Best of You',
     },
     categoryBadge: 'Botox ®',
-    title: 'Botox® Behandlungen in Bonn',
-    description: '',
+    title: 'Botox® Behandlungen',
+    description: 'bei Best of You Aesthetics in Bonn',
   },
   shortInfo: {
     shortFacts: [
@@ -376,8 +376,8 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
       alt: 'Hyaluron treatment in Bonn - Best of You',
     },
     categoryBadge: 'Hyaluron',
-    title: 'Hyaluron Behandlungen in Bonn',
-    description: '',
+    title: 'Hyaluron Behandlungen',
+    description: 'bei Best of You Aesthetics in Bonn',
   },
   shortInfo: {
     shortFacts: [
@@ -496,16 +496,16 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
       alt: 'Anti-Aging treatment in Bonn - Best of You',
     },
     categoryBadge: 'Anti-Aging',
-    title: 'Anti-Aging Behandlungen in Bonn',
-    description: '',
+    title: 'Anti-Aging Behandlungen',
+    description: 'bei Best of You Aesthetics in Bonn',
   },
   shortInfo: {
     shortFacts: [
-      { label: 'Betäubung', value: 'Lokalanästhesie' },
-      { label: 'Kosten', value: 'ab 150 €' },
-      { label: 'Behandlungs-Dauer', value: 'ca. 45-60 Minuten' },
+      { label: 'Betäubung', value: 'Anästhesiecreme' },
+      { label: 'Kosten', value: 'ab 250 €' },
+      { label: 'Behandlungs-Dauer', value: '30-45 Minuten' },
       { label: 'Ausfallzeit', value: '1-3 Tage' },
-      { label: 'Nachsorge', value: 'Sonnencreme, keine direkte Sonne' },
+      { label: 'Nachsorge', value: 'Sonnenschutz, kein Sport oder Sauna 48h' },
       { label: 'Arbeitsfähig', value: 'sofort' },
     ],
   },
@@ -664,8 +664,8 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
       alt: 'Bodyshaping treatment in Bonn - Best of You',
     },
     categoryBadge: 'Bodyshaping',
-    title: 'Bodyshaping Behandlungen in Bonn',
-    description: '',
+    title: 'Bodyshaping Behandlungen',
+    description: 'bei Best of You Aesthetics in Bonn',
   },
   shortInfo: {
     shortFacts: [
