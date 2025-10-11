@@ -579,16 +579,16 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
   id: 'treatment_category_biostimulatoren',
   heroSection: {
     image: {
-      src: '/behandlungen/biostimulatoren/biostimulatoren.webp',
+      src: '/webp-gen/biostimulatoren_2.webp',
       alt: 'Biostimulatoren treatment in Bonn - Best of You',
     },
     categoryBadge: 'Biostimulatoren',
-    title: 'Biostimulatoren Behandlungen in Bonn',
-    description: '',
+    title: 'Biostimulatoren & Skinbooster',
+    description: 'bei Best of You Aesthetics in Bonn',
   },
   shortInfo: {
     shortFacts: [
-      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Betäubung', value: 'Anästhesiecreme' },
       { label: 'Kosten', value: 'ab 200 €' },
       { label: 'Behandlungs-Dauer', value: 'ca. 30-45 Minuten' },
       { label: 'Ausfallzeit', value: '1-2 Tage' },
