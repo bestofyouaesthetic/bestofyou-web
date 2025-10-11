@@ -24,7 +24,7 @@ const gesichtsbehandlungenPageData = {
     {
       title: 'Hyaluron Behandlungen',
       description:
-        'Hyaluronsäure ermöglicht natürliche Gesichtsformung, Volumenaufbau und Konturdefinition für harmonische Proportionen. Unsere approbierten Ärzte führen diese medizinischen Behandlungen mit höchster Präzision durch.',
+        'Hyaluronsäure ermöglicht natürliche Gesichtsformung, Volumenaufbau und Konturdefinition für harmonische Proportionen. Unsere approbierten Ärzte führen diese ästhetischen Behandlungen mit höchster Präzision durch.',
       cards: [
         {
           key: 'hyaluron-lippen',

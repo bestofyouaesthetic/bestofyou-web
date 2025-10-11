@@ -55,7 +55,7 @@ const faltenbehandlungenPageData = {
     {
       title: 'Hyaluron Behandlungen',
       description:
-        'Hyaluronsäure füllt Falten auf natürliche Weise auf und sorgt für Volumen und Struktur im Gesicht. Unsere approbierten Ärzte führen diese medizinischen Behandlungen mit höchster Präzision durch.',
+        'Hyaluronsäure kommt natürlicherweise in unserem Körper vor und füllt Falten auf natürliche Weise auf. Sie sorgt für Volumen und Struktur im Gesicht. Unsere approbierten Ärzte führen diese ästhetischen Behandlungen mit höchster Präzision durch.',
       cards: [
         {
           key: 'hyaluron-marionettenfalten',
