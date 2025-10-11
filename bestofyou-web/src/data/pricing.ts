@@ -161,8 +161,8 @@ export const pricingData: PricingCategory[] = [
     ],
   },
   {
-    title: 'Anti-Aging & Sonstiges',
-    description: 'Ganzheitliche Anti-Aging-Behandlungen und Körperformung',
+    title: 'Anti-Aging',
+    description: 'Ganzheitliche Anti-Aging-Behandlungen für natürliche Verjüngung',
     link: '/de/behandlungen/anti-aging',
     treatments: [
       {
@@ -187,8 +187,15 @@ export const pricingData: PricingCategory[] = [
         price: 'ab 280 €',
         link: '/de/behandlungen/biostimulatoren/prpbehandlung',
       },
+    ],
+  },
+  {
+    title: 'Bodyshaping',
+    description: 'Nicht-operative Körperformung und Fettreduktion',
+    link: '/de/behandlungen/bodyshaping',
+    treatments: [
       {
-        name: 'Bodyshaping: Abnehmespritze',
+        name: 'Abnehmespritze',
         price: 'ab 450 €',
         link: '/de/behandlungen/bodyshaping/abnehmespritze',
       },
