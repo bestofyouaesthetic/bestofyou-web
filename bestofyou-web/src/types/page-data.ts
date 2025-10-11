@@ -592,7 +592,7 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
       { label: 'Kosten', value: 'ab 200 €' },
       { label: 'Behandlungs-Dauer', value: 'ca. 30-45 Minuten' },
       { label: 'Ausfallzeit', value: '1-2 Tage' },
-      { label: 'Nachsorge', value: 'keine Massage, Sonnenschutz' },
+      { label: 'Nachsorge', value: '48h kein Sport, keine Sauna und mit Sonnenschutz' },
       { label: 'Arbeitsfähig', value: 'sofort' },
     ],
   },
