@@ -236,10 +236,9 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
       { label: 'Betäubung', value: 'keine oder lokale Betäubungscreme' },
       {
         label: 'Nachsorge',
-        value:
-          'kein Sonnenbaden, Solarium oder Sauna direkt danach · erste 24h keinen Sport oder starke Anstrengung',
+        value: '48h Sonne, Solarium und Hitze meiden, anschließend täglich Sonnenschutz (SPF 50)',
       },
-      { label: 'Gesellschaftsfähigkeit', value: 'meist direkt wieder gegeben' },
+      { label: 'Gesellschaftsfähigkeit', value: 'Sofort' },
       { label: 'Kosten', value: 'ab 120 € / Zone' },
     ],
   },
@@ -311,23 +310,6 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
           description: 'Mikro-Botox® für feine, natürliche Verjüngung und Hautverbesserung.',
         },
         {
-          key: 'migraenebehandlung',
-          name: 'Migräne Behandlung',
-          description: 'Behandlung von chronischer Migräne mit Botox® für Linderung der Symptome.',
-        },
-        {
-          key: 'zaehneknirschenbehandlung',
-          name: 'Zähneknirschen Behandlung',
-          description:
-            'Entspannung der Kaumuskulatur zur Behandlung von Zähneknirschen und Kieferverspannungen.',
-        },
-        {
-          key: 'gesichtsverschmaelerung',
-          name: 'Gesichtsverschmälerung',
-          description:
-            'Gezielte Gesichtsverschmälerung für eine elegante, definierte Gesichtsform.',
-        },
-        {
           key: 'gummysmile',
           name: 'Gummy Smile',
           description:
@@ -345,6 +327,31 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
           name: 'Schwitzen Behandlung',
           description:
             'Behandlung von übermäßigem Schwitzen (Hyperhidrose) in verschiedenen Körperbereichen.',
+        },
+      ],
+    },
+    {
+      title: 'Behandlung von Migräne',
+      content:
+        'Botox® wird erfolgreich zur Behandlung chronischer Migräne eingesetzt. Durch gezielte Injektionen in präzise definierte Punkte im Kopf- und Nackenbereich können Häufigkeit und Intensität von Migräneattacken deutlich reduziert werden.',
+      botoxTreatments: [
+        {
+          key: 'migraenebehandlung',
+          name: 'Migräne Behandlung',
+          description: 'Behandlung von chronischer Migräne mit Botox® für Linderung der Symptome.',
+        },
+      ],
+    },
+    {
+      title: 'Behandlung von Zähneknirschen (Bruxismus)',
+      content:
+        'Botox® eignet sich hervorragend zur Behandlung von Zähneknirschen (Bruxismus) und Kieferverspannungen. Durch gezielte Entspannung der Kaumuskulatur werden Beschwerden reduziert und die Zahnsubstanz geschützt.',
+      botoxTreatments: [
+        {
+          key: 'zaehneknirschenbehandlung',
+          name: 'Zähneknirschen Behandlung',
+          description:
+            'Entspannung der Kaumuskulatur zur Behandlung von Zähneknirschen und Kieferverspannungen.',
         },
       ],
     },
