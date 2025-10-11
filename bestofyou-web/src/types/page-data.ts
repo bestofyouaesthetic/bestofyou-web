@@ -363,7 +363,7 @@ export const botoxCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für eine Botox®-Behandlung beginnen bei 120 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für eine Botox®-Behandlung variieren unterschiedlich und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -383,14 +383,13 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
     shortFacts: [
       {
         label: 'Anwendungsgebiete',
-        value:
-          'Nasolabialfalten, Stirnfalten, Lippen- und Mundfalten, Knitterfältchen, Halsfalten und mehr',
+        value: 'Nasolabialfalten, Lippen- und Mundfalten, Knitterfältchen und mehr',
       },
-      { label: 'Behandlungsdauer', value: 'circa 15 bis 45 Minuten' },
+      { label: 'Behandlungsdauer', value: '30 bis 45 Minuten' },
       { label: 'Betäubung', value: 'Anästhesiecreme' },
       {
         label: 'Nachsorge',
-        value: 'Kühlung, Wärme und Hitze (Sonne, Sauna, Solarium) für drei bis fünf Tage meiden',
+        value: 'Kühlung, Sonne, Wärme, Sauna und Solarium 2–3 Tage vermeiden',
       },
       { label: 'Gesellschaftsfähigkeit', value: 'sofort nach der Behandlung gegeben' },
       { label: 'Kosten', value: 'ab 180 €' },
@@ -484,7 +483,7 @@ export const hyaluronCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für eine Hyaluron-Behandlung beginnen bei 180 € und richten sich nach dem individuellen Behandlungsbedarf. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für eine Hyaluron-Behandlung variieren nach Menge und Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -571,7 +570,7 @@ export const antiAgingCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für Anti-Aging Behandlungen beginnen bei 150 € und richten sich nach dem individuellen Behandlungsplan. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für Anti-Aging Behandlungen variieren unterschiedlich und richten sich nach dem individuellen Behandlungsplan. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -652,7 +651,7 @@ export const biostimulatorenCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für Biostimulatoren-Behandlungen beginnen bei 200 € und richten sich nach dem gewählten Präparat und Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für Biostimulatoren-Behandlungen variieren unterschiedlich und richten sich nach dem gewählten Präparat und Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
@@ -718,7 +717,7 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
     {
       title: 'Kosten und Beratung',
       content:
-        'Die Kosten für Bodyshaping Behandlungen beginnen bei 250 € und richten sich nach der gewählten Methode und dem Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
+        'Die Kosten für Bodyshaping Behandlungen variieren unterschiedlich und richten sich nach der gewählten Methode und dem Behandlungsbereich. Bei Best of You erstellen wir Ihnen gerne ein persönliches, unverbindliches Angebot nach einer ausführlichen Beratung.',
     },
   ],
 };
