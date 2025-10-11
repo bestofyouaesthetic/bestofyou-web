@@ -669,23 +669,23 @@ export const bodyshapingCategoryPageData: TreatmentCategoryPageData = {
   },
   shortInfo: {
     shortFacts: [
-      { label: 'Betäubung', value: 'Lokalanästhesie' },
+      { label: 'Betäubung', value: 'Anästhesiecreme' },
       { label: 'Kosten', value: 'ab 250 €' },
-      { label: 'Behandlungs-Dauer', value: 'ca. 60-90 Minuten' },
+      { label: 'Behandlungs-Dauer', value: '30-45 Minuten' },
       { label: 'Ausfallzeit', value: '1-3 Tage' },
-      { label: 'Nachsorge', value: 'Kompressionskleidung, kein Sport' },
+      { label: 'Nachsorge', value: '48h kein Sport, keine Sauna, Sonnenschutz' },
       { label: 'Arbeitsfähig', value: 'sofort' },
     ],
   },
   introduction: {
     title: 'Über Bodyshaping Behandlungen',
-    text: 'Ihr Traumkörper ohne Operation – das ist möglich! Unsere innovativen Bodyshaping Behandlungen bei Best of You helfen Ihnen dabei, Problemzonen zu reduzieren und Ihre natürliche Silhouette zu optimieren. Mit modernsten, schonenden Methoden erreichen Sie nachhaltige Ergebnisse für mehr Selbstvertrauen und Wohlbefinden.',
+    text: 'Ihr Traumkörper ohne Operation – das ist möglich! Unsere innovativen Bodyshaping Behandlungen bei Best of You helfen Ihnen dabei, Problemzonen zu reduzieren und Ihre natürliche Körperform zu optimieren. Mit modernsten, schonenden Methoden erreichen Sie nachhaltige Ergebnisse für mehr Selbstvertrauen und Wohlbefinden.',
   },
   infoSections: [
     {
       title: 'Was ist Bodyshaping und wie funktioniert es?',
       content:
-        'Bodyshaping umfasst alle nicht-operativen Methoden zur Körperformung und Fettreduktion. Durch gezielte Behandlungen können wir Problemzonen reduzieren, die Haut straffen und Ihre natürliche Silhouette optimieren. Die Ergebnisse sind nachhaltig und natürlich.',
+        'Bodyshaping umfasst alle nicht-operativen Methoden zur Körperformung und Fettreduktion. Durch gezielte Behandlungen können wir Problemzonen reduzieren, die Haut straffen und Ihre natürliche Körperform optimieren. Die Ergebnisse sind nachhaltig und natürlich.',
     },
     {
       title: 'Welche Bodyshaping Behandlungen bieten wir an?',
