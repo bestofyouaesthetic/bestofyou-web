@@ -189,6 +189,14 @@ export const homePageData: HomePageData = {
       href: '/behandlungen/anti-aging',
     },
     {
+      key: 'medizinische-behandlungen',
+      name: 'Medizinische Behandlungen',
+      description:
+        'Botox® zur medizinischen Behandlung von Migräne, Zähneknirschen und Kiefergelenkbeschwerden.',
+      imageUrl: '/webp-gen/medizinische-behandlungen.webp',
+      href: '/behandlungen/medizinische-behandlungen',
+    },
+    {
       key: 'biostimulatoren',
       name: 'Biostimulatoren & Skinbooster',
       description:
@@ -770,6 +778,20 @@ export const behandlungenPageData: BehandlungenPageData = {
       button: {
         text: 'KÖRPERBEHANDLUNGEN',
         href: '/{lang}/behandlungen/koerperbehandlungen',
+      },
+    },
+    {
+      image: {
+        src: '/webp-gen/downloaded/migraene_2.webp',
+        alt: 'Medizinische Botox Behandlungen für Migräne und Kiefergelenkbeschwerden',
+      },
+      imagePosition: 'left',
+      title: 'Medizinische Behandlungen',
+      description:
+        'Botox® wird nicht nur in der ästhetischen Medizin eingesetzt, sondern auch zur erfolgreichen Behandlung verschiedener medizinischer Beschwerden. Bei Best of You behandeln unsere approbierten Ärzte chronische Migräne, Zähneknirschen (Bruxismus) und Kiefergelenkbeschwerden (CMD) mit gezielten Botox®-Injektionen. Diese Behandlungen können Schmerzen lindern, die Häufigkeit von Beschwerden reduzieren und Ihre Lebensqualität deutlich verbessern.',
+      button: {
+        text: 'MEDIZINISCHE BEHANDLUNGEN',
+        href: '/{lang}/behandlungen/medizinische-behandlungen',
       },
     },
     {
