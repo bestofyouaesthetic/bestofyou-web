@@ -16,9 +16,9 @@ const gesichtsbehandlungenPageData = {
     mainTitle: 'Gesichtsbehandlungen',
   },
   introduction: {
-    title: 'Harmonische medizinische Gesichtsverjüngung und -formung',
+    title: 'Harmonische medizinisch-ästhetische Gesichtsverjüngung und -formung',
     description:
-      'Der erste Eindruck ist entscheidend. Unser Gesicht ist oft der erste Blickfang für andere Menschen. Ein harmonisches Gesicht mit definierten Konturen, natürlich geformten Lippen und ausgewogenen Proportionen entspricht dem heutigen Schönheitsideal. Unsere approbierten Ärzte bieten Ihnen eine unverbindliche Beratung für individuelle medizinische Behandlungen.',
+      'Der erste Eindruck ist entscheidend. Unser Gesicht ist oft der erste Blickfang für andere Menschen. Ein harmonisches Gesicht mit definierten Konturen, natürlich geformten Lippen und ausgewogenen Proportionen entspricht dem heutigen Schönheitsideal. Unsere approbierten Ärzte bieten Ihnen eine unverbindliche Beratung für individuelle medizinisch-ästhetische Behandlungen.',
   },
   treatmentCategories: [
     {
@@ -76,7 +76,7 @@ const gesichtsbehandlungenPageData = {
     {
       title: 'Anti Aging Behandlungen',
       description:
-        'Moderne medizinische Anti-Aging-Behandlungen für natürliche Hautverjüngung, Straffung und Regeneration. Unsere approbierten Ärzte beraten Sie gerne unverbindlich über die passenden medizinischen Verfahren.',
+        'Moderne ästhetische Anti-Aging-Behandlungen für natürliche Hautverjüngung, Straffung und Regeneration. Unsere approbierten Ärzte beraten Sie gerne unverbindlich über die passenden ästhetischen Verfahren.',
       cards: [
         {
           key: 'anti-aging-prp',

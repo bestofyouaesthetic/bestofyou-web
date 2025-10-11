@@ -58,7 +58,7 @@ const koerperbehandlungenPageData = {
       cards: [
         {
           key: 'botox-schwitzen',
-          name: 'Schwitzen Behandlung',
+          name: 'Botox® gegen Schwitzen',
           description:
             'Behandlung von übermäßigem Schwitzen (Hyperhidrose) für mehr Lebensqualität und Selbstvertrauen.',
           imageUrl: '/webp-gen/downloaded/schwitzenbehandlung_2.webp',
