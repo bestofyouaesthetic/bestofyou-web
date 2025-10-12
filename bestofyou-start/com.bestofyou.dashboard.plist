@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.bestofyou.dashboard</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>-m</string>
+        <string>http.server</string>
+        <string>8000</string>
+    </array>
+    
+    <key>WorkingDirectory</key>
+    <string>/Users/bestofyou/Sites/bestofyou-start</string>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <true/>
+    
+    <key>StandardOutPath</key>
+    <string>/Users/bestofyou/Sites/bestofyou-start/server.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/bestofyou/Sites/bestofyou-start/server.error.log</string>
+    
+    <key>UserName</key>
+    <string>bestofyou</string>
+    
+    <key>GroupName</key>
+    <string>staff</string>
+    
+    <key>SessionCreate</key>
+    <false/>
+</dict>
+</plist>
+

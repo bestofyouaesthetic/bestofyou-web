@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Secretariat Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>Secretariat Dashboard</h1>
+      <div class="header-actions">
+        <input id="search" placeholder="Search links or categories..." />
+        <button id="addBtn">+ Add link</button>
+        <button id="exportBtn">Export JSON</button>
+        <button id="importBtn">Import JSON</button>
+        <input id="fileInput" type="file" accept="application/json" style="display:none">
+      </div>
+    </header>
+
+    <div class="password-notice">
+      🔐 <strong>Password Access:</strong> Use 
+      <a href="https://bitwarden.com" target="_blank">bitwarden.com</a> 
+      with <strong>bestofyou.aesthetic@gmail.com</strong> + password (handled by admin personally)
+    </div>
+
+    <div class="forms-section">
+      <h2>📋 Patientenformulare</h2>
+      <div class="form-cards">
+        <div class="form-card" onclick="window.open('patientenaufnahmebogen.html', '_blank')">
+          <div class="form-icon">📄</div>
+          <h3>Patientenaufnahmebogen</h3>
+          <p>Aufnahme neuer Patienten</p>
+          <span class="page-count">1 Seite</span>
+        </div>
+        <div class="form-card" onclick="window.open('behandlungsplan.html', '_blank')">
+          <div class="form-icon">📋</div>
+          <h3>Behandlungsplan</h3>
+          <p>Detaillierter Behandlungsplan</p>
+          <span class="page-count">2 Seiten</span>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <aside>
+        <h2>Categories</h2>
+        <ul id="categories"></ul>
+        <button id="clearBtn" class="danger">Clear My Custom Links</button>
+      </aside>
+
+      <section class="links-area">
+        <div id="links"></div>
+      </section>
+    </main>
+
+    <!-- Add/edit modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="modalTitle">Add Link</h3>
+        <label>
+          Title
+          <input id="titleInput" />
+        </label>
+        <label>
+          URL
+          <input id="urlInput" />
+        </label>
+        <label>
+          Category (optional)
+          <input id="categoryInput" />
+        </label>
+        <div class="modal-actions">
+          <button id="saveBtn">Save</button>
+          <button id="cancelBtn" class="secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

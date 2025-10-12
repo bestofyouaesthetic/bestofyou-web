@@ -1,0 +1,69 @@
+[
+  {
+    "id": "default-1",
+    "title": "BestOfYou Website",
+    "url": "https://bestofyou-aesthetic.de",
+    "category": "Main"
+  },
+  {
+    "id": "default-2",
+    "title": "Shore Calendar",
+    "url": "https://shore.com",
+    "category": "Productivity"
+  },
+  {
+    "id": "default-3",
+    "title": "Fastbill Login",
+    "url": "https://my.fastbill.com",
+    "category": "Finance"
+  },
+  {
+    "id": "default-4",
+    "title": "Finom",
+    "url": "https://finom.co",
+    "category": "Finance"
+  },
+  {
+    "id": "default-5",
+    "title": "PayPal",
+    "url": "https://www.paypal.com",
+    "category": "Finance"
+  },
+  {
+    "id": "default-6",
+    "title": "IONOS Webmail",
+    "url": "https://mail.ionos.com",
+    "category": "Communication"
+  },
+  {
+    "id": "default-7",
+    "title": "IONOS DNS",
+    "url": "https://www.ionos.com",
+    "category": "Infrastructure"
+  },
+  {
+    "id": "default-8",
+    "title": "TimeTree Calendar",
+    "url": "https://timetreeapp.com",
+    "category": "Productivity"
+  },
+  {
+    "id": "default-9",
+    "title": "Instagram",
+    "url": "https://www.instagram.com",
+    "category": "Social"
+  },
+  {
+    "id": "default-10",
+    "title": "Facebook",
+    "url": "https://www.facebook.com",
+    "category": "Social"
+  },
+  {
+    "id": "default-11",
+    "title": "Trello - Aesthetik Gründung",
+    "url": "https://trello.com/b/1BZ36hc1/aesthetik-grundung",
+    "category": "Productivity"
+  }
+]
+
