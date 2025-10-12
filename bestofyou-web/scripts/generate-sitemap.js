@@ -10,8 +10,8 @@ const getPageRoutes = (dir, prefix = '') => {
 
   for (const item of items) {
     if (item.isDirectory()) {
-      // Skip API routes and internal Next.js folders
-      if (item.name.startsWith('_') || item.name === 'api') continue;
+      // Skip API routes, internal Next.js folders, and dashboard
+      if (item.name.startsWith('_') || item.name === 'api' || item.name === 'dashboard') continue;
 
       // Recursively get routes from subdirectories
       results.push(...getPageRoutes(join(dir, item.name), `${prefix}/${item.name}`));

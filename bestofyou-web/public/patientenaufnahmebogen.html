@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Patientenaufnahmebogen</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.4;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto;
+      padding: 20mm;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #D4AF37;
+      padding-bottom: 15px;
+    }
+
+    .header h1 {
+      font-size: 18pt;
+      color: #0a0a0a;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 10pt;
+      color: #666;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      background: #D4AF37;
+      color: #000;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 12pt;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field.full {
+      flex: 1 1 100%;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 9pt;
+      color: #333;
+      margin-bottom: 3px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="email"],
+    textarea {
+      border: none;
+      border-bottom: 1px solid #ccc;
+      padding: 5px 2px;
+      font-size: 11pt;
+      font-family: Arial, sans-serif;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-bottom-color: #D4AF37;
+    }
+
+    textarea {
+      min-height: 80px;
+      border: 1px solid #ccc;
+      padding: 8px;
+      resize: vertical;
+    }
+
+    .checkbox-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .signature-area {
+      display: flex;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .signature-box {
+      flex: 1;
+      border-top: 1px solid #333;
+      padding-top: 5px;
+    }
+
+    .signature-box p {
+      font-size: 9pt;
+      color: #666;
+    }
+
+    .actions {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    button {
+      background: #D4AF37;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      font-size: 11pt;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #c19b2c;
+    }
+
+    button.secondary {
+      background: #666;
+      color: white;
+    }
+
+    button.secondary:hover {
+      background: #555;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 20mm;
+        box-shadow: none;
+      }
+
+      .actions {
+        display: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button class="secondary" onclick="window.location.href='index.html'">← Zurück zum Dashboard</button>
+    <button onclick="window.print()">🖨️ Drucken</button>
+  </div>
+
+  <div class="page">
+    <div class="header">
+      <h1>Patientenaufnahmebogen</h1>
+      <p>BestOfYou Aesthetic</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Persönliche Daten</div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Nachname*</label>
+          <input type="text" required />
+        </div>
+        <div class="field">
+          <label>Vorname*</label>
+          <input type="text" required />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>Geburtsdatum*</label>
+          <input type="date" required />
+        </div>
+        <div class="field">
+          <label>Geschlecht</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="female" />
+              <label for="female">Weiblich</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="male" />
+              <label for="male">Männlich</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="diverse" />
+              <label for="diverse">Divers</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Kontaktdaten</div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Straße, Hausnummer</label>
+          <input type="text" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>PLZ</label>
+          <input type="text" />
+        </div>
+        <div class="field">
+          <label>Ort</label>
+          <input type="text" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>Telefon*</label>
+          <input type="tel" required />
+        </div>
+        <div class="field">
+          <label>Mobil</label>
+          <input type="tel" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>E-Mail</label>
+          <input type="email" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Krankenkasse</div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Krankenkasse</label>
+          <input type="text" />
+        </div>
+        <div class="field">
+          <label>Versichertennummer</label>
+          <input type="text" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Versicherungsstatus</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="gesetzlich" />
+              <label for="gesetzlich">Gesetzlich versichert</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="privat" />
+              <label for="privat">Privat versichert</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="selbst" />
+              <label for="selbst">Selbstzahler</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Behandlungsanliegen</div>
+      
+      <div class="field-group">
+        <div class="field full">
+          <label>Gewünschte Behandlung / Anliegen</label>
+          <textarea placeholder="Bitte beschreiben Sie Ihr Anliegen..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Medizinische Angaben</div>
+      
+      <div class="field-group">
+        <div class="field full">
+          <label>Bekannte Allergien</label>
+          <input type="text" placeholder="z.B. Medikamente, Betäubungsmittel, Latex" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Aktuelle Medikamente</label>
+          <input type="text" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Vorerkrankungen / Operationen</label>
+          <textarea placeholder="Bitte alle relevanten Vorerkrankungen angeben..."></textarea>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Besondere Hinweise</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="schwanger" />
+              <label for="schwanger">Schwanger</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="stillend" />
+              <label for="stillend">Stillend</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="herzschrittmacher" />
+              <label for="herzschrittmacher">Herzschrittmacher</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="blutverduenner" />
+              <label for="blutverduenner">Blutverdünner</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Datenschutz & Einwilligung</div>
+      
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="datenschutz" required />
+          <label for="datenschutz">Ich habe die Datenschutzerklärung zur Kenntnis genommen und stimme zu.*</label>
+        </div>
+      </div>
+      
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="einwilligung" required />
+          <label for="einwilligung">Ich willige in die vorgeschlagene Behandlung ein.*</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="signature-area">
+      <div class="signature-box">
+        <p>Datum</p>
+      </div>
+      <div class="signature-box">
+        <p>Unterschrift Patient/in</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

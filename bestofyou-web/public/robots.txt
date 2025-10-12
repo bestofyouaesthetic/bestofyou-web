@@ -5,9 +5,10 @@ Allow: /
 # Sitemap location
 Sitemap: /sitemap.xml
 
-# Disallow crawling of admin and API routes
+# Disallow crawling of admin, API, and internal dashboard routes
 Disallow: /admin/
 Disallow: /api/
+Disallow: /dashboard
 
 # Allow all media files
 Allow: /*.css$
