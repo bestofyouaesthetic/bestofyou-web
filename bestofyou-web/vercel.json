@@ -1,0 +1,6 @@
+{
+  "buildCommand": "next build && yarn generate-sitemap",
+  "regions": ["fra1"],
+  "framework": "nextjs"
+}
+

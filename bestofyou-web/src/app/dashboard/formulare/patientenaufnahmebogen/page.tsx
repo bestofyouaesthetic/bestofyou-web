@@ -114,9 +114,22 @@ export default function PatientenaufnahmebogenPage() {
     setIsSubmitting(true);
 
     try {
-      // Here you would typically send the data to your backend
-      // For now, we'll just show a success message
-      alert('Formular erfolgreich übermittelt!');
+      // Submit to Vercel API route
+      const response = await fetch('/api/submit-patient-form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Fehler beim Übermitteln');
+      }
+
+      alert('✅ Formular erfolgreich übermittelt!\n\nIhre Daten wurden sicher gespeichert und wir haben eine Benachrichtigung erhalten.');
 
       // Reset form
       setFormData({
@@ -133,8 +146,17 @@ export default function PatientenaufnahmebogenPage() {
         datenschutzSignature: '',
       });
       setErrors({});
-    } catch {
-      alert('Fehler beim Übermitteln des Formulars. Bitte versuchen Sie es erneut.');
+      
+      // Clear signature canvases
+      if (marketingSignatureRef.current) {
+        marketingSignatureRef.current.clear();
+      }
+      if (datenschutzSignatureRef.current) {
+        datenschutzSignatureRef.current.clear();
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      alert('❌ Fehler beim Übermitteln des Formulars.\n\nBitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.');
     } finally {
       setIsSubmitting(false);
     }
