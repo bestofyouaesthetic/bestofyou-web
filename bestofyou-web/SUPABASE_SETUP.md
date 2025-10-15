@@ -181,7 +181,7 @@ That's all you need! No other dependencies required.
 
 1. ✅ Get API keys from Supabase
 2. ✅ Add to `.env.local` 
-3. ✅ Add RESEND_API_KEY to `.env.local`
+3. ✅ Add MAILJET_API_KEY and MAILJET_SECRET_KEY to `.env.local`
 4. ⏳ Run SQL schema in Supabase
 5. ⏳ Restart dev server (`yarn dev`)
 6. ⏳ Test form submission locally

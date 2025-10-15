@@ -11,7 +11,7 @@ export default function ContactFormPage() {
         <div className="bg-white rounded-lg shadow-md p-6 mb-6">
           <h2 className="text-xl font-semibold text-gray-800 mb-3">Contact Form Features</h2>
           <p className="text-sm text-gray-600 mb-4">
-            A comprehensive contact form with validation and Netlify integration (German).
+            A comprehensive contact form with validation and Vercel API integration (German).
           </p>
 
           <div className="space-y-6 mb-4">
@@ -34,9 +34,9 @@ export default function ContactFormPage() {
               </div>
 
               <div>
-                <h3 className="text-sm font-medium text-gray-700 mb-2">📧 Netlify Integration</h3>
+                <h3 className="text-sm font-medium text-gray-700 mb-2">📧 Vercel Integration</h3>
                 <p className="text-xs text-gray-600">
-                  Automatically submits to Netlify Forms with notification emails to the team.
+                  Automatically submits to Vercel API routes with notification emails to the team.
                 </p>
               </div>
 

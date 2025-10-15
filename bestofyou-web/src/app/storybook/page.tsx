@@ -770,10 +770,11 @@ export default function StorybookPage() {
 
                     <div>
                       <h3 className="text-sm font-medium text-gray-700 mb-2">
-                        📧 Netlify Integration
+                        📧 Vercel Integration
                       </h3>
                       <p className="text-xs text-gray-600">
-                        Automatically submits to Netlify Forms with notification emails to the team.
+                        Automatically submits to Vercel API routes with notification emails to the
+                        team.
                       </p>
                     </div>
 
@@ -1324,7 +1325,7 @@ export default function StorybookPage() {
               <div className="bg-white rounded-lg shadow-md p-6 mb-6">
                 <h2 className="text-xl font-semibold text-gray-800 mb-3">VIP Subscribe Form</h2>
                 <p className="text-sm text-gray-600 mb-6">
-                  Netlify form for VIP list subscription with validation.
+                  Vercel API form for VIP list subscription with validation.
                 </p>
 
                 <VipSubscribeForm lang="de" />

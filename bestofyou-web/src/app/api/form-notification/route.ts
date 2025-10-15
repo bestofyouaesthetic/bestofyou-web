@@ -5,10 +5,7 @@ function getMailjetClient() {
   if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
     throw new Error('Mailjet API credentials are not configured');
   }
-  return Mailjet.apiConnect(
-    process.env.MAILJET_API_KEY,
-    process.env.MAILJET_SECRET_KEY
-  );
+  return Mailjet.apiConnect(process.env.MAILJET_API_KEY, process.env.MAILJET_SECRET_KEY);
 }
 
 export async function POST(request: NextRequest) {
@@ -142,29 +139,27 @@ export async function POST(request: NextRequest) {
     // Send notification email to GbR team
     const mailjet = getMailjetClient();
     const fromEmail = process.env.FROM_EMAIL || 'info@bestofyou-aesthetic.de';
-    
-    const result = await mailjet
-      .post('send', { version: 'v3.1' })
-      .request({
-        Messages: [
-          {
-            From: {
-              Email: fromEmail,
-              Name: 'Best of You Website',
-            },
-            To: [
-              {
-                Email: notificationEmail,
-                Name: 'Best of You Team',
-              },
-            ],
-            Subject: notificationSubject,
-            TextPart: notificationText,
-            HTMLPart: notificationHtml,
-            CustomID: `notification-${formType}-${Date.now()}`,
+
+    const result = await mailjet.post('send', { version: 'v3.1' }).request({
+      Messages: [
+        {
+          From: {
+            Email: fromEmail,
+            Name: 'Best of You Website',
           },
-        ],
-      });
+          To: [
+            {
+              Email: notificationEmail,
+              Name: 'Best of You Team',
+            },
+          ],
+          Subject: notificationSubject,
+          TextPart: notificationText,
+          HTMLPart: notificationHtml,
+          CustomID: `notification-${formType}-${Date.now()}`,
+        },
+      ],
+    });
 
     console.log('Notification email sent successfully via Mailjet:', result.body);
 
@@ -187,4 +182,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

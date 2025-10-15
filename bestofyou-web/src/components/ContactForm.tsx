@@ -143,26 +143,19 @@ export default function ContactForm({ lang, title, id }: ContactFormProps) {
       params.append('referrer', trackingInfo.referrer);
       params.append('timestamp', trackingInfo.timestamp);
 
-      // In development, mock the Netlify form submission
-      if (process.env.NODE_ENV === 'development') {
-        console.log('Contact form submitted (mocked):', params.toString());
-        // Simulate network delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
-      } else {
-        // Submit to Netlify in production
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: params.toString(),
-        });
+      // Submit to Vercel API route
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: params,
+      });
 
-        if (!response.ok) {
-          throw new Error('Form submission failed');
-        }
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Form submission failed');
       }
 
       // Send notification to GbR team
-      fetch('/.netlify/functions/form-notification', {
+      fetch('/api/form-notification', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -254,8 +247,6 @@ export default function ContactForm({ lang, title, id }: ContactFormProps) {
         <form
           name={FORM_NAME}
           method="POST"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
           noValidate
           className="space-y-6"

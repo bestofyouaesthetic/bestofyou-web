@@ -96,7 +96,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
         </h3>
         <b>a) Beim Besuch der Website</b>
         <p className="text-sm sm:text-base">
-          Beim Besuch unserer Website erhebt unser Hosting-Dienstleister Netlify automatisch
+          Beim Besuch unserer Website erhebt unser Hosting-Dienstleister Vercel automatisch
           sogenannte Server-Logfiles. Diese beinhalten z. B.:
         </p>
         <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
@@ -121,24 +121,27 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
           <li className="pl-2">Zeitpunkt der Übermittlung</li>
         </ul>
         <p className="text-sm sm:text-base">
-          Das Formular wird über Netlify Forms bereitgestellt. Die Daten werden verschlüsselt an uns
-          übermittelt und von Netlify verarbeitet.
+          Das Formular wird über Vercel API-Routen bereitgestellt. Die Daten werden verschlüsselt an
+          uns übermittelt und von Vercel verarbeitet.
         </p>
 
-        <b>c) E-Mail-Kommunikation mit Resend</b>
+        <b>c) E-Mail-Kommunikation mit Mailjet</b>
         <p className="text-sm sm:text-base">
-          Für den Versand von Bestätigungs- oder Informations-E-Mails nutzen wir den Dienst Resend
-          (resend.com). Dabei werden Ihre E-Mail-Adresse und ggf. Ihr Name an Resend übermittelt, um
-          die Nachricht zustellen zu können.
+          Für den Versand von Bestätigungs- oder Informations-E-Mails nutzen wir den Dienst Mailjet
+          (mailjet.com). Dabei werden Ihre E-Mail-Adresse und ggf. Ihr Name an Mailjet übermittelt,
+          um die Nachricht zustellen zu können.
           <br />
-          Resend verarbeitet diese Daten auf Servern in den USA. Die Übermittlung erfolgt auf
-          Grundlage der EU-Standardvertragsklauseln gemäß Art. 46 DSGVO, um ein angemessenes
-          Datenschutzniveau zu gewährleisten. Weitere Informationen finden Sie in der
-          Datenschutzerklärung (
-          <a href="https://resend.com/legal/privacy" target="_blank" rel="noopener noreferrer">
-            https://resend.com/legal/privacy
+          Mailjet verarbeitet diese Daten auf Servern in der EU (Frankfurt). Die Übermittlung
+          erfolgt auf Grundlage der DSGVO-konformen Verarbeitung, da Mailjet ein EU-basierter
+          Dienstleister ist. Weitere Informationen finden Sie in der Datenschutzerklärung (
+          <a
+            href="https://www.mailjet.com/de/legal/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://www.mailjet.com/de/legal/privacy-policy/
           </a>
-          ) von Resend.
+          ) von Mailjet.
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">
@@ -233,19 +236,18 @@ export default async function PreviewPage({ params }: { params: Promise<{ lang: 
           11. Internationale Datenübermittlung
         </h3>
         <p className="text-sm sm:text-base">
-          Unsere Website wird über Netlify gehostet, und wir nutzen Resend für den Versand von
-          E-Mails. Beide Dienstleister verarbeiten Daten auf Servern in den USA.
+          Unsere Website wird über Vercel gehostet, und wir nutzen Mailjet für den Versand von
+          E-Mails. Vercel verarbeitet Daten auf Servern in der EU (Frankfurt), während Mailjet
+          ebenfalls EU-basierte Server verwendet.
         </p>
         <p className="text-sm sm:text-base">
-          Die Übermittlung personenbezogener Daten in Drittländer erfolgt auf Grundlage:
+          Da unsere Hauptdienstleister (Vercel und Mailjet) EU-basierte Server verwenden, erfolgt
+          keine Datenübermittlung in Drittländer. Alle personenbezogenen Daten werden innerhalb der
+          Europäischen Union verarbeitet und gespeichert.
         </p>
-        <ul className="list-disc pl-5 sm:pl-6 space-y-1 sm:space-y-1.5 marker:text-brand-face/80 mb-3 sm:mb-4">
-          <li className="pl-2">von EU-Standardvertragsklauseln gemäß Art. 46 DSGVO oder</li>
-          <li className="pl-2">eines Angemessenheitsbeschlusses der Europäischen Kommission.</li>
-        </ul>
         <p className="text-sm sm:text-base">
-          Wir stellen sicher, dass unsere Dienstleister geeignete technische und organisatorische
-          Maßnahmen zum Schutz Ihrer Daten einsetzen.
+          Wir stellen sicher, dass alle unsere Dienstleister geeignete technische und
+          organisatorische Maßnahmen zum Schutz Ihrer Daten einsetzen und DSGVO-konform arbeiten.
         </p>
 
         <h3 className="text-xl sm:text-2xl font-semibold text-slate-800 mt-8 sm:mt-10 mb-1.5 sm:mb-2">

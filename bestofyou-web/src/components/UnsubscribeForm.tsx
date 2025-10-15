@@ -32,12 +32,9 @@ export default function UnsubscribeForm({ lang }: UnsubscribeFormProps) {
         formData.append('email', email);
         formData.append('form-name', 'unsubscribe');
 
-        const response = await fetch(`/${lang}/unsubscribe`, {
+        const response = await fetch('/api/unsubscribe', {
           method: 'POST',
-          body: formData.toString(),
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
+          body: formData,
         });
 
         if (!response.ok) {
@@ -52,7 +49,7 @@ export default function UnsubscribeForm({ lang }: UnsubscribeFormProps) {
         setStatus('error');
       }
     },
-    [email, lang]
+    [email]
   );
 
   // Auto-submit the form when the component mounts with an email

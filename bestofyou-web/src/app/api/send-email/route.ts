@@ -2,21 +2,64 @@ import { NextRequest, NextResponse } from 'next/server';
 import Mailjet from 'node-mailjet';
 
 const EUROPEAN_COUNTRIES = [
-  'AL', 'AD', 'AM', 'AT', 'AZ', 'BY', 'BE', 'BA', 'BG', 'HR', 'CY', 'CZ',
-  'DK', 'EE', 'FI', 'FR', 'GE', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'KZ',
-  'XK', 'LV', 'LI', 'LT', 'LU', 'MT', 'MD', 'MC', 'ME', 'NL', 'MK', 'NO',
-  'PL', 'PT', 'RO', 'RS', 'RU', 'SM', 'SK', 'SI', 'ES', 'SE', 'CH', 'TR',
-  'UA', 'GB', 'VA',
+  'AL',
+  'AD',
+  'AM',
+  'AT',
+  'AZ',
+  'BY',
+  'BE',
+  'BA',
+  'BG',
+  'HR',
+  'CY',
+  'CZ',
+  'DK',
+  'EE',
+  'FI',
+  'FR',
+  'GE',
+  'DE',
+  'GR',
+  'HU',
+  'IS',
+  'IE',
+  'IT',
+  'KZ',
+  'XK',
+  'LV',
+  'LI',
+  'LT',
+  'LU',
+  'MT',
+  'MD',
+  'MC',
+  'ME',
+  'NL',
+  'MK',
+  'NO',
+  'PL',
+  'PT',
+  'RO',
+  'RS',
+  'RU',
+  'SM',
+  'SK',
+  'SI',
+  'ES',
+  'SE',
+  'CH',
+  'TR',
+  'UA',
+  'GB',
+  'VA',
 ];
 
 function getMailjetClient() {
   if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
     throw new Error('Mailjet API credentials are not configured');
   }
-  return Mailjet.apiConnect(
-    process.env.MAILJET_API_KEY,
-    process.env.MAILJET_SECRET_KEY
-  );
+  return Mailjet.apiConnect(process.env.MAILJET_API_KEY, process.env.MAILJET_SECRET_KEY);
 }
 
 export async function POST(request: NextRequest) {
@@ -241,32 +284,30 @@ export async function POST(request: NextRequest) {
     // Send email using Mailjet
     const mailjet = getMailjetClient();
     const fromEmail = process.env.FROM_EMAIL || 'info@bestofyou-aesthetic.de';
-    
-    const result = await mailjet
-      .post('send', { version: 'v3.1' })
-      .request({
-        Messages: [
-          {
-            From: {
-              Email: fromEmail,
-              Name: 'Best of You',
-            },
-            To: [
-              {
-                Email: email,
-                Name: name || 'Kunde',
-              },
-            ],
-            Subject: template.subject,
-            TextPart: template.text(name),
-            HTMLPart: template.html(name),
-            CustomID: `vip-${Date.now()}`,
-            Headers: {
-              'List-Unsubscribe': `<${baseUrl}/unsubscribe?email=${encodeURIComponent(email)}>`,
-            },
+
+    const result = await mailjet.post('send', { version: 'v3.1' }).request({
+      Messages: [
+        {
+          From: {
+            Email: fromEmail,
+            Name: 'Best of You',
           },
-        ],
-      });
+          To: [
+            {
+              Email: email,
+              Name: name || 'Kunde',
+            },
+          ],
+          Subject: template.subject,
+          TextPart: template.text(name),
+          HTMLPart: template.html(name),
+          CustomID: `vip-${Date.now()}`,
+          Headers: {
+            'List-Unsubscribe': `<${baseUrl}/unsubscribe?email=${encodeURIComponent(email)}>`,
+          },
+        },
+      ],
+    });
 
     console.log('Email sent successfully via Mailjet:', result.body);
 
@@ -288,4 +329,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

@@ -129,7 +129,9 @@ export default function PatientenaufnahmebogenPage() {
         throw new Error(result.error || 'Fehler beim Übermitteln');
       }
 
-      alert('✅ Formular erfolgreich übermittelt!\n\nIhre Daten wurden sicher gespeichert und wir haben eine Benachrichtigung erhalten.');
+      alert(
+        '✅ Formular erfolgreich übermittelt!\n\nIhre Daten wurden sicher gespeichert und wir haben eine Benachrichtigung erhalten.'
+      );
 
       // Reset form
       setFormData({
@@ -146,7 +148,7 @@ export default function PatientenaufnahmebogenPage() {
         datenschutzSignature: '',
       });
       setErrors({});
-      
+
       // Clear signature canvases
       if (marketingSignatureRef.current) {
         marketingSignatureRef.current.clear();
@@ -156,7 +158,9 @@ export default function PatientenaufnahmebogenPage() {
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      alert('❌ Fehler beim Übermitteln des Formulars.\n\nBitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.');
+      alert(
+        '❌ Fehler beim Übermitteln des Formulars.\n\nBitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch.'
+      );
     } finally {
       setIsSubmitting(false);
     }

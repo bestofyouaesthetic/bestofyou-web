@@ -217,7 +217,7 @@ export default function VipSubscribeForm({
 
     try {
       // First, try to send email (which also validates country on the server side)
-      const emailResponse = await fetch('/.netlify/functions/send-email', {
+      const emailResponse = await fetch('/api/send-email', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -246,35 +246,11 @@ export default function VipSubscribeForm({
         throw new Error(emailResult.error || 'Failed to send confirmation email');
       }
 
-      // Only submit to Netlify form if email was sent successfully
-      const params = new URLSearchParams();
-      params.append('form-name', formName);
-      params.append('name', name);
-      params.append('email', email);
-      if (comment) params.append('comment', comment);
-      params.append('consent', consent ? 'yes' : 'no');
-      params.append('sourcePath', sourcePath || window.location.pathname);
-
-      // In development, mock the Netlify form submission
-      if (process.env.NODE_ENV === 'development') {
-        console.log('Form submitted (mocked):', params.toString());
-        // Simulate network delay
-        await new Promise(resolve => setTimeout(resolve, 1000));
-      } else {
-        // Submit to Netlify in production
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: params.toString(),
-        });
-
-        if (!response.ok) {
-          throw new Error('Form submission failed');
-        }
-      }
+      // Form submission is now handled by the email API route above
+      // No additional form submission needed since we're using Vercel API routes
 
       // Send notification to GbR team (don't wait for this to complete)
-      fetch('/.netlify/functions/form-notification', {
+      fetch('/api/form-notification', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -407,14 +383,7 @@ export default function VipSubscribeForm({
         <p className="text-base text-gray-800">{customDescription || t.vipDescription}</p>
       </div>
 
-      <form
-        name={formName}
-        method="POST"
-        data-netlify="true"
-        data-netlify-honeypot="bot-field"
-        onSubmit={handleSubmit}
-        className="space-y-3"
-      >
+      <form name={formName} method="POST" onSubmit={handleSubmit} className="space-y-3">
         <input type="hidden" name="form-name" value={formName} />
         <input type="hidden" name="bot-field" />
         <div>

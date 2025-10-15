@@ -172,28 +172,15 @@ export default async function LocaleLayout({
 }) {
   const { lang } = await params;
   const isRTL = lang === 'ar';
-  const dir = isRTL ? 'rtl' : 'ltr';
 
   return (
-    <html lang={lang} dir={dir} className={isRTL ? 'font-sans-ar' : 'font-sans'}>
-      <head>
-        <meta charSet="UTF-8" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
-        />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="format-detection" content="telephone=no" />
-      </head>
-      <body className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`}>
-        <ScrollToTop />
-        <Header lang={lang} />
-        <main>{children}</main>
-        <Footer />
-        <CookieBanner lang={lang} />
-        <GAScript />
-      </body>
-    </html>
+    <div className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`} dir={isRTL ? 'rtl' : 'ltr'}>
+      <ScrollToTop />
+      <Header lang={lang} />
+      <main>{children}</main>
+      <Footer />
+      <CookieBanner lang={lang} />
+      <GAScript />
+    </div>
   );
 }

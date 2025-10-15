@@ -6,16 +6,13 @@ function getMailjetClient() {
   if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
     throw new Error('Mailjet API credentials are not configured');
   }
-  return Mailjet.apiConnect(
-    process.env.MAILJET_API_KEY,
-    process.env.MAILJET_SECRET_KEY
-  );
+  return Mailjet.apiConnect(process.env.MAILJET_API_KEY, process.env.MAILJET_SECRET_KEY);
 }
 
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.json();
-    
+
     const {
       nachname,
       vorname,
@@ -33,11 +30,18 @@ export async function POST(request: NextRequest) {
     } = formData;
 
     // Validate required fields
-    if (!nachname || !vorname || !geburtsdatum || !strasse || !plz || !ort || !telefon || !datenschutz || !datenschutzSignature) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+    if (
+      !nachname ||
+      !vorname ||
+      !geburtsdatum ||
+      !strasse ||
+      !plz ||
+      !ort ||
+      !telefon ||
+      !datenschutz ||
+      !datenschutzSignature
+    ) {
+      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
     // Validate signatures
@@ -79,7 +83,8 @@ export async function POST(request: NextRequest) {
           datenschutz_accepted: datenschutz,
           datenschutz_signature: datenschutzSignature,
           submitted_at: submittedAt,
-          ip_address: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || null,
+          ip_address:
+            request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || null,
           user_agent: request.headers.get('user-agent') || null,
         },
       ])
@@ -172,28 +177,26 @@ export async function POST(request: NextRequest) {
       Dies ist eine automatische Benachrichtigung vom Best of You Patientenformular-System.
     `;
 
-    const emailResult = await mailjet
-      .post('send', { version: 'v3.1' })
-      .request({
-        Messages: [
-          {
-            From: {
-              Email: fromEmail,
-              Name: fromName,
-            },
-            To: [
-              {
-                Email: notificationEmail,
-                Name: 'Best of You Team',
-              },
-            ],
-            Subject: `📋 Neuer Patient: ${vorname} ${nachname}`,
-            TextPart: notificationText,
-            HTMLPart: notificationHtml,
-            CustomID: `patient-form-${submission.id}`,
+    const emailResult = await mailjet.post('send', { version: 'v3.1' }).request({
+      Messages: [
+        {
+          From: {
+            Email: fromEmail,
+            Name: fromName,
           },
-        ],
-      });
+          To: [
+            {
+              Email: notificationEmail,
+              Name: 'Best of You Team',
+            },
+          ],
+          Subject: `📋 Neuer Patient: ${vorname} ${nachname}`,
+          TextPart: notificationText,
+          HTMLPart: notificationHtml,
+          CustomID: `patient-form-${submission.id}`,
+        },
+      ],
+    });
 
     console.log('Patient form submitted and notification sent:', submission.id, emailResult.body);
 
@@ -219,4 +222,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-
