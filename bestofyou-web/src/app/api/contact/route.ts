@@ -72,6 +72,11 @@ export async function POST(request: NextRequest) {
 
     // Send confirmation email to customer
     try {
+      console.log('Attempting to send confirmation email...');
+      console.log('Mailjet API Key exists:', !!process.env.MAILJET_API_KEY);
+      console.log('Mailjet Secret Key exists:', !!process.env.MAILJET_SECRET_KEY);
+      console.log('From Email:', process.env.FROM_EMAIL);
+
       const mailjet = getMailjetClient();
       const fromEmail = process.env.FROM_EMAIL || 'info@bestofyou-aesthetic.de';
 
@@ -240,6 +245,11 @@ export async function POST(request: NextRequest) {
       console.log('Confirmation email sent to customer:', email);
     } catch (emailError) {
       console.error('Failed to send confirmation email:', emailError);
+      console.error('Email error details:', {
+        message: emailError instanceof Error ? emailError.message : 'Unknown error',
+        stack: emailError instanceof Error ? emailError.stack : undefined,
+        emailError,
+      });
       // Don't fail the form submission if email fails
     }
 

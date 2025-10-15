@@ -174,7 +174,10 @@ export default async function LocaleLayout({
   const isRTL = lang === 'ar';
 
   return (
-    <div className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`} dir={isRTL ? 'rtl' : 'ltr'}>
+    <div
+      className={`${isRTL ? 'font-sans-ar' : 'font-sans'} min-h-screen`}
+      dir={isRTL ? 'rtl' : 'ltr'}
+    >
       <ScrollToTop />
       <Header lang={lang} />
       <main>{children}</main>

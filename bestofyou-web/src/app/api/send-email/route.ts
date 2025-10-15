@@ -280,11 +280,17 @@ export async function POST(request: NextRequest) {
     const template = emailTemplates[lang as keyof typeof emailTemplates] || emailTemplates.de;
 
     console.log('Sending email with data:', { name, email, comment });
+    console.log('Mailjet API Key exists:', !!process.env.MAILJET_API_KEY);
+    console.log('Mailjet Secret Key exists:', !!process.env.MAILJET_SECRET_KEY);
+    console.log('From Email:', process.env.FROM_EMAIL);
 
     // Send email using Mailjet
     const mailjet = getMailjetClient();
+    // Use a verified domain for testing - change back to your domain once verified
     const fromEmail = process.env.FROM_EMAIL || 'info@bestofyou-aesthetic.de';
+    // For testing, you might need to use: 'noreply@mailjet.com' or your verified domain
 
+    console.log('Attempting to send email via Mailjet...');
     const result = await mailjet.post('send', { version: 'v3.1' }).request({
       Messages: [
         {
@@ -314,6 +320,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: 'Email sent successfully' });
   } catch (error) {
     console.error('Error sending email:', error);
+    console.error('Email error details:', {
+      message: error instanceof Error ? error.message : 'Unknown error',
+      stack: error instanceof Error ? error.stack : undefined,
+      error,
+    });
     const errorMessage = error instanceof Error ? error.message : 'Failed to send email';
 
     return NextResponse.json(

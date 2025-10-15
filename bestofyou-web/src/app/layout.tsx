@@ -68,9 +68,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="format-detection" content="telephone=no" />
       </head>
-      <body className="font-sans min-h-screen">
-        {children}
-      </body>
+      <body className="font-sans min-h-screen">{children}</body>
     </html>
   );
 }
