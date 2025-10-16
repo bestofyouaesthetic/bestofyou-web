@@ -25,7 +25,7 @@ Your image management page now has full upload functionality powered by Netlify 
 ### **🛠️ Technical Implementation:**
 
 - **Frontend**: React with TypeScript, file handling, progress tracking
-- **Backend**: Netlify serverless function (`/.netlify/functions/upload-images`)
+- **Backend**: Netlify serverless function (`/.netlify/functions/upload-image`)
 - **Storage**: Files saved directly to the public folder structure
 - **Naming**: Automatic naming convention: `[treatment]_[number].webp`
 

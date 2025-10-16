@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Behandlungsplan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.4;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto 20px;
+      padding: 20mm;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      page-break-after: always;
+    }
+
+    .page:last-of-type {
+      page-break-after: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #D4AF37;
+      padding-bottom: 15px;
+    }
+
+    .header h1 {
+      font-size: 18pt;
+      color: #0a0a0a;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 10pt;
+      color: #666;
+    }
+
+    .patient-info {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 20px;
+      padding: 12px;
+      background: #fdfaf5;
+      border-left: 4px solid #D4AF37;
+    }
+
+    .patient-info .field {
+      display: flex;
+      gap: 8px;
+    }
+
+    .patient-info label {
+      font-weight: bold;
+      font-size: 10pt;
+    }
+
+    .patient-info span {
+      font-size: 10pt;
+      border-bottom: 1px solid #ccc;
+      min-width: 150px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      background: #D4AF37;
+      color: #000;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 12pt;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field.full {
+      flex: 1 1 100%;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 9pt;
+      color: #333;
+      margin-bottom: 3px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+      border: none;
+      border-bottom: 1px solid #ccc;
+      padding: 5px 2px;
+      font-size: 11pt;
+      font-family: Arial, sans-serif;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-bottom-color: #D4AF37;
+    }
+
+    textarea {
+      min-height: 60px;
+      border: 1px solid #ccc;
+      padding: 8px;
+      resize: vertical;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th,
+    table td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+      font-size: 10pt;
+    }
+
+    table th {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+
+    table input[type="text"],
+    table input[type="date"],
+    table input[type="number"] {
+      width: 100%;
+      border: none;
+      padding: 4px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .signature-area {
+      display: flex;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .signature-box {
+      flex: 1;
+      border-top: 1px solid #333;
+      padding-top: 5px;
+    }
+
+    .signature-box p {
+      font-size: 9pt;
+      color: #666;
+    }
+
+    .page-number {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 9pt;
+      color: #666;
+    }
+
+    .actions {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    button {
+      background: #D4AF37;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      font-size: 11pt;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #c19b2c;
+    }
+
+    button.secondary {
+      background: #666;
+      color: white;
+    }
+
+    button.secondary:hover {
+      background: #555;
+    }
+
+    .info-box {
+      background: #fffbf0;
+      border: 1px solid #D4AF37;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 9pt;
+      color: #666;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 20mm;
+        box-shadow: none;
+        page-break-after: always;
+      }
+
+      .page:last-of-type {
+        page-break-after: auto;
+      }
+
+      .actions {
+        display: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button class="secondary" onclick="window.location.href='index.html'">← Zurück zum Dashboard</button>
+    <button onclick="window.print()">🖨️ Drucken</button>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="header">
+      <h1>Behandlungsplan</h1>
+      <p>BestOfYou Aesthetic</p>
+    </div>
+
+    <div class="patient-info">
+      <div class="field">
+        <label>Patient/in:</label>
+        <span contenteditable="true"></span>
+      </div>
+      <div class="field">
+        <label>Geburtsdatum:</label>
+        <span contenteditable="true"></span>
+      </div>
+      <div class="field">
+        <label>Datum:</label>
+        <span contenteditable="true"></span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Anamnese & Befund</div>
+      
+      <div class="field-group">
+        <div class="field full">
+          <label>Behandlungswunsch / Hauptanliegen</label>
+          <textarea placeholder="Was ist das Hauptanliegen des Patienten?"></textarea>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Hauttyp & Hautzustand</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="trocken" />
+              <label for="trocken">Trocken</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="normal" />
+              <label for="normal">Normal</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="fettig" />
+              <label for="fettig">Fettig</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="mischhaut" />
+              <label for="mischhaut">Mischhaut</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="empfindlich" />
+              <label for="empfindlich">Empfindlich</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Hautprobleme</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="akne" />
+              <label for="akne">Akne</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="falten" />
+              <label for="falten">Falten</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="pigment" />
+              <label for="pigment">Pigmentstörungen</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="narben" />
+              <label for="narben">Narben</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="rosacea" />
+              <label for="rosacea">Rosacea</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="poren" />
+              <label for="poren">Große Poren</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Bisherige ästhetische Behandlungen</label>
+          <textarea placeholder="Welche Behandlungen wurden bereits durchgeführt?"></textarea>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Kontraindikationen / Besonderheiten</label>
+          <textarea placeholder="Gibt es Kontraindikationen oder besondere Hinweise?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Behandlungsziel</div>
+      
+      <div class="field-group">
+        <div class="field full">
+          <label>Definiertes Behandlungsziel</label>
+          <textarea placeholder="Was soll durch die Behandlung erreicht werden?"></textarea>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>Erwartete Behandlungsdauer</label>
+          <input type="text" placeholder="z.B. 3-6 Monate" />
+        </div>
+        <div class="field">
+          <label>Anzahl geplanter Sitzungen</label>
+          <input type="number" placeholder="z.B. 6" />
+        </div>
+      </div>
+    </div>
+
+    <div class="page-number">Seite 1 von 2</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="header">
+      <h1>Behandlungsplan</h1>
+      <p>BestOfYou Aesthetic (Fortsetzung)</p>
+    </div>
+
+    <div class="patient-info">
+      <div class="field">
+        <label>Patient/in:</label>
+        <span contenteditable="true"></span>
+      </div>
+      <div class="field">
+        <label>Datum:</label>
+        <span contenteditable="true"></span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Geplante Behandlungen</div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 15%;">Datum</th>
+            <th style="width: 30%;">Behandlung</th>
+            <th style="width: 30%;">Details / Parameter</th>
+            <th style="width: 15%;">Kosten (€)</th>
+            <th style="width: 10%;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="date" /></td>
+            <td><input type="text" /></td>
+            <td><input type="text" /></td>
+            <td><input type="number" /></td>
+            <td><input type="text" placeholder="Geplant" /></td>
+          </tr>
+          <tr>
+            <td><input type="date" /></td>
+            <td><input type="text" /></td>
+            <td><input type="text" /></td>
+            <td><input type="number" /></td>
+            <td><input type="text" placeholder="Geplant" /></td>
+          </tr>
+          <tr>
+            <td><input type="date" /></td>
+            <td><input type="text" /></td>
+            <td><input type="text" /></td>
+            <td><input type="number" /></td>
+            <td><input type="text" placeholder="Geplant" /></td>
+          </tr>
+          <tr>
+            <td><input type="date" /></td>
+            <td><input type="text" /></td>
+            <td><input type="text" /></td>
+            <td><input type="number" /></td>
+            <td><input type="text" placeholder="Geplant" /></td>
+          </tr>
+          <tr>
+            <td><input type="date" /></td>
+            <td><input type="text" /></td>
+            <td><input type="text" /></td>
+            <td><input type="number" /></td>
+            <td><input type="text" placeholder="Geplant" /></td>
+          </tr>
+          <tr>
+            <td><input type="date" /></td>
+            <td><input type="text" /></td>
+            <td><input type="text" /></td>
+            <td><input type="number" /></td>
+            <td><input type="text" placeholder="Geplant" /></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" style="text-align: right; font-weight: bold;">Gesamtkosten:</td>
+            <td><input type="number" style="font-weight: bold;" /></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Pflegeempfehlungen</div>
+      
+      <div class="field-group">
+        <div class="field full">
+          <label>Heimische Pflegeroutine</label>
+          <textarea placeholder="Empfohlene Produkte und Pflegeroutine für zu Hause..."></textarea>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label>Verhaltenshinweise</label>
+          <textarea placeholder="Wichtige Hinweise (z.B. Sonnenschutz, Vermeidung bestimmter Aktivitäten)..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Wichtige Hinweise:</strong><br/>
+      • Die Behandlung kann jederzeit angepasst oder abgebrochen werden<br/>
+      • Kosten können je nach individuellem Verlauf variieren<br/>
+      • Nebenwirkungen und Risiken wurden im Aufklärungsgespräch besprochen<br/>
+      • Kontrolltermine sind wichtig für den Behandlungserfolg
+    </div>
+
+    <div class="section">
+      <div class="section-title">Einverständniserklärung</div>
+      
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="aufklaerung" />
+          <label for="aufklaerung">Ich wurde ausführlich über die geplanten Behandlungen aufgeklärt</label>
+        </div>
+      </div>
+      
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="kosten" />
+          <label for="kosten">Ich wurde über die Kosten informiert und stimme diesen zu</label>
+        </div>
+      </div>
+
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="plan" />
+          <label for="plan">Ich stimme dem Behandlungsplan zu</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="signature-area">
+      <div class="signature-box">
+        <p>Datum</p>
+      </div>
+      <div class="signature-box">
+        <p>Unterschrift Patient/in</p>
+      </div>
+      <div class="signature-box">
+        <p>Unterschrift Behandler/in</p>
+      </div>
+    </div>
+
+    <div class="page-number">Seite 2 von 2</div>
+  </div>
+</body>
+</html>
+

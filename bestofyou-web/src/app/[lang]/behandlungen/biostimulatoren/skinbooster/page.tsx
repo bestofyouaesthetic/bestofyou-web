@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,25 +11,19 @@ interface TreatmentPageProps {
 
 export default async function skinboosterPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('biostimulatoren-skinbooster');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/biostimulatoren/skinbooster/skinbooster_2.webp',
-          alt: 'Skinbooster Behandlung',
-        }}
-        category="biostimulatoren"
-        title={<>Skinbooster Behandlung</>}
-        description="Skinbooster in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=skinbooster`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/downloaded/skinbooster_2.webp"
+      imageAlt="Skinbooster Behandlung"
+    />
   );
 }
 

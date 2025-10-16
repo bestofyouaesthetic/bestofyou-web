@@ -1,0 +1,27 @@
+{
+  "contracts": [
+    {
+      "id": "dr_emilia_baidac",
+      "name": "Dr. med. Emilia Baidac",
+      "folder": "dr_emilia_baidac",
+      "variables": {
+        "TITEL": "Dr. med.",
+        "VOLLER_NAME": "Dr. med. Emilia Baidac",
+        "GEBURTSDATUM": "15.05.1980",
+        "ADRESSE": "Berlinerstrasse 28, 53604 Bad Honnef",
+        "EMAIL": "dr.baidac@bestofyou-aesthetic.de",
+        "TELEFON": "+49 (0) 228 XXX-XXXX",
+        "VERTRAGSBEGINN": "",
+        "LAUFZEIT_MONATE": "",
+        "KUENDIGUNGSFRIST_MONATE": "3",
+        "BETREIBER_NAME": "Haddad & Shubei Management GbR",
+        "BETREIBER_ADRESSE": "Argelanderstraße 106, 53115 Bonn",
+        "BETREIBER_MARKE": "Best of You Aesthetics Bonn",
+        "PRAXIS_STANDORT": "Am Michaelshof 4a, 53177 Bonn",
+        "PRAXIS_DETAILS": "Am Michaelshof 4a, 53177 Bonn (3. Obergeschoss)",
+        "GERICHTSSTAND": "Bonn"
+      }
+    }
+  ]
+}
+

@@ -5,6 +5,66 @@ import BookAppointmentButton from './BookAppointmentButton';
 import { menuConfig, menuLabels, type MenuKey, type MenuItem } from '@/config/menu';
 import { Lang } from '@/types/translations';
 
+// Function to convert menu key to URL path
+const getTreatmentUrl = (menuKey: MenuKey, lang: Lang): string => {
+  const categoryMap: Record<string, string> = {
+    // Botox treatments
+    augenbrauenlifting: 'behandlungen/botox/augenbrauenlifting',
+    migraeneBehandlung: 'behandlungen/botox/migraenebehandlung',
+    schwitzenBehandlung: 'behandlungen/botox/schwitzenbehandlung',
+    zaehneknirschenBehandlung: 'behandlungen/botox/zaehneknirschenbehandlung',
+    bunnyLines: 'behandlungen/botox/bunnylines',
+    gesichtsverschmaelerung: 'behandlungen/botox/gesichtsverschmaelerung',
+    gummySmile: 'behandlungen/botox/gummysmile',
+    kraehenfuesse: 'behandlungen/botox/kraehenfuesse',
+    lipFlip: 'behandlungen/botox/lipflip',
+    microBotox: 'behandlungen/botox/microbotox',
+    mundwinkelAnheben: 'behandlungen/botox/mundwinkelanheben',
+    nasenspitzeAnheben: 'behandlungen/botox/nasenspitzeanheben',
+    stirnfalten: 'behandlungen/botox/stirnfalten',
+    zornesfalte: 'behandlungen/botox/zornesfalte',
+
+    // Hyaluron treatments
+    hyaluronidase: 'behandlungen/hyaluron/hyaluronidase',
+    jawlineContouring: 'behandlungen/hyaluron/jawlinecontouring',
+    kinnaufbau: 'behandlungen/hyaluron/kinnaufbau',
+    lippenAufspritzen: 'behandlungen/hyaluron/lippenaufspritzen',
+    marionettenfalten: 'behandlungen/hyaluron/marionettenfalten',
+    mundfalten: 'behandlungen/hyaluron/mundfalten',
+    nasenkorrektur: 'behandlungen/hyaluron/nasenkorrektur',
+    russianLipps: 'behandlungen/hyaluron/russianlipps',
+    nasolabialfalte: 'behandlungen/hyaluron/nasolabialfalte',
+    traenenrinne: 'behandlungen/hyaluron/traenenrinne',
+    vLift: 'behandlungen/hyaluron/vlift',
+    wangenaufbau: 'behandlungen/hyaluron/wangenaufbau',
+
+    // Biostimulators & Skinboosters
+    polynukleotide: 'behandlungen/biostimulatoren/polynukleotide',
+    prpBehandlung: 'behandlungen/biostimulatoren/prpbehandlung',
+    profhilo: 'behandlungen/biostimulatoren/profhilo',
+    radiesse: 'behandlungen/biostimulatoren/radiesse',
+    sculptra: 'behandlungen/biostimulatoren/sculptra',
+    skinbooster: 'behandlungen/biostimulatoren/skinbooster',
+
+    // Anti Aging treatments
+    prpBehandlungAntiAging: 'behandlungen/anti-aging/prpbehandlungantiaging',
+    mesotherapie: 'behandlungen/anti-aging/mesotherapie',
+    halsstraffung: 'behandlungen/anti-aging/halsstraffung',
+    dekolleteVerjuengung: 'behandlungen/anti-aging/dekolleteverjuengung',
+    handverjuengung: 'behandlungen/anti-aging/handverjuengung',
+    fadenlifting: 'behandlungen/anti-aging/fadenlifting',
+    sonnengeschaedigteHaut: 'behandlungen/anti-aging/sonnengeschaedigtehaut',
+
+    // Body Shaping treatments
+    abnehmespritze: 'behandlungen/bodyshaping/abnehmespritze',
+    lipolyse: 'behandlungen/bodyshaping/lipolyse',
+    sculptraBody: 'behandlungen/bodyshaping/sculptrabody',
+  };
+
+  const path = categoryMap[menuKey];
+  return path ? `/${lang}/${path}` : `/${lang}/behandlungen`;
+};
+
 export default function Footer() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
   // Try to extract the language from the current path, fallback to 'de'
@@ -12,7 +72,7 @@ export default function Footer() {
   const lang: Lang = (langMatch ? langMatch[1] : 'de') as Lang;
 
   return (
-    <footer className="bg-[#2C2C2C] text-white pb-20 md:pb-0">
+    <footer className="bg-[#2C2C2C] text-white pb-20 lg:pb-0">
       {/* Main Footer Content */}
       <div className="container-content py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -78,7 +138,9 @@ export default function Footer() {
               </div>
 
               {/* Appointment Button */}
-              <BookAppointmentButton variant="footer" />
+              <div className="max-w-fit">
+                <BookAppointmentButton variant="footer" />
+              </div>
             </div>
           </div>
 
@@ -105,16 +167,23 @@ export default function Footer() {
 
                 return (
                   <div key={category.titleKey} className="space-y-3">
-                    <div className="text-[#C7B78B] font-medium text-sm mb-2">
+                    {/* Category Title with Link */}
+                    <Link
+                      href={`/${lang}/behandlungen/${category.titleKey}`}
+                      className="block text-[#C7B78B] font-medium text-sm mb-2 hover:text-white transition-colors cursor-pointer"
+                    >
                       {menuLabels[category.titleKey]}
-                    </div>
+                    </Link>
+
+                    {/* Individual Treatments */}
                     {visibleItems.map((itemKey: MenuKey) => (
-                      <span
+                      <Link
                         key={itemKey}
+                        href={getTreatmentUrl(itemKey, lang)}
                         className="block text-white text-sm hover:text-[#C7B78B] transition-colors cursor-pointer"
                       >
                         {menuLabels[itemKey]}
-                      </span>
+                      </Link>
                     ))}
                     {remainingCount > 0 && (
                       <span className="block text-gray-400 text-xs italic">

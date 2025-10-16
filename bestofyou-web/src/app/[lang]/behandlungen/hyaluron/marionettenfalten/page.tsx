@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -9,27 +9,21 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function marionettenfaltenPage({ params }: TreatmentPageProps) {
+export default async function MarionettenfaltenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('hyaluron-marionettenfalten');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/marionettenfalten/marionettenfalten_2.webp',
-          alt: 'Marionettenfalten mit Hyaluron',
-        }}
-        category="hyaluron"
-        title={<>Marionettenfalten mit Hyaluron</>}
-        description="Marionettenfalten Behandlung in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=marionettenfalten`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/marionettenfalten_1.webp"
+      imageAlt="Marionettenfalten Behandlung mit Hyaluron"
+    />
   );
 }
 

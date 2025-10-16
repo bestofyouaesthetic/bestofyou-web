@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -9,27 +9,21 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function lippenaufspritzenPage({ params }: TreatmentPageProps) {
+export default async function LippenaufspritzenPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('hyaluron-lippenaufspritzen');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/hyaluron/lippenaufspritzen/lippenaufspritzen_2.webp',
-          alt: 'Lippen aufspritzen mit Hyaluron',
-        }}
-        category="hyaluron"
-        title={<>Lippen aufspritzen mit Hyaluron</>}
-        description="Lippen aufspritzen in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=lippenaufspritzen`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/downloaded/lippenaufspritzen_2.webp"
+      imageAlt="Lippen aufspritzen mit Hyaluron"
+    />
   );
 }
 

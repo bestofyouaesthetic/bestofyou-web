@@ -6,6 +6,13 @@ module.exports = {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    screens: {
+      sm: '640px',
+      md: '768px',
+      lg: '1200px', // Increased from 1024px so iPad Pro (1024px) uses mobile layout
+      xl: '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         // Brand colors - defined in src/design/tokens.ts
@@ -64,7 +71,7 @@ module.exports = {
         screens: {
           sm: '640px',
           md: '768px',
-          lg: '1024px',
+          lg: '1200px', // Match main breakpoint
           xl: '1280px',
           '2xl': '1536px',
         },

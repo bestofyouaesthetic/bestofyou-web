@@ -42,7 +42,7 @@ const GenericTwoColumnSection: React.FC<GenericTwoColumnSectionProps> = ({
     <div className="w-full flex flex-col justify-center relative z-0 lg:w-3/5 lg:h-[500px]">
       <div className={`bg-gray-50 p-8 lg:px-16 lg:py-20 rounded-none shadow-lg h-full`}>
         <div
-          className={`space-y-6 lg:space-y-8 ${imagePosition === 'left' ? 'lg:pr-6' : 'lg:pl-6'} h-full flex flex-col justify-center`}
+          className={`space-y-6 lg:space-y-8 ${imagePosition === 'left' ? 'lg:pr-16' : 'lg:pr-16'} h-full flex flex-col justify-center`}
         >
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-black">
             {title}

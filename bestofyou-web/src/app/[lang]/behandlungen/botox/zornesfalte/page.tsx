@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
+import { getTreatmentPageData } from '@/data/treatment-pages';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -9,27 +9,21 @@ interface TreatmentPageProps {
   }>;
 }
 
-export default async function zornesfaltePage({ params }: TreatmentPageProps) {
+export default async function ZornesfaltePage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('botox-zornesfalte');
+
+  if (!pageData) {
+    throw new Error('Treatment page data not found');
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/botox/zornesfalte/zornesfalte_2.webp',
-          alt: 'Zornesfalte unterspritzen mit Botox®',
-        }}
-        category="botox"
-        title={<>Zornesfalte unterspritzen mit Botox®</>}
-        description="Zornesfalte entfernen in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=zornesfalte`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/zornesfalte_2.webp"
+      imageAlt="Zornesfalte Behandlung mit Botox®"
+    />
   );
 }
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Lang } from '@/types/translations';
-import HeroSection from '@/components/HeroSection';
-import { IconType } from '@/util/icons';
+import { getTreatmentPageData } from '@/data/treatment-pages';
+import TreatmentPageLayout from '@/components/TreatmentPageLayout';
 
 interface TreatmentPageProps {
   params: Promise<{
@@ -11,25 +11,19 @@ interface TreatmentPageProps {
 
 export default async function sonnengeschaedigtehautPage({ params }: TreatmentPageProps) {
   const { lang } = await params;
+  const pageData = getTreatmentPageData('anti-aging-sonnengeschaedigtehaut');
+
+  if (!pageData) {
+    return <div>Treatment page data not found</div>;
+  }
 
   return (
-    <>
-      <HeroSection
-        image={{
-          src: 'https://res.cloudinary.com/dxf2yr7ql/image/upload/v1757274113/behandlungen/anti-aging/sonnengeschaedigtehaut/sonnengeschaedigtehaut_2.webp',
-          alt: 'Sonnengeschädigte Haut Behandlung',
-        }}
-        category="anti-aging"
-        title={<>Sonnengeschädigte Haut Behandlung</>}
-        description="Sonnengeschädigte Haut Behandlung in Bonn bei Best of You Aesthetics"
-        bgColor="bg-gray-50"
-        cta={{
-          href: `/${lang}/kontakt?treatment=sonnengeschaedigtehaut`,
-          text: 'Termin vereinbaren',
-          icon: 'CALENDAR' as IconType,
-        }}
-      />
-    </>
+    <TreatmentPageLayout
+      lang={lang}
+      pageData={pageData}
+      imageSrc="/webp-gen/anti-aging.webp"
+      imageAlt="Sonnengeschädigte Haut Behandlung"
+    />
   );
 }
 

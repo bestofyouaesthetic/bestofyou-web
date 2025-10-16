@@ -65,6 +65,56 @@ const components: ComponentItem[] = [
     name: 'Days Countdown',
     description: 'Countdown to clinic opening',
   },
+  {
+    id: 'treatment-card',
+    name: 'Treatment Card',
+    description: 'Individual treatment card component',
+  },
+  {
+    id: 'section-header',
+    name: 'Section Header',
+    description: 'Reusable section title and description',
+  },
+  {
+    id: 'treatment-cards-section',
+    name: 'Treatment Cards Section',
+    description: 'Complete treatment cards section',
+  },
+  {
+    id: 'full-width-section',
+    name: 'Full Width Section',
+    description: 'Full-width layout container',
+  },
+  {
+    id: 'vip-section',
+    name: 'VIP Section',
+    description: 'VIP discount section with gradient background',
+  },
+  {
+    id: 'contact-info-section',
+    name: 'Contact Info Section',
+    description: 'Contact details with icons and formatting',
+  },
+  {
+    id: 'benefits-section',
+    name: 'Benefits Section',
+    description: 'Benefits list with icons and descriptions',
+  },
+  {
+    id: 'vip-subscribe-form',
+    name: 'VIP Subscribe Form',
+    description: 'VIP list subscription form',
+  },
+  {
+    id: 'faq-section',
+    name: 'FAQ Section',
+    description: 'Frequently asked questions accordion',
+  },
+  {
+    id: 'shore-calendar',
+    name: 'Shore Calendar',
+    description: 'Shore calendar iframe integration',
+  },
 ];
 
 export default function StorybookNavigation({

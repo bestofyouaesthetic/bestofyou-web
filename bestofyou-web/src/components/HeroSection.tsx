@@ -15,9 +15,9 @@ interface HeroSectionProps {
     alt: string;
     fallbackSrc?: string; // Fallback image if main image fails to load
   };
-  category: string;
+  categoryBadge: string;
   title: React.ReactNode;
-  description: string;
+  description?: string;
   cta?: CTAConfig;
   bgColor?: string;
   contained?: boolean; // For Storybook or contained layouts
@@ -25,7 +25,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({
   image,
-  category,
+  categoryBadge,
   title,
   description,
   cta,
@@ -45,26 +45,28 @@ export default function HeroSection({
           <section
             className={`relative z-10 border-0 outline-none order-2 lg:order-none py-8 lg:py-12 flex items-center`}
           >
-            <div className="max-w-2xl border-0 outline-none">
+            <div className="max-w-2xl border-0 outline-none overflow-hidden">
               {/* Golden Line and Category */}
               <div className="flex items-center mb-4 md:mb-6 border-0 outline-none">
                 <div className="w-6 md:w-8 h-px bg-[#C7B78B] mr-3 md:mr-4"></div>
                 <span className="text-xs md:text-sm font-medium text-[#c7a97c] tracking-wide uppercase">
-                  {category}
+                  {categoryBadge}
                 </span>
               </div>
 
               {/* Main Heading */}
               <div className="space-y-2 md:space-y-4 border-0 outline-none">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif font-light text-gray-800 leading-tight border-0 outline-none break-words hyphens-auto">
                   {title}
                 </h1>
               </div>
 
               {/* Description */}
-              <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none">
-                {description}
-              </p>
+              {description && (
+                <p className="text-base md:text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed mt-4 md:mt-6 border-0 outline-none break-words hyphens-auto">
+                  {description}
+                </p>
+              )}
 
               {/* CTA Button */}
               {cta && (
@@ -83,7 +85,7 @@ export default function HeroSection({
 
           {/* Image - Right Column */}
           <section className="relative w-full h-full lg:relative lg:z-0 border-0 outline-none order-1 lg:order-none overflow-visible">
-            <div className="block w-full h-full">
+            <div className="block w-full h-full relative">
               <ClientImageWithFallback
                 src={image.src}
                 fallbackSrc={image.fallbackSrc}
