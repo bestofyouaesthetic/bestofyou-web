@@ -1,6 +1,9 @@
 import React from 'react';
 import { getAvailableLanguages, isLang } from '@/types/translations';
 import { notFound } from 'next/navigation';
+
+// Force static rendering
+export const dynamic = 'force-static';
 import VipSubscribeForm from '@/components/VipSubscribeForm';
 import MapSection from '@/components/MapSection';
 import HeroSection from '@/components/HeroSection';
