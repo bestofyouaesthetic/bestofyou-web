@@ -88,19 +88,20 @@ export default function AnimatedSection({
       }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    const currentRef = ref.current;
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
     };
-  }, [delay, threshold, hasAnimated, immediate]);
+  }, [delay, threshold, hasAnimated, immediate, animation]);
 
   const getAnimationClasses = () => {
     const baseClasses = 'transition-all ease-out';
