@@ -1268,7 +1268,6 @@ export default function StorybookPage() {
                   }}
                   phone="Kommt bald"
                   email="info@bestofyou-aesthetic.de"
-                  hours={['Nach Terminvereinbarung', '(Wochenende im Soft Opening vor Ort)']}
                 />
               </div>
             </div>

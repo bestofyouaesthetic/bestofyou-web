@@ -70,7 +70,6 @@ export default async function TerminBuchenPage({ params }: TerminBuchenPageProps
             address={pageData.contactInfo.address}
             phone={pageData.contactInfo.phone}
             email={pageData.contactInfo.email}
-            hours={pageData.contactInfo.hours}
           />
         </div>
       </section>

@@ -529,6 +529,9 @@ export default function VipSubscribeForm({
           )}
 
           <p className="text-xs text-gray-800 mt-4 text-center">{t.vipBenefit}</p>
+          <p className="text-xs text-red-600 mt-2 text-center font-medium">
+            ⏰ Angebot gültig nur bis Ende Oktober
+          </p>
         </div>
       </form>
     </div>

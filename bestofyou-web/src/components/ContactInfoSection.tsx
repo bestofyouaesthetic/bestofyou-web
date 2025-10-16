@@ -8,10 +8,9 @@ interface ContactInfoProps {
   };
   phone: string;
   email: string;
-  hours: string[];
 }
 
-export default function ContactInfoSection({ address, phone, email, hours }: ContactInfoProps) {
+export default function ContactInfoSection({ address, phone, email }: ContactInfoProps) {
   return (
     <div className="space-y-8">
       <h2 className="text-3xl font-serif font-light text-gray-800 mb-6">Kontaktinformationen</h2>
@@ -84,10 +83,8 @@ export default function ContactInfoSection({ address, phone, email, hours }: Con
           </div>
           <div>
             <h3 className="text-lg font-medium text-gray-800 mb-2">Öffnungszeiten</h3>
-            <div className="text-gray-600 space-y-1">
-              {hours.map((hour, index) => (
-                <p key={index}>{hour}</p>
-              ))}
+            <div className="text-gray-600">
+              <p>Nach Terminvereinbarung</p>
             </div>
           </div>
         </div>

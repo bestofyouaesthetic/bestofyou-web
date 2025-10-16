@@ -822,7 +822,7 @@ export const terminBuchenPageData: TerminBuchenPageData = {
     title: 'Frühbucher-Rabatt sichern',
     subtitle: 'Sichern Sie sich jetzt Ihren exklusiven Frühbucher-Rabatt von 20%!',
     description:
-      'Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung. Buchen Sie jetzt Ihren Beratungs- oder Behandlungstermin!',
+      'Melden Sie sich für unsere VIP-Liste an und sichern Sie sich Ihren Rabatt für die erste Behandlung. Buchen Sie jetzt Ihren Beratungs- oder Behandlungstermin! Angebot gültig nur bis Ende Oktober.',
     primaryButton: {
       text: 'Jetzt VIP-Liste anmelden',
       href: '#vip-form',

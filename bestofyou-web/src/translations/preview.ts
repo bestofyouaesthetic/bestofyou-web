@@ -52,7 +52,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     // VIP Form
     vipTitle: 'Join Our VIP List',
     vipDescription:
-      'Be the first to know about our opening and receive exclusive early-bird benefits!',
+      'Be the first to know about our opening and receive exclusive early-bird benefits! Offer valid only until end of October.',
     nameLabel: 'Full Name',
     namePlaceholder: 'Your name',
     emailLabel: 'Email Address',
@@ -94,7 +94,7 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     // VIP Form
     vipTitle: 'VIP-Liste',
     vipDescription:
-      'Erfahren Sie als Erster von unserer Eröffnung und sichern Sie sich exklusive Frühbucher-Vorteile!',
+      'Erfahren Sie als Erster von unserer Eröffnung und sichern Sie sich exklusive Frühbucher-Vorteile! Angebot gültig nur bis Ende Oktober.',
     nameLabel: 'Vollständiger Name',
     namePlaceholder: 'Ihr Name',
     emailLabel: 'E-Mail-Adresse',
@@ -135,7 +135,8 @@ export const previewTranslations: Record<string, PreviewTranslations> = {
     stayTuned: 'جرب مستقبل الطب التجميلي في بون جودسبرج',
     // VIP Form
     vipTitle: 'قائمة VIP',
-    vipDescription: 'كن أول من يعرف عن افتتاحنا واحصل على مزايا حصرية للمبكرين!',
+    vipDescription:
+      'كن أول من يعرف عن افتتاحنا واحصل على مزايا حصرية للمبكرين! العرض صالح فقط حتى نهاية أكتوبر.',
     nameLabel: 'الاسم الكامل',
     namePlaceholder: 'الاسم الكامل',
     emailLabel: 'البريد الإلكتروني',
